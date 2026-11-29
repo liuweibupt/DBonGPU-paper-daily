@@ -66,23 +66,6 @@
         .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
         .stats dt { color: var(--muted); font-size: .77rem; }
         .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-        .archive { margin: -5px 0 24px; }
-        .archive-label { display: block; color: var(--muted); font-size: .84rem; font-weight: 650; margin-bottom: 6px; }
-        .archive-links { display: flex; flex-wrap: wrap; gap: 5px; }
-        .archive-links a {
-            padding: 3px 8px;
-            border: 1px solid var(--line);
-            border-radius: 5px;
-            color: var(--muted);
-            background: var(--surface);
-            font-size: .83rem;
-            font-variant-numeric: tabular-nums;
-        }
-        .archive-links .archive-latest,
-        .archive-links a[aria-current] { color: var(--accent); font-weight: 650; }
-        .archive-links a[aria-current] { background: var(--tint); }
-        .archive-more { margin-top: 5px; }
-        .archive-more[open] > .archive-links { margin-top: 5px; max-height: 14rem; overflow: auto; }
         .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
         .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
         .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
@@ -152,13 +135,14 @@
             .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
             h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
             .stats { gap: 5px 14px; }
-            .archive { margin: 0 0 14px; }
             .paper-card { padding: 13px; }
         }
     </style>
+    <link rel="stylesheet" href="assets/daily-archive.css">
+    <script src="assets/daily-archive.js" defer></script>
 </head>
 <body class="db">
-    <a class="skip-nav" href="#main">跳到论文列表</a>
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
     <header class="site-header">
         <div class="page masthead">
             <nav class="feed-nav" aria-label="选择领域">
@@ -184,201 +168,36 @@
             <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
 <div><dt>日报日期</dt><dd>2026-11-26</dd></div></dl>
         </section>
-        <nav class="archive" aria-label="GPU 数据库日报归档">
-            <span class="archive-label">日报归档</span>
-            <div class="archive-links">
-                <a class="archive-latest" href="index.html">最新日报</a>
-                <a href="2026-11-26.html" aria-current="page">2026-11-26</a>
-<a href="2026-11-25.html">2026-11-25</a>
-<a href="2026-11-24.html">2026-11-24</a>
-<a href="2026-11-23.html">2026-11-23</a>
-<a href="2026-11-22.html">2026-11-22</a>
-<a href="2026-11-21.html">2026-11-21</a>
-<a href="2026-11-20.html">2026-11-20</a>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-11-26" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 188 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
             </div>
-            <details class="archive-more">
-                <summary>更多日期</summary>
-                <div class="archive-links"><a href="2026-11-19.html">2026-11-19</a>
-<a href="2026-11-18.html">2026-11-18</a>
-<a href="2026-11-17.html">2026-11-17</a>
-<a href="2026-11-16.html">2026-11-16</a>
-<a href="2026-11-15.html">2026-11-15</a>
-<a href="2026-11-14.html">2026-11-14</a>
-<a href="2026-11-13.html">2026-11-13</a>
-<a href="2026-11-12.html">2026-11-12</a>
-<a href="2026-11-11.html">2026-11-11</a>
-<a href="2026-11-10.html">2026-11-10</a>
-<a href="2026-11-09.html">2026-11-09</a>
-<a href="2026-11-08.html">2026-11-08</a>
-<a href="2026-11-07.html">2026-11-07</a>
-<a href="2026-11-06.html">2026-11-06</a>
-<a href="2026-11-05.html">2026-11-05</a>
-<a href="2026-11-04.html">2026-11-04</a>
-<a href="2026-11-03.html">2026-11-03</a>
-<a href="2026-11-02.html">2026-11-02</a>
-<a href="2026-11-01.html">2026-11-01</a>
-<a href="2026-10-31.html">2026-10-31</a>
-<a href="2026-10-30.html">2026-10-30</a>
-<a href="2026-10-29.html">2026-10-29</a>
-<a href="2026-10-28.html">2026-10-28</a>
-<a href="2026-10-27.html">2026-10-27</a>
-<a href="2026-10-26.html">2026-10-26</a>
-<a href="2026-10-25.html">2026-10-25</a>
-<a href="2026-10-24.html">2026-10-24</a>
-<a href="2026-10-23.html">2026-10-23</a>
-<a href="2026-10-22.html">2026-10-22</a>
-<a href="2026-10-21.html">2026-10-21</a>
-<a href="2026-10-20.html">2026-10-20</a>
-<a href="2026-10-19.html">2026-10-19</a>
-<a href="2026-10-18.html">2026-10-18</a>
-<a href="2026-10-17.html">2026-10-17</a>
-<a href="2026-10-16.html">2026-10-16</a>
-<a href="2026-10-15.html">2026-10-15</a>
-<a href="2026-10-14.html">2026-10-14</a>
-<a href="2026-10-13.html">2026-10-13</a>
-<a href="2026-10-12.html">2026-10-12</a>
-<a href="2026-10-11.html">2026-10-11</a>
-<a href="2026-10-10.html">2026-10-10</a>
-<a href="2026-10-09.html">2026-10-09</a>
-<a href="2026-10-08.html">2026-10-08</a>
-<a href="2026-10-07.html">2026-10-07</a>
-<a href="2026-10-06.html">2026-10-06</a>
-<a href="2026-10-05.html">2026-10-05</a>
-<a href="2026-10-04.html">2026-10-04</a>
-<a href="2026-10-03.html">2026-10-03</a>
-<a href="2026-10-02.html">2026-10-02</a>
-<a href="2026-10-01.html">2026-10-01</a>
-<a href="2026-09-30.html">2026-09-30</a>
-<a href="2026-09-29.html">2026-09-29</a>
-<a href="2026-09-28.html">2026-09-28</a>
-<a href="2026-09-27.html">2026-09-27</a>
-<a href="2026-09-26.html">2026-09-26</a>
-<a href="2026-09-25.html">2026-09-25</a>
-<a href="2026-09-24.html">2026-09-24</a>
-<a href="2026-09-23.html">2026-09-23</a>
-<a href="2026-09-22.html">2026-09-22</a>
-<a href="2026-09-21.html">2026-09-21</a>
-<a href="2026-09-20.html">2026-09-20</a>
-<a href="2026-09-19.html">2026-09-19</a>
-<a href="2026-09-18.html">2026-09-18</a>
-<a href="2026-09-17.html">2026-09-17</a>
-<a href="2026-09-16.html">2026-09-16</a>
-<a href="2026-09-15.html">2026-09-15</a>
-<a href="2026-09-14.html">2026-09-14</a>
-<a href="2026-09-13.html">2026-09-13</a>
-<a href="2026-09-12.html">2026-09-12</a>
-<a href="2026-09-11.html">2026-09-11</a>
-<a href="2026-09-10.html">2026-09-10</a>
-<a href="2026-09-09.html">2026-09-09</a>
-<a href="2026-09-08.html">2026-09-08</a>
-<a href="2026-09-07.html">2026-09-07</a>
-<a href="2026-09-06.html">2026-09-06</a>
-<a href="2026-09-05.html">2026-09-05</a>
-<a href="2026-09-04.html">2026-09-04</a>
-<a href="2026-09-03.html">2026-09-03</a>
-<a href="2026-09-02.html">2026-09-02</a>
-<a href="2026-09-01.html">2026-09-01</a>
-<a href="2026-08-31.html">2026-08-31</a>
-<a href="2026-08-30.html">2026-08-30</a>
-<a href="2026-08-29.html">2026-08-29</a>
-<a href="2026-08-28.html">2026-08-28</a>
-<a href="2026-08-27.html">2026-08-27</a>
-<a href="2026-08-26.html">2026-08-26</a>
-<a href="2026-08-25.html">2026-08-25</a>
-<a href="2026-08-24.html">2026-08-24</a>
-<a href="2026-08-23.html">2026-08-23</a>
-<a href="2026-08-22.html">2026-08-22</a>
-<a href="2026-08-21.html">2026-08-21</a>
-<a href="2026-08-20.html">2026-08-20</a>
-<a href="2026-08-19.html">2026-08-19</a>
-<a href="2026-08-18.html">2026-08-18</a>
-<a href="2026-08-17.html">2026-08-17</a>
-<a href="2026-08-16.html">2026-08-16</a>
-<a href="2026-08-15.html">2026-08-15</a>
-<a href="2026-08-14.html">2026-08-14</a>
-<a href="2026-08-13.html">2026-08-13</a>
-<a href="2026-08-12.html">2026-08-12</a>
-<a href="2026-08-11.html">2026-08-11</a>
-<a href="2026-08-10.html">2026-08-10</a>
-<a href="2026-08-09.html">2026-08-09</a>
-<a href="2026-08-08.html">2026-08-08</a>
-<a href="2026-08-07.html">2026-08-07</a>
-<a href="2026-08-06.html">2026-08-06</a>
-<a href="2026-08-05.html">2026-08-05</a>
-<a href="2026-08-04.html">2026-08-04</a>
-<a href="2026-08-03.html">2026-08-03</a>
-<a href="2026-08-02.html">2026-08-02</a>
-<a href="2026-08-01.html">2026-08-01</a>
-<a href="2026-07-31.html">2026-07-31</a>
-<a href="2026-07-30.html">2026-07-30</a>
-<a href="2026-07-29.html">2026-07-29</a>
-<a href="2026-07-28.html">2026-07-28</a>
-<a href="2026-07-27.html">2026-07-27</a>
-<a href="2026-07-26.html">2026-07-26</a>
-<a href="2026-07-25.html">2026-07-25</a>
-<a href="2026-07-24.html">2026-07-24</a>
-<a href="2026-07-23.html">2026-07-23</a>
-<a href="2026-07-22.html">2026-07-22</a>
-<a href="2026-07-21.html">2026-07-21</a>
-<a href="2026-07-20.html">2026-07-20</a>
-<a href="2026-07-19.html">2026-07-19</a>
-<a href="2026-07-18.html">2026-07-18</a>
-<a href="2026-07-17.html">2026-07-17</a>
-<a href="2026-07-16.html">2026-07-16</a>
-<a href="2026-07-15.html">2026-07-15</a>
-<a href="2026-07-14.html">2026-07-14</a>
-<a href="2026-07-13.html">2026-07-13</a>
-<a href="2026-07-12.html">2026-07-12</a>
-<a href="2026-07-11.html">2026-07-11</a>
-<a href="2026-07-10.html">2026-07-10</a>
-<a href="2026-07-09.html">2026-07-09</a>
-<a href="2026-07-08.html">2026-07-08</a>
-<a href="2026-07-07.html">2026-07-07</a>
-<a href="2026-07-06.html">2026-07-06</a>
-<a href="2026-07-05.html">2026-07-05</a>
-<a href="2026-07-04.html">2026-07-04</a>
-<a href="2026-07-03.html">2026-07-03</a>
-<a href="2026-07-02.html">2026-07-02</a>
-<a href="2026-07-01.html">2026-07-01</a>
-<a href="2026-06-30.html">2026-06-30</a>
-<a href="2026-06-29.html">2026-06-29</a>
-<a href="2026-06-28.html">2026-06-28</a>
-<a href="2026-06-27.html">2026-06-27</a>
-<a href="2026-06-26.html">2026-06-26</a>
-<a href="2026-06-25.html">2026-06-25</a>
-<a href="2026-06-24.html">2026-06-24</a>
-<a href="2026-06-23.html">2026-06-23</a>
-<a href="2026-06-22.html">2026-06-22</a>
-<a href="2026-06-21.html">2026-06-21</a>
-<a href="2026-06-20.html">2026-06-20</a>
-<a href="2026-06-19.html">2026-06-19</a>
-<a href="2026-06-18.html">2026-06-18</a>
-<a href="2026-06-17.html">2026-06-17</a>
-<a href="2026-06-16.html">2026-06-16</a>
-<a href="2026-06-15.html">2026-06-15</a>
-<a href="2026-06-14.html">2026-06-14</a>
-<a href="2026-06-13.html">2026-06-13</a>
-<a href="2026-06-12.html">2026-06-12</a>
-<a href="2026-06-11.html">2026-06-11</a>
-<a href="2026-06-10.html">2026-06-10</a>
-<a href="2026-06-09.html">2026-06-09</a>
-<a href="2026-06-08.html">2026-06-08</a>
-<a href="2026-06-07.html">2026-06-07</a>
-<a href="2026-06-06.html">2026-06-06</a>
-<a href="2026-06-05.html">2026-06-05</a>
-<a href="2026-06-04.html">2026-06-04</a>
-<a href="2026-06-03.html">2026-06-03</a>
-<a href="2026-06-02.html">2026-06-02</a>
-<a href="2026-06-01.html">2026-06-01</a>
-<a href="2026-05-31.html">2026-05-31</a>
-<a href="2026-05-30.html">2026-05-30</a>
-<a href="2026-05-29.html">2026-05-29</a>
-<a href="2026-05-28.html">2026-05-28</a>
-<a href="2026-05-27.html">2026-05-27</a>
-<a href="2026-05-26.html">2026-05-26</a></div>
-            </details>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-11-29.html">2026-11-29</a></li>
+<li><a href="2026-11-28.html">2026-11-28</a></li>
+<li><a href="2026-11-27.html">2026-11-27</a></li>
+<li><a href="2026-11-26.html" aria-current="page">2026-11-26</a></li>
+<li><a href="2026-11-25.html">2026-11-25</a></li>
+<li><a href="2026-11-24.html">2026-11-24</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li>
+<li><a href="2026-11-22.html">2026-11-22</a></li>
+<li><a href="2026-11-21.html">2026-11-21</a></li>
+<li><a href="2026-11-20.html">2026-11-20</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-11-19.html">2026-11-19</a></li><li><a href="2026-11-18.html">2026-11-18</a></li><li><a href="2026-11-17.html">2026-11-17</a></li><li><a href="2026-11-16.html">2026-11-16</a></li><li><a href="2026-11-15.html">2026-11-15</a></li><li><a href="2026-11-14.html">2026-11-14</a></li><li><a href="2026-11-13.html">2026-11-13</a></li><li><a href="2026-11-12.html">2026-11-12</a></li><li><a href="2026-11-11.html">2026-11-11</a></li><li><a href="2026-11-10.html">2026-11-10</a></li><li><a href="2026-11-09.html">2026-11-09</a></li><li><a href="2026-11-08.html">2026-11-08</a></li><li><a href="2026-11-07.html">2026-11-07</a></li><li><a href="2026-11-06.html">2026-11-06</a></li><li><a href="2026-11-05.html">2026-11-05</a></li><li><a href="2026-11-04.html">2026-11-04</a></li><li><a href="2026-11-03.html">2026-11-03</a></li><li><a href="2026-11-02.html">2026-11-02</a></li><li><a href="2026-11-01.html">2026-11-01</a></li><li><a href="2026-10-31.html">2026-10-31</a></li><li><a href="2026-10-30.html">2026-10-30</a></li><li><a href="2026-10-29.html">2026-10-29</a></li><li><a href="2026-10-28.html">2026-10-28</a></li><li><a href="2026-10-27.html">2026-10-27</a></li><li><a href="2026-10-26.html">2026-10-26</a></li><li><a href="2026-10-25.html">2026-10-25</a></li><li><a href="2026-10-24.html">2026-10-24</a></li><li><a href="2026-10-23.html">2026-10-23</a></li><li><a href="2026-10-22.html">2026-10-22</a></li><li><a href="2026-10-21.html">2026-10-21</a></li><li><a href="2026-10-20.html">2026-10-20</a></li><li><a href="2026-10-19.html">2026-10-19</a></li><li><a href="2026-10-18.html">2026-10-18</a></li><li><a href="2026-10-17.html">2026-10-17</a></li><li><a href="2026-10-16.html">2026-10-16</a></li><li><a href="2026-10-15.html">2026-10-15</a></li><li><a href="2026-10-14.html">2026-10-14</a></li><li><a href="2026-10-13.html">2026-10-13</a></li><li><a href="2026-10-12.html">2026-10-12</a></li><li><a href="2026-10-11.html">2026-10-11</a></li><li><a href="2026-10-10.html">2026-10-10</a></li><li><a href="2026-10-09.html">2026-10-09</a></li><li><a href="2026-10-08.html">2026-10-08</a></li><li><a href="2026-10-07.html">2026-10-07</a></li><li><a href="2026-10-06.html">2026-10-06</a></li><li><a href="2026-10-05.html">2026-10-05</a></li><li><a href="2026-10-04.html">2026-10-04</a></li><li><a href="2026-10-03.html">2026-10-03</a></li><li><a href="2026-10-02.html">2026-10-02</a></li><li><a href="2026-10-01.html">2026-10-01</a></li><li><a href="2026-09-30.html">2026-09-30</a></li><li><a href="2026-09-29.html">2026-09-29</a></li><li><a href="2026-09-28.html">2026-09-28</a></li><li><a href="2026-09-27.html">2026-09-27</a></li><li><a href="2026-09-26.html">2026-09-26</a></li><li><a href="2026-09-25.html">2026-09-25</a></li><li><a href="2026-09-24.html">2026-09-24</a></li><li><a href="2026-09-23.html">2026-09-23</a></li><li><a href="2026-09-22.html">2026-09-22</a></li><li><a href="2026-09-21.html">2026-09-21</a></li><li><a href="2026-09-20.html">2026-09-20</a></li><li><a href="2026-09-19.html">2026-09-19</a></li><li><a href="2026-09-18.html">2026-09-18</a></li><li><a href="2026-09-17.html">2026-09-17</a></li><li><a href="2026-09-16.html">2026-09-16</a></li><li><a href="2026-09-15.html">2026-09-15</a></li><li><a href="2026-09-14.html">2026-09-14</a></li><li><a href="2026-09-13.html">2026-09-13</a></li><li><a href="2026-09-12.html">2026-09-12</a></li><li><a href="2026-09-11.html">2026-09-11</a></li><li><a href="2026-09-10.html">2026-09-10</a></li><li><a href="2026-09-09.html">2026-09-09</a></li><li><a href="2026-09-08.html">2026-09-08</a></li><li><a href="2026-09-07.html">2026-09-07</a></li><li><a href="2026-09-06.html">2026-09-06</a></li><li><a href="2026-09-05.html">2026-09-05</a></li><li><a href="2026-09-04.html">2026-09-04</a></li><li><a href="2026-09-03.html">2026-09-03</a></li><li><a href="2026-09-02.html">2026-09-02</a></li><li><a href="2026-09-01.html">2026-09-01</a></li><li><a href="2026-08-31.html">2026-08-31</a></li><li><a href="2026-08-30.html">2026-08-30</a></li><li><a href="2026-08-29.html">2026-08-29</a></li><li><a href="2026-08-28.html">2026-08-28</a></li><li><a href="2026-08-27.html">2026-08-27</a></li><li><a href="2026-08-26.html">2026-08-26</a></li><li><a href="2026-08-25.html">2026-08-25</a></li><li><a href="2026-08-24.html">2026-08-24</a></li><li><a href="2026-08-23.html">2026-08-23</a></li><li><a href="2026-08-22.html">2026-08-22</a></li><li><a href="2026-08-21.html">2026-08-21</a></li><li><a href="2026-08-20.html">2026-08-20</a></li><li><a href="2026-08-19.html">2026-08-19</a></li><li><a href="2026-08-18.html">2026-08-18</a></li><li><a href="2026-08-17.html">2026-08-17</a></li><li><a href="2026-08-16.html">2026-08-16</a></li><li><a href="2026-08-15.html">2026-08-15</a></li><li><a href="2026-08-14.html">2026-08-14</a></li><li><a href="2026-08-13.html">2026-08-13</a></li><li><a href="2026-08-12.html">2026-08-12</a></li><li><a href="2026-08-11.html">2026-08-11</a></li><li><a href="2026-08-10.html">2026-08-10</a></li><li><a href="2026-08-09.html">2026-08-09</a></li><li><a href="2026-08-08.html">2026-08-08</a></li><li><a href="2026-08-07.html">2026-08-07</a></li><li><a href="2026-08-06.html">2026-08-06</a></li><li><a href="2026-08-05.html">2026-08-05</a></li><li><a href="2026-08-04.html">2026-08-04</a></li><li><a href="2026-08-03.html">2026-08-03</a></li><li><a href="2026-08-02.html">2026-08-02</a></li><li><a href="2026-08-01.html">2026-08-01</a></li><li><a href="2026-07-31.html">2026-07-31</a></li><li><a href="2026-07-30.html">2026-07-30</a></li><li><a href="2026-07-29.html">2026-07-29</a></li><li><a href="2026-07-28.html">2026-07-28</a></li><li><a href="2026-07-27.html">2026-07-27</a></li><li><a href="2026-07-26.html">2026-07-26</a></li><li><a href="2026-07-25.html">2026-07-25</a></li><li><a href="2026-07-24.html">2026-07-24</a></li><li><a href="2026-07-23.html">2026-07-23</a></li><li><a href="2026-07-22.html">2026-07-22</a></li><li><a href="2026-07-21.html">2026-07-21</a></li><li><a href="2026-07-20.html">2026-07-20</a></li><li><a href="2026-07-19.html">2026-07-19</a></li><li><a href="2026-07-18.html">2026-07-18</a></li><li><a href="2026-07-17.html">2026-07-17</a></li><li><a href="2026-07-16.html">2026-07-16</a></li><li><a href="2026-07-15.html">2026-07-15</a></li><li><a href="2026-07-14.html">2026-07-14</a></li><li><a href="2026-07-13.html">2026-07-13</a></li><li><a href="2026-07-12.html">2026-07-12</a></li><li><a href="2026-07-11.html">2026-07-11</a></li><li><a href="2026-07-10.html">2026-07-10</a></li><li><a href="2026-07-09.html">2026-07-09</a></li><li><a href="2026-07-08.html">2026-07-08</a></li><li><a href="2026-07-07.html">2026-07-07</a></li><li><a href="2026-07-06.html">2026-07-06</a></li><li><a href="2026-07-05.html">2026-07-05</a></li><li><a href="2026-07-04.html">2026-07-04</a></li><li><a href="2026-07-03.html">2026-07-03</a></li><li><a href="2026-07-02.html">2026-07-02</a></li><li><a href="2026-07-01.html">2026-07-01</a></li><li><a href="2026-06-30.html">2026-06-30</a></li><li><a href="2026-06-29.html">2026-06-29</a></li><li><a href="2026-06-28.html">2026-06-28</a></li><li><a href="2026-06-27.html">2026-06-27</a></li><li><a href="2026-06-26.html">2026-06-26</a></li><li><a href="2026-06-25.html">2026-06-25</a></li><li><a href="2026-06-24.html">2026-06-24</a></li><li><a href="2026-06-23.html">2026-06-23</a></li><li><a href="2026-06-22.html">2026-06-22</a></li><li><a href="2026-06-21.html">2026-06-21</a></li><li><a href="2026-06-20.html">2026-06-20</a></li><li><a href="2026-06-19.html">2026-06-19</a></li><li><a href="2026-06-18.html">2026-06-18</a></li><li><a href="2026-06-17.html">2026-06-17</a></li><li><a href="2026-06-16.html">2026-06-16</a></li><li><a href="2026-06-15.html">2026-06-15</a></li><li><a href="2026-06-14.html">2026-06-14</a></li><li><a href="2026-06-13.html">2026-06-13</a></li><li><a href="2026-06-12.html">2026-06-12</a></li><li><a href="2026-06-11.html">2026-06-11</a></li><li><a href="2026-06-10.html">2026-06-10</a></li><li><a href="2026-06-09.html">2026-06-09</a></li><li><a href="2026-06-08.html">2026-06-08</a></li><li><a href="2026-06-07.html">2026-06-07</a></li><li><a href="2026-06-06.html">2026-06-06</a></li><li><a href="2026-06-05.html">2026-06-05</a></li><li><a href="2026-06-04.html">2026-06-04</a></li><li><a href="2026-06-03.html">2026-06-03</a></li><li><a href="2026-06-02.html">2026-06-02</a></li><li><a href="2026-06-01.html">2026-06-01</a></li><li><a href="2026-05-31.html">2026-05-31</a></li><li><a href="2026-05-30.html">2026-05-30</a></li><li><a href="2026-05-29.html">2026-05-29</a></li><li><a href="2026-05-28.html">2026-05-28</a></li><li><a href="2026-05-27.html">2026-05-27</a></li><li><a href="2026-05-26.html">2026-05-26</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
         </nav>
-        <div class="paper-list daily">
+            <div class="paper-list daily" id="papers" tabindex="-1">
             <article class="paper-card">
             <div class="paper-heading">
                 <span class="paper-rank" aria-label="第 1 篇">01</span>
@@ -515,6 +334,7 @@
             <div class="paper-links"><a href="https://arxiv.org/abs/2611.30159v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
 <a href="https://arxiv.org/pdf/2611.30159v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
         </article>
+        </div>
         </div>
     </main>
     <footer class="page">

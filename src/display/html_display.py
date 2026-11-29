@@ -4,11 +4,16 @@ import json
 from datetime import date as calendar_date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
+from shutil import copyfile
 from typing import Dict, List
 from urllib.parse import urlsplit
 
 
 BEIJING_TIME = timezone(timedelta(hours=8))
+SITE_OUTPUT = Path(__file__).resolve().parents[2] / 'docs'
+ARCHIVE_PAGE_SIZE = 10
+ARCHIVE_DATES_FILE = 'archive-dates.json'
+ARCHIVE_ASSETS = ('daily-archive.css', 'daily-archive.js')
 COLLECTIONS = (
     ('daily', 'index.html', '每日推荐'),
     ('top100', 'top100.html', '年度 Top 100'),
@@ -26,7 +31,8 @@ class HTMLDisplay:
         self.title = f'{self.subject}论文日报'
         self.arxiv_categories = 'cs.AR' if self.is_architecture else 'cs.AR / cs.DB / cs.DC'
 
-    def generate_daily_html(self, recommendations: List[Dict], date: str = None, all_dates: List[str] = None) -> str:
+    def generate_daily_html(self, recommendations: List[Dict], date: str = None, all_dates: List[str] = None,
+                            *, assets_url: str = None) -> str:
         """Render a daily issue and its date navigation."""
         date = date or datetime.now(BEIJING_TIME).date().isoformat()
         description = (
@@ -41,6 +47,7 @@ class HTMLDisplay:
             [(date, '日报日期')],
             archive=self._render_date_nav(date, all_dates),
             document_title=f'{self.title} - {date}',
+            extra_head=self._render_archive_assets(assets_url),
         )
 
     def generate_top100_html(self, papers: List[Dict], year: str = None, *, coverage: str = None) -> str:
@@ -71,7 +78,8 @@ class HTMLDisplay:
         stats = [(span, '出版年份')] if span else []
         return self._render_page('classics', f'{self.subject}经典论文', description, papers, stats)
 
-    def _render_page(self, collection, title, description, papers, stats, *, archive='', document_title=None):
+    def _render_page(self, collection, title, description, papers, stats, *, archive='', document_title=None,
+                     extra_head=''):
         display_title = escape(title)
         rendered_at = datetime.now(BEIJING_TIME)
         theme = 'architecture' if self.is_architecture else 'db'
@@ -85,16 +93,25 @@ class HTMLDisplay:
         )
         if not cards:
             cards = '<p class="empty-state">本期暂无符合条件的论文。</p>'
+        paper_attributes = ' id="papers" tabindex="-1"' if archive else ''
+        content = f"""<div class="paper-list {collection}"{paper_attributes}>
+            {cards}
+        </div>"""
+        if archive:
+            content = f"""<div class="daily-content">
+            {archive}
+            {content}
+        </div>"""
         return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{escape(document_title or title)}</title>
-    {self._common_styles()}
+    {self._common_styles()}{extra_head}
 </head>
 <body class="{theme}">
-    <a class="skip-nav" href="#main">跳到论文列表</a>
+    <a class="skip-nav" href="#{'papers' if archive else 'main'}">跳到论文列表</a>
     {self._render_navigation(collection)}
     <main class="page" id="main">
         <section class="intro">
@@ -104,10 +121,7 @@ class HTMLDisplay:
             </div>
             <dl class="stats">{stat_html}</dl>
         </section>
-        {archive}
-        <div class="paper-list {collection}">
-            {cards}
-        </div>
+        {content}
     </main>
     <footer class="page">
         <span>Paper Daily</span>
@@ -147,33 +161,44 @@ class HTMLDisplay:
     def _current_page(key, current):
         return ' aria-current="page"' if key == current else ''
 
+    def _render_archive_assets(self, assets_url=None):
+        path = escape(assets_url or ('../assets' if self.is_architecture else 'assets'))
+        stylesheet, script = ARCHIVE_ASSETS
+        return f'\n    <link rel="stylesheet" href="{path}/{stylesheet}">\n    <script src="{path}/{script}" defer></script>'
+
     def _render_date_nav(self, current_date: str, all_dates: List[str] = None) -> str:
         if all_dates is None:
             all_dates = self._scan_available_dates()
         dates = sorted(set(all_dates) | {current_date}, reverse=True)
-        recent = dates[:7]
-        if current_date not in recent:
-            recent.append(current_date)
-        remaining = [date for date in dates if date not in recent]
-        links = '\n'.join(self._archive_link(date, current_date) for date in recent)
+        links = '\n'.join(self._archive_link(date, current_date) for date in dates[:ARCHIVE_PAGE_SIZE])
         more = ''
-        if remaining:
-            older = '\n'.join(self._archive_link(date, current_date) for date in remaining)
-            more = f"""<details class="archive-more">
-                <summary>更多日期</summary>
-                <div class="archive-links">{older}</div>
-            </details>"""
-        return f"""<nav class="archive" aria-label="{self.subject}日报归档">
-            <span class="archive-label">日报归档</span>
-            <div class="archive-links">
-                <a class="archive-latest" href="index.html">最新日报</a>
-                {links}
+        if len(dates) > ARCHIVE_PAGE_SIZE:
+            older = ''.join(self._archive_link(date, current_date) for date in dates[ARCHIVE_PAGE_SIZE:])
+            more = (f'                <details class="daily-archive-fallback">'
+                    f'<summary>更多日期</summary><ul>{older}</ul></details>\n')
+        return f"""<nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="{escape(current_date)}" data-dates-url="{ARCHIVE_DATES_FILE}" data-page-size="{ARCHIVE_PAGE_SIZE}">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 {len(dates)} 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
             </div>
-            {more}
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates">{links}</ul>
+{more}                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
         </nav>"""
 
-    def _archive_link(self, date, current_date):
-        return f'<a href="{escape(date)}.html"{self._current_page(date, current_date)}>{escape(date)}</a>'
+    @staticmethod
+    def _archive_link(date, current_date):
+        current = ' aria-current="page"' if date == current_date else ''
+        return f'<li><a href="{escape(date)}.html"{current}>{escape(date)}</a></li>'
 
     def _render_paper_card(self, paper, rank, collection):
         title = escape(paper.get('title') or '无标题')
@@ -309,12 +334,13 @@ class HTMLDisplay:
                 return escape(url)
         return ''
 
+    def _daily_directory(self) -> Path:
+        return SITE_OUTPUT / 'architecture' if self.is_architecture else SITE_OUTPUT
+
     def _scan_available_dates(self, output_dir: Path = None) -> List[str]:
         """Find dated HTML archives for the current collection."""
         if output_dir is None:
-            output_dir = Path(__file__).resolve().parents[2] / 'docs'
-            if self.is_architecture:
-                output_dir /= 'architecture'
+            output_dir = self._daily_directory()
         dates = []
         for path in output_dir.glob('????-??-??.html'):
             try:
@@ -324,12 +350,26 @@ class HTMLDisplay:
                 continue
         return dates
 
+    def save_archive_dates(self, output_dir: Path) -> None:
+        """Publish the archive date list after writing the issue pages."""
+        manifest = json.dumps(sorted(self._scan_available_dates(output_dir), reverse=True), indent=2)
+        (output_dir / ARCHIVE_DATES_FILE).write_text(f'{manifest}\n', encoding='utf-8')
+
     def save_daily(self, recommendations: List[Dict], output_path: str, date: str = None) -> None:
         """Save the issue and update the latest page when appropriate."""
         date = calendar_date.fromisoformat(date).isoformat() if date else datetime.now(BEIJING_TIME).date().isoformat()
         output = Path(output_path)
         all_dates = set(self._scan_available_dates(output.parent)) | {date}
-        html = self.generate_daily_html(recommendations, date, all_dates)
+        assets_url = None
+        if output.parent.resolve() != self._daily_directory().resolve():
+            assets = output.parent / 'assets'
+            assets.mkdir(parents=True, exist_ok=True)
+            for filename in ARCHIVE_ASSETS:
+                source, destination = SITE_OUTPUT / 'assets' / filename, assets / filename
+                if source.resolve() != destination.resolve():
+                    copyfile(source, destination)
+            assets_url = 'assets'
+        html = self.generate_daily_html(recommendations, date, all_dates, assets_url=assets_url)
         data = json.dumps(recommendations, ensure_ascii=False, indent=2, default=str)
         output.parent.mkdir(parents=True, exist_ok=True)
         date_path = output.with_name(f'{date}.html')
@@ -337,6 +377,7 @@ class HTMLDisplay:
         self._write_html(date_path, html)
         if output != date_path and (output.name != 'index.html' or date == max(all_dates)):
             self._write_html(output, html)
+        self.save_archive_dates(output.parent)
         print(f'每日页面已保存到 {date_path}')
 
     def save_top100(self, papers: List[Dict], output_path: str, year: str = None, *, coverage: str = None) -> None:
@@ -423,23 +464,6 @@ class HTMLDisplay:
         .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
         .stats dt { color: var(--muted); font-size: .77rem; }
         .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-        .archive { margin: -5px 0 24px; }
-        .archive-label { display: block; color: var(--muted); font-size: .84rem; font-weight: 650; margin-bottom: 6px; }
-        .archive-links { display: flex; flex-wrap: wrap; gap: 5px; }
-        .archive-links a {
-            padding: 3px 8px;
-            border: 1px solid var(--line);
-            border-radius: 5px;
-            color: var(--muted);
-            background: var(--surface);
-            font-size: .83rem;
-            font-variant-numeric: tabular-nums;
-        }
-        .archive-links .archive-latest,
-        .archive-links a[aria-current] { color: var(--accent); font-weight: 650; }
-        .archive-links a[aria-current] { background: var(--tint); }
-        .archive-more { margin-top: 5px; }
-        .archive-more[open] > .archive-links { margin-top: 5px; max-height: 14rem; overflow: auto; }
         .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
         .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
         .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
@@ -509,7 +533,6 @@ class HTMLDisplay:
             .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
             h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
             .stats { gap: 5px 14px; }
-            .archive { margin: 0 0 14px; }
             .paper-card { padding: 13px; }
         }
     </style>"""

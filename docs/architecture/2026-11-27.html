@@ -66,23 +66,6 @@
         .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
         .stats dt { color: var(--muted); font-size: .77rem; }
         .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-        .archive { margin: -5px 0 24px; }
-        .archive-label { display: block; color: var(--muted); font-size: .84rem; font-weight: 650; margin-bottom: 6px; }
-        .archive-links { display: flex; flex-wrap: wrap; gap: 5px; }
-        .archive-links a {
-            padding: 3px 8px;
-            border: 1px solid var(--line);
-            border-radius: 5px;
-            color: var(--muted);
-            background: var(--surface);
-            font-size: .83rem;
-            font-variant-numeric: tabular-nums;
-        }
-        .archive-links .archive-latest,
-        .archive-links a[aria-current] { color: var(--accent); font-weight: 650; }
-        .archive-links a[aria-current] { background: var(--tint); }
-        .archive-more { margin-top: 5px; }
-        .archive-more[open] > .archive-links { margin-top: 5px; max-height: 14rem; overflow: auto; }
         .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
         .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
         .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
@@ -152,13 +135,14 @@
             .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
             h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
             .stats { gap: 5px 14px; }
-            .archive { margin: 0 0 14px; }
             .paper-card { padding: 13px; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
 </head>
 <body class="architecture">
-    <a class="skip-nav" href="#main">跳到论文列表</a>
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
     <header class="site-header">
         <div class="page masthead">
             <nav class="feed-nav" aria-label="选择领域">
@@ -184,19 +168,32 @@
             <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
 <div><dt>日报日期</dt><dd>2026-11-27</dd></div></dl>
         </section>
-        <nav class="archive" aria-label="计算机体系结构日报归档">
-            <span class="archive-label">日报归档</span>
-            <div class="archive-links">
-                <a class="archive-latest" href="index.html">最新日报</a>
-                <a href="2026-11-27.html" aria-current="page">2026-11-27</a>
-<a href="2026-11-26.html">2026-11-26</a>
-<a href="2026-11-25.html">2026-11-25</a>
-<a href="2026-11-24.html">2026-11-24</a>
-<a href="2026-11-23.html">2026-11-23</a>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-11-27" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 7 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
             </div>
-
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-11-29.html">2026-11-29</a></li>
+<li><a href="2026-11-28.html">2026-11-28</a></li>
+<li><a href="2026-11-27.html" aria-current="page">2026-11-27</a></li>
+<li><a href="2026-11-26.html">2026-11-26</a></li>
+<li><a href="2026-11-25.html">2026-11-25</a></li>
+<li><a href="2026-11-24.html">2026-11-24</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li></ul>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
         </nav>
-        <div class="paper-list daily">
+            <div class="paper-list daily" id="papers" tabindex="-1">
             <article class="paper-card">
             <div class="paper-heading">
                 <span class="paper-rank" aria-label="第 1 篇">01</span>
@@ -333,6 +330,7 @@
             <div class="paper-links"><a href="https://arxiv.org/abs/2611.33691v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
 <a href="https://arxiv.org/pdf/2611.33691v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
         </article>
+        </div>
         </div>
     </main>
     <footer class="page">

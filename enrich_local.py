@@ -9,6 +9,7 @@ Prefers Codex, then the configured translation API and keyword-based fallback.
 import sys
 import os
 import json
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
@@ -97,6 +98,7 @@ def main():
         index_path = os.path.join(docs_dir, 'index.html')
         with open(index_path, 'w', encoding='utf-8') as f:
             f.write(html)
+        html_display.save_archive_dates(Path(docs_dir))
         print(f"\nRegenerated index.html from {latest_date}")
 
     # Process classics (already has full Chinese content)
