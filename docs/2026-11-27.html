@@ -78,7 +78,9 @@
             font-size: .83rem;
             font-variant-numeric: tabular-nums;
         }
-        .archive-links a[aria-current] { background: var(--tint); color: var(--accent); font-weight: 650; }
+        .archive-links .archive-latest,
+        .archive-links a[aria-current] { color: var(--accent); font-weight: 650; }
+        .archive-links a[aria-current] { background: var(--tint); }
         .archive-more { margin-top: 5px; }
         .archive-more[open] > .archive-links { margin-top: 5px; max-height: 14rem; overflow: auto; }
         .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
@@ -184,13 +186,16 @@
         </section>
         <nav class="archive" aria-label="GPU 数据库日报归档">
             <span class="archive-label">日报归档</span>
-            <div class="archive-links"><a href="2026-11-27.html" aria-current="page">2026-11-27</a>
+            <div class="archive-links">
+                <a class="archive-latest" href="index.html">最新日报</a>
+                <a href="2026-11-27.html" aria-current="page">2026-11-27</a>
 <a href="2026-11-26.html">2026-11-26</a>
 <a href="2026-11-25.html">2026-11-25</a>
 <a href="2026-11-24.html">2026-11-24</a>
 <a href="2026-11-23.html">2026-11-23</a>
 <a href="2026-11-22.html">2026-11-22</a>
-<a href="2026-11-21.html">2026-11-21</a></div>
+<a href="2026-11-21.html">2026-11-21</a>
+            </div>
             <details class="archive-more">
                 <summary>更多日期</summary>
                 <div class="archive-links"><a href="2026-11-20.html">2026-11-20</a>

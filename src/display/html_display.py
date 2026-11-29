@@ -165,7 +165,10 @@ class HTMLDisplay:
             </details>"""
         return f"""<nav class="archive" aria-label="{self.subject}日报归档">
             <span class="archive-label">日报归档</span>
-            <div class="archive-links">{links}</div>
+            <div class="archive-links">
+                <a class="archive-latest" href="index.html">最新日报</a>
+                {links}
+            </div>
             {more}
         </nav>"""
 
@@ -432,7 +435,9 @@ class HTMLDisplay:
             font-size: .83rem;
             font-variant-numeric: tabular-nums;
         }
-        .archive-links a[aria-current] { background: var(--tint); color: var(--accent); font-weight: 650; }
+        .archive-links .archive-latest,
+        .archive-links a[aria-current] { color: var(--accent); font-weight: 650; }
+        .archive-links a[aria-current] { background: var(--tint); }
         .archive-more { margin-top: 5px; }
         .archive-more[open] > .archive-links { margin-top: 5px; max-height: 14rem; overflow: auto; }
         .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
