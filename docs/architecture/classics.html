@@ -66,23 +66,6 @@
         .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
         .stats dt { color: var(--muted); font-size: .77rem; }
         .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-        .archive { margin: -5px 0 24px; }
-        .archive-label { display: block; color: var(--muted); font-size: .84rem; font-weight: 650; margin-bottom: 6px; }
-        .archive-links { display: flex; flex-wrap: wrap; gap: 5px; }
-        .archive-links a {
-            padding: 3px 8px;
-            border: 1px solid var(--line);
-            border-radius: 5px;
-            color: var(--muted);
-            background: var(--surface);
-            font-size: .83rem;
-            font-variant-numeric: tabular-nums;
-        }
-        .archive-links .archive-latest,
-        .archive-links a[aria-current] { color: var(--accent); font-weight: 650; }
-        .archive-links a[aria-current] { background: var(--tint); }
-        .archive-more { margin-top: 5px; }
-        .archive-more[open] > .archive-links { margin-top: 5px; max-height: 14rem; overflow: auto; }
         .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
         .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
         .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
@@ -152,7 +135,6 @@
             .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
             h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
             .stats { gap: 5px 14px; }
-            .archive { margin: 0 0 14px; }
             .paper-card { padding: 13px; }
         }
     </style>
@@ -184,7 +166,6 @@
             <dl class="stats"><div><dt>收录论文</dt><dd>15</dd></div>
 <div><dt>出版年份</dt><dd>1967 至 2017</dd></div></dl>
         </section>
-
         <div class="paper-list classics">
             <article class="paper-card">
             <h2 class="paper-title"><a href="https://doi.org/10.1147/rd.111.0025" target="_blank" rel="noopener">An Efficient Algorithm for Exploiting Multiple Arithmetic Units</a></h2>
@@ -343,7 +324,7 @@
     </main>
     <footer class="page">
         <span>Paper Daily</span>
-        <span>页面生成于 <time datetime="2026-11-29T09:51+08:00">2026-11-29 09:51</time>（北京时间）</span>
+        <span>页面生成于 <time datetime="2026-11-29T09:59+08:00">2026-11-29 09:59</time>（北京时间）</span>
     </footer>
 </body>
 </html>
