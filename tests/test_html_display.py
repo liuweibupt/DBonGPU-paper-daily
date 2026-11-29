@@ -21,6 +21,7 @@ def test_archive_links_to_latest_issue_after_an_update(tmp_path, feed, subdirect
     assert '<a class="daily-archive-latest" href="index.html">最新日报</a>' in original_archive
     assert f'<a href="{older_date}.html" aria-current="page">' in original_archive
     assert f'<a href="{newer_date}.html" aria-current="page">' in index.read_text(encoding='utf-8')
+    assert '本期暂无新的推荐论文。' in original_archive
     assert json.loads(index.with_name(ARCHIVE_DATES_FILE).read_text(encoding='utf-8')) == [newer_date, older_date]
     assert (index.parent / 'assets' / 'daily-archive.js').is_file()
 

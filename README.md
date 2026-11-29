@@ -13,7 +13,7 @@ An intelligent, open-source Python tool that automates the tracking and recommen
 | GPU 数据库 | [日报](https://liuweibupt.github.io/DBonGPU-paper-daily/index.html) | [Top 100](https://liuweibupt.github.io/DBonGPU-paper-daily/top100.html) | [经典论文](https://liuweibupt.github.io/DBonGPU-paper-daily/classics.html) |
 | 计算机体系结构 | [日报](https://liuweibupt.github.io/DBonGPU-paper-daily/architecture/index.html) | [Top 100](https://liuweibupt.github.io/DBonGPU-paper-daily/architecture/top100.html) | [经典论文](https://liuweibupt.github.io/DBonGPU-paper-daily/architecture/classics.html) |
 
-- GPU 数据库日报按主题相关度排序。体系结构日报收录最近七天提交到 arXiv 的 cs.AR 论文，含交叉分类，按首次提交时间倒序展示最多 10 篇。
+- GPU 数据库日报按主题相关度排序。体系结构日报收录最近七天提交到 arXiv 的 cs.AR 论文，含交叉分类，按首次提交时间倒序。两栏各自从前 10 名中移除以前收录过的论文，arXiv 修订版视为同一篇，空出的名额不补。
 - 体系结构年度榜覆盖最近 365 天的 cs.AR 投稿。根据主分类以及题名和摘要的体系结构主题匹配评分，同分时优先近期提交。经典论文按研究主题编选，附中文摘要、核心结论、创新点和原文入口。
 - 两份日报和年度榜均保留可展开的英文原摘要。程序优先用 Codex 翻译摘要、提炼结论和贡献，其次尝试已配置的 OpenAI 兼容 API。体系结构页的本地英汉模型会保留摘要中的术语和数值，并标注机器翻译。模型源自 [OPUS-MT](https://aclanthology.org/2020.eamt-1.15/)，由 [Argos Translate](https://www.argosopentech.com/argospm/index/) 打包分发。
 

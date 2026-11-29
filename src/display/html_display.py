@@ -38,7 +38,7 @@ class HTMLDisplay:
         description = (
             '最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。'
             if self.is_architecture else '最近 7 天的 arXiv 新论文，按 GPU 加速数据库主题相关度排序。'
-        )
+        ) + '每期最多 10 篇，跳过已收录的论文。'
         return self._render_page(
             'daily',
             self.title,
@@ -92,7 +92,8 @@ class HTMLDisplay:
             for index, paper in enumerate(papers, 1)
         )
         if not cards:
-            cards = '<p class="empty-state">本期暂无符合条件的论文。</p>'
+            empty = '本期暂无新的推荐论文。' if collection == 'daily' else '本期暂无符合条件的论文。'
+            cards = f'<p class="empty-state">{empty}</p>'
         paper_attributes = ' id="papers" tabindex="-1"' if archive else ''
         content = f"""<div class="paper-list {collection}"{paper_attributes}>
             {cards}

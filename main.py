@@ -22,6 +22,7 @@ from data_acquisition.arxiv_fetcher import ArxivFetcher
 from analysis.architecture import (
     ARCHITECTURE_CATEGORY, enrich_architecture_papers, rank_architecture_papers,
 )
+from analysis.daily_selection import omit_previously_recommended
 from analysis.enrichment_cache import enrich_papers_with_cache
 from analysis.recommender import Recommender
 from analysis.keyword_fallback import generate_fallback_cn
@@ -111,8 +112,7 @@ def run_daily_pipeline(config_manager, logger, date=None, gen_html=False, output
     if feed in ('db', 'all'):
         db_papers = recommend_gpu_db_papers(papers)
         db_output = output or DB_OUTPUT
-        enrich_gpu_db_papers(db_papers, Path(db_output).parent)
-        reports.append(('db', db_output, db_papers))
+        reports.append(('db', db_output, db_papers, enrich_gpu_db_papers))
 
     if feed in ('architecture', 'all'):
         architecture_papers = sorted(
@@ -121,10 +121,13 @@ def run_daily_pipeline(config_manager, logger, date=None, gen_html=False, output
             reverse=True,
         )[:10]
         architecture_output = architecture_report_path('index.html', output, feed)
-        enrich_architecture_papers(architecture_papers, architecture_output.parent)
-        reports.append(('architecture', architecture_output, architecture_papers))
+        reports.append(('architecture', architecture_output, architecture_papers, enrich_architecture_papers))
 
-    for report_feed, output_path, recommendations in reports:
+    for report_feed, output_path, ranked, enrich in reports:
+        report_directory = Path(output_path).parent
+        recommendations = omit_previously_recommended(ranked, report_directory, date)
+        if recommendations:
+            enrich(recommendations, report_directory)
         if gen_html:
             HTMLDisplay(feed=report_feed).save_daily(recommendations, str(output_path), date)
         else:
@@ -146,7 +149,7 @@ def recommend_gpu_db_papers(papers):
         text = (paper.get('title', '') + ' ' + paper.get('abstract', '')).lower()
         if any(keyword in text for keyword in gpu_keywords + db_keywords):
             filtered.append(paper)
-    return Recommender().recommend(filtered if len(filtered) >= 5 else papers, top_k=10)
+    return Recommender().recommend(filtered, top_k=10) if filtered else []
 
 
 def enrich_gpu_db_papers(papers, report_directory, *, include_keyword_summary=False):
