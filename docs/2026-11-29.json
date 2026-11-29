@@ -53,9 +53,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究内存数据库、延迟优化、吞吐量相关技术。\n\n核心内容：Disk-resident approximate nearest-neighbor search (ANNS) scales vector search beyond DRAM, yet state-of-the-art systems remain I/O-bound, even with fast SSDs and sophisticated I/O execution. To understand this bottleneck, we conduct an I/O-centric analysis that breaks each query down into an approac...。",
-    "takeaway": "本文聚焦内存数据库、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "磁盘驻留的近似最近邻搜索（ANNS）使向量搜索能够扩展至超出 DRAM 容量的数据规模。然而，即使采用高速 SSD 和先进的 I/O 执行机制，当前最先进的系统仍受 I/O 限制。为理解这一瓶颈，我们从 I/O 角度进行分析，将每次查询分为两个阶段：接近阶段定位靠近查询向量的区域，收敛阶段确定最终的前 k 个结果。分析揭示了两类方法在 I/O 上的互补性：基于聚类的搜索通过内存路由避免了接近阶段的 I/O，但在收敛时以粗粒度读取整个簇。基于图的搜索全程采用细粒度的向量级 I/O，能够高效收敛，但接近阶段不可避免地需要 I/O。\n\n为结合两种粒度各自的 I/O 优势，我们提出 TriVS，将磁盘驻留向量搜索重构为三个阶段：粗粒度接近、逐步提炼和精确收敛。其主要创新包括两部分。首先，TriVS 让接近和收敛阶段采用不同的搜索粒度，使用基于聚类的搜索避免接近阶段的 I/O，并通过向量级 I/O 实现高效收敛。其次，为衔接两种粒度，TriVS 在原有两个阶段之间引入内存提炼阶段，利用紧凑的量化向量，在访问磁盘之前逐步将路由选中的簇缩减为一份向量级候选短名单。此外，更粗粒度的聚类缩小了质心路由索引，使 TriVS 能够将已有内存重新分配给提炼阶段，无需增加内存预算。我们在涵盖不同向量类型和规模的 5 个数据集上进行评估。结果表明，当 Recall@10 = 0.9 时，TriVS 的平均吞吐量为 PipeANN 的 3.42 倍，延迟降低 51.2%，磁盘 I/O 减少 63.7%，同时占用的内存和存储空间也更少。",
+    "takeaway": "TriVS 通过内存中的粗粒度路由和候选提炼，减少精确收敛所需的磁盘访问。在涵盖不同向量类型和规模的 5 个数据集上，当 Recall@10 = 0.9 时，TriVS 的平均吞吐量为 PipeANN 的 3.42 倍，延迟降低 51.2%，磁盘 I/O 减少 63.7%，内存和存储占用也更低。",
+    "innovation": "（1）为接近和收敛阶段分别选用不同粒度，前者采用聚类搜索避免磁盘 I/O，后者采用向量级 I/O 提高收敛效率；（2）在两者之间引入内存提炼阶段，利用紧凑的量化向量在磁盘访问前逐步筛出向量级候选，并通过更粗粒度的聚类缩小质心路由索引，从已有内存预算中为提炼阶段腾出空间。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.30779",
@@ -110,9 +111,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：We present KuroANN, a new on-SSD filtered vector search system for partition indexes. Existing solutions assign the same number of SSD reads to all queries within a given selectivity range, wasting I/O for many queries。",
-    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "我们提出 KuroANN，一种面向分区索引、在 SSD 上运行的带过滤向量搜索系统。现有方案为选择率落在同一区间的所有查询分配相同次数的 SSD 读取，导致许多查询产生多余的 I/O。KuroANN 根据每条查询中满足过滤条件的向量数分配 SSD 读取次数，这一数量称为匹配数。我们观察到，匹配数在搜索开始前便已知，而查询所需的 SSD 读取次数取决于这一数量。KuroANN 针对每个匹配数，离线测量达到目标召回率所需探查的分区数和读取的候选数。运行时，系统为查询查出这两个数值，仅在探查的分区内执行过滤，并在继续读取不太可能带来收益时停止从 SSD 读取。这样可显著减少不必要的 SSD 读取和过滤操作，从而在高召回率下提高吞吐量并降低延迟。实验结果表明，KuroANN 相比 PipeANN-Filter 和 Faiss 的最高加速比分别为 34.5 倍和 9.10 倍。",
+    "takeaway": "KuroANN 按每条查询的匹配数分配 SSD 读取，在高召回率下减少多余的读取和过滤，提高吞吐量并降低延迟。实验中，相比 PipeANN-Filter 和 Faiss，最高加速比分别为 34.5 倍和 9.10 倍。",
+    "innovation": "（1）使用搜索前已知的每条查询的匹配数分配 SSD 读取次数，并离线测量各匹配数下达到目标召回率所需探查的分区数和读取的候选数；（2）运行时查表获取这两个数值，仅过滤探查的分区，并在继续读取不太可能带来收益时停止 SSD 读取。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.33977",
@@ -172,9 +174,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究网络相关技术。\n\n核心内容：The proliferation of massive, constantly evolving graphs in domains such as social and financial networks necessitates efficient and scalable dynamic graph processing. Existing distributed systems, such as Ingress, attempt to automatically adapt static algorithms to dynamic updates, but they face cr...。",
-    "takeaway": "本文聚焦网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "社交网络和金融网络等领域涌现出大量持续演化的大规模图，因此需要高效且可扩展的动态图处理。Ingress 等现有分布式系统试图自动将静态算法适配到动态更新场景，但面临几项关键局限：策略选择过于保守，无法利用针对特定算法的优化，推断能力有限，因而常常退回到缓慢的通用方法。为克服这些局限，我们提出一种新范式，优先保障用户编程的灵活性和执行性能，降低对可靠性不足的自动化机制的依赖。遵循这一范式，我们提出一个高性能、易用的分布式动态图处理系统。该系统采用整体同步并行（BSP）模型，提供基于顶点子集的灵活编程模型来控制计算流程，并通过简洁的 API 提供功能丰富的抽象。系统允许用户直接表达动态处理逻辑，并结合系统级优化，实现了显著的性能提升。我们通过实现 6 种动态图算法展示其表达能力，并在 8 个真实世界数据集上开展了广泛实验，验证了该系统相较于当前最先进方案在性能和灵活性上的优势。",
+    "takeaway": "该分布式框架允许用户直接表达动态处理逻辑，并用顶点子集控制计算流程。作者实现了 6 种动态图算法以展示框架的表达能力，在 8 个真实世界数据集上的实验显示，其性能和灵活性优于当前最先进方案。",
+    "innovation": "（1）提出一种强调用户编程灵活性和执行性能的分布式动态图处理范式，允许用户直接表达动态处理逻辑；（2）在 BSP 模型上提供基于顶点子集的编程模型和用于表达计算流程的简洁 API；（3）引入系统级优化以提升性能，摘要未说明具体机制。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.33765",
