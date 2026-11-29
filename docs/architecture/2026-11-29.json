@@ -1,1 +1,271 @@
-[]
+[
+  {
+    "id": "2611.33686",
+    "title": "From Entropy Source to Stochastic Bit-Stream: Low-Cost Converters for True-Random Stochastic Computing",
+    "authors": [
+      "Mehran Moghadam",
+      "Abu Masum",
+      "M. Hassan Najafi",
+      "Sercan Aygun",
+      "Di Wu"
+    ],
+    "abstract": "Stochastic computing (SC) encodes values as the probability of ones in random bit-streams, which allows arithmetic circuits with very low area and power and a natural tolerance to faults. The accuracy and security of an SC system depend on the quality of those bit-streams. Conventional generators build them from pseudo-random or quasi-random sequences, which are predictable, periodic, and correlated across streams drawn from the same generator. This work proposes three methods for converting the unbiased outputs of a true random number generator (TRNG) into stochastic bit-streams (SBS) with arbitrary target probabilities: a block extraction and comparison circuit, a counter-logic circuit, and a cascaded majority-logic pipeline. All three accept bits from any true- random source and are built from standard CMOS logic. They reach the accuracy of a software random generator for both independent and correlated stream generation, and they support the common SC arithmetic operations with error that falls with stream length at the same rate. Hardware synthesis results show that the converters offer favorable area, energy, and area-delay trade-offs relative to pseudo- and quasi-random baselines. Under injected soft errors, block extraction degrades no faster than the best deterministic baseline. By bridging raw entropy sources and application-ready bit-streams, this work makes true-random SC practical on standard CMOS.",
+    "published_date": "2026-11-25T02:53:11Z",
+    "updated_date": "2026-11-25T02:53:11Z",
+    "categories": [
+      "cs.AR",
+      "cs.ET",
+      "eess.IV"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.33686v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.33686v1",
+    "source": "arxiv",
+    "abstract_cn": "随机计算（SC）用随机比特流中比特为 1 的概率来编码数值，从而实现面积极小、功耗极低且天然具有容错能力的算术电路。SC 系统的精度和安全性取决于这些比特流的质量。传统生成器使用伪随机或拟随机序列构造比特流。这些序列可预测且具有周期性，同一生成器产生的不同流之间也存在相关性。本文提出 3 种方法，将真随机数生成器（TRNG）的无偏输出转换为具有任意目标概率的随机比特流（SBS），分别采用分块提取与比较电路、计数器逻辑电路和级联多数表决逻辑流水线。3 种转换器均可接收任意真随机源提供的比特，并由标准 CMOS 逻辑构成。无论生成独立流还是相关流，它们都能达到软件随机数生成器的精度。它们还支持常见的 SC 算术运算，且误差随流长度增加而下降的速率与采用软件随机数生成器时相同。硬件综合结果表明，相较于伪随机和拟随机基线，这些转换器在面积、能耗和面积–延迟方面具有良好的权衡。在注入软错误的条件下，分块提取方案的性能退化速度不高于表现最佳的确定性基线。通过将原始熵源的输出转换为应用可直接使用的比特流，这项工作使基于真随机源的 SC 能够在标准 CMOS 上实际应用。",
+    "takeaway": "3 种标准 CMOS 转换器可将无偏真随机比特转换为具有任意目标概率的随机比特流，生成独立流和相关流时均达到软件随机数生成器的精度。综合结果显示，它们相较于伪随机和拟随机基线具有良好的面积、能耗和面积–延迟权衡，且在注入软错误时，分块提取方案的退化速度不高于最佳确定性基线。",
+    "innovation": "1. 提出基于分块提取与比较的随机比特流转换电路；2. 提出基于计数器逻辑的随机比特流转换电路；3. 提出基于级联多数表决逻辑流水线的随机比特流转换方案。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.33406",
+    "title": "WADJET: Whole-Job Authorization and Dispatch for Job Execution Trust on FPGA System-on-Chip Accelerators",
+    "authors": [
+      "Mohamed El-Hadedy"
+    ],
+    "abstract": "On an FPGA system-on-chip, the software that submits work to an accelerator also decides what the accelerator does. It writes the registers one by one, and the hardware runs whatever it finds, so faulty or compromised software can change one address or resend a job. Existing protections decide who may reach an accelerator or keep its data safe. Deciding whether one job was approved and is still unused takes three things in one place: the only way to the accelerator, the whole job held back until checked, and a record of used approvals. WADJET puts the three in one gate in FPGA logic. A separate authority encrypts and authenticates each approved job, with a sequence number, using Ascon-AEAD128. The gate verifies the whole job before releasing any part, accepts only a newer sequence number, uses it up, and writes the registers of an unmodified accelerator itself. The gate replaces only the processor's direct line to the registers and works beside the existing protections. In a software model, a check on each write ran jobs mixed from two approved ones; the whole-job rule released none. Its release path is proven on the Verilog for all inputs. On a Zynq-7020 running a language model, it released all 21,000 approved jobs and none of 14,700 altered or repeated ones. It needs a third of the lookup tables of ShEF's register protection, which protects more, and adds about ten microseconds to starting a job. It assumes trusted control of its key, reset, and configuration.",
+    "published_date": "2026-11-24T20:31:55Z",
+    "updated_date": "2026-11-24T20:31:55Z",
+    "categories": [
+      "cs.AR",
+      "cs.CR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.33406v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.33406v1",
+    "source": "arxiv",
+    "abstract_cn": "在 FPGA 片上系统中，向加速器提交作业的软件也决定加速器执行什么操作。软件逐个写入寄存器，硬件按寄存器中的内容执行，因此发生故障或遭入侵的软件可以修改其中一个地址或重新提交作业。现有保护机制控制哪些主体可以访问加速器，或保护其数据。要判定一项作业是否已获批准且尚未执行，必须在同一处满足 3 个条件：掌握通往加速器的唯一路径，在验证之前扣留完整作业，并记录已使用的授权。WADJET 将这 3 项功能集中到 FPGA 逻辑中的一个门控模块。独立授权方使用 Ascon-AEAD128 对每项获批作业连同序列号执行加密和认证。门控模块先验证完整作业，再放行其中的内容。它仅接受比先前记录更新的序列号，将该授权标记为已使用，并自行写入未经修改的加速器的寄存器。该模块仅替代处理器直接访问寄存器的路径，可与现有保护机制并行工作。在软件模型中，逐次检查寄存器写入的方案执行了由两项获批作业拼接而成的作业，整项作业验证规则则未放行任何此类作业。研究在 Verilog 实现上对放行逻辑进行了覆盖所有输入的形式化证明。在运行语言模型的 Zynq-7020 上，WADJET 放行了全部 21,000 项获批作业，拒绝了全部 14,700 项被篡改或重放的作业。其查找表用量约为保护范围更广的 ShEF 寄存器保护机制的 1/3，作业启动延迟增加约 10 微秒。该方案假设密钥、复位和配置均受可信控制。",
+    "takeaway": "在运行语言模型的 Zynq-7020 上，WADJET 放行了全部 21,000 项获批作业，并拒绝了全部 14,700 项被篡改或重放的作业。其查找表用量约为保护范围更广的 ShEF 寄存器保护机制的 1/3，作业启动延迟增加约 10 微秒，且方案依赖对密钥、复位和配置的可信控制。",
+    "innovation": "1. 在 FPGA 中部署门控模块，将加速器唯一访问路径、整项作业的验证前暂存和已用授权记录集中在一起；2. 由独立授权方使用 Ascon-AEAD128 保护整项作业及其序列号，由门控模块完成全作业验证、基于序列号的防重放检查及寄存器写入，无需修改加速器。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.33346",
+    "title": "NEVA: Natural-Language Co-Evolution and Validation of Microarchitectures",
+    "authors": [
+      "Khoi Le",
+      "Sayanti Jana",
+      "Matthew DeLorenzo",
+      "Jeyavijayan Rajendran",
+      "Paul Gratz"
+    ],
+    "abstract": "Recent large language model (LLM)-guided evolutionary approaches have demonstrated the potential to automate microarchitectural design exploration. However, existing approaches primarily evolve C++ simulator code rather than reasoning directly about the microarchitectural designs it represents. As C++ code embodies hardware designs with several layers of abstraction, evolving it directly forces LLMs to reason through implementation details rather than the actual architectural mechanisms, hardware state, and decision rules that define a microarchitectural design. To this end, we propose NEVA, an LLM-guided methodology that generates new microarchitectural policies by extracting, integrating and adapting architectural concepts from published research. NEVA extracts the underlying concepts from prior works into a structured knowledge library, which then guides the evolution of joint natural-language architectural specifications. This approach addresses three key challenges: architectural representation in natural language, validation of candidate designs under hardware constraints, and the coordination of microarchitecture components using diagnostic feedback through co-evolution. We evaluate NEVA across single-core and multicore configurations using SPEC CPU2017/2026, Google, GAP, and XSBench workloads, and compare specification-level evolution against code-level evolution across different search strategies. Under Claude Opus 5.5, NEVA discovers designs achieving up to 4.8% higher held-out single-core performance than the Pythia-Mockingjay baseline. A selected EvoX design achieves improvements of 3.4% and 1.5% under full and restricted memory bandwidth, respectively, although its multicore performance does not differ significantly from the baseline. The EvoX search evaluates 40 candidates over 2.2 days, with approximately $320 in LLM usage at API list prices.",
+    "published_date": "2026-11-24T19:32:45Z",
+    "updated_date": "2026-11-24T19:32:45Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.33346v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.33346v1",
+    "source": "arxiv",
+    "abstract_cn": "近期由大语言模型（LLM）引导的演化方法已展现出自动化探索微体系结构设计的潜力。然而，现有方法主要对 C++ 模拟器代码进行演化，较少直接推理代码所表征的微体系结构设计。C++ 代码通过多层抽象来表达硬件设计，直接演化代码迫使 LLM 从实现细节入手进行推理，难以直接处理定义微体系结构设计的体系结构机制、硬件状态和决策规则。为此，本文提出由 LLM 引导的 NEVA 方法，通过提取、整合和改编已发表研究中的体系结构概念来生成新的微体系结构策略。NEVA 从既有研究中提取底层概念，构建结构化知识库，再用该知识库引导涵盖多个组件的自然语言体系结构规格演化。该方法解决 3 项关键挑战：以自然语言表征体系结构、在硬件约束下验证候选设计，以及通过协同演化利用诊断反馈来协调各微体系结构组件。本文使用 SPEC CPU2017/2026、Google、GAP 和 XSBench 工作负载，在单核与多核配置下评估 NEVA，并在不同搜索策略下比较规格级演化与代码级演化。使用 Claude Opus 5.5 时，NEVA 发现的设计在留出的单核评估中，相较于 Pythia-Mockingjay 基线的性能最高提升 4.8%。一个选定的 EvoX 设计在全内存带宽和受限内存带宽下分别提升 3.4% 和 1.5%，但其多核性能与基线无显著差异。EvoX 搜索在 2.2 天内评估了 40 个候选设计，按 API 标价计算的 LLM 使用成本约为 320 美元。",
+    "takeaway": "使用 Claude Opus 5.5 时，NEVA 找到的设计在留出的单核评估中，相较于 Pythia-Mockingjay 基线的性能最高提升 4.8%。选定的 EvoX 设计在全内存带宽和受限内存带宽下分别提升 3.4% 和 1.5%，多核性能与基线无显著差异。",
+    "innovation": "1. 从已发表研究中提取体系结构概念并构建结构化知识库，引导 LLM 演化涵盖多个组件的自然语言体系结构规格；2. 在硬件约束下验证候选微体系结构设计；3. 将诊断反馈用于组件间的协同演化，以协调微体系结构组件。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.32024",
+    "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
+    "authors": [
+      "Muhammad Asfand Hafeez",
+      "Zain Ul Abideen",
+      "Amna Zafar",
+      "Kazi Hassan Shakib",
+      "Arslan Munir"
+    ],
+    "abstract": "Long-lived secure channels for embedded and cyber-physical systems (CPSs) must resist quantum attacks and failures in endpoint randomness. While several post-quantum key exchange protocols exist, their security assumes reliable randomness at the endpoint, but this assumption is not always true in embedded devices. In this paper, we introduce the Entropy Attack Suite (EAS) to evaluate secure channels facing endpoint randomness failures, such as low-entropy boot and Random Number Generation (RNG) path subversion. As a case study, we design and implement APQKE-DR, a post-quantum secure channel. Its handshake uses ML-KEM [1] and ML-DSA [2], producing a root key for an X25519 Double Ratchet. We assess the performance of APQKE-DR and security for smart grid communication, and integrate it beneath ANSI C12.22 and DNP3 without altering payload formats.\n  On a Raspberry Pi Compute Module 5, the APQKE handshake exchanges 9,610 bytes with median latencies of 1.99 ms (node) and 0.82 ms (server). The ratcheted channel adds 31 bytes per message. With fresh randomness and ideal cryptographic primitives, ProVerif verifies the modeled secrecy and authentication properties. If randomness fails, EAS can recover the RNG stream and root key from public transcripts. Under RNG-path subversion, a weak generator exposes the root key across sessions. If subversion also affects X25519 keys, attackers may access ratchet keys and plaintexts. TPM seeding prevents early-boot attacks but not later subversion, while measured boot can block modified firmware. Secure deployment thus requires integrity along the entire entropy path, not just strong cryptographic primitives.",
+    "published_date": "2026-11-24T06:05:11Z",
+    "updated_date": "2026-11-24T06:05:11Z",
+    "categories": [
+      "cs.CR",
+      "cs.AR"
+    ],
+    "primary_category": "cs.CR",
+    "pdf_url": "https://arxiv.org/pdf/2611.32024v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.32024v1",
+    "source": "arxiv",
+    "abstract_cn": "面向嵌入式系统和信息物理系统（CPS）的长期安全信道必须抵御量子攻击，并能应对端点随机性失效。已有多种后量子密钥交换协议，但其安全性依赖端点提供可靠的随机性，而嵌入式设备并非总能满足这一假设。本文提出熵攻击套件（EAS），用于评估安全信道在端点随机性失效时的表现，例如低熵启动和随机数生成（RNG）路径遭到破坏。作为案例，本文设计并实现了后量子安全信道 APQKE-DR。其握手采用 ML-KEM [1] 和 ML-DSA [2]，为基于 X25519 的双棘轮生成根密钥。本文评估 APQKE-DR 在智能电网通信中的性能和安全性，并将其集成到 ANSI C12.22 和 DNP3 的下层，保持载荷格式不变。\n\n在 Raspberry Pi Compute Module 5 上，APQKE 握手交换 9,610 字节数据，节点端和服务器端的中位延迟分别为 1.99 ms 和 0.82 ms。棘轮信道为每条消息增加 31 字节开销。在使用新鲜随机数和理想密码原语的条件下，ProVerif 验证了模型中的保密性和认证属性。如果随机性失效，EAS 可从公开的通信记录中恢复 RNG 输出流和根密钥。当 RNG 路径遭到破坏时，弱随机数生成器会导致根密钥跨会话暴露。如果破坏还波及 X25519 密钥，攻击者可能获得棘轮密钥和明文。使用 TPM 为随机数生成器提供种子可防止启动早期的攻击，但无法防止后续破坏。度量启动则可阻止被修改的固件运行。因此，安全部署除了使用强密码原语，还需保障整条熵路径的完整性。",
+    "takeaway": "在 Raspberry Pi Compute Module 5 上，APQKE 握手交换 9,610 字节，节点端和服务器端的中位延迟分别为 1.99 ms 和 0.82 ms，棘轮信道每条消息增加 31 字节开销。在新鲜随机数和理想密码原语的假设下，ProVerif 验证了模型中的保密性与认证属性，而端点随机性失效时，EAS 可从公开通信记录恢复 RNG 输出流和根密钥。",
+    "innovation": "1. 提出熵攻击套件 EAS，用于评估低熵启动和 RNG 路径遭破坏等端点随机性失效情形下的信道安全性；2. 设计并实现 APQKE-DR 安全信道，通过采用 ML-KEM 和 ML-DSA 的握手为基于 X25519 的双棘轮生成根密钥；3. 将 APQKE-DR 集成到 ANSI C12.22 和 DNP3 的下层，保持载荷格式不变。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.31986",
+    "title": "Network-Guided Automated Synthesis of MAC Units for Neural Network Inference",
+    "authors": [
+      "Zhouyang Wu",
+      "Hongyang Pan",
+      "Chuyu Wang",
+      "Ji Zhuang",
+      "Keren Zhu",
+      "Xin Zhao",
+      "Xuan Zeng"
+    ],
+    "abstract": "In neural inference accelerators, multiply-accumulate (MAC) datapaths account for the majority of circuit area and critical-path delay, where operator-level numerical formats simultaneously dictate hardware overhead and quantization error. Yet no straightforward mapping exists between hardware cost and end-to-end network accuracy: logic synthesis transforms datapaths in a highly nonlinear manner, while numerical errors propagate and couple across layers. To address this disconnect, we present NAMSI, an automated network-aware MAC synthesis framework tailored for neural inference. NAMSI characterizes heterogeneous data formats using a format-distribution representation (FD) and leverages topology-aware accuracy and hardware-cost modeling (TaH), calibrated with actual post-synthesis Area-Delay Product (ADP) measurements, to jointly estimate coupled full-network accuracy and circuit cost. Furthermore, reversible lattice search (RLS) is introduced to tractably navigate the exponentially scaling design space. Evaluations across five neural networks on ImageNet-1K demonstrate that under post-training quantization (PTQ), NAMSI achieves 54.2%-60.4% reductions in post-synthesis MAC ADP compared with FP32 while retaining at least 99% of full-precision Top-1 accuracy, surpassing baseline approaches in both hardware efficiency and accuracy preservation.",
+    "published_date": "2026-11-24T05:41:41Z",
+    "updated_date": "2026-11-24T05:41:41Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.31986v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31986v1",
+    "source": "arxiv",
+    "abstract_cn": "在神经网络推理加速器中，乘累加（MAC）数据通路占据大部分电路面积和关键路径延迟，而算子级数值格式同时决定硬件开销与量化误差。硬件成本与端到端网络准确率之间难以建立直接映射，因为逻辑综合以高度非线性的方式变换数据通路，数值误差也会在层间传播并相互耦合。为解决这一问题，本文提出面向神经网络推理的网络感知 MAC 自动综合框架 NAMSI。NAMSI 使用格式分布表示（FD）表征异构数据格式，并采用拓扑感知的准确率与硬件成本建模方法（TaH），以实际的综合后面积–延迟积（ADP）测量值进行校准，联合估计受耦合误差影响的全网络准确率和电路成本。此外，本文引入可逆格搜索（RLS），使规模呈指数增长的设计空间可被有效搜索。在 ImageNet-1K 上对 5 个神经网络的评估表明，在训练后量化（PTQ）条件下，相较于 FP32，NAMSI 将综合后 MAC 的 ADP 降低了 54.2%–60.4%，同时保留至少 99% 的全精度 Top-1 准确率，在硬件效率和准确率保持两方面均优于基线方法。",
+    "takeaway": "在 ImageNet-1K 的 5 个神经网络上采用训练后量化时，NAMSI 相较于 FP32 将综合后 MAC 的面积–延迟积降低了 54.2%–60.4%，同时保留至少 99% 的全精度 Top-1 准确率，在硬件效率和准确率保持两方面均优于基线方法。",
+    "innovation": "1. 提出面向神经网络推理的网络感知 MAC 自动综合框架 NAMSI，并以格式分布表示（FD）表征异构数据格式；2. 采用拓扑感知的准确率与硬件成本建模方法（TaH），利用实际综合后 ADP 测量值校准模型，联合估计全网络准确率和电路成本；3. 引入可逆格搜索（RLS），以搜索规模呈指数增长的设计空间。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.31983",
+    "title": "Discovering Bandwidth-Efficient Prefetchers to Shrink the Cache Hierarchy",
+    "authors": [
+      "Patrick Tser Jern Kon",
+      "Akanksha Jain",
+      "Abraham Gonzalez",
+      "Rui Meng",
+      "Dilara Soylu",
+      "Shubham Agarwal",
+      "Yawen Wang",
+      "Iman Hosseini",
+      "Hanna Alam",
+      "Jinsung Yoon",
+      "Tomas Pfister",
+      "Nanyun Peng",
+      "Chun-Liang Li",
+      "Parthasarathy Ranganathan"
+    ],
+    "abstract": "Shared last-level caches (LLCs) increasingly dominate server processor die area, forcing architects to trade core counts for cache capacity. While intelligent data prefetching offers a pathway to reclaim this silicon, designing coordinated, multi-level prefetching policies for multi-core systems is bottlenecked by day-long, cycle-level simulations. This simulation wall limits even LLM-based microarchitecture discovery; the state-of-the-art ArchAgent system evolves one cache level at a time on single-core benchmarks, adds multi-core configurations only at the end, and trails the human champion under multi-core shared cache contention. We introduce DuoArchitect, an autonomous agentic framework for multi-fidelity, multi-core co-discovery of prefetchers. Agents jointly evolve evaluation proxies and coordinated prefetching policies across the L1D, L2, and LLC hierarchies, constructing simulation proxies 3-26x faster than cluster evaluation and hardware diagnostic oracles to guide the search. To study how much cache silicon a smarter prefetcher can replace, we evaluate and evolve prefetchers under reduced cache budgets, and find that evolving under our tightest cache constraint (with both the L2 and LLC halved) produced our strongest prefetcher overall at every cache size we tested: DuoArch-Nano. On the Fourth Data Prefetching Championship (DPC4) benchmarks with full-size caches, DuoArch-Nano delivers a 9.2% geomean IPC speedup (+10.5% on four-core mixes) while reducing four-core DRAM traffic by 11.4%, more than doubling the gains of the human champion BertiGO and the agentic ArchAgent v2. When the LLC is halved, DuoArch-Nano erases the baseline's 8.6% overall slowdown and edges out the full-LLC baseline overall (+0.88%), showing that agentic frameworks can generate prefetchers that reclaim megabytes of LLC SRAM per core with zero overall IPC penalty.",
+    "published_date": "2026-11-24T05:38:18Z",
+    "updated_date": "2026-11-24T05:38:18Z",
+    "categories": [
+      "cs.AI",
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2611.31983v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31983v1",
+    "source": "arxiv",
+    "abstract_cn": "共享末级缓存（LLC）在服务器处理器裸片面积中所占比重日益增大，迫使架构师在核心数量与缓存容量之间权衡。智能数据预取有望释放这部分芯片面积，但为多核系统设计跨层协同预取策略，受制于耗时可达一整天的周期级仿真。这一仿真瓶颈也限制了基于大语言模型（LLM）的微架构探索。当前领先的 ArchAgent 系统在单核基准上每次只演化一个缓存层级，到最后才纳入多核配置，并且在多核争用共享缓存时落后于人类设计的冠军方案。我们提出 DuoArchitect，一个支持多保真度、多核协同预取器探索的自主智能体框架。智能体联合演化评估代理与跨 L1D、L2 和 LLC 的协同预取策略，构建速度为集群评估 3–26 倍的仿真代理，并构建硬件诊断判定工具来引导搜索。为研究更智能的预取器能替代多少缓存芯片面积，我们在缩减缓存容量预算的条件下评估并演化预取器。结果发现，在最严格的容量约束下，也就是 L2 和 LLC 均减半时，演化得到的 DuoArch-Nano 在所有测试缓存容量下的整体表现均为最佳。在第四届数据预取锦标赛（DPC4）的基准测试中，使用全容量缓存时，DuoArch-Nano 的每周期指令数（IPC）几何平均提升 9.2%，在四核混合负载上提升 10.5%，同时将四核 DRAM 流量降低 11.4%，取得的性能增益超过人类冠军 BertiGO 和智能体方案 ArchAgent v2 各自增益的 2 倍。当 LLC 容量减半时，DuoArch-Nano 弥补了基线整体 8.6% 的性能下降，整体表现还略高于全容量 LLC 基线（+0.88%）。结果表明，智能体框架能够生成预取器，在整体 IPC 无损失的情况下，每个核心节省数 MB 的 LLC SRAM。",
+    "takeaway": "在 DPC4 全容量缓存配置下，DuoArch-Nano 将 IPC 几何平均提升 9.2%，在四核混合负载上提升 10.5%，同时将四核 DRAM 流量降低 11.4%。该预取器在 L2 和 LLC 均减半的约束下演化得到，评估时将 LLC 减半后，整体 IPC 仍比全容量 LLC 基线高 0.88%。",
+    "innovation": "1. 提出支持多保真度、多核协同探索的自主智能体框架 DuoArchitect，联合演化跨 L1D、L2 和 LLC 的协同预取策略与评估代理；2. 构建加速评估的仿真代理和引导搜索的硬件诊断判定工具；3. 在缩减缓存容量预算的条件下演化预取器，并在 L2 和 LLC 均减半的约束下得到 DuoArch-Nano。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.31937",
+    "title": "Native Block-Quantized Matrix Multiplication and Explicit K/V Residency with Dual-View Access for LLM Inference on RISC-V Vector Processors",
+    "authors": [
+      "Weiying Wang",
+      "Yuanyang Xiang",
+      "Zhiwei Zhang"
+    ],
+    "abstract": "Some key execution states in large language model inference persist across multiple instructions and are difficult to express and exploit within RVV semantics centered on individual operations. We define specialization boundaries according to data-state lifetimes and propose Quantized Block Streams (QBS) and Attention/KV Context (AKV) while preserving RVV programmability. QBS organizes native-block format processing, block traversal, integer computation, and ordered FP32 accumulation into a unified execution process, whereas AKV maintains local K/V residency and supplies operand views aligned with the computation direction while leaving Attention arithmetic on RVV. Cycle-accurate RTL evaluation shows that QBS achieves geometric-mean speedups of 35.68x and 51.34x for projection Compute and Matmul, respectively, while AKV achieves a 1.45x geometric-mean speedup over Tiled RVV for Decode Attention. Compared with the baseline, the complete design increases total area by 12.65%; on the evaluated projection workloads, throughput per area and energy efficiency improve by 46.63x and 19.78x, respectively. Further evaluation demonstrates applicability across multiple block-quantization formats and across models with different Attention organizations.",
+    "published_date": "2026-11-24T04:41:59Z",
+    "updated_date": "2026-11-24T04:41:59Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.31937v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31937v1",
+    "source": "arxiv",
+    "abstract_cn": "大语言模型推理中的一些关键执行状态会跨多条指令持续存在，难以用以单条操作为中心的 RISC-V 向量扩展（RVV）语义来表达和利用。我们根据数据状态的生命周期界定专用化边界，在保留 RVV 可编程性的同时提出量化块流（QBS）和注意力/KV 上下文（AKV）。QBS 将原生块格式处理、块遍历、整数计算和有序 FP32 累加组织为统一的执行流程。AKV 维护键和值（K/V）的局部驻留，提供与计算方向一致的操作数视图，同时保留由 RVV 执行注意力运算。周期精确的 RTL 评估表明，QBS 在投影的 Compute 和 Matmul 两项上分别实现 35.68 倍和 51.34 倍的几何平均加速，AKV 在解码注意力上相较于分块 RVV（Tiled RVV）实现 1.45 倍的几何平均加速。与基线相比，完整设计的总面积增加 12.65%，在所评估的投影负载上，单位面积吞吐率和能效分别达到基线的 46.63 倍和 19.78 倍。进一步评估表明，该设计适用于多种块量化格式以及采用不同注意力组织方式的模型。",
+    "takeaway": "周期精确的 RTL 评估中，QBS 在投影的 Compute 和 Matmul 两项上分别实现 35.68 倍和 51.34 倍的几何平均加速，AKV 在解码注意力上比 Tiled RVV 快 1.45 倍（几何平均）。完整设计较基线增加 12.65% 的总面积，在所评估的投影负载上，单位面积吞吐率和能效分别达到基线的 46.63 倍和 19.78 倍。",
+    "innovation": "1. 根据数据状态的生命周期界定专用化边界，保留 RVV 的可编程性；2. 提出量化块流 QBS，将原生块格式处理、块遍历、整数计算和有序 FP32 累加整合为统一流程；3. 提出注意力/KV 上下文 AKV，维护 K/V 局部驻留并提供与计算方向一致的操作数视图，由 RVV 执行注意力运算。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.31876",
+    "title": "AgentDRC: Multi-Agent Algorithms for Spatially-Aware Automated DRC Correction",
+    "authors": [
+      "Pengju Liu",
+      "Nuo Xu",
+      "Winson Chen",
+      "Peijun Li",
+      "Yang",
+      "Zhao",
+      "Yu Cao",
+      "Caiwen Ding"
+    ],
+    "abstract": "Design Rule Checking (DRC) error fixing remains a time-consuming bottleneck in physical design, often requiring manual intervention despite advanced EDA optimizations. Existing LLM-agent approaches fall short due to redundant contextual shapes, limited spatial reasoning over raw coordinates, and inefficient flat layout representations. We propose AgentDRC, which formulates iterative DRC correction as a multi-agent algorithm and introduces a spatial-aware verification and correction algorithm that reconstructs structured spatial relations among critical shapes and validates fixes through geometric and semantic constraint checking. The system coordinates four specialized agents to perceive multi-level, multi-modal geometric features, filter irrelevant shapes, and iteratively correct violations. Experiments show that AgentDRC achieves up to 30.4% pass@1 and 55.7% pass@5 on challenging violations, with 13.8% pass@5 improvement over the best baseline. We will open-source all code and benchmark tasks upon acceptance.",
+    "published_date": "2026-11-24T03:30:08Z",
+    "updated_date": "2026-11-25T05:05:06Z",
+    "categories": [
+      "cs.AR",
+      "cs.MA"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.31876v2",
+    "arxiv_url": "https://arxiv.org/abs/2611.31876v2",
+    "source": "arxiv",
+    "abstract_cn": "设计规则检查（DRC）违规修复仍是物理设计中耗时的瓶颈。即使采用先进的电子设计自动化（EDA）优化技术，也往往需要人工干预。现有基于大语言模型（LLM）智能体的方法受到上下文中冗余图形、基于原始坐标进行空间推理的能力有限，以及扁平版图表示效率低等因素制约。我们提出 AgentDRC，将迭代式 DRC 修复建模为多智能体算法，并引入空间感知验证与修复算法。该算法重建关键图形之间的结构化空间关系，通过检查几何与语义约束来验证修复结果。系统协调 4 个专用智能体，感知多层级、多模态的几何特征，过滤无关图形，并迭代修复违规。实验表明，在较难修复的违规案例上，AgentDRC 的 pass@1 和 pass@5 最高分别为 30.4% 和 55.7%，其 pass@5 较最佳基线提升 13.8%。论文获接收后，我们将开源全部代码与基准测试任务。",
+    "takeaway": "在较难修复的 DRC 违规案例上，AgentDRC 的 pass@1 和 pass@5 最高分别达到 30.4% 和 55.7%，其 pass@5 较最佳基线提升 13.8%。",
+    "innovation": "1. 将迭代式 DRC 修复建模为多智能体算法，协调 4 个专用智能体感知多层级、多模态几何特征、过滤无关图形并迭代修复违规；2. 提出空间感知验证与修复算法，重建关键图形间的结构化空间关系，并通过几何与语义约束检查验证修复结果。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.31767",
+    "title": "DELTA: Diagnosing Exploration Lineages via Twin-path Alignment - What Can Contrasting Design Paths Reveal About Microarchitectural Behavior?",
+    "authors": [
+      "Kaushal Mhapsekar",
+      "Darsh Asher",
+      "Bita Aslrousta",
+      "Amna Hassan",
+      "Debayan Sengupta",
+      "Azam Ghanbari",
+      "Samira Mirbagher Ajorpaz"
+    ],
+    "abstract": "Architects have two mature instruments for performance work. Top-Down analysis tells them where a design loses its pipeline slots, and design-space exploration (DSE) tells them which configuration scores best. Neither explains why a search stops improving: why a backend-bound design rejects a prefetcher that the bottleneck label recommends, or why a capacity increase that helped in one configuration hurts in the next. This paper argues that the evidence needed to answer such questions is already produced during exploration and then discarded. Every parent-child edge in an exploration tree is a controlled intervention: one knob changes, the rest of the design is held fixed, and a cycle-level simulator measures the outcome. When the same edit helps under one parent and hurts under another, aligning the two parents localizes the interaction that decides its sign.\n  We present DELTA, a simulator-grounded root-cause analysis tool that builds a Design Memory of such interventions during exploration and lets an architect query it afterwards. Each record stores the full parent configuration, the single applied edit, the measured and predicted IPC, a Top-Down breakdown from StallLens, our gem5 implementation of Top-Down, and its lineage. Unlike evolutionary LLM search, which keeps only high-scoring programs, DELTA keeps failed edges as evidence. The same memory also makes exploration efficient: on four SPEC CPU2017 workloads, the full system raises IPC by 55.5% in 22 simulated designs for $1.56 of model cost, predicts the IPC of its own proposals to within 3.3%, and keeps improving after a bottleneck-guided search stalls. A root-cause query over the recorded history led us to a usefulness-throttled variant of the Best-Offset prefetcher that improves IPC by 1.37% over the original in matched configurations.",
+    "published_date": "2026-11-24T01:18:56Z",
+    "updated_date": "2026-11-24T01:18:56Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.31767v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31767v1",
+    "source": "arxiv",
+    "abstract_cn": "架构师开展性能分析与优化时有两种成熟工具。自顶向下（Top-Down）分析可以指出设计在哪些环节损失了流水线发射槽，设计空间探索（DSE）可以指出哪个配置得分最高。但这两种工具都无法解释搜索为何停止取得进展，例如，为什么一个受后端制约的设计采用按瓶颈分类推荐的预取器后反而表现不佳，或者为什么某项容量增加在一个配置中能改善性能，在另一个配置中却会降低性能。本文认为，回答此类问题所需的证据已在探索过程中产生，随后却被丢弃。探索树中的每条父子边都对应一次受控干预。只改变一个设计参数，其余设计保持不变，再由周期级仿真器测量结果。当同一项改动在一个父配置下提升性能、在另一个父配置下降低性能时，对齐两个父配置即可定位决定性能变化方向的交互作用。\n\n我们提出 DELTA，一种以仿真结果为依据的根因分析工具。它在探索过程中将此类干预存入设计记忆（Design Memory），供架构师事后查询。每条记录保存完整的父配置、施加的单项改动、实测及预测 IPC、由 StallLens 生成的 Top-Down 分解结果，以及该记录的谱系。StallLens 是我们在 gem5 中实现的 Top-Down 分析工具。演化式 LLM 搜索只保留高分程序，DELTA 则将未能改善性能的探索边也保留为证据。同一份设计记忆还能提高探索效率。在 4 个 SPEC CPU2017 负载上，完整系统仅仿真了 22 个设计，模型调用成本为 1.56 美元，IPC 提升 55.5%，对自身提出的设计的 IPC 预测误差在 3.3% 以内，并且在瓶颈引导的搜索停滞后仍能继续提升性能。通过对探索历史进行根因查询，我们得到一种根据预取有效性调节预取强度的 Best-Offset 预取器变体，其在相同配置下的 IPC 比原版高 1.37%。",
+    "takeaway": "在 4 个 SPEC CPU2017 负载上，DELTA 通过仿真 22 个设计将 IPC 提高 55.5%，模型调用成本为 1.56 美元，对自身提出的设计的 IPC 预测误差在 3.3% 以内，并在瓶颈引导搜索停滞后继续提升性能。基于探索历史的根因查询促成了一个 Best-Offset 预取器变体，在相同配置下比原版提高 1.37% 的 IPC。",
+    "innovation": "1. 将探索树中的单参数改动视为受控干预，对齐同一改动效果相反的两个父配置，以定位决定性能变化方向的交互作用；2. 构建设计记忆，保存父配置、单项改动、实测与预测 IPC、Top-Down 分解和谱系，保留失败记录以支持根因查询并提高探索效率；3. 在 gem5 中实现 Top-Down 分析工具 StallLens；4. 根据历史根因查询结果构造按预取有效性调节预取强度的 Best-Offset 变体。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.31733",
+    "title": "MOSAIC: Memory-Organized Search with Anti-Imitation Crossover for Training-Free Microarchitecture Optimization",
+    "authors": [
+      "Kaushal Mhapsekar",
+      "Bita Aslrousta",
+      "Paula Contreras",
+      "Azam Ghanbari",
+      "Samira Mirbagher Ajorpaz"
+    ],
+    "abstract": "Large language models can generate cache-replacement policies. The central challenge is to retain performance on workloads excluded from the search. In our adaptations of published search methods, generated code resembles established policies, with cosine similarities of 0.78-0.84. The wider comparison also shows held-out harmonic-mean instructions-per-cycle (IPC) losses of 1.0-2.4%. We present MOSAIC, a search controller that improves policies without updating language-model weights. It stores concise lessons from previous evaluations rather than repeatedly copying high-scoring code. When improvement stops, it selects two high-scoring policies whose code embeddings differ and asks the model to combine their mechanisms. Novelty prompts and model rotation support this search; controlled memory edits test how the stored lessons affect later proposals. We evaluate cache replacement using intervention-level cross-validation and a wider comparison on ten memory-intensive SPEC2006 workloads. MOSAIC reaches a 51.1% peak hit rate on the primary search workload and a 47.9% held-out mean in the intervention study. Removing crossover reduces these values by 7.8 and 21.8 percentage points, respectively, whereas the tested stronger model improves the held-out mean by 0.4 points. In the wider IPC comparison, MOSAIC has the smallest held-out gap (0.31%) and the highest held-out IPC among the evaluated LLM configurations. Adapting the same controller to data prefetching gives a 4.8% mean speedup over the LRU reference configuration. The accompanying corpus contains 10,687 generated policies with lineage and per-iteration prompt logs.",
+    "published_date": "2026-11-24T00:38:05Z",
+    "updated_date": "2026-11-24T00:38:05Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.31733v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31733v1",
+    "source": "arxiv",
+    "abstract_cn": "大语言模型可以生成缓存替换策略。核心挑战在于如何在未参与搜索的负载上保持性能。在我们对已发表搜索方法的改编实验中，生成代码与已有策略相似，余弦相似度为 0.78–0.84。更广泛的对比也显示，留出负载上的每周期指令数（IPC）调和平均值下降了 1.0%–2.4%。我们提出 MOSAIC，一种无需更新语言模型权重即可改进策略的搜索控制器。它将以往评估所得的经验简要存入记忆，以替代反复复制高分代码的做法。当性能停止改善时，它选取两个代码嵌入表示不同的高分策略，并让模型结合两者的机制。鼓励新颖性的提示和模型轮换辅助搜索，受控的记忆编辑用于检验所存经验如何影响后续提案。我们在 10 个访存密集型 SPEC2006 负载上，通过干预级交叉验证和更广泛的对比评估缓存替换策略。在干预研究中，MOSAIC 在主要搜索负载上的峰值命中率为 51.1%，在留出负载上的平均命中率为 47.9%。移除交叉操作后，这两个数值分别下降 7.8 和 21.8 个百分点，而使用实验中选取的更强模型使留出负载的平均命中率提高了 0.4 个百分点。在更广泛的 IPC 对比中，MOSAIC 在所评估的 LLM 配置中具有最小的留出性能差距（0.31%），且其留出负载 IPC 最高。将同一控制器适配到数据预取后，相较于 LRU 参考配置平均加速 4.8%。配套语料库包含 10,687 个生成的策略，并附有谱系与逐轮提示日志。",
+    "takeaway": "在缓存替换评估中，MOSAIC 在所评估的 LLM 配置中取得最高的留出负载 IPC，且留出性能差距最小（0.31%）。在干预研究中，留出负载的平均命中率为 47.9%，移除交叉操作后下降 21.8 个百分点，使用实验中选取的更强模型后则提高 0.4 个百分点。",
+    "innovation": "1. 提出无需更新语言模型权重的搜索控制器 MOSAIC，将历次评估提炼为简明经验并存入记忆；2. 设计停滞时触发的交叉操作，按代码嵌入差异选取两个高分策略并组合其机制，同时以鼓励新颖性的提示和模型轮换辅助搜索；3. 通过受控编辑记忆检验所存经验对后续提案的影响；4. 将同一搜索控制器适配到数据预取；5. 提供包含 10,687 个生成策略及其谱系和逐轮提示日志的配套语料库。",
+    "enrichment_method": "codex"
+  }
+]

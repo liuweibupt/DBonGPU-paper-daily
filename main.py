@@ -110,24 +110,28 @@ def run_daily_pipeline(config_manager, logger, date=None, gen_html=False, output
 
     reports = []
     if feed in ('db', 'all'):
-        db_papers = recommend_gpu_db_papers(papers)
         db_output = output or DB_OUTPUT
+        db_candidates = omit_previously_recommended(papers, Path(db_output).parent, date)
+        db_papers = recommend_gpu_db_papers(db_candidates)
         reports.append(('db', db_output, db_papers, enrich_gpu_db_papers))
 
     if feed in ('architecture', 'all'):
+        architecture_output = architecture_report_path('index.html', output, feed)
+        architecture_candidates = omit_previously_recommended(
+            [paper for paper in papers if ARCHITECTURE_CATEGORY in paper['categories']],
+            architecture_output.parent, date,
+        )
         architecture_papers = sorted(
-            (paper.copy() for paper in papers if ARCHITECTURE_CATEGORY in paper['categories']),
+            (paper.copy() for paper in architecture_candidates),
             key=lambda paper: paper['published_date'],
             reverse=True,
         )[:10]
-        architecture_output = architecture_report_path('index.html', output, feed)
         reports.append(('architecture', architecture_output, architecture_papers, enrich_architecture_papers))
 
-    for report_feed, output_path, ranked, enrich in reports:
-        report_directory = Path(output_path).parent
-        recommendations = omit_previously_recommended(ranked, report_directory, date)
+    for report_feed, output_path, recommendations, enrich in reports:
+        logger.log(f'Selected {len(recommendations)} previously unlisted papers for {report_feed}', 'INFO')
         if recommendations:
-            enrich(recommendations, report_directory)
+            enrich(recommendations, Path(output_path).parent)
         if gen_html:
             HTMLDisplay(feed=report_feed).save_daily(recommendations, str(output_path), date)
         else:
@@ -135,19 +139,24 @@ def run_daily_pipeline(config_manager, logger, date=None, gen_html=False, output
 
 
 def recommend_gpu_db_papers(papers):
-    """Keep the GPU DB feed's keyword filter and relevance ranking."""
-    gpu_keywords = ['gpu', 'cuda', 'opencl', 'graphic', 'accelerat']
-    db_keywords = [
-        'database', 'query', 'join', 'sql', 'olap', 'oltp',
-        'hash table', 'b-tree', 'index', 'column', 'in-memory',
-        'data process', 'analyt', 'simd', 'vectoriz', 'sort',
-        'scan', 'aggregat', 'storage', 'kv', 'nosql',
-    ]
+    """Rank database papers and related work on hardware-accelerated data systems."""
+    gpu_keywords = ('gpu', 'cuda', 'opencl', 'sycl', 'accelerator')
+    db_keywords = (
+        'database', 'dbms', 'query processing', 'query execution', 'query optimization',
+        'sql', 'olap', 'oltp', 'hash join', 'hash table', 'b-tree', 'columnar',
+        'vector search', 'nearest neighbor search', 'key-value stor', 'graph processing',
+    )
 
     filtered = []
     for paper in papers:
-        text = (paper.get('title', '') + ' ' + paper.get('abstract', '')).lower()
-        if any(keyword in text for keyword in gpu_keywords + db_keywords):
+        title = paper.get('title', '').lower()
+        text = title + ' ' + paper.get('abstract', '').lower()
+        data_system_title = any(keyword in title for keyword in db_keywords)
+        categories = paper.get('categories', ())
+        related_data_system = data_system_title and (
+            'cs.DB' in categories or any(keyword in text for keyword in gpu_keywords)
+        )
+        if paper.get('primary_category') == 'cs.DB' or related_data_system:
             filtered.append(paper)
     return Recommender().recommend(filtered, top_k=10) if filtered else []
 

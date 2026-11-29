@@ -11,7 +11,7 @@ def _submission_id(paper):
 
 
 def omit_previously_recommended(papers, report_directory, issue_date):
-    """Remove duplicates from ranked papers without replacing them with lower ranks."""
+    """Filter the candidate pool before ranking, using only earlier issues of the feed."""
     if not papers:
         return []
 
