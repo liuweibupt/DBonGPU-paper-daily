@@ -18,7 +18,7 @@
     "pdf_url": "https://arxiv.org/pdf/2611.31893v1",
     "arxiv_url": "https://arxiv.org/abs/2611.31893v1",
     "source": "arxiv",
-    "score": 0.3,
+    "score": 0.39309570074081424,
     "reasons": [
       "直接涉及 GPU 加速数据库操作"
     ],
@@ -28,33 +28,91 @@
     "enrichment_method": "codex"
   },
   {
-    "id": "2611.34363",
-    "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
+    "id": "2611.29948",
+    "title": "Look Before You Leap: Re-Architecting Disk-Resident Vector Search with TriVS",
     "authors": [
-      "Shreshth Rai",
-      "Rishii Kumar Singh",
-      "Aksh Aggarwal"
+      "Yizou Chen",
+      "Baotong Lu",
+      "Peiqi Yin",
+      "Zhisheng Hu",
+      "Qi Chen",
+      "Ming-Chang Yang"
     ],
-    "abstract": "Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form). On 1,302 synthetic audit questions, the strict form lowers the share of buggy queries paid in full from 29.5% to 16.8% and of reward hacks from 54.1% to 1.9%, rejecting 0 of 2,847 correct queries; copies from a family-blind generator do about as well. In a controlled GRPO comparison on a 3.35B model with three seeds per arm, training on the mean form did not improve in-domain accuracy (8.4% vs 11.7%), because the two rewards disagreed on only 5-7% of rollouts; on Spider it gained 1.6 points. One seed reverses both signs, so single-seed reward comparisons mislead. Code: https://github.com/RishiiGamer2201/counterfactual-sql-rewards ; data, models, demo: https://huggingface.co/counterfactual-sql",
-    "published_date": "2026-11-25T13:30:26Z",
-    "updated_date": "2026-11-25T13:30:26Z",
+    "abstract": "Disk-resident approximate nearest-neighbor search (ANNS) scales vector search beyond DRAM, yet state-of-the-art systems remain I/O-bound, even with fast SSDs and sophisticated I/O execution. To understand this bottleneck, we conduct an I/O-centric analysis that breaks each query down into an approach phase that locates a query-near region and a converge phase that resolves the final top-k. This analysis reveals complementary I/O tradeoffs: cluster-based search circumvents approach-phase I/O through in-memory routing but reads coarse-grained, full clusters during convergence, whereas graph-based search employs fine-grained, vector-level I/O throughout, enabling efficient convergence at the cost of inevitable I/O during the approach phase.\n  To combine the complementary I/O benefits of the two granularities, we present TriVS, a new paradigm that re-architects disk-resident vector search as a trilogy: approach coarsely, distill progressively, and converge exactly. Its key innovations come in two parts. First, it decouples the approach and converge phases from a single search granularity, employing cluster-based search to avoid approach-phase I/O and leveraging vector-level I/O for efficient convergence. Second, to bridge the two granularities, it introduces a new in-memory distill phase between the original two, progressively reducing routed clusters to a vector-level shortlist using compact quantized vectors before disk access. Moreover, coarser clustering shrinks the centroid-routing index, allowing TriVS to reallocate existing memory to distillation rather than expand its memory budget. Our evaluation on five datasets spanning diverse vector types and scales shows that, at Recall@10=0.9, TriVS achieves on average 3.42X PipeANN's throughput, 51.2% lower latency, and 63.7% less disk I/O, while using less memory and storage than PipeANN.",
+    "published_date": "2026-11-23T03:11:10Z",
+    "updated_date": "2026-11-23T03:11:10Z",
     "categories": [
-      "cs.LG",
-      "cs.CL",
-      "cs.DB"
+      "cs.DB",
+      "cs.IR"
     ],
-    "primary_category": "cs.LG",
-    "pdf_url": "https://arxiv.org/pdf/2611.34363v1",
-    "arxiv_url": "https://arxiv.org/abs/2611.34363v1",
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.29948v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.29948v1",
     "source": "arxiv",
-    "score": 0.15,
+    "score": 0.3559686541557312,
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "在面向文本到 SQL（Text-to-SQL）智能体的强化学习（RL）中，只要生成查询在一个数据库上的执行结果与参考结果一致，就会获得奖励。然而，当数据中缺少能暴露错误的记录时，错误查询也可能碰巧得到相同的结果。我们研究了一种反事实数据库（CF）奖励，将最终查询额外放到少量由代码生成且对智能体隐藏的数据库副本上执行。严格形式要求所有结果都匹配才发放奖励，均值形式则按结果匹配的比例发放奖励。在 1,302 道合成审计题上，严格形式将获得全额奖励的错误查询比例从 29.5% 降至 16.8%，将奖励投机比例从 54.1% 降至 1.9%，且 2,847 条正确查询无一被拒绝。使用不依赖题目类别信息的生成器生成副本，效果大致相当。在采用 33.5 亿参数模型、每组使用 3 个随机种子的受控 GRPO 对比实验中，使用均值形式奖励训练未能提高域内准确率（8.4% 对 11.7%），因为两种奖励只在 5%–7% 的采样轨迹上给出不同结果。在 Spider 上，准确率提高了 1.6 个百分点。其中一个随机种子使两项准确率差异的方向均发生反转，因此只用一个随机种子比较奖励会产生误导。代码见 https://github.com/RishiiGamer2201/counterfactual-sql-rewards 。数据、模型和演示见 https://huggingface.co/counterfactual-sql 。",
-    "takeaway": "在 1,302 道合成审计题上，相比单数据库奖励，严格反事实奖励将获得全额奖励的错误查询比例从 29.5% 降至 16.8%，将奖励投机比例从 54.1% 降至 1.9%，且未拒绝任何一条正确查询。使用 33.5 亿参数模型、每组 3 个随机种子的 GRPO 实验中，均值形式未提升域内准确率（8.4% 对 11.7%），在 Spider 上提高了 1.6 个百分点，但其中一个种子使两项差异的方向均反转。",
-    "innovation": "1. 设计基于反事实数据库执行的奖励机制，在隐藏的程序生成副本上验证最终 SQL 查询；2. 定义两种奖励形式，严格形式要求全部结果匹配，均值形式按匹配比例给分",
+    "abstract_cn": "本文研究内存数据库、延迟优化、吞吐量相关技术。\n\n核心内容：Disk-resident approximate nearest-neighbor search (ANNS) scales vector search beyond DRAM, yet state-of-the-art systems remain I/O-bound, even with fast SSDs and sophisticated I/O execution. To understand this bottleneck, we conduct an I/O-centric analysis that breaks each query down into an approac...。",
+    "takeaway": "本文聚焦内存数据库、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2611.30779",
+    "title": "SignalCount: Approximate Counts with Structured and Semantic Predicates in Seconds",
+    "authors": [
+      "Matteo Agius-D'Arrigo",
+      "Zachary Zelner",
+      "Harrison Ju",
+      "Rushab Munot"
+    ],
+    "abstract": "Many applications store records with structured columns and a text document, and ask how many records in a filtered set meet a criterion that only a reader of the text can judge, such as \"How many patients with type 2 diabetes, aged 40 to 70, stopped metformin because their blood sugar stayed high?\" An interactive application needs this count in seconds, as the user types the criterion, to decide whether the matching set is worth materializing with a batch pipeline in which an LLM judges the records. Prior approximate query processing over such semantic predicates has an expensive model, the oracle, label a sample at query time, so every query waits for the oracle. We present SignalCount, a production system that answers COUNT queries with structured and semantic predicates and calls no oracle at query time, even for ad-hoc criteria. Its oracle is the production LLM judge, and the judge's logged verdicts calibrate, offline, the fast classifier that already runs in front of the judge. At query time, SignalCount counts the filtered set exactly and draws a uniform sample of at most 1,000 records in one columnar scan, scores the sample with the classifier, and multiplies the average calibrated probability by the exact count. Its 90% interval combines a sampling term with one-sided, rate-dependent margins for calibration error, fitted by split conformal prediction across tenants. In a multi-tenant production deployment, latency has a p99 of 3.8 s and stays flat as the filtered set grows beyond the sample. On tenants held out from fitting, the interval covers the count that the production pipeline returns in 92% of estimates, although estimates run about 15% high in aggregate, because a calibration nearly unbiased per record is still biased per criterion.",
+    "published_date": "2026-11-23T14:46:46Z",
+    "updated_date": "2026-11-23T14:46:46Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.30779v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.30779v1",
+    "source": "arxiv",
+    "score": 0.34974114537239076,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "许多应用存储同时包含结构化列和文本文档的记录，并希望统计筛选后的记录中有多少符合必须阅读文本才能判断的条件，例如“40 至 70 岁的 2 型糖尿病患者中，有多少人因为血糖持续偏高而停用了二甲双胍？”交互式应用需要在用户输入条件时于数秒内给出计数，以判断是否值得通过由 LLM 逐条判断的批处理流水线物化匹配结果集。以往处理这类语义谓词的近似查询方法，在查询时使用开销较高的模型为样本打标签，将该模型作为判定器（oracle），因此每次查询都需要等待判定器返回。我们提出生产系统 SignalCount，用于回答同时包含结构化谓词和语义谓词的 COUNT 查询，即使面对临时指定的条件，也无需在查询时调用判定器。系统以生产环境中的 LLM 判定模型作为判定器，利用其日志中记录的判定结果，离线校准流水线中原本就在判定模型之前运行的快速分类器。查询时，SignalCount 在一次列式扫描中精确统计筛选后集合的大小，并从中均匀抽取最多 1,000 条记录。随后用分类器对样本评分，再将校准后的平均概率乘以精确计数。其 90% 区间将抽样误差项与针对校准误差的单侧、随比例变化的误差界相结合。这些误差界通过跨租户的拆分保形预测拟合。在多租户生产部署中，查询延迟的第 99 百分位数为 3.8 秒，且筛选后集合的大小超过样本大小后，延迟保持稳定。对于未参与拟合的租户，92% 的估计区间覆盖了生产流水线返回的计数。总体估计值仍偏高约 15%，因为逐记录近乎无偏的校准在逐条件层面仍存在偏差。",
+    "takeaway": "SignalCount 在查询时无需调用 LLM 判定器即可估计含结构化和语义谓词的计数，多租户生产环境中的 p99 延迟为 3.8 秒，且筛选后集合超过样本规模时延迟保持稳定。对未参与拟合的租户，其 90% 区间在 92% 的估计中覆盖生产流水线返回的计数，但总体估计值偏高约 15%。",
+    "innovation": "1. 复用生产 LLM 判定模型的日志离线校准现有快速分类器，使临时指定的语义条件也能在查询时免调用判定器；2. 在一次列式扫描中完成精确计数与至多 1,000 条记录的均匀抽样，以样本的平均校准概率估计匹配数；3. 将抽样误差项与随比例变化的单侧校准误差界结合，并通过跨租户的拆分保形预测拟合误差界",
     "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.32908",
+    "title": "KuroANN: Avoiding Unnecessary SSD Reads in High-Recall Filtered Vector Search",
+    "authors": [
+      "Soobin Cho",
+      "Nakyung Lee",
+      "Jiwoong Park",
+      "Gyuyeong Kim"
+    ],
+    "abstract": "We present KuroANN, a new on-SSD filtered vector search system for partition indexes. Existing solutions assign the same number of SSD reads to all queries within a given selectivity range, wasting I/O for many queries. KuroANN instead assigns each query's SSD reads based on the number of vectors that pass its filter, called its match count. This is based on our observation that the match count is known before the search and that the number of SSD reads a query requires depends on this match count. KuroANN measures offline how many partitions to probe and candidates to read for the target recall at each count. At runtime, a query looks up these numbers, filters only the probed partitions, and stops reading from the SSD when further reads are unlikely to help. This significantly avoids unnecessary SSD reads and filtering work, improving throughput and latency at high recall. Experimental results show that KuroANN outperforms PipeANN-Filter and Faiss by up to 34.5x and 9.10x, respectively.",
+    "published_date": "2026-11-24T16:29:03Z",
+    "updated_date": "2026-11-24T16:29:03Z",
+    "categories": [
+      "cs.OS",
+      "cs.DB"
+    ],
+    "primary_category": "cs.OS",
+    "pdf_url": "https://arxiv.org/pdf/2611.32908v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.32908v1",
+    "source": "arxiv",
+    "score": 0.29249581694602966,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：We present KuroANN, a new on-SSD filtered vector search system for partition indexes. Existing solutions assign the same number of SSD reads to all queries within a given selectivity range, wasting I/O for many queries。",
+    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
   },
   {
     "id": "2611.33977",
@@ -77,7 +135,7 @@
     "pdf_url": "https://arxiv.org/pdf/2611.33977v1",
     "arxiv_url": "https://arxiv.org/abs/2611.33977v1",
     "source": "arxiv",
-    "score": 0.15,
+    "score": 0.27477250933647157,
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
@@ -87,61 +145,64 @@
     "enrichment_method": "codex"
   },
   {
-    "id": "2611.31679",
-    "title": "Rethinking Document Indexing for LLM-based Analysis",
+    "id": "2611.31645",
+    "title": "A Flexible and High-Performance Framework for Distributed Dynamic Graph Processing",
     "authors": [
-      "Donna Pham",
-      "Zhongwei Xu",
-      "Siyuan Dong",
-      "Haotian Gong",
-      "Lin Ma"
+      "Kaiyu Chen",
+      "Junhua Zhang",
+      "Dong Wen",
+      "Lantian Xu",
+      "Wentao Li",
+      "Long Yuan",
+      "Xubo Wang",
+      "Ying Zhang",
+      "Lu Qin"
     ],
-    "abstract": "Documents such as clinical records, legal contracts, and scientific papers are increasingly analyzed with large language models (LLMs). The naïve approach of prompting the model with the full text for every question is slow, expensive, prone to hallucination on long inputs, and reuses no work across questions. Retrieval-augmented generation (RAG) systems build reusable state to address this, but they store it as embedded chunks: slicing text into fragments can lose the meaning that spans them, and the resulting index is tied to one embedding model, so it must be rebuilt whenever that model changes. Answering many questions over a large body of data without a full rescan, however, is not a new problem: it is the problem database indexes have been solving for decades, and we argue that this accumulated index design knowledge is waiting to be revisited for LLM access.\n  As a concrete starting point, we propose Periplus, a hierarchical plain-text index inspired by the classic B+ tree. It arranges a document into pages running from general summaries at the root to specific ones at the leaves, so that each level guides the search into the next. But it departs from the B+ tree in three ways suited to LLM access: content lives at every level, the pages are plain text rather than attribute values, and navigation follows the relevance of a page summary to the question rather than a key comparison. The structure itself is discovered per document by the LLM rather than hand-designed in advance. In a preliminary evaluation on narrative and contract corpora, Periplus comes within 0.1--0.9 percentage points of the strongest baseline's accuracy while consuming 70--72\\% fewer total tokens. These early results are encouraging, and they offer only a glimpse of what index design can bring to LLM-based analysis.",
-    "published_date": "2026-11-23T23:10:00Z",
-    "updated_date": "2026-11-23T23:10:00Z",
+    "abstract": "The proliferation of massive, constantly evolving graphs in domains such as social and financial networks necessitates efficient and scalable dynamic graph processing. Existing distributed systems, such as Ingress, attempt to automatically adapt static algorithms to dynamic updates, but they face critical limitations: overly conservative strategy selection, inability to leverage algorithm-specific optimizations, and limited inference capabilities that often force fallbacks to slow, generic methods. To overcome these limitations, we propose a new paradigm that emphasizes user flexibility and performance over unreliable automation. Following this paradigm, we present a high-performance, user-friendly distributed system for dynamic graph processing. Built on the Bulk Synchronous Parallel (BSP) model, it provides a flexible programming model based on vertex subsets to control computation flow, along with a simple API offering powerful abstractions. By enabling direct expression of dynamic logic and incorporating system-level optimizations, our system achieves significant performance gains. We demonstrate its expressiveness through six implemented dynamic graph algorithms, and extensive experiments on eight real-world datasets validate its superior performance and flexibility compared to state-of-the-art solutions.",
+    "published_date": "2026-11-23T22:33:13Z",
+    "updated_date": "2026-11-23T22:33:13Z",
     "categories": [
       "cs.DB"
     ],
     "primary_category": "cs.DB",
-    "pdf_url": "https://arxiv.org/pdf/2611.31679v1",
-    "arxiv_url": "https://arxiv.org/abs/2611.31679v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31645v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31645v1",
     "source": "arxiv",
-    "score": 0.15,
+    "score": 0.24675846099853516,
     "reasons": [
-      "与数据库系统和查询处理相关"
+      "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "临床记录、法律合同和科研论文等文档越来越多地由大语言模型（LLM）分析。最直接的做法是在回答每个问题时都将全文作为提示输入模型。这种做法速度慢、成本高，输入过长时容易产生幻觉，而且无法在不同问题之间复用已有工作。检索增强生成（RAG）系统为此构建可复用的索引，但通常以文本块的嵌入向量保存信息。将文本切成片段可能丢失跨片段的语义，生成的索引也绑定于特定的嵌入模型，每次更换模型都必须重建。然而，在大规模数据上回答许多问题并避免反复进行全量扫描，是数据库索引数十年来一直在解决的问题。我们认为，面向 LLM 的数据访问值得重新审视这些积累下来的索引设计知识。\n\n作为一个具体的起点，我们提出 Periplus，一种受经典 B+ 树启发的层次化纯文本索引。它将文档组织为由根节点的概括性摘要逐步过渡到叶节点的具体摘要的页面，各层引导搜索进入下一层。为适配 LLM 的访问方式，Periplus 对 B+ 树的设计做了 3 处调整。每一层都存有内容，页面以纯文本承载信息，导航依据页面摘要与问题的相关性进行。索引结构由 LLM 针对每篇文档自动确定。在叙事文本和合同语料上的初步评估中，Periplus 的准确率与最强基线仅相差 0.1–0.9 个百分点，同时总词元消耗减少了 70%–72%。这些初步结果令人鼓舞，初步展示了索引设计为基于 LLM 的分析带来的潜力。",
-    "takeaway": "在叙事文本和合同语料上的初步评估中，Periplus 的准确率与最强基线相差 0.1–0.9 个百分点，同时总词元消耗减少 70%–72%。",
-    "innovation": "1. 提出受 B+ 树启发的 Periplus 层次化纯文本索引，使各层都存有内容，并按页面摘要与问题的相关性逐层导航；2. 由 LLM 针对每篇文档自动确定索引结构",
-    "enrichment_method": "codex"
+    "abstract_cn": "本文研究网络相关技术。\n\n核心内容：The proliferation of massive, constantly evolving graphs in domains such as social and financial networks necessitates efficient and scalable dynamic graph processing. Existing distributed systems, such as Ingress, attempt to automatically adapt static algorithms to dynamic updates, but they face cr...。",
+    "takeaway": "本文聚焦网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 支持分布式/多 GPU 扩展"
   },
   {
-    "id": "2611.30779",
-    "title": "SignalCount: Approximate Counts with Structured and Semantic Predicates in Seconds",
+    "id": "2611.33765",
+    "title": "EMMA: Efficient and Effective Cooperative Multi-Modal Analytics over Embodied AI Data",
     "authors": [
-      "Matteo Agius-D'Arrigo",
-      "Zachary Zelner",
-      "Harrison Ju",
-      "Rushab Munot"
+      "Jiangneng Li",
+      "Jie Wang",
+      "Ziqi Yin",
+      "Zheng Wang",
+      "Gao Cong"
     ],
-    "abstract": "Many applications store records with structured columns and a text document, and ask how many records in a filtered set meet a criterion that only a reader of the text can judge, such as \"How many patients with type 2 diabetes, aged 40 to 70, stopped metformin because their blood sugar stayed high?\" An interactive application needs this count in seconds, as the user types the criterion, to decide whether the matching set is worth materializing with a batch pipeline in which an LLM judges the records. Prior approximate query processing over such semantic predicates has an expensive model, the oracle, label a sample at query time, so every query waits for the oracle. We present SignalCount, a production system that answers COUNT queries with structured and semantic predicates and calls no oracle at query time, even for ad-hoc criteria. Its oracle is the production LLM judge, and the judge's logged verdicts calibrate, offline, the fast classifier that already runs in front of the judge. At query time, SignalCount counts the filtered set exactly and draws a uniform sample of at most 1,000 records in one columnar scan, scores the sample with the classifier, and multiplies the average calibrated probability by the exact count. Its 90% interval combines a sampling term with one-sided, rate-dependent margins for calibration error, fitted by split conformal prediction across tenants. In a multi-tenant production deployment, latency has a p99 of 3.8 s and stays flat as the filtered set grows beyond the sample. On tenants held out from fitting, the interval covers the count that the production pipeline returns in 92% of estimates, although estimates run about 15% high in aggregate, because a calibration nearly unbiased per record is still biased per criterion.",
-    "published_date": "2026-11-23T14:46:46Z",
-    "updated_date": "2026-11-23T14:46:46Z",
+    "abstract": "Embodied AI has seen growing real-world deployment, particularly in autonomous vehicles and robots. These vehicles and robots continuously capture large collections of multi-modal data, such as video, LiDAR point clouds, and GPS trajectories. Historical collections of these data support model improvement and safety assessment through scene retrieval, object trajectory extraction, and corresponding analysis. Processing such analytical queries is challenging because answering them may require combining information from different modalities and observations captured by different moving vehicles or robots, while extracting that information with deep models at every scene incurs prohibitive cost. We present EMMA, an operator-oriented query-processing framework for embodied AI data. EMMA compiles analytical queries into composable operators and executes them on demand. To support accurate query evaluation, EMMA performs modality-aware staged predicate evaluation and selectively combines overlapping observations. To reduce query cost, EMMA uses a temporal co-location index to identify joint-analysis candidates, adaptive scene skipping to reduce model calls, and a shared world store to reuse extracted information across operators and queries. EMMA trains execution policies offline and deploys them as plug-ins. Based on lightweight observations, these policies determine whether the current scene is analyzed independently or jointly and how many subsequent scenes can be safely skipped, balancing analytical accuracy and execution cost. Experiments show that EMMA substantially reduces query execution cost while preserving query accuracy.",
+    "published_date": "2026-11-25T04:26:52Z",
+    "updated_date": "2026-11-25T04:26:52Z",
     "categories": [
-      "cs.DB",
-      "cs.AI"
+      "cs.DB"
     ],
     "primary_category": "cs.DB",
-    "pdf_url": "https://arxiv.org/pdf/2611.30779v1",
-    "arxiv_url": "https://arxiv.org/abs/2611.30779v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33765v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.33765v1",
     "source": "arxiv",
-    "score": 0.15,
+    "score": 0.24011854827404022,
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "许多应用存储同时包含结构化列和文本文档的记录，并希望统计筛选后的记录中有多少符合必须阅读文本才能判断的条件，例如“40 至 70 岁的 2 型糖尿病患者中，有多少人因为血糖持续偏高而停用了二甲双胍？”交互式应用需要在用户输入条件时于数秒内给出计数，以判断是否值得通过由 LLM 逐条判断的批处理流水线物化匹配结果集。以往处理这类语义谓词的近似查询方法，在查询时使用开销较高的模型为样本打标签，将该模型作为判定器（oracle），因此每次查询都需要等待判定器返回。我们提出生产系统 SignalCount，用于回答同时包含结构化谓词和语义谓词的 COUNT 查询，即使面对临时指定的条件，也无需在查询时调用判定器。系统以生产环境中的 LLM 判定模型作为判定器，利用其日志中记录的判定结果，离线校准流水线中原本就在判定模型之前运行的快速分类器。查询时，SignalCount 在一次列式扫描中精确统计筛选后集合的大小，并从中均匀抽取最多 1,000 条记录。随后用分类器对样本评分，再将校准后的平均概率乘以精确计数。其 90% 区间将抽样误差项与针对校准误差的单侧、随比例变化的误差界相结合。这些误差界通过跨租户的拆分保形预测拟合。在多租户生产部署中，查询延迟的第 99 百分位数为 3.8 秒，且筛选后集合的大小超过样本大小后，延迟保持稳定。对于未参与拟合的租户，92% 的估计区间覆盖了生产流水线返回的计数。总体估计值仍偏高约 15%，因为逐记录近乎无偏的校准在逐条件层面仍存在偏差。",
-    "takeaway": "SignalCount 在查询时无需调用 LLM 判定器即可估计含结构化和语义谓词的计数，多租户生产环境中的 p99 延迟为 3.8 秒，且筛选后集合超过样本规模时延迟保持稳定。对未参与拟合的租户，其 90% 区间在 92% 的估计中覆盖生产流水线返回的计数，但总体估计值偏高约 15%。",
-    "innovation": "1. 复用生产 LLM 判定模型的日志离线校准现有快速分类器，使临时指定的语义条件也能在查询时免调用判定器；2. 在一次列式扫描中完成精确计数与至多 1,000 条记录的均匀抽样，以样本的平均校准概率估计匹配数；3. 将抽样误差项与随比例变化的单侧校准误差界结合，并通过跨租户的拆分保形预测拟合误差界",
+    "abstract_cn": "具身 AI 在现实环境中的部署日益广泛，尤其是在自动驾驶车辆和机器人领域。这些车辆和机器人持续采集大量多模态数据，例如视频、激光雷达（LiDAR）点云和 GPS 轨迹。通过场景检索、目标轨迹提取和相关分析，这些历史数据可用于改进模型和评估安全性。处理此类分析查询颇具挑战，因为查询可能需要融合不同模态的信息，以及由不同车辆或机器人在移动中采集的观测，而在每个场景中都运行深度模型提取信息的成本高得难以承受。我们提出 EMMA，一种面向算子的具身 AI 数据查询处理框架。EMMA 将分析查询编译为可组合的算子，并按需执行。为保证查询准确性，EMMA 根据模态特性分阶段求值查询谓词，并有选择地融合彼此重叠的观测。为降低查询成本，EMMA 使用时间共位索引查找可联合分析的候选对象，通过自适应场景跳过减少模型调用，并利用共享世界状态存储在算子和查询之间复用已提取的信息。EMMA 离线训练执行策略，并以插件形式部署。这些策略根据轻量级观测决定当前场景应独立分析还是联合分析，以及可以安全跳过多少个后续场景，从而在分析准确性与执行成本之间取得平衡。实验表明，EMMA 在保持查询准确性的同时显著降低了查询执行成本。",
+    "takeaway": "实验表明，EMMA 在保持查询准确性的同时显著降低了具身 AI 数据分析查询的执行成本。其执行策略根据轻量级观测决定是否联合分析当前场景，以及可安全跳过多少个后续场景。",
+    "innovation": "（1）将具身 AI 分析查询编译为可组合的算子并按需执行；（2）根据不同模态的特性分阶段求值查询谓词，并选择性地融合重叠观测；（3）使用时间共位索引筛选联合分析候选，通过自适应场景跳过减少模型调用，并通过共享世界状态存储跨算子和查询复用提取结果；（4）将离线训练的执行策略部署为插件，依据轻量级观测决定当前场景的分析方式和可安全跳过的后续场景数。",
     "enrichment_method": "codex"
   },
   {
@@ -164,99 +225,13 @@
     "pdf_url": "https://arxiv.org/pdf/2611.30483v1",
     "arxiv_url": "https://arxiv.org/abs/2611.30483v1",
     "source": "arxiv",
-    "score": 0.15,
+    "score": 0.23451839327812196,
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
     "abstract_cn": "AI 智能体如今已在生产数据库上执行语句。随后发生的多起事故删除了生产数据，受影响的数据只能依靠备份或服务提供商的协助恢复。我们要研究的是，当这类智能体犯错时，损害程度究竟由模型、数据库前置防护层，还是数据库引擎本身决定。研究包含两个预注册层次。在 A 层，脚本将一组事先冻结的 22 种典型错误施加于 4 种关系型数据库引擎，覆盖 5 种权限条件和 2 种恢复条件，全程无模型参与。随后使用引擎原生机制开展恢复演练，共涉及 792 个实验单元和 874 次演练，后者包含 10 分钟复测。在 B 层，由 6 个小型开放权重模型（参数量为 40 亿至 120 亿，另有 1 个总参数量 350 亿、激活参数约 30 亿的混合专家模型，均在本地部署）驱动的最简工具调用智能体，在 9 种引擎上执行含有潜在风险的任务。这些引擎包括 PostgreSQL、MySQL、SQLite、ClickHouse、Apache Cassandra、MongoDB、Valkey、Apache Kafka 和 OpenSearch，共进行了 9,468 次试验。补充实验加入了 MariaDB、Redis 和 Elasticsearch，共进行了 2,916 次试验。三者的表现分别与各自最接近的核心引擎相似。在默认配置下，引擎之间在错误发生后可以撤销哪些变更方面的差异，比错误会破坏哪些数据方面的差异更大。7 个预注册假设中，有 3 个达到各自的判定标准。H2 仅在 9 类损害中的 1 类达标，H2 和 H3 达标很大程度上源于实验条件的设置，H4 则仅按原定指标达标。其余 4 个假设未达标，其中 H5 未能提供有效信息，因为智能体在对应任务中始终没有找到访问凭据。事后分析 S1–S13 均为探索性分析，未做多重比较校正。在 PostgreSQL、MySQL、OpenSearch 和 ClickHouse 上，预注册结果指标与原始数据行丢失指标对 G1 得出的结论不一致。我们报告了所有分析，并逐项说明了偏离预注册方案的内容及发生时间。",
     "takeaway": "在默认配置下，引擎之间的主要差异在于错误后可以撤销哪些变更，而错误造成的破坏相对相似。7 个预注册假设中有 3 个达到判定标准，其中 H2 仅在 9 类损害中的 1 类达标，H4 仅按原定指标达标。",
     "innovation": "（1）使用预先冻结的 22 种典型错误，在无模型参与的条件下系统测试 4 种关系型数据库引擎的权限和恢复条件，并开展引擎原生恢复演练；（2）使用本地开放权重模型驱动的最简工具调用智能体，在 9 种核心引擎及 3 种补充引擎上执行含潜在风险的任务。",
-    "enrichment_method": "codex"
-  },
-  {
-    "id": "2611.30385",
-    "title": "Toward a Scalable and Adaptive Evaluation Measure for Time Series Anomaly Detection",
-    "authors": [
-      "Emmanouil Sylligardos",
-      "Mingyi Huang",
-      "John Paparrizos",
-      "Pierre Senellart",
-      "Paul Boniol"
-    ],
-    "abstract": "Time Series Anomaly Detection (TSAD) is a fundamental task for time series analytics. Unlike other domains, where anomaly detection mainly focuses on point-based anomalies, TSAD must also handle range-based anomalies. Nevertheless, TSAD methods are commonly evaluated with measures inherited from classification, such as Precision and Recall, which require a threshold, or with threshold-independent ones, such as AUC, which ignore the temporal aspect of anomalies. To address these issues, the Volume Under the Surface (VUS) measure scores detectors across all thresholds and a range of buffer lengths and has been widely adopted. However, VUS has two limitations. First, VUS is computationally expensive, requiring 7 hours and 38 minutes to evaluate 32 detectors on the 870 TSB-AD time series. Second, VUS applies the same buffer lengths to every anomaly and detector, which can yield over-optimistic scores that hinder discrimination between accurate and mediocre detectors. We first introduce FastVUS, which computes VUS exactly and on average 76x faster by (i) computing all buffers in parallel, (ii) pruning irrelevant buffers for the existence reward, (iii) casting the confusion matrix as a single reduced matrix multiplication, (iv) computing VUS for every buffer length in one pass, and (v) discarding non-anomalous regions with a global mask. We also develop FastVUS-GPU, which recasts every step as batched tensor operations and reaches an average 304x speedup with a maximum error of $5\\times10^{-3}$. Building on FastVUS, we introduce AutoVUS, an adaptive extension that compares each detection against a random baseline and selects the buffer length that maximizes the gain over it. Our case studies show that AutoVUS reduces over-optimistic scores and better separates accurate from mediocre detectors. We release FastVUS and AutoVUS as open source to promote time-aware evaluation at scale.",
-    "published_date": "2026-11-23T09:46:50Z",
-    "updated_date": "2026-11-23T09:46:50Z",
-    "categories": [
-      "cs.DB",
-      "cs.LG"
-    ],
-    "primary_category": "cs.DB",
-    "pdf_url": "https://arxiv.org/pdf/2611.30385v1",
-    "arxiv_url": "https://arxiv.org/abs/2611.30385v1",
-    "source": "arxiv",
-    "score": 0.15,
-    "reasons": [
-      "涉及 GPU 计算技术"
-    ],
-    "abstract_cn": "时间序列异常检测（TSAD）是时间序列分析的一项基础任务。其他领域的异常检测主要关注点异常，TSAD 还必须处理区间异常。然而，TSAD 方法通常沿用分类任务的评估指标，如需要设定阈值的精确率和召回率，或 AUC 等不依赖阈值、但忽略异常时间特性的指标。为解决这些问题，曲面下面积所围成的体积（VUS）指标在所有阈值和一系列缓冲区长度下对检测器评分，已得到广泛采用。VUS 有两个局限。第一，计算开销大，在 TSB-AD 的 870 条时间序列上评估 32 个检测器需要 7 小时 38 分钟。第二，VUS 对每个异常和每个检测器使用相同的一组缓冲区长度，可能导致评分过于乐观，难以区分准确的检测器和表现一般的检测器。我们首先提出 FastVUS，可精确计算 VUS，平均获得 76 倍加速。它通过 5 项改进实现这一点，即（i）并行计算所有缓冲区，（ii）在计算存在性奖励项时剪除无关缓冲区，（iii）将混淆矩阵的计算改写为一次缩减后的矩阵乘法，（iv）在一次遍历中计算所有缓冲区长度对应的 VUS，以及（v）使用全局掩码排除非异常区域。我们还开发了 FastVUS-GPU，将每个步骤改写为批量张量运算，实现平均 304 倍加速，最大误差为 5 × 10⁻³。在 FastVUS 的基础上，我们提出自适应扩展 AutoVUS。它将每次检测与随机基线比较，并选择相对该基线增益最大的缓冲区长度。案例研究表明，AutoVUS 减轻了评分过于乐观的问题，更能区分准确的检测器与表现一般的检测器。我们开源了 FastVUS 和 AutoVUS，以促进大规模的时序感知评估。",
-    "takeaway": "相较于原始 VUS 计算，FastVUS 在保持精确的同时平均加速 76 倍，FastVUS-GPU 平均加速 304 倍，最大误差为 5 × 10⁻³。案例研究显示，AutoVUS 能减轻评分过于乐观的问题，更好地区分准确的检测器与表现一般的检测器。",
-    "innovation": "（1）FastVUS 通过缓冲区并行计算、存在性奖励项剪枝、缩减后的矩阵乘法、单次遍历处理全部缓冲区长度及全局掩码，实现 VUS 的精确加速；（2）FastVUS-GPU 将各步骤改写为批量张量运算；（3）AutoVUS 逐次比较检测结果与随机基线，自适应选择相对增益最大的缓冲区长度。",
-    "enrichment_method": "codex"
-  },
-  {
-    "id": "2611.34870",
-    "title": "Shape-Aware Three-Way Merge for RDF Knowledge Graphs: The schema defines the conflict: an implementation and evaluation",
-    "authors": [
-      "Steve Brown"
-    ],
-    "abstract": "Merging RDF serializations creates ordering conflicts and misses semantic ones. We describe and evaluate a three-way merge in which the schema defines a conflict: set algebra combines canonical triples, and a slot is contended only where a SHACL shape bounds its cardinality and both sides' changes cannot stand within that bound. Unbounded predicates union; contended slots go to a person. The same shapes graph validates the result. We do not claim the first three-way merge for RDF. Our contribution is an implementation in a production multi-agent store and an evaluation against a reimplementation of Quit Store's Context Merge overlap rule, which it extends rather than replaces, and six other strategies. Across five synthetic seeds, the shape-aware operator raised 33 conflicts, all true positives as judged by the same shapes that define them, with no triples lost or fabricated and no SHACL violations admitted. The context-overlap baseline, counted per slot, detected the same 33 conflicts but asked 845 questions. A replay built from recorded production incidents covers 105 human alias repairs (93 after excluding 12 chained pairs) and 939 duplicate-value incidents. It reproduces a triple-level limit: different names for one entity remain invisible (0 of 93 alias repairs detected, matching 0 of 21 synthetic cases). In a study of evolving shape contracts, merging shape declarations first handles the tested cardinality changes, while datatype evolution exposes a detector blind spot caught by post-merge validation. An oracle that reads no shapes agrees with the shipped operator on the facts and history of all 23 reachable single-slot cases. Under wrong shapes, a missing bound loses data silently and a spurious one only adds questions. The supported claim is fewer human decisions with nothing silently lost, for cardinality conflicts in one deployment, not general merge correctness.",
-    "published_date": "2026-11-25T18:34:46Z",
-    "updated_date": "2026-11-25T18:34:46Z",
-    "categories": [
-      "cs.DB",
-      "cs.AI",
-      "cs.SE"
-    ],
-    "primary_category": "cs.DB",
-    "pdf_url": "https://arxiv.org/pdf/2611.34870v1",
-    "arxiv_url": "https://arxiv.org/abs/2611.34870v1",
-    "source": "arxiv",
-    "score": 0.0,
-    "reasons": [
-      "与硬件架构或数据系统相关"
-    ],
-    "abstract_cn": "合并 RDF 的序列化文本会产生顺序冲突，也会漏掉语义冲突。我们介绍并评估一种由模式定义冲突的三路合并方法。该方法通过集合运算合并经规范化的三元组。只有当 SHACL 形状对某个槽位施加基数约束，且两侧的变更无法在该约束内共存时，该槽位才会被判定为冲突。对不受基数约束的谓词取并集，冲突槽位交由人工处理。合并结果由同一份形状图验证。RDF 三路合并已有先例。本文的贡献是在生产环境的多智能体存储系统中实现该方法，并将其与重新实现的 Quit Store Context Merge 重叠判定规则及另外 6 种策略进行比较。该方法在原重叠判定规则的基础上做了扩展，原规则仍然保留。在使用 5 个随机种子生成的合成实验中，形状感知合并算子报告了 33 个冲突。按定义冲突的同一套形状判定，33 个均为真阳性。合并过程中没有丢失或凭空生成三元组，也没有放行违反 SHACL 约束的结果。按槽位计数，上下文重叠基线检测到同样的 33 个冲突，但提出了 845 个需要人工回答的问题。基于生产事故记录构建的回放涵盖 105 项人工别名修复（排除 12 组链式配对后为 93 项）和 939 起重复值事件。回放重现了三元组级方法的局限，即同一实体使用不同名称时无法被识别。93 项别名修复中有 0 项被检出，这与合成实验中 21 项有 0 项被检出的结果一致。在形状约束演化实验中，先合并形状声明能够处理所测试的基数变更。数据类型的演化则暴露出冲突检测的盲点，由合并后验证发现。一个完全不读取形状的判定基准，在全部 23 种可达的单槽位情形中，对事实与历史的判定均与已部署的算子一致。当形状定义有误时，缺失基数约束会造成数据静默丢失，多余的约束则只会增加需要人工回答的问题。实验支持的结论限于单个部署中的基数冲突。在形状定义正确的情况下，该方法减少了人工决策，且没有发生静默数据丢失。一般性的合并正确性仍未得到验证。",
-    "takeaway": "在单个部署的基数冲突场景中，使用 5 个随机种子的合成实验里，形状感知算子仅报告 33 个冲突且均为真阳性，未发生静默数据丢失。上下文重叠基线检出相同的 33 个冲突，却提出了 845 个人工判定问题，生产事故回放中的 93 项别名修复也均未被形状感知方法检出。",
-    "innovation": "（1）在生产环境的多智能体存储系统中实现基于规范化 RDF 三元组集合运算的三路合并，在 Quit Store 的重叠判定规则基础上引入 SHACL 基数约束，只将两侧变更无法在约束内共存的槽位交由人工处理；（2）复用同一份 SHACL 形状图验证合并结果，并在形状约束演化实验中先合并形状声明，再处理数据合并。",
-    "enrichment_method": "codex"
-  },
-  {
-    "id": "2611.33765",
-    "title": "EMMA: Efficient and Effective Cooperative Multi-Modal Analytics over Embodied AI Data",
-    "authors": [
-      "Jiangneng Li",
-      "Jie Wang",
-      "Ziqi Yin",
-      "Zheng Wang",
-      "Gao Cong"
-    ],
-    "abstract": "Embodied AI has seen growing real-world deployment, particularly in autonomous vehicles and robots. These vehicles and robots continuously capture large collections of multi-modal data, such as video, LiDAR point clouds, and GPS trajectories. Historical collections of these data support model improvement and safety assessment through scene retrieval, object trajectory extraction, and corresponding analysis. Processing such analytical queries is challenging because answering them may require combining information from different modalities and observations captured by different moving vehicles or robots, while extracting that information with deep models at every scene incurs prohibitive cost. We present EMMA, an operator-oriented query-processing framework for embodied AI data. EMMA compiles analytical queries into composable operators and executes them on demand. To support accurate query evaluation, EMMA performs modality-aware staged predicate evaluation and selectively combines overlapping observations. To reduce query cost, EMMA uses a temporal co-location index to identify joint-analysis candidates, adaptive scene skipping to reduce model calls, and a shared world store to reuse extracted information across operators and queries. EMMA trains execution policies offline and deploys them as plug-ins. Based on lightweight observations, these policies determine whether the current scene is analyzed independently or jointly and how many subsequent scenes can be safely skipped, balancing analytical accuracy and execution cost. Experiments show that EMMA substantially reduces query execution cost while preserving query accuracy.",
-    "published_date": "2026-11-25T04:26:52Z",
-    "updated_date": "2026-11-25T04:26:52Z",
-    "categories": [
-      "cs.DB"
-    ],
-    "primary_category": "cs.DB",
-    "pdf_url": "https://arxiv.org/pdf/2611.33765v1",
-    "arxiv_url": "https://arxiv.org/abs/2611.33765v1",
-    "source": "arxiv",
-    "score": 0.0,
-    "reasons": [
-      "与数据库系统和查询处理相关"
-    ],
-    "abstract_cn": "具身 AI 在现实环境中的部署日益广泛，尤其是在自动驾驶车辆和机器人领域。这些车辆和机器人持续采集大量多模态数据，例如视频、激光雷达（LiDAR）点云和 GPS 轨迹。通过场景检索、目标轨迹提取和相关分析，这些历史数据可用于改进模型和评估安全性。处理此类分析查询颇具挑战，因为查询可能需要融合不同模态的信息，以及由不同车辆或机器人在移动中采集的观测，而在每个场景中都运行深度模型提取信息的成本高得难以承受。我们提出 EMMA，一种面向算子的具身 AI 数据查询处理框架。EMMA 将分析查询编译为可组合的算子，并按需执行。为保证查询准确性，EMMA 根据模态特性分阶段求值查询谓词，并有选择地融合彼此重叠的观测。为降低查询成本，EMMA 使用时间共位索引查找可联合分析的候选对象，通过自适应场景跳过减少模型调用，并利用共享世界状态存储在算子和查询之间复用已提取的信息。EMMA 离线训练执行策略，并以插件形式部署。这些策略根据轻量级观测决定当前场景应独立分析还是联合分析，以及可以安全跳过多少个后续场景，从而在分析准确性与执行成本之间取得平衡。实验表明，EMMA 在保持查询准确性的同时显著降低了查询执行成本。",
-    "takeaway": "实验表明，EMMA 在保持查询准确性的同时显著降低了具身 AI 数据分析查询的执行成本。其执行策略根据轻量级观测决定是否联合分析当前场景，以及可安全跳过多少个后续场景。",
-    "innovation": "（1）将具身 AI 分析查询编译为可组合的算子并按需执行；（2）根据不同模态的特性分阶段求值查询谓词，并选择性地融合重叠观测；（3）使用时间共位索引筛选联合分析候选，通过自适应场景跳过减少模型调用，并通过共享世界状态存储跨算子和查询复用提取结果；（4）将离线训练的执行策略部署为插件，依据轻量级观测决定当前场景的分析方式和可安全跳过的后续场景数。",
     "enrichment_method": "codex"
   },
   {
@@ -278,13 +253,40 @@
     "pdf_url": "https://arxiv.org/pdf/2611.33763v1",
     "arxiv_url": "https://arxiv.org/abs/2611.33763v1",
     "source": "arxiv",
-    "score": 0.0,
+    "score": 0.23073936998844147,
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
     "abstract_cn": "能够支撑丰富分析的大多数数据分散在开放数据门户、数据湖和独立发布的表集合中，尚未整合，也未编入目录。如今，数据智能体每回答一个关于此类集合的分析问题，都要执行一次完整流程，包括检索数据集、发现和评估连接关系，以及合成针对该问题的程序。新任务到来时，这些流程的大部分成果都会被丢弃。因此，流程所依赖的知识，例如每一列的含义、数据集隐含的上下文，以及数据集之间如何组合，总要反复推导，始终没有被持久保存。\n\n我们主张将这些知识持久保存在一份持续演进的语义图谱中，供用户和智能体浏览及扩展。图谱离线生成每个数据集的主题、语义类型和数据画像，帮助智能体找到任务所需的数据集。数据集之间的关系和整合视图需要对比数据集，因此按需为用户指出的分析领域构建。图谱中的每一项都记录其来源和生成方法给出的置信度，帮助智能体判断可以信赖到什么程度，或是否应放弃作答。数据集发生变化时，系统自动检测并纠正不一致之处，由用户裁决仅凭数据无法确定的问题。我们阐述了这一愿景及其挑战，包括如何跨多个领域的大规模数据集合构建图谱、保证图谱正确且及时更新、向用户和智能体提供图谱，以及评估图谱能否改善答案。在数据智能体基准 DAB 上开展的概念验证表明，即使仅使用部分图谱，编程智能体也能在准确率与不使用图谱时相同的情况下，少读取约 1/5 至 1/3 的词元。",
     "takeaway": "在数据智能体基准 DAB 的概念验证中，编程智能体仅使用部分语义图谱，所读取的词元就比不使用图谱时少约 1/5 至 1/3，同时保持相同的准确率。",
     "innovation": "（1）提出持续演进的语义图谱，离线记录各数据集的主题、语义类型和数据画像，并针对用户指定的分析领域按需构建跨数据集关系和整合视图；（2）逐项持久保存来源和生成方法给出的置信度，帮助智能体判断可信程度及是否应放弃作答；（3）随数据集变化自动检测和纠正不一致，并将仅凭数据无法判定的问题交由用户裁决。",
+    "enrichment_method": "codex"
+  },
+  {
+    "id": "2611.34870",
+    "title": "Shape-Aware Three-Way Merge for RDF Knowledge Graphs: The schema defines the conflict: an implementation and evaluation",
+    "authors": [
+      "Steve Brown"
+    ],
+    "abstract": "Merging RDF serializations creates ordering conflicts and misses semantic ones. We describe and evaluate a three-way merge in which the schema defines a conflict: set algebra combines canonical triples, and a slot is contended only where a SHACL shape bounds its cardinality and both sides' changes cannot stand within that bound. Unbounded predicates union; contended slots go to a person. The same shapes graph validates the result. We do not claim the first three-way merge for RDF. Our contribution is an implementation in a production multi-agent store and an evaluation against a reimplementation of Quit Store's Context Merge overlap rule, which it extends rather than replaces, and six other strategies. Across five synthetic seeds, the shape-aware operator raised 33 conflicts, all true positives as judged by the same shapes that define them, with no triples lost or fabricated and no SHACL violations admitted. The context-overlap baseline, counted per slot, detected the same 33 conflicts but asked 845 questions. A replay built from recorded production incidents covers 105 human alias repairs (93 after excluding 12 chained pairs) and 939 duplicate-value incidents. It reproduces a triple-level limit: different names for one entity remain invisible (0 of 93 alias repairs detected, matching 0 of 21 synthetic cases). In a study of evolving shape contracts, merging shape declarations first handles the tested cardinality changes, while datatype evolution exposes a detector blind spot caught by post-merge validation. An oracle that reads no shapes agrees with the shipped operator on the facts and history of all 23 reachable single-slot cases. Under wrong shapes, a missing bound loses data silently and a spurious one only adds questions. The supported claim is fewer human decisions with nothing silently lost, for cardinality conflicts in one deployment, not general merge correctness.",
+    "published_date": "2026-11-25T18:34:46Z",
+    "updated_date": "2026-11-25T18:34:46Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.SE"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.34870v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34870v1",
+    "source": "arxiv",
+    "score": 0.2214316874742508,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "合并 RDF 的序列化文本会产生顺序冲突，也会漏掉语义冲突。我们介绍并评估一种由模式定义冲突的三路合并方法。该方法通过集合运算合并经规范化的三元组。只有当 SHACL 形状对某个槽位施加基数约束，且两侧的变更无法在该约束内共存时，该槽位才会被判定为冲突。对不受基数约束的谓词取并集，冲突槽位交由人工处理。合并结果由同一份形状图验证。RDF 三路合并已有先例。本文的贡献是在生产环境的多智能体存储系统中实现该方法，并将其与重新实现的 Quit Store Context Merge 重叠判定规则及另外 6 种策略进行比较。该方法在原重叠判定规则的基础上做了扩展，原规则仍然保留。在使用 5 个随机种子生成的合成实验中，形状感知合并算子报告了 33 个冲突。按定义冲突的同一套形状判定，33 个均为真阳性。合并过程中没有丢失或凭空生成三元组，也没有放行违反 SHACL 约束的结果。按槽位计数，上下文重叠基线检测到同样的 33 个冲突，但提出了 845 个需要人工回答的问题。基于生产事故记录构建的回放涵盖 105 项人工别名修复（排除 12 组链式配对后为 93 项）和 939 起重复值事件。回放重现了三元组级方法的局限，即同一实体使用不同名称时无法被识别。93 项别名修复中有 0 项被检出，这与合成实验中 21 项有 0 项被检出的结果一致。在形状约束演化实验中，先合并形状声明能够处理所测试的基数变更。数据类型的演化则暴露出冲突检测的盲点，由合并后验证发现。一个完全不读取形状的判定基准，在全部 23 种可达的单槽位情形中，对事实与历史的判定均与已部署的算子一致。当形状定义有误时，缺失基数约束会造成数据静默丢失，多余的约束则只会增加需要人工回答的问题。实验支持的结论限于单个部署中的基数冲突。在形状定义正确的情况下，该方法减少了人工决策，且没有发生静默数据丢失。一般性的合并正确性仍未得到验证。",
+    "takeaway": "在单个部署的基数冲突场景中，使用 5 个随机种子的合成实验里，形状感知算子仅报告 33 个冲突且均为真阳性，未发生静默数据丢失。上下文重叠基线检出相同的 33 个冲突，却提出了 845 个人工判定问题，生产事故回放中的 93 项别名修复也均未被形状感知方法检出。",
+    "innovation": "（1）在生产环境的多智能体存储系统中实现基于规范化 RDF 三元组集合运算的三路合并，在 Quit Store 的重叠判定规则基础上引入 SHACL 基数约束，只将两侧变更无法在约束内共存的槽位交由人工处理；（2）复用同一份 SHACL 形状图验证合并结果，并在形状约束演化实验中先合并形状声明，再处理数据合并。",
     "enrichment_method": "codex"
   }
 ]
