@@ -21,9 +21,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究隐私信息检索、查询优化、扫描相关技术。\n\n核心内容：Database kernels change continuously, and a change that leaves every query result correct can still make a workload far slower. Because results stay correct, result-checking tests cannot reveal such regressions, and although several detectors target database performance problems, little is known abo...。",
-    "takeaway": "本文聚焦隐私信息检索、查询优化、扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "数据库内核不断演进。即使一次代码变更后所有查询结果仍然正确，工作负载也可能显著变慢。由于结果依然正确，检查查询结果的测试无法发现这类性能回退。尽管已有多种检测器针对数据库性能问题，但人们对代码变更引入的性能回退仍知之甚少。据我们所知，本研究首次跨系统考察数据库内核中由代码变更引起的性能回退。我们扫描了 9 个开源系统的超过 210 万次提交及其相关报告，涵盖从嵌入式 SQLite 到分布式 TiDB 的不同系统。我们识别出 668 类经公开确认的内核代码性能回退，分析了它们出现在哪里、代码变更如何引发回退，以及回退能在多大程度上追溯到代码。结果显示，性能回退遍布内核各模块。查询优化是占比最高的单一模块（27.4%），执行和存储两者合计占比更高（36.8%），且占比最高的模块随系统架构而异。热路径上增加的工作、查询计划变更以及并发或协调机制变更共导致 61.8% 的回退类别。超过 95% 的回退类别可关联到发生变更的代码，但只有 43.7% 能定位到引入回退的那次变更，且查询计划变更在这个子集中的占比偏高。我们在历史构建版本上重放了 22 个回退案例，评估了包括 APOLLO 和 AMOEBA 在内的 4 种检测器的 9 种配置，以及 3 个开发者使用的基准测试。多数计时告警对应的减速在回退修复后依然存在。检测器只覆盖了 7 个回退案例，基准测试则一个也未覆盖，主要原因是它们的工作负载没有包含触发条件。这些结果表明，需要开展由代码变更引导的测试，沿着变更可能影响性能的工作负载维度调整测试输入。",
+    "takeaway": "在 9 个开源数据库系统的 668 类内核性能回退中，超过 95% 可关联到变更代码，但只有 43.7% 能定位到引入回退的变更。在历史版本上重放 22 个案例时，4 种检测器合计仅覆盖 7 个，3 个开发者基准测试均未覆盖任何案例，主要原因是测试负载缺少触发条件。",
+    "innovation": "1）跨 9 个开源系统扫描提交及相关报告，识别经公开确认的内核性能回退类别，分析其模块分布、成因和代码可追溯性；2）在历史构建版本上重放真实回退，评估检测器和开发者基准测试对这些回退的覆盖情况。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36532",
@@ -46,9 +47,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究B 树索引、延迟优化、吞吐量相关技术。\n\n核心内容：Learned indexes are often reported to be much faster than B-trees, but the benchmarks behind those numbers collapse a whole workload into one average throughput value. That average mixes the fast early operations, run just after the model was fitted, with the slower ones that come later。",
-    "takeaway": "本文聚焦B 树索引、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 改进内存管理策略"
+    "abstract_cn": "已有研究常报告学习型索引比 B 树快得多，但支撑这些数字的基准测试把整个工作负载压缩成一个平均吞吐量。这个平均值混合了模型刚拟合完时较快的早期操作和之后较慢的操作。我们把最初这段高性能时期称为批量加载蜜月期，单次基准测试无法区分这一时期的吞吐量与索引随时间能够维持的吞吐量。为此，我们提出一种纵向基准测试规程，让索引连续处理多个批次，全程不重置，并逐批记录吞吐量、尾延迟和内存占用。我们在 4 个真实数据集和 1 个合成数据集上运行了 9 种索引，每种配置使用 3 个随机种子。在 4 个真实数据集上，到最后一批时，LIPP 和 DILI 的吞吐量较首批下降了 36% 至 45%，ALEX 下降了 25% 至 32%。通过采样测得的 P99 读取延迟最高升至原来的 2.2 倍，每个已存储键的内存占用最多增加 78%。这些变化改变了索引的性能排名。在 libio 上，标准 GRE 基准测试中 LIPP 的吞吐量比 ARTunsync 高 13%，但在我们的测试结束时，LIPP 比 ARTunsync 低 11%。学习型索引起初领先 ARTunsync 的 9 种情形中，有 5 种最终落后。吞吐量下降持续到 8 亿个键、共 24 个批次时，且在 8 至 32 个线程、包含更新和删除、读密集与写密集的负载组合以及 3 种批次大小下均有观察。对比最终表内容相同、初始批量加载量不同的运行结果表明，LIPP 和 DILI 的吞吐量损失源于键的插入过程，单纯存放更多键并不会造成这种损失。键的载入方式对 ALEX 几乎没有影响。在 libio 上每处理 2 批就重建一次索引，可将 LIPP 最后一批的吞吐量提高 66%。当索引含有 2 亿个键时，每次重建耗时 25 至 106 秒。",
+    "takeaway": "在 4 个真实数据集上，末批吞吐量相较首批在 LIPP 和 DILI 上下降 36% 至 45%，在 ALEX 上下降 25% 至 32%。在 libio 上，标准 GRE 测试中 LIPP 领先 ARTunsync 13%，纵向测试末批则落后 11%。",
+    "innovation": "1）提出全程不重置索引的纵向基准测试规程，逐批测量吞吐量、尾延迟和内存占用；2）通过比较最终表内容相同、初始批量加载量不同的运行结果，区分插入过程与存量规模对性能的影响。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.35438",
@@ -72,9 +74,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究查询处理、查询优化、向量数据库、聚合相关技术。\n\n核心内容：Vector databases use embeddings for similarity search while relying on traditional attributes for relational query processing. This separation limits their applicability to domains where the semantic attributes required for database operations are not explicitly available。",
-    "takeaway": "本文聚焦查询处理、查询优化、向量数据库，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "向量数据库使用嵌入进行相似性搜索，并依赖传统属性处理关系查询。这种分离限制了向量数据库在某些领域的适用性，因为这些领域无法直接获得数据库操作所需的显式语义属性。本文提出关系向量数据库（Relational-Vector Databases，rVecDBs），一种将关系结构编码到嵌入中的数据库模型。支撑该模型的表示方式是模式结构化嵌入（Schema-Structured Embedding，SSE）。在这种表示中，不同的坐标块在几何上与不同的语义侧面对齐，同一坐标块内相互嵌套的前缀表示不同的语义抽象层级。相较于物化的类别属性，SSE 将语义侧面表示为连续的几何空间，使语义比较能够超越预定义的标签集合。我们构建了面向 SSE 的范围查询模型，并据此定义语义过滤、相似性排序和连接等关系数据库操作。我们进一步形式化定义了在学习得到的语义空间上进行分组和聚合的方式。本文提出两种互补的 SSE 学习方法，并通过依次对齐共享的语义连接键来处理关系之间的模式兼容性问题。在 4 个真实数据集上的实验表明，SSE 能够有效捕捉各语义侧面的特定含义和层次语义，同时保持通用相似性搜索的质量。\n\n本文迈出了发展 rVecDBs 的第一步，并为索引、查询优化和数据库物理设计开辟了多项研究方向。作者希望这项工作能为新一代向量数据库奠定基础，使关系查询处理和相似性搜索都能直接在学习得到的表示上运行。",
+    "takeaway": "rVecDBs 将关系结构编码进嵌入，使关系查询处理和相似性搜索可直接使用学习得到的表示。在 4 个真实数据集上的实验表明，SSE 能有效捕捉各语义侧面的特定含义和层次语义，同时保持通用相似性搜索的质量。",
+    "innovation": "1）提出关系向量数据库模型，以坐标块和块内的嵌套前缀分别编码不同语义侧面和抽象层级；2）构建 SSE 范围查询模型，据此定义语义过滤、相似性排序和连接，并形式化定义语义空间上的分组与聚合；3）提出两种互补的 SSE 学习方法；4）通过依次对齐共享的语义连接键处理关系之间的模式兼容性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.35522",
@@ -109,9 +112,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究向量数据库、存储引擎、网络、延迟优化相关技术。\n\n核心内容：Memory systems enable LLM applications to personalize question answering, recommendation, and semantic search using information retained from previous interactions. At RedNote, a global social networking platform serving 400 million users, the workload is heavily skewed: the vast majority of users h...。",
-    "takeaway": "本文聚焦向量数据库、存储引擎、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "记忆系统让大语言模型（LLM）应用能够利用以往交互中保留的信息，提供个性化问答、推荐和语义搜索。在服务 4 亿用户的全球社交平台 RedNote，工作负载高度偏斜，绝大多数用户仅有少量记忆条目，而且常处于空闲状态。现有记忆框架将记忆条目存放在通用向量数据库中，面临一个根本性的可扩展性难题。逐用户隔离会带来高得难以承受的存储开销，而将所有用户的数据合并到共享索引中，则会显著增加查询对全局语料库的 I/O，使访问超出目标用户的数据范围。我们提出 RedMem-Store，一款面向生产规模用户记忆的存储引擎。它通过虚拟集合抽象解决这一难题，在物理共享的存储上实现逐用户的逻辑隔离。该设计消除了每个用户的固定存储开销，使内存用量与活跃用户数成正比，同时将每个请求的 I/O 限定在单个用户的数据内。RedMem-Store 采用 3 项新设计。第一，采用访问感知的虚拟集合布局，在内存中定位活跃用户，并仅读取所需的磁盘块。第二，按用户批量执行原地更新，合并小写入并摊薄更新 I/O 开销。第三，在集合内执行混合检索，使用共享序号进行向量过滤和关键词搜索，延后读取用户记忆中的文本，以减少不必要的 I/O。在生产规模的工作负载下，无论用户总数如何变化，RedMem-Store 的 P99 查询延迟均保持在约 1 毫秒。与 Qdrant 和 Milvus 相比，RedMem-Store 的 P50 查询延迟分别最多降至基线的 1/25.8 和 1/14.8。RedMem-Store 已上线并稳定服务 4 亿用户数月，使 RedNote 生产环境记忆服务的硬件成本降低了 90% 以上。",
+    "takeaway": "在生产规模的负载下，RedMem-Store 的 P99 查询延迟不随用户总数变化，均保持在约 1 毫秒，P50 延迟最低分别达到 Qdrant 和 Milvus 的 1/25.8 和 1/14.8。系统已稳定服务 4 亿用户数月，使 RedNote 生产环境记忆服务的硬件成本降低了 90% 以上。",
+    "innovation": "1）以虚拟集合在共享物理存储上实现逐用户逻辑隔离，并用访问感知布局在内存中定位活跃用户，仅访问所需磁盘块；2）按用户批量执行原地更新，合并小写入并摊薄更新 I/O；3）在集合内通过共享序号执行向量过滤和关键词搜索，延后读取记忆文本以减少 I/O。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.35595",
@@ -138,9 +142,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究查询处理、数据库系统、延迟优化相关技术。\n\n核心内容：Emerging semantic database systems use Large Language Models (LLMs) to evaluate natural language predicates during query processing. However, invoking an expensive frontier model for every tuple is prohibitively costly and induces high latency。",
-    "takeaway": "本文聚焦查询处理、数据库系统、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "新兴的语义数据库系统在查询处理中使用大语言模型（LLM）来判断自然语言谓词是否成立。然而，对每个元组都调用昂贵的前沿模型，成本高得难以承受，也会引入较高延迟。模型级联使用低成本代理模型为所有元组打分，仅将预测不确定的元组交给昂贵的 LLM 判定模型，从而缓解这些问题。为可靠部署级联，需要在一组由判定模型标注的元组样本上进行调优，以高概率达到精确率和召回率目标。我们的全面审计发现，多种现有调优方法经常违反这些保证。最先进的方法在多达 90.5% 的基准测试中被证实无法兑现其统计保证，实际准确性指标可能低于目标 70 多个百分点。\n\n为了提高语义数据库的效率并确保统计保证成立，我们设计了自适应级联调优框架 ACTIS。ACTIS 使用带有有限样本保障的任意时刻有效检验，逐步获取判定模型的标注，避免固定大小的预采样导致采样过多或不足。解耦的固定序列搜索可探索细粒度的阈值网格，无需保守的多重检验校正。对于仅少量元组满足谓词的查询，ACTIS 使用使方差最小化的重要性采样分布，减少在信息量低的负样本上花费的标注。基于信息价值的停止规则在追加判定模型标注的成本超过剩余工作负载的预期节省时停止调优。在使用云端和本地代理模型的 42 项基准测试中，ACTIS 在 39 项中达到或超过唯一满足统计保证的基线，判定模型的调用次数最低降至该基线的 1/5.1。",
+    "takeaway": "审计发现，最先进的现有调优方法在多达 90.5% 的基准测试中被证实无法兑现统计保证，实际准确性指标可能低于目标 70 多个百分点。在使用云端和本地代理模型的 42 项基准测试中，ACTIS 有 39 项达到或超过唯一满足统计保证的基线，判定模型调用次数最低降至该基线的 1/5.1。",
+    "innovation": "1）使用带有限样本保障的任意时刻有效检验，逐步获取判定模型标注；2）通过解耦的固定序列搜索探索细粒度阈值网格，无需保守的多重检验校正；3）采用使方差最小化的重要性采样分布，减少对信息量低的负样本的标注；4）以信息价值为依据，当新增标注成本超过剩余负载的预期节省时停止调优。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.33074",
@@ -171,9 +176,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Interactions between patients and health systems as well as conditions that individuals experience during a disease are represented in patient journeys. Therefore, patient journeys are important assets to investigate how care is being provided, and how health systems can be designed to better suit t...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "患者就医历程记录了患者与医疗卫生系统之间的互动，以及患者在患病期间经历的各种状况。因此，患者就医历程是研究医疗服务如何提供，以及如何设计医疗卫生系统以更好满足患者需求的重要资料。已有初步研究以传统的案例概念为基础，从流程挖掘视角分析患者就医历程，而以对象为中心的流程挖掘技术仍有待研究。由于对象及其相互关系具有丰富的结构，这类方法在该场景下尤其具有应用潜力。本文研究如何从患者就医历程生成以对象为中心的事件日志（OCEL），以填补这一空白。作者梳理了相关挑战和需求，并据此提出一种从患者就医历程数据创建 OCEL 的方法。该方法在产业合作伙伴提供的合成患者队列上进行了评估。",
+    "takeaway": "本文根据患者就医历程数据的挑战与需求提出了 OCEL 生成方法，并在产业合作伙伴提供的合成患者队列上进行了评估。摘要未报告具体评估结果。",
+    "innovation": "1. 梳理从患者就医历程生成 OCEL 所面临的挑战与需求，并据此提出日志创建方法。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36963",
@@ -200,9 +206,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究近邻搜索相关技术。\n\n核心内容：Given a collection of objects ${O}$ with high-dimensional vectors and associated strings, such as product images and their textual descriptions, filtered approximate nearest neighbor (ANN) search retrieves vectors similar to a query vector $q$ while satisfying a user-specified predicate. We study su...。",
-    "takeaway": "本文聚焦近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "给定对象集合 O，其中每个对象包含一个高维向量及其关联字符串，例如商品图片的向量与对应的文字描述，带过滤条件的近似最近邻（ANN）搜索旨在检索与查询向量 q 相似且满足用户指定谓词的向量。本文研究子串过滤 ANN 搜索，其中符合条件的对象是其字符串属性包含查询字符串作为子串的对象。现有方法对查询选择率敏感，要么枚举大量符合条件的对象，要么遍历许多不符合条件的对象，因而产生冗余的距离计算。虽然 VectorMaton 为这一问题引入了专用索引，但其细粒度的自动机状态以及缺乏全局最优性保证的启发式索引复用策略带来了较大的索引开销。本文提出 SURF 索引，使用可证明最小的后缀自动机，将图遍历限制在满足子串谓词的对象上。为进一步降低索引开销，本文开发了 ComSURF，引入路径压缩和祖先压缩，并通过动态规划算法以最优方式组合两者。本文还扩展了该方法，使其支持带有两个通配符的 SQL LIKE 谓词查询。作者开展了广泛的性能评估，并通过与当前先进方法的比较验证了所提方法的准确性和效率。",
+    "takeaway": "SURF 将图遍历限制在满足子串谓词的对象上，ComSURF 则通过最优组合两种压缩方式进一步降低索引开销。与当前先进方法的对比实验验证了所提方法的准确性和效率。",
+    "innovation": "1. 提出 SURF，利用可证明最小的后缀自动机，将图遍历限制在满足子串谓词的对象上；2. 提出 ComSURF，引入路径压缩和祖先压缩，并通过动态规划最优组合两种压缩；3. 扩展该方法以支持带有两个通配符的 SQL LIKE 谓词查询。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.34363",
@@ -228,9 +235,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "面向文本转 SQL（Text-to-SQL）智能体的强化学习（RL）通常在查询结果与参考查询在单个数据库上的结果一致时给予奖励。然而，当数据中缺少能暴露错误的数据行时，错误查询也可能碰巧得到相同结果。本文研究一种反事实数据库（CF）奖励机制，将最终查询额外放到少量由代码生成且对智能体隐藏的数据库副本上执行。严格形式仅在所有结果均匹配时给予奖励，平均形式则按结果匹配的比例给分。在 1,302 道合成审计题上，相较于单数据库奖励，严格形式将有缺陷查询获得满额奖励的比例从 29.5% 降至 16.8%，将奖励投机的比例从 54.1% 降至 1.9%，且 2,847 条正确查询中有 0 条被拒绝。使用不依赖类别信息的生成器所生成的副本，效果大致相当。在一项使用 33.5 亿参数模型的 GRPO 受控对比中，每组采用 3 个随机种子。使用平均形式训练未提高域内准确率（8.4% 对 11.7%），因为两种奖励在仅 5%–7% 的采样轨迹上给出了不同结果。在 Spider 上，平均形式使准确率提高了 1.6 个百分点。有 1 个随机种子使这两项比较的方向均发生反转，因此仅使用单个随机种子进行奖励机制对比会产生误导。代码见 https://github.com/RishiiGamer2201/counterfactual-sql-rewards 。数据、模型和演示见 https://huggingface.co/counterfactual-sql 。",
+    "takeaway": "在 1,302 道合成审计题上，相较于单数据库奖励，严格 CF 奖励将奖励投机比例从 54.1% 降至 1.9%，且未拒绝 2,847 条正确查询中的任何一条。在每组 3 个随机种子的 33.5 亿参数模型 GRPO 对比中，平均 CF 奖励未提高域内准确率（8.4% 对 11.7%），在 Spider 上提高了 1.6 个百分点，但有 1 个种子使两项比较的方向均反转。",
+    "innovation": "1. 提出基于反事实数据库执行的奖励机制，在少量由代码生成的隐藏数据库副本上额外执行最终查询，并给出仅在结果全部匹配时给分的严格形式和按匹配比例给分的平均形式。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.32073",
@@ -253,9 +261,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究排序相关技术。\n\n核心内容：Large language models (LLMs) enable declarative semantic sorting through LLM-ORDER BY operators that rank tuples according to natural-language criteria over unstructured data. Executing such operators efficiently is challenging because LLM comparisons are expensive, stochastic, and sometimes inconsi...。",
-    "takeaway": "本文聚焦排序，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "大语言模型（LLM）可通过 LLM-ORDER BY 算子实现声明式语义排序，依据自然语言描述的准则对非结构化数据中的元组进行排序。高效执行这类算子颇具挑战，因为 LLM 比较开销高、具有随机性，且结果有时不一致。成对比较方法需要大量高开销的调用。外部归并排序等列表式方法可以在一次调用中为多个条目排序，但采用固定的归并调度，且不记录先前的回答。因此，每次归并调用都会重复询问先前调用已直接揭示或可通过传递性推导出的顺序。本文提出传递性批量排序（Transitive Batched Sort，TBS），一种利用传递性的语义排序物理算子。TBS 将已揭示的所有偏好关系纳入全局无环偏好图，仅对相对顺序仍无法推断的条目发出列表式排序请求。为支持大规模处理，TBS 仅存储直接观测到的偏好关系，并使用节省内存的可达性索引回答传递性查询。为处理含噪声的 LLM 输出，TBS 会验证响应并拒绝会形成环的更新。作者使用 4 种 LLM 在 6 项基准上评估 TBS，涵盖结构化排序、商品价格排序、文本段落排序和个性化推荐。成对比较快速排序的 API 调用次数是 TBS 的 12–20 倍。在相同批大小下，列表式归并排序的调用次数是 TBS 的 1.1–1.6 倍，成本是 TBS 的 1.3–5.3 倍，同时 TBS 在大多数基准上的排序质量与基线相当或更高。在 Amazon 数据上，TBS 可扩展至 100 万件商品。这些结果表明，复用已推断出的偏好关系可避免重复查询，为构建可扩展的语义 ORDER BY 算子提供有效基础。",
+    "takeaway": "在使用 4 种 LLM 的 6 项基准评估中，成对比较快速排序的 API 调用次数是 TBS 的 12–20 倍。在相同批大小下，列表式归并排序的调用次数是 TBS 的 1.1–1.6 倍，成本是 TBS 的 1.3–5.3 倍，而 TBS 在大多数基准上的排序质量与基线相当或更高，并在 Amazon 数据上扩展到 100 万件商品。",
+    "innovation": "1. 提出 TBS 语义排序物理算子，通过全局无环偏好图复用已知顺序，仅对相对顺序仍无法推断的条目发出列表式请求；2. 仅存储直接观测到的偏好关系，并使用节省内存的可达性索引回答传递性查询；3. 验证 LLM 响应并拒绝会形成环的更新，以处理含噪声的输出。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.32894",
@@ -277,8 +286,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Monitoring systems store large volumes of floating-point time series, and most of these data are read only by alerting rules: threshold tests on window aggregates with a hold duration. A lossy compressor with one error bound for all samples either wastes space far from the thresholds or changes aler...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "监控系统存储大量浮点时间序列，其中大部分数据仅由告警规则读取。这些规则对窗口聚合值执行阈值判断，并设有条件须持续成立的时长。对所有样本使用统一误差界的有损压缩器，要么在远离阈值时浪费空间，要么在接近阈值时改变告警结果。本文以告警判定作为正确性准则。对于每条规则，在任意评估间隔和相位下，重建序列都必须产生与原始序列相同的告警状态序列，即未激活（Inactive）、待触发（Pending）和已触发（Firing）。对于基于 last、avg_over_time、sum_over_time、min_over_time、max_over_time 和 rate 的 PromQL 阈值规则，本文为每个样本推导了可保证正确性且可在线性时间内计算的误差预算。具体而言，对包含该样本的每个窗口，将窗口聚合值与阈值之间的距离除以一个 Lipschitz 常数，再取所有这些商的最小值。由于聚合函数具有单调性，该预算可拆分为分别约束向下和向上误差的界。对于 Prometheus 中通过外推计算的 rate，采用保序量化器后，每个窗口中只有首尾样本仍受约束。本文的编解码器结合了预测编码、区间编码器和惰性步长选择。惰性步长选择在预算允许时保留预测值，适用于非对称误差预算。编码完成后，编解码器会对输出解码，重新评估每条规则，并修复所有发生变化的判定，从而保证浮点输出也满足正确性要求。浮点正确性论证的一部分使用 Kani 进行了机器验证。在 Prometheus 公开演示服务器提供的 13 条真实时间序列上（数据跨度为 7 天和 30 天），该编解码器以每值 1.0–1.5 比特保留了所有告警判定，其中包括 9,055 次触发。使用在同一批数据上调优的统一误差界时，每值位数是该编解码器的 4–6.5 倍。在 26 种规则变体中，有 19 种的每值位数低于在 SZ3 上应用 Compression Safeguards 时的结果。消融实验中，同时采用单侧误差预算和惰性步长选择，使压缩后大小降至相应消融基线的 1/2.4–1/2.5。",
+    "takeaway": "在 Prometheus 公开演示服务器的 13 条真实监控序列上（7 天和 30 天），该编解码器以每值 1.0–1.5 比特保留了所有告警判定，包括 9,055 次触发。在同一批数据上调优的统一误差界所需位数是该方法的 4–6.5 倍，且在 26 种规则变体中，有 19 种的每值位数低于在 SZ3 上应用 Compression Safeguards 的结果。",
+    "innovation": "1. 以任意评估间隔和相位下告警状态序列一致作为有损压缩的正确性准则；2. 为所覆盖的 PromQL 阈值规则推导可在线性时间内计算的逐样本误差预算，并利用聚合函数的单调性分别限定向下和向上误差；3. 为 Prometheus 的外推 rate 采用保序量化，使每个窗口仅需约束首尾样本；4. 结合预测编码、区间编码和惰性步长选择，在预算允许时保留预测值；5. 在编码后对输出解码，重新评估规则并修复发生变化的判定，保证浮点输出维持告警一致性。",
+    "enrichment_method": "codex"
   }
 ]

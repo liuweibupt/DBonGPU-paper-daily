@@ -23,19 +23,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.37738v1",
     "arxiv_url": "https://arxiv.org/abs/2611.37738v1",
     "source": "arxiv",
-    "abstract_cn": "Engram用稀疏的外观取代了大语言模型中的部分知识检索,为组成推理保留了更多的变形器块. 然而,其嵌入的缩放带来了两个挑战:平衡内存容量,成本,以及访问延迟横跨Engram块,以及隐藏-隐藏状态依赖门和Conv执行,同时限制隐藏状态差异. 我们提出FlexEngram,一个有三种机制的以解码为重点的框架。 首先,区块分类投放使用HBM表示主干状态,主机DRAM表示嵌入输出,CXL-DRAM表示早期Engram块的嵌入,其余则表示CXL-PCM. 分享、分批阅读和可重复使用的固定缓冲装置可降低交付成本。 第二,依赖意识异构执行使用早先隐藏的状态,通过CPU,GPU,或ASIC加速,与主干线计算重叠Gate和Conv. 目标块将由此产生的三角洲加入其隐藏状态,而CUDA聚变则减少残余GPU的俯冲. 第三,一个适应性调度器预测最小的CPU-accelerated外观距离Gate-Conv以及转移成本和观测到的区块时间. GPU和ASIC加速使用单块望头. 在Qwen3-4B和Llama-3.1-8B-Instruct上,FlexEngram的平均解码吞吐量比VanillaEngram提高了3.15%,比PoolingEngram提高了3.23%. 调度器在预测和测量到的跨多个工作负载最小视距之间实现100%的匹配. 【该句原文】Eight Engrams outperform two-module VanillaEngram in throughput. 通过这三条路径,每条新增的Engram都会发生0.24%的平均吞吐量损失,比VanillaEngram下降83.46%,支持较大的有条件内存,且间接费用最小.",
-    "takeaway": "在Qwen3-4B和Llama-3.1-8B-Instruct上,FlexEngram的平均解码吞吐量比VanillaEngram提高了3.15%,比PoolingEngram提高了3.23%. 调度器在预测和测量到的跨多个工作负载最小视距之间实现100%的匹配.",
-    "innovation": "1. 我们提出FlexEngram,一个有三种机制的以解码为重点的框架。；2. 首先,区块分类投放使用HBM表示主干状态,主机DRAM表示嵌入输出,CXL-DRAM表示早期Engram块的嵌入,其余则表示CXL-PCM.；3. 第二,依赖意识异构执行使用早先隐藏的状态,通过CPU,GPU,或ASIC加速,与主干线计算重叠Gate和Conv.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On Qwen3-4B and Llama-3.1-8B-Instruct, FlexEngram improves average decode throughput by 3.15% over VanillaEngram and 3.23% over PoolingEngram.",
-      "The scheduler achieves a 100% match between predicted and measured minimum lookahead distances across multiple workloads."
-    ],
-    "innovation_source": [
-      "We present FlexEngram, a decode-focused framework with three mechanisms.",
-      "First, block-wise disaggregated placement uses HBM for backbone state, host DRAM for Embedding outputs, CXL-DRAM for early Engram blocks' embeddings, and CXL-PCM for the rest.",
-      "Second, dependency-aware heterogeneous execution uses earlier hidden states to overlap Gate and Conv with backbone computation through CPU, GPU, or ASIC acceleration."
-    ]
+    "abstract_cn": "Engram 以稀疏查表替代大语言模型中的部分知识检索，使更多 Transformer 块可用于组合推理。然而，扩大其嵌入规模面临两项挑战：一是在各 Engram 块之间权衡内存容量、成本和访问延迟，二是在限制隐藏状态差异的同时掩蔽依赖隐藏状态的 Gate 和 Conv 执行开销。本文提出面向解码的框架 FlexEngram，包含 3 种机制。首先，按块进行解耦式数据放置：主干网络状态存放在 HBM 中，Embedding 输出存放在主机 DRAM 中，靠前的 Engram 块的嵌入存放在 CXL-DRAM 中，其余块的嵌入存放在 CXL-PCM 中。通过共享、批量读取和可复用的页锁定缓冲区降低数据传送开销。其次，依赖感知的异构执行利用较早块的隐藏状态，通过 CPU、GPU 或 ASIC 加速，使 Gate 和 Conv 与主干网络计算重叠执行。目标块将所得增量加到自身的隐藏状态上，并通过 CUDA 算子融合降低剩余的 GPU 开销。最后，自适应调度器根据 Gate-Conv 计算开销、传输开销和实测块执行时间，预测 CPU 加速所需的最小前瞻距离。GPU 和 ASIC 加速均采用 1 个块的前瞻距离。在 Qwen3-4B 和 Llama-3.1-8B-Instruct 上，FlexEngram 的平均解码吞吐量较 VanillaEngram 和 PoolingEngram 分别提高 3.15% 和 3.23%。在多种工作负载下，调度器预测的最小前瞻距离与实测值的匹配率为 100%。使用 8 个 Engram 模块时，吞吐量高于使用 2 个模块的 VanillaEngram。在 3 条加速路径上，每增加 1 个 Engram 模块，吞吐量平均下降 0.24%，降幅比 VanillaEngram 小 83.46%，从而能以很小的开销扩大条件式记忆的规模。",
+    "takeaway": "在 Qwen3-4B 和 Llama-3.1-8B-Instruct 上，FlexEngram 的平均解码吞吐量较 VanillaEngram 和 PoolingEngram 分别提高 3.15% 和 3.23%，且在多种工作负载下，预测的最小前瞻距离与实测值的匹配率达 100%。使用 8 个 Engram 模块时的吞吐量高于使用 2 个模块的 VanillaEngram，在 3 条加速路径上，每新增 1 个模块的平均吞吐量降幅为 0.24%，比 VanillaEngram 小 83.46%。",
+    "innovation": "1. 按块将主干状态、Embedding 输出及各块嵌入分置于 HBM、主机 DRAM、CXL-DRAM 和 CXL-PCM，并以共享、批量读取和可复用的页锁定缓冲区降低传送开销；2. 利用较早块的隐藏状态和 CPU、GPU 或 ASIC 加速，将 Gate 和 Conv 与主干计算重叠执行，在目标块累加所得增量，并以 CUDA 算子融合降低 GPU 开销；3. 根据计算与传输开销以及实测块执行时间，自适应预测 CPU 路径所需的最小前瞻距离，GPU 和 ASIC 路径采用 1 个块的前瞻距离。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.37679",
@@ -60,15 +51,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.37679v1",
     "arxiv_url": "https://arxiv.org/abs/2611.37679v1",
     "source": "arxiv",
-    "abstract_cn": "寄存器传输级(RTL])代码在时间,面积和能量方面必须既在功能上正确又在物理上有效,然而LLM-basedRTL代理起草的假想设计却无法证明正确性或可靠地引导修复. 我们提出ChipArc,这是一个可审计的多代理框架,其中模型提出RTL并诊断失败,而确定性控制器则核查每个候选人,只促进严格核实的改进,记录所有决定,供离线审计。 一个关键的设计选择是单个经验证的全球内存,共享于同时代代理:每个代理存储一个经评价的修复的有限度记录(伪称,更改,以及经验证的测量结果),因此代理相互重复了经过核实的跨任务经验,同时排除了当前任务和隐藏资产(如金色参考). 使用Kimi K3,ChipArc在CVDP的非商业性智能体式代码生成子集中解决了92项任务中的89项,在被评价系统中以每通过一次的最低平均模型成本. 在43个验证-验证 ChipBench Verilog-generation任务上,它解决了38个任务的平均值,相比之下,ACE-RTL有34个,MAGE有27个. 受控衰竭显示共享内存提升了约12%的修复覆盖率. 最后,我们带着同样的核查器控制的纪律,一路对一个GCD/RSA加速器进行物理优化,报告面积、延迟和能量的减少;一个有界限的正式大门也暴露出一个协议错误,它既能发挥功能,又能产生一个单独的24个测试回归。",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出ChipArc,这是一个可审计的多代理框架,其中模型提出RTL并诊断失败,而确定性控制器则核查每个候选人,只促进严格核实的改进,记录所有决定,供离线审计。；2. 最后,我们带着同样的核查器控制的纪律,一路对一个GCD/RSA加速器进行物理优化,报告面积、延迟和能量的减少;一个有界限的正式大门也暴露出一个协议错误,它既能发挥功能,又能产生一个单独的24个测试回归。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present ChipArc, an auditable multi-agent framework in which models propose RTL and diagnose failures while a deterministic controller verifies each candidate and promotes only strictly verified improvements, recording every decision for offline audit.",
-      "Finally, we carry the same verifier-controlled discipline all the way to physical optimization of a GCD/RSA accelerator, reporting reductions in area, delay, and energy; a bounded formal gate also exposes a protocol bug that both the functional harness and a separate 24-test regression miss."
-    ]
+    "abstract_cn": "寄存器传输级（RTL）代码必须在功能上正确，并在时序、面积和能耗方面实现高效的物理实现。然而，基于大语言模型（LLM）的 RTL 智能体虽然能起草看似合理的设计，却无法证实其正确性，也难以可靠地指导修复。本文提出可审计的多智能体框架 ChipArc，由模型提出 RTL 候选设计并诊断故障，确定性控制器逐一验证候选设计，只采纳经过严格验证的改进，并记录每项决策以供离线审计。其关键设计是让并发运行的智能体共享一个由验证器把关的全局记忆库。各智能体为已经评估的修复存入一条大小受限的记录，包含修复假设、修改内容和验证器测得的结果，使智能体能跨任务复用彼此经过验证的经验，同时排除当前任务的材料和隐藏材料，例如黄金参考。使用 Kimi K3 时，ChipArc 在 CVDP 的非商业智能体代码生成子集上解决了 92 项任务中的 89 项，在受评系统中，每通过一项任务的平均模型成本最低。在 ChipBench 中具有有效验证器的 43 项 Verilog 生成任务上，ChipArc 平均解决 38 项，ACE-RTL 和 MAGE 分别为 34 项和 27 项。受控消融实验表明，共享记忆使修复覆盖率提高约 12%。最后，本文将同一套由验证器把关的流程延伸到 GCD/RSA 加速器的物理优化，报告了面积、延迟和能耗的下降。有界形式验证还发现了一个协议缺陷，功能测试框架和另一套包含 24 项测试的回归测试均未检出该缺陷。",
+    "takeaway": "使用 Kimi K3 时，ChipArc 在 CVDP 非商业智能体代码生成子集上通过 89/92 项任务，每通过一项任务的平均模型成本为受评系统中最低。在 ChipBench 的 43 项具有有效验证器的 Verilog 生成任务上，其平均通过 38 项，ACE-RTL 和 MAGE 分别为 34 项和 27 项，受控消融实验中共享记忆使修复覆盖率提高约 12%。",
+    "innovation": "1. 以可审计的多智能体框架生成 RTL 并诊断故障，由确定性控制器逐一验证候选并采纳经严格验证的改进，记录决策以供离线审计；2. 以单一的、由验证器把关的全局记忆库共享大小受限的修复记录，支持跨任务复用经验证的经验，并排除当前任务和隐藏材料；3. 将验证器控制的流程扩展至 GCD/RSA 加速器的物理优化，并引入有界形式验证作为把关环节。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.37169",
@@ -87,17 +73,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.37169v1",
     "arxiv_url": "https://arxiv.org/abs/2611.37169v1",
     "source": "arxiv",
-    "abstract_cn": "芯片集成使系统能够超越单一死亡的面积限制,并为设计再利用和降低成本创造了机会。 要实现这些好处,就必须共同探索芯片界限、制造工艺、芯片间网络和包装技术。 我们提出NoP 发电机,一个Network-on-Package(NoP)共同设计框架。 建筑师指定了一个系统的功能区块,它们之间的通信要求,以及可用的技术. 从这些投入中,框架通过共同确定芯片边界,流程任务,芯片间地形和路由,以及底板等来合成一个可行的包设计. 利用每个阶段的相同通信要求,框架探索2.5D互联和3D堆叠的组合,以尽量减少包成本,或在成本上限下,芯片间提供的总带宽(内置容量). 【该句原文】Our seven benchmarks model chiplet-based designs used in commercial processors and accelerators. 【该句原文】At a production volume of one million units, cost-oriented search lowers geometric mean package cost by 26.9% relative to the manual references. 每个参考软件包作为上限的成本,面向容量的搜索满足相同的通信要求,同时将安装容量的几何手段和软件包的成本分别降低16.8%和2.1%。 这些结果显示,将包装作为主动设计变量进行自动化勘探的价值。 源代码和基准是公开的。",
-    "takeaway": "每个参考软件包作为上限的成本,面向容量的搜索满足相同的通信要求,同时将安装容量的几何手段和软件包的成本分别降低16.8%和2.1%。",
-    "innovation": "1. 我们提出NoP 发电机,一个Network-on-Package(NoP)共同设计框架。；2. 利用每个阶段的相同通信要求,框架探索2.5D互联和3D堆叠的组合,以尽量减少包成本,或在成本上限下,芯片间提供的总带宽(内置容量).",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "With each reference's package cost as the ceiling, capacity-oriented search meets the same communication requirements while reducing the geometric means of installed capacity and package cost by 16.8% and 2.1%, respectively."
-    ],
-    "innovation_source": [
-      "We present NoP Generator, a Network-on-Package (NoP) co-design framework.",
-      "Using the same communication requirements at each stage, the framework explores combinations of 2.5D interconnects and 3D stacking to minimize package cost or, under a cost ceiling, the total bandwidth provisioned between chiplets (installed capacity)."
-    ]
+    "abstract_cn": "小芯片集成使系统能够突破单个裸片的面积限制，并为设计复用和降低成本创造机会。要实现这些收益，需要联合探索小芯片划分、制造工艺、小芯片间网络和封装技术。本文提出 NoP Generator，一个封装上网络（Network-on-Package，NoP）协同设计框架。架构师指定系统的功能模块、模块间的通信需求及可用技术。框架根据这些输入，联合确定小芯片边界、工艺分配、小芯片间拓扑与路由以及封装平面布局，综合出可行的封装设计。框架在各阶段使用同一组通信需求，探索 2.5D 互连与 3D 堆叠的组合，以最小化封装成本，或在给定成本上限下最小化小芯片间配置的总带宽，即装机容量。本文使用 7 个基准对商用处理器和加速器中的小芯片设计建模。当产量为 100 万件时，相比手工参考设计，面向成本的搜索使封装成本的几何均值下降 26.9%。以各参考设计的封装成本为上限时，面向容量的搜索在满足相同通信需求的同时，使装机容量和封装成本的几何均值分别下降 16.8% 和 2.1%。这些结果表明，将封装作为可联合优化的设计变量进行自动化探索具有价值。源代码和基准已公开。",
+    "takeaway": "在 7 个模拟商用处理器和加速器小芯片设计的基准上，产量为 100 万件时，面向成本的搜索较手工参考设计将封装成本的几何均值降低 26.9%。以各手工参考设计的封装成本为上限时，面向容量的搜索满足相同的通信需求，并将装机容量和封装成本的几何均值分别降低 16.8% 和 2.1%。",
+    "innovation": "1. 从功能模块、通信需求和可用技术出发，联合确定小芯片划分、工艺分配、跨小芯片拓扑与路由及封装平面布局，综合可行封装；2. 在各设计阶段沿用同一组通信需求，自动探索 2.5D 互连与 3D 堆叠的组合，以最小化封装成本或在成本上限下最小化小芯片间配置的总带宽。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.37032",
@@ -119,18 +98,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.37032v1",
     "arxiv_url": "https://arxiv.org/abs/2611.37032v1",
     "source": "arxiv",
-    "abstract_cn": "物理设计调试必须在昂贵的全流处决预算有限的情况下搜索一个大参数空间. 这项任务很困难,因为设计决定是相交的,失败可能只在后期出现,必须用多个PPA目标来换取清洁可行的解决方案。 我们提出PILOT-Agent,一个相感知框架,将这个问题表述为蒙特卡洛树搜索在配置前缀上与设计流程的指令阶段一致. 在每个前缀中,一个LLM提议代理生成符合上下文条件的下一阶段候选人. 一项代用筛选政策预测哪些候选人值得执行,一项了解档案的树政策将评价预算分配给预期改善Pareto战线的候选人。 在同一预算下,PILOT-Agent比巴伊西亚优化和LLM-agent基线更准确地恢复清洁可行的帕雷托战线,将超量和覆盖误差比最强基线减少31%和52%。 PILOT-Agent还一贯认为,设计点可以改进一个PPA的目标,而不贬低其他目标。",
-    "takeaway": "一项代用筛选政策预测哪些候选人值得执行,一项了解档案的树政策将评价预算分配给预期改善Pareto战线的候选人。 PILOT-Agent还一贯认为,设计点可以改进一个PPA的目标,而不贬低其他目标。",
-    "innovation": "1. 我们提出PILOT-Agent,一个相感知框架,将这个问题表述为蒙特卡洛树搜索在配置前缀上与设计流程的指令阶段一致.；2. 在每个前缀中,一个LLM提议代理生成符合上下文条件的下一阶段候选人.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "A surrogate screening policy predicts which candidates are worth executing, and an archive-aware tree policy allocates the evaluation budget to candidates expected to improve the Pareto front.",
-      "PILOT-Agent also consistently finds design points improving one PPA objective without degrading the others."
-    ],
-    "innovation_source": [
-      "We present PILOT-Agent, a phase-aware framework that formulates this problem as Monte Carlo Tree Search over configuration prefixes aligned with the ordered stages of the design flow.",
-      "At each prefix, an LLM Proposal Agent generates context-conditioned next-phase candidates."
-    ]
+    "abstract_cn": "物理设计调参需要在代价高昂、执行次数有限的完整流程预算内搜索庞大的参数空间。这一任务的难点在于，设计决策在各阶段之间相互耦合，失败可能到后续阶段才显现，同时还需要在无违规的可行解中权衡功耗、性能和面积（PPA）目标。本文提出阶段感知框架 PILOT-Agent，将该问题表述为蒙特卡洛树搜索，搜索对象是与设计流程各有序阶段对齐的配置前缀。对于每个前缀，大语言模型提议智能体（LLM Proposal Agent）根据当前上下文生成下一阶段的候选配置。代理模型筛选策略预测哪些候选值得执行，利用存档信息的树搜索策略则把评估预算分配给预期能改善帕累托前沿的候选。在相同预算下，PILOT-Agent 对无违规可行解的帕累托前沿的恢复比贝叶斯优化和基于大语言模型的智能体基线更准确，较最强基线分别将超体积误差和覆盖误差降低 31% 和 52%。PILOT-Agent 还能稳定找到改善某一 PPA 目标且保持其余目标表现的设计点。",
+    "takeaway": "在相同的完整流程执行预算下，PILOT-Agent 较最强基线将无违规可行解帕累托前沿的超体积误差和覆盖误差分别降低 31% 和 52%，并能稳定找到改善单项 PPA 指标且保持其余指标表现的设计点。",
+    "innovation": "1. 将物理设计调参建模为与流程阶段顺序对齐的配置前缀上的蒙特卡洛树搜索；2. 使用大语言模型提议智能体，根据当前前缀的上下文生成下一阶段候选配置；3. 用代理模型筛选值得执行的候选，并以利用存档信息的树搜索策略将评估预算分配给预期能改善帕累托前沿的候选。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36892",
@@ -148,15 +119,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.36892v1",
     "arxiv_url": "https://arxiv.org/abs/2611.36892v1",
     "source": "arxiv",
-    "abstract_cn": "有限元素组装图 自然上线 。 我们为四面体元素提出一个重复的模拟电路块,该电路块存储元素的硬度系数,并给予每个元素行自己的缓冲. 一个数字程序员在解前设置系数和开关,所以相同的块要么组装连续的Galerkin(CG),要么组装对称的内-平面不连续的Galerkin(SIPG)方程,而不需要通用的场-可编程的模拟阵列. 我们得到的缩放,使每个元素在保留Gallerkin两个系统的同时,将其系数与可用的导线范围相匹配。 在LTspice模拟scalar扩散中,精细的线性(P1)和四极(P2)CG带理想系数导电的电路将数字有限元素溶液复制到1.342和5.161μV根正方内部. 【该句原文】With fixed-state memristor reads and transistor buffers, a 25 mV drive chosen on one family of meshes holds the circuit error to 1.76-3.73% of the digital discretization error on six new P2 CG and SIPG cases, well inside a 10% budget. 对于三维弹性的基板式Stanford兔子,用精确的系数电阻器和晶体管缓冲器模拟,重新编程电压极和元件电流尺度将最佳P1CG电路误差从更细的P2解决方案估计的146%降至3.98%,局部的跟踪电流校正在准确得分时恢复数字SIPG解决方案.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们为四面体元素提出一个重复的模拟电路块,该电路块存储元素的硬度系数,并给予每个元素行自己的缓冲.；2. 我们得到的缩放,使每个元素在保留Gallerkin两个系统的同时,将其系数与可用的导线范围相匹配。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present a repeating analog circuit block for a tetrahedral element that stores the element's stiffness coefficients and gives every element row its own buffer.",
-      "We derive the scaling that lets each element fit its coefficients to the available conductance range while preserving both Galerkin systems."
-    ]
+    "abstract_cn": "有限元组装可以自然地映射为电路连线。本文提出一种可重复使用的四面体单元模拟电路模块，用于存储单元刚度系数，并为单元刚度矩阵的每一行设置独立缓冲器。数字编程器在求解前设定系数和开关，因此同一组模块无需通用现场可编程模拟阵列，即可组装连续伽辽金（CG）方程或对称内罚间断伽辽金（SIPG）方程。本文推导了缩放方法，使每个单元可将其系数映射到可用电导范围内，同时保持两类伽辽金方程组不变。在标量扩散问题的 LTspice 仿真中，采用理想系数电导的细化线性（P1）和二次（P2）CG 电路复现了数字有限元解，均方根误差分别在 1.342 μV 和 5.161 μV 以内。采用固定状态下的忆阻器读出和晶体管缓冲器时，在一族网格上选定的 25 mV 激励使 6 个新的 P2 CG 和 SIPG 算例的电路误差保持在数字离散误差的 1.76%–3.73%，远低于 10% 的误差预算。对于底部夹持的斯坦福兔子三维弹性问题，采用精确的系数电阻和晶体管缓冲器进行仿真。重新设定电压极性和单元电流缩放因子后，最细网格上的 P1 CG 电路误差从离散误差估计值的 146% 降至 3.98%，其中离散误差用更细网格上的 P2 解估计。当增益取精确值时，局部跟踪电流校正可复现数字 SIPG 解。",
+    "takeaway": "在采用固定状态下的忆阻器读出和晶体管缓冲器的标量扩散仿真中，25 mV 激励使 6 个新 P2 CG 和 SIPG 算例的电路误差仅为数字离散误差的 1.76%–3.73%，低于 10% 的预算。在采用精确系数电阻和晶体管缓冲器的斯坦福兔子三维弹性仿真中，重设电压极性和单元电流缩放因子后，最细网格 P1 CG 电路误差从估计离散误差的 146% 降至 3.98%。",
+    "innovation": "1. 设计可重复使用的四面体单元模拟电路模块，存储单元刚度系数并为刚度矩阵各行设置独立缓冲器，通过数字预编程设置系数和开关，使同一组模块可组装 CG 或 SIPG 方程；2. 推导单元级系数缩放方法，在保持两类伽辽金方程组的同时满足电导范围约束；3. 在三维弹性仿真中重新设定电压极性与单元电流缩放因子，并采用局部跟踪电流校正复现数字 SIPG 解，后者要求增益取精确值。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36857",
@@ -189,17 +155,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.36857v1",
     "arxiv_url": "https://arxiv.org/abs/2611.36857v1",
     "source": "arxiv",
-    "abstract_cn": "随着LLMs加速自动化的寄存器传输级(RTL)代码生成,验证生成的设计满足其规格成为关键瓶颈. 我们提出TheoremV,一个使用Lean 4定理证明的智能体式框架,可以自动建立大规模RTL设计与高级参考模型之间端到端功能等同的完整证明. TheoremV弥合了两个差距:循环精确度RTL和高级参考模型之间的抽象差距,以及RTL和证明语言之间的表达差距. 对于抽象差距,TheoremV引入了Speculated IRs:一个LLM代理提出候选中间模型,通过差分模拟迅速过滤出坏模型,并使用证明反馈对其进行修正,打破了跨抽象层次的端到端证明,形成一个等效的lemmas链. 对于表示空白,一个基于Yosys的RTL-to-Lean编译器在保留词级信号和模块层次的同时保持工业前端覆盖,端口级依赖性分析在模块接口中消除虚假的组合循环. 关于商业高等值检查器超时和现有自动验证器故障的任务,TheoremV证明硅经证明的浮点和矩阵单元(XiangShan Fudian和NVDLA CMAC)与高级参考模型的功能等同,以及PicoRV32核心对官方RISC-V Sail spec,在PicoRV32中找到一个真实的RISC-V spec bug(在FENCE指令中).",
-    "takeaway": "对于抽象差距,TheoremV引入了Speculated IRs:一个LLM代理提出候选中间模型,通过差分模拟迅速过滤出坏模型,并使用证明反馈对其进行修正,打破了跨抽象层次的端到端证明,形成一个等效的lemmas链.",
-    "innovation": "1. 我们提出TheoremV,一个使用Lean 4定理证明的智能体式框架,可以自动建立大规模RTL设计与高级参考模型之间端到端功能等同的完整证明.；2. 对于表示空白,一个基于Yosys的RTL-to-Lean编译器在保留词级信号和模块层次的同时保持工业前端覆盖,端口级依赖性分析在模块接口中消除虚假的组合循环.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "For the abstraction gap, TheoremV introduces Speculated IRs: an LLM agent proposes candidate intermediate models, quickly filters out bad ones via differential simulation, and revises them using proof feedback, breaking an end-to-end proof across abstraction levels into a chain of equivalence lemmas."
-    ],
-    "innovation_source": [
-      "We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models.",
-      "For the representation gap, a Yosys-based RTL-to-Lean compiler keeps industrial frontend coverage while preserving word-level signals and module hierarchy, and port-level dependency analysis removes false combinational loops at module interfaces."
-    ]
+    "abstract_cn": "随着大语言模型（LLM）加快寄存器传输级（RTL）代码的自动生成，验证生成的设计是否符合规范已成为一项关键瓶颈。本文提出 TheoremV，一个基于智能体的框架，利用 Lean 4 定理证明自动构建完整证明，验证大规模 RTL 设计与高层参考模型之间的端到端功能等价性。TheoremV 弥合了两类鸿沟，一类是周期精确的 RTL 与高层参考模型之间的抽象鸿沟，另一类是 RTL 与证明语言之间的表示鸿沟。为弥合抽象鸿沟，TheoremV 引入推测式中间表示（Speculated IRs）。LLM 智能体提出候选中间模型，通过差分仿真快速筛除不合适的候选模型，并根据证明过程的反馈修订模型，从而将跨抽象层的端到端证明分解为一系列相互衔接的等价性引理。为弥合表示鸿沟，TheoremV 采用基于 Yosys 的 RTL 到 Lean 编译器，在保持工业级前端覆盖范围的同时保留字级信号和模块层次结构，并通过端口级依赖分析消除模块接口处的虚假组合环路。\n\n在商用高层等价性检查器超时、现有自动证明器未能完成证明的任务上，TheoremV 证明了经过流片验证的浮点单元香山 Fudian 和矩阵单元 NVDLA CMAC 分别与其高层参考模型功能等价，也证明了 PicoRV32 核与官方 RISC-V Sail 规范的功能等价性，并在 PicoRV32 中发现了一处涉及 FENCE 指令的实际 RISC-V 规范符合性缺陷。",
+    "takeaway": "在商用高层等价性检查器超时且现有自动证明器未能完成证明的任务上，TheoremV 完成了香山 Fudian 和 NVDLA CMAC 与各自高层参考模型的功能等价性证明，也完成了 PicoRV32 与官方 RISC-V Sail 规范的功能等价性证明，并发现 PicoRV32 中一处涉及 FENCE 指令的规范符合性缺陷。",
+    "innovation": "1. 引入推测式中间表示，由 LLM 智能体提出候选模型，经差分仿真筛选并依据证明反馈修订，将跨层证明拆分为等价性引理链；2. 构建基于 Yosys 的 RTL 到 Lean 编译器，保持工业级前端覆盖范围并保留字级信号与模块层次结构；3. 采用端口级依赖分析消除模块接口处的虚假组合环路。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36723",
@@ -218,14 +177,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.36723v1",
     "arxiv_url": "https://arxiv.org/abs/2611.36723v1",
     "source": "arxiv",
-    "abstract_cn": "现代的系统-芯片在外部IEEE Std 1801 United Power Format (.upf) Tcl脚本中指定了功率Gating,域位隔离,以及状态保留,这样RTL模块就可以在模拟,合成,以及正式的签注中保持便携式. 建立在SystemC,Verilator,和UVM-SystemC上的C++17验证环境对这些脚本没有运行时间: 之前的SystemC功率库或者在不腐蚀硬件状态的情况下估算交易级别能量,或者在RTL模块内嵌入自定义的C++宏,打破合成和形式等同. 来自外部观察者的强制信号也违反了IEEE1666-2023排程器和单写无变体,而可合成SystemC整数和Verilator模型则使用两种状态类型来降低Verilog 'X值并遮掩缺失的隔离细胞. 我们提出一个Systemc-lp,一个C++17 IEEE 1801引擎,基于一个UPF-agnostic,+256线的政策接口在SystemC 3.0.3内核中. 将电源意图保留在 RTL 中,允许一个未修改的设计和.upf 规格驱动器在 UPF 被禁用时绕过功能运行; 循环精确模拟使用过程 gating,四态 'X/' Z 和二态 CORRUPT_JITTER 腐败, 激活时只使用标题 UVM/TLM/FC4SC 适配器; 和 svcc 和 InFormal 中的词级 Btor2 和 SystemVerilog 正式证明. 【该句原文】Across the open Accellera C++17 verification stack (969/969 SystemC kernel tests, ASan+UBSan clean) and an APB PMU-timer subsystem, disabling UPF stays within 5% of unhooked SystemC, formal proofs finish within 70 ms, and cross-checking all three tools uncovered three bugs in systemc-lp alongside six RTL, UPF, and firmware-sequencing defects missed by directed simulation.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出一个Systemc-lp,一个C++17 IEEE 1801引擎,基于一个UPF-agnostic,+256线的政策接口在SystemC 3.0.3内核中.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present systemc-lp, a C++17 IEEE 1801 engine built on a UPF-agnostic, +256-line policy interface in the SystemC 3.0.3 kernel."
-    ]
+    "abstract_cn": "现代片上系统在外部 IEEE Std 1801 统一电源格式（UPF，.upf 文件）的 Tcl 脚本中规定电源门控、域隔离和状态保持，使 RTL 模块能够在仿真、综合和形式签核流程之间移植。基于 SystemC、Verilator 和 UVM-SystemC 的 C++17 验证环境缺乏执行这些脚本的运行时支持。已有 SystemC 电源库要么仅估算事务级能耗，不对硬件状态施加破坏，要么在 RTL 模块内嵌入自定义 C++ 宏，破坏可综合性和形式等价性。由外部观察者强制设置信号也会违反 IEEE 1666-2023 的调度器约束和单写入者约束。与此同时，可综合的 SystemC 整数和 Verilator 模型使用二态类型，会丢弃 Verilog 的 'X 值，从而掩盖隔离单元缺失的问题。本文提出 systemc-lp，一个用 C++17 实现的 IEEE 1801 引擎，基于 SystemC 3.0.3 内核中新增的 256 行独立于 UPF 的策略接口。将电源意图保留在 RTL 之外，使同一份未经修改的设计和同一份 .upf 规范可用于多种验证流程。禁用 UPF 时，可旁路电源建模进行功能仿真。启用 UPF 时，可进行支持进程门控、四态 'X/'Z 状态破坏和二态 CORRUPT_JITTER 状态破坏的周期精确仿真，并使用纯头文件实现的 UVM、TLM 和 FC4SC 适配器。此外，还可在 svcc 和 InFormal 中进行基于字级 Btor2 和 SystemVerilog 的形式化证明。在开放的 Accellera C++17 验证栈和一个 APB 电源管理单元（PMU）—定时器子系统上的评估显示，SystemC 内核测试全部通过（969/969），ASan 和 UBSan 均未报告问题。禁用 UPF 时，运行性能与未加钩子的 SystemC 相差不超过 5%。形式化证明在 70 ms 内完成。对三个工具的结果进行交叉核对，发现了 systemc-lp 的 3 个缺陷，以及定向仿真遗漏的 6 个涉及 RTL、UPF 和固件执行时序的缺陷。",
+    "takeaway": "systemc-lp 让未经修改的 RTL 和外部 UPF 规范共同支持周期精确的低功耗仿真和形式化证明。评估中，禁用 UPF 时的运行性能与未加钩子的 SystemC 相差不超过 5%，形式化证明在 70 ms 内完成，三个工具的交叉验证发现了 systemc-lp 的 3 个缺陷和定向仿真遗漏的 6 个设计或固件缺陷。",
+    "innovation": "1. 在 SystemC 3.0.3 内核中加入独立于 UPF 的策略接口，并在其上构建 C++17 IEEE 1801 引擎 systemc-lp；2. 复用未修改的 RTL 和外部 .upf 规范，支持旁路式功能仿真、含进程门控与四态及二态状态破坏的周期精确仿真，以及纯头文件的 UVM、TLM 和 FC4SC 适配器；3. 支持在 svcc 和 InFormal 中进行基于字级 Btor2 和 SystemVerilog 的形式化证明。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36579",
@@ -251,16 +206,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.36579v1",
     "arxiv_url": "https://arxiv.org/abs/2611.36579v1",
     "source": "arxiv",
-    "abstract_cn": "DRAM读作扰动(如RowHammer和RowPress)是一个根本性的DRAM安全性,可靠性和强性问题,在未访问的DRAM行中引起比特flips. 现有架构级错误模型过度简化了读取扰动比特弗利普的复杂条件(访问模式,时间,和数据模式),而现有设备级工程并不直接为架构级和系统级模型提供实用的方法. 我们的目标是构建一个架构级 DRAM 读取扰动错误模型 1 的原则性设备级错误机制, 2 忠实地复制 HC_first (最小的侵略者行激活计数以诱导至少一个比特flip) 跨越访问模式和时间. 我们的关键想法是:1)代表一个受害者行,它有三个不同的受害者细胞类型,易受到不同设备级别错误机制的影响;2)每个细胞类型如何用设备级别机制响应其两个相邻的词条(邻接的词条,NWL,和通过词条,PWL)的打开和关闭. 【该句原文】We validate our model on 24 commercial DDR4 modules from five manufacturers and one HBM2 stack. 对于每个模块,我们把模型与72个HC_first的测量值相匹配,并对照178个新的测量值进行验证,这些测量值涵盖新的受害者行和新的进入模式和时间(包括超出适值范围)。 【该句原文】Overall, 94.4% of predicted HC_first values agree with validation measurements (+/-15%, median error 5.4%), with similar accuracy on new rows (95.0%), new patterns/timings (94.7%), and HBM2 (93.8%). 【该句原文】We demonstrate two use cases: 1) integrating our model with gem5 and Ramulator 2 to reproduce key RowPress bitflip characteristics of a real RowPress program in full-system simulation, and 2) guiding RowPress-aware read-disturbance mitigation design and configuration more accurately than prior models. 我们将开放我们的模型。",
-    "takeaway": "【该句原文】We demonstrate two use cases: 1) integrating our model with gem5 and Ramulator 2 to reproduce key RowPress bitflip characteristics of a real RowPress program in full-system simulation, and 2) guiding RowPress-aware read-disturbance mitigation design and configuration more accurately than prior models.",
-    "innovation": "1. 我们的关键想法是:1)代表一个受害者行,它有三个不同的受害者细胞类型,易受到不同设备级别错误机制的影响;2)每个细胞类型如何用设备级别机制响应其两个相邻的词条(邻接的词条,NWL,和通过词条,PWL)的打开和关闭.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We demonstrate two use cases: 1) integrating our model with gem5 and Ramulator 2 to reproduce key RowPress bitflip characteristics of a real RowPress program in full-system simulation, and 2) guiding RowPress-aware read-disturbance mitigation design and configuration more accurately than prior models."
-    ],
-    "innovation_source": [
-      "Our key idea is to 1) represent a victim row with three distinct victim cell types susceptible to different device-level error mechanisms, and 2) model how each cell type responds to the opening and closing of its two adjacent wordlines (the neighboring wordline, NWL, and the passing wordline, PWL) using device-level mechanisms."
-    ]
+    "abstract_cn": "DRAM 读扰动（例如 RowHammer 和 RowPress）是影响 DRAM 安全性、可靠性和鲁棒性的一个基本问题，会导致未访问的 DRAM 行发生位翻转。现有体系结构级错误模型过度简化了读扰动位翻转所涉及的复杂条件，包括访问模式、访问时序和数据模式，而现有器件级研究尚未直接提供适用于体系结构级和系统级建模的实用方法。\n\n本文旨在构建一个体系结构级 DRAM 读扰动错误模型，既以器件级错误机制为基础，又能在不同访问模式和时序下准确复现 HC_first，即诱发至少 1 次位翻转所需的最小攻击行激活次数。核心思路有两点。其一，用 3 种分别易受不同器件级错误机制影响的受扰单元类型表示受扰行。其二，基于器件级机制，对每种单元在其相邻的两条字线，即邻近字线（NWL）和穿越字线（PWL），开启和关闭时的响应进行建模。\n\n本文在来自 5 家制造商的 24 个商用 DDR4 模块和 1 个 HBM2 堆栈上验证了该模型。对于每个模块，使用 72 个 HC_first 测量值拟合模型，再用 178 个新的测量值验证模型，涵盖新的受扰行、新的访问模式和时序，其中包括超出拟合范围的条件。总体而言，94.4% 的 HC_first 预测值与验证测量值的偏差在 ±15% 以内，误差中位数为 5.4%。新受扰行、新访问模式和时序以及 HBM2 上的预测达标比例相近，分别为 95.0%、94.7% 和 93.8%。\n\n本文展示了两种用法。第一，将模型集成到 gem5 和 Ramulator 2，在全系统仿真中复现实际 RowPress 程序的关键位翻转特征。第二，与既有模型相比，更准确地指导考虑 RowPress 的读扰动缓解机制的设计与配置。作者将开源该模型。",
+    "takeaway": "在 24 个商用 DDR4 模块和 1 个 HBM2 堆栈的验证中，94.4% 的 HC_first 预测值与实测值的偏差在 ±15% 以内，误差中位数为 5.4%。模型还能在全系统仿真中复现实际 RowPress 程序的关键位翻转特征，并比既有模型更准确地指导相关读扰动缓解机制的设计与配置。",
+    "innovation": "1. 用 3 种分别易受不同器件级错误机制影响的受扰单元表示 DRAM 受扰行；2. 基于器件级机制建模各类单元对邻近字线和穿越字线开启与关闭的响应，以预测不同访问模式和时序下的 HC_first。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36480",
@@ -283,17 +232,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.36480v1",
     "arxiv_url": "https://arxiv.org/abs/2611.36480v1",
     "source": "arxiv",
-    "abstract_cn": "最近,在边缘设备上运行大型语言模型(LLMs)的需求继续增长。 CPU-centric 部署将设备上的智能扩展至没有专用的硬件GPUs,因为CPUs是这些系统中最无处不在的处理器. 我们介绍Ternix-9B,它通过从Quen3.5-9B的在线蒸馏,共同学习所有文本参数的三角连接和共享组和源尺度。 为了提高CPU推理的效率,我们结合了紧凑的重量编码,表观计算,以及平行的排程. 【该句原文】Evaluations across seven full benchmarks and nine x86 and ARM CPUs show that Ternix-9B achieves a 50.16% mean score (76.9% of the BF16 teacher) with a 2.53 GB CPU execution weight file, while decoding at 32.19 tokens/s on an Intel Core Ultra 5 laptop and 51.85 tokens/s on Apple M6.",
-    "takeaway": "为了提高CPU推理的效率,我们结合了紧凑的重量编码,表观计算,以及平行的排程. 【该句原文】Evaluations across seven full benchmarks and nine x86 and ARM CPUs show that Ternix-9B achieves a 50.16% mean score (76.9% of the BF16 teacher) with a 2.53 GB CPU execution weight file, while decoding at 32.19 tokens/s on an Intel Core Ultra 5 laptop and 51.85 tokens/s on Apple M6.",
-    "innovation": "1. 我们介绍Ternix-9B,它通过从Quen3.5-9B的在线蒸馏,共同学习所有文本参数的三角连接和共享组和源尺度。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "To improve CPU inference efficiency, we combine compact weight encoding, table-lookup computation, and parallel scheduling.",
-      "Evaluations across seven full benchmarks and nine x86 and ARM CPUs show that Ternix-9B achieves a 50.16% mean score (76.9% of the BF16 teacher) with a 2.53 GB CPU execution weight file, while decoding at 32.19 tokens/s on an Intel Core Ultra 5 laptop and 51.85 tokens/s on Apple M6."
-    ],
-    "innovation_source": [
-      "We present Ternix-9B, which jointly learns ternary connections and shared group and source scales across all text parameters through online distillation from Qwen3.5-9B."
-    ]
+    "abstract_cn": "近期，在边缘设备上运行大语言模型（LLM）的需求持续增长。CPU 是这些设备中最普及的处理器，因此以 CPU 为中心的部署方式可将端侧智能扩展到没有专用 GPU 的硬件。本文提出 Ternix-9B，通过以 Qwen3.5-9B 为教师模型进行在线蒸馏，在全部文本参数上联合学习三值连接，以及共享的组级缩放因子与源级缩放因子。为提升 CPU 推理效率，本文结合了紧凑的权重编码、查表计算和并行调度。在 7 项完整基准测试和 9 款 x86 与 ARM CPU 上的评估表明，Ternix-9B 的平均得分为 50.16%，达到 BF16 教师模型的 76.9%，其 CPU 运行权重文件大小为 2.53 GB。在搭载 Intel Core Ultra 5 的笔记本电脑上，解码速度为 32.19 token/s，在 Apple M6 上则为 51.85 token/s。",
+    "takeaway": "Ternix-9B 的 CPU 运行权重文件为 2.53 GB，在 7 项完整基准测试中的平均得分为 50.16%，达到 BF16 教师模型的 76.9%。其解码速度在搭载 Intel Core Ultra 5 的笔记本电脑上为 32.19 token/s，在 Apple M6 上为 51.85 token/s。",
+    "innovation": "1. 通过 Qwen3.5-9B 在线蒸馏，在全部文本参数上联合学习三值连接以及共享的组级和源级缩放因子；2. 结合紧凑权重编码、查表计算和并行调度，提高 CPU 推理效率。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.36267",
@@ -316,16 +258,9 @@
     "pdf_url": "https://arxiv.org/pdf/2611.36267v1",
     "arxiv_url": "https://arxiv.org/abs/2611.36267v1",
     "source": "arxiv",
-    "abstract_cn": "推理 理想语言行动(VLA)政策的优化往往在一个组成部分或政策呼号边界上加以衡量,尽管部署结果取决于这些收益是否在远程执行和封闭循环中存活。 我们追踪一个SmolVLA检查站的优化转移,跨越固定形状组件、政策电话、PC-Jetson请求和LIBERO-Spatial事件。 PC保留了模拟和评价,而一个Jetson Orin Nano服务于政策推理 超过HTTP;每个闭路配置包含50集. 【该句原文】Relative to the released (N,E,H)=(10,1,50) setting, the selected (2,20,20) schedule reduced mean PC-local episode time from 90.8 to 28.5 s (68.6%), with observed success of 78% versus 72% and overlapping Wilson intervals. 仅限重量的训练后量化将存储参数的尺寸缩小了35.3%,峰值分配则减少了25.0%,但没有任何一个配置能击败FP16意味着Jetson托管的硬件内置(HIL)中的政策缓冲性. ATensorRT连接器相对于语言恢复了3.1%INT8,然而综合政策仍然比FP16全政策基线慢3.5%. 政策推理提供了96.1%至96.8%的平均请求延迟时间,而已完成的远程请求仅占平均集期的18.7%至22.7%。 E=20的反事实追踪重播覆盖395/395FP16请求,但0/423混合4/8位请求在1s的截止日期内. 这些结果表明,优化决定随测量界限和要求预算而变化。 它们不构成同步控制验证,仅限于一个检查站、一个边缘装置和模拟任务。",
-    "takeaway": "仅限重量的训练后量化将存储参数的尺寸缩小了35.3%,峰值分配则减少了25.0%,但没有任何一个配置能击败FP16意味着Jetson托管的硬件内置(HIL)中的政策缓冲性. 政策推理提供了96.1%至96.8%的平均请求延迟时间,而已完成的远程请求仅占平均集期的18.7%至22.7%。",
-    "innovation": "1. 【该句原文】Relative to the released (N,E,H)=(10,1,50) setting, the selected (2,20,20) schedule reduced mean PC-local episode time from 90.8 to 28.5 s (68.6%), with observed success of 78% versus 72% and overlapping Wilson intervals.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Weight-only post-training quantisation reduced stored-parameter size by up to 35.3% and peak allocation by 25.0%, but none of the configurations beat FP16 mean policy latency in Jetson-hosted hardware-in-the-loop (HIL).",
-      "Policy inference contributed 96.1-96.8% of mean request latency, whereas completed remote requests accounted for only 18.7-22.7% of mean episode duration."
-    ],
-    "innovation_source": [
-      "Relative to the released (N,E,H)=(10,1,50) setting, the selected (2,20,20) schedule reduced mean PC-local episode time from 90.8 to 28.5 s (68.6%), with observed success of 78% versus 72% and overlapping Wilson intervals."
-    ]
+    "abstract_cn": "视觉—语言—动作（VLA）策略的推理优化通常在单个组件或单次策略调用的范围内衡量，但部署效果取决于这些收益能否延续到远程执行及闭环运行中。本文使用 SmolVLA 的一个检查点，跟踪优化效果在固定形状组件、策略调用、PC 与 Jetson 之间的请求以及 LIBERO-Spatial 回合中的传递。PC 负责仿真和评估，Jetson Orin Nano 通过 HTTP 提供策略推理服务。每种闭环配置包含 50 个回合。相对于发布版本的配置 (N, E, H) = (10, 1, 50)，选定的调度配置 (2, 20, 20) 将 PC 本地运行的平均回合用时从 90.8 s 缩短至 28.5 s，降幅为 68.6%。观测成功率分别为 78% 和 72%，Wilson 区间相互重叠。仅权重的训练后量化使参数存储体积最多减少 35.3%，峰值内存分配量减少 25.0%，但在 Jetson 承载推理的硬件在环（HIL）实验中，所有量化配置的平均策略延迟均未低于 FP16。TensorRT 连接器相对于语言组件采用 INT8 的配置改善了 3.1%，但集成后的策略仍比完整 FP16 策略基线慢 3.5%。策略推理占平均请求延迟的 96.1%–96.8%，而已完成的远程请求耗时只占平均回合时长的 18.7%–22.7%。在 E = 20 的反事实轨迹回放中，1 s 截止时间内，FP16 请求有 395/395 个达标，混合 4/8 位请求有 0/423 个达标。结果表明，优化决策随测量边界和请求时间预算而变化。该研究的范围限于 1 个检查点、1 台边缘设备和仿真任务，未验证异步控制。",
+    "takeaway": "相较于发布配置 (10, 1, 50)，所选调度 (2, 20, 20) 将 PC 本地平均回合时间从 90.8 s 降至 28.5 s，观测成功率为 78% 对 72%，Wilson 区间重叠。在单一检查点、Jetson Orin Nano 和仿真任务的评估中，量化配置的硬件在环平均策略延迟均未低于 FP16，且 E = 20 时的反事实回放显示，在 1 s 时限内，FP16 请求有 395/395 个达标，混合 4/8 位请求有 0/423 个达标。",
+    "innovation": "1. 建立跨层时间预算分析，跟踪优化收益从固定形状组件和策略调用传递到 PC–Jetson 远程请求及闭环回合的情况；2. 在 Jetson Orin Nano 硬件在环部署中评估仅权重的训练后量化、TensorRT 连接器和调度配置；3. 使用反事实轨迹回放比较不同精度配置在给定请求截止时间下的达标情况。",
+    "enrichment_method": "codex"
   }
 ]
