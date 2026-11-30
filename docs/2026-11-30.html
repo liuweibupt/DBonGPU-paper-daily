@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GPU 数据库论文日报 - 2026-11-30</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/daily-archive.css">
+    <script src="assets/daily-archive.js" defer></script>
+</head>
+<body class="db">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="index.html" aria-current="true">GPU 数据库</a>
+                <a href="architecture/index.html">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="GPU 数据库栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>GPU 数据库论文日报</h1>
+                <p>最近 7 天的 arXiv 新论文，按 GPU 加速数据库主题相关度排序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-11-30</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-11-30" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 189 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-11-30.html" aria-current="page">2026-11-30</a></li>
+<li><a href="2026-11-29.html">2026-11-29</a></li>
+<li><a href="2026-11-28.html">2026-11-28</a></li>
+<li><a href="2026-11-27.html">2026-11-27</a></li>
+<li><a href="2026-11-26.html">2026-11-26</a></li>
+<li><a href="2026-11-25.html">2026-11-25</a></li>
+<li><a href="2026-11-24.html">2026-11-24</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li>
+<li><a href="2026-11-22.html">2026-11-22</a></li>
+<li><a href="2026-11-21.html">2026-11-21</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-11-20.html">2026-11-20</a></li><li><a href="2026-11-19.html">2026-11-19</a></li><li><a href="2026-11-18.html">2026-11-18</a></li><li><a href="2026-11-17.html">2026-11-17</a></li><li><a href="2026-11-16.html">2026-11-16</a></li><li><a href="2026-11-15.html">2026-11-15</a></li><li><a href="2026-11-14.html">2026-11-14</a></li><li><a href="2026-11-13.html">2026-11-13</a></li><li><a href="2026-11-12.html">2026-11-12</a></li><li><a href="2026-11-11.html">2026-11-11</a></li><li><a href="2026-11-10.html">2026-11-10</a></li><li><a href="2026-11-09.html">2026-11-09</a></li><li><a href="2026-11-08.html">2026-11-08</a></li><li><a href="2026-11-07.html">2026-11-07</a></li><li><a href="2026-11-06.html">2026-11-06</a></li><li><a href="2026-11-05.html">2026-11-05</a></li><li><a href="2026-11-04.html">2026-11-04</a></li><li><a href="2026-11-03.html">2026-11-03</a></li><li><a href="2026-11-02.html">2026-11-02</a></li><li><a href="2026-11-01.html">2026-11-01</a></li><li><a href="2026-10-31.html">2026-10-31</a></li><li><a href="2026-10-30.html">2026-10-30</a></li><li><a href="2026-10-29.html">2026-10-29</a></li><li><a href="2026-10-28.html">2026-10-28</a></li><li><a href="2026-10-27.html">2026-10-27</a></li><li><a href="2026-10-26.html">2026-10-26</a></li><li><a href="2026-10-25.html">2026-10-25</a></li><li><a href="2026-10-24.html">2026-10-24</a></li><li><a href="2026-10-23.html">2026-10-23</a></li><li><a href="2026-10-22.html">2026-10-22</a></li><li><a href="2026-10-21.html">2026-10-21</a></li><li><a href="2026-10-20.html">2026-10-20</a></li><li><a href="2026-10-19.html">2026-10-19</a></li><li><a href="2026-10-18.html">2026-10-18</a></li><li><a href="2026-10-17.html">2026-10-17</a></li><li><a href="2026-10-16.html">2026-10-16</a></li><li><a href="2026-10-15.html">2026-10-15</a></li><li><a href="2026-10-14.html">2026-10-14</a></li><li><a href="2026-10-13.html">2026-10-13</a></li><li><a href="2026-10-12.html">2026-10-12</a></li><li><a href="2026-10-11.html">2026-10-11</a></li><li><a href="2026-10-10.html">2026-10-10</a></li><li><a href="2026-10-09.html">2026-10-09</a></li><li><a href="2026-10-08.html">2026-10-08</a></li><li><a href="2026-10-07.html">2026-10-07</a></li><li><a href="2026-10-06.html">2026-10-06</a></li><li><a href="2026-10-05.html">2026-10-05</a></li><li><a href="2026-10-04.html">2026-10-04</a></li><li><a href="2026-10-03.html">2026-10-03</a></li><li><a href="2026-10-02.html">2026-10-02</a></li><li><a href="2026-10-01.html">2026-10-01</a></li><li><a href="2026-09-30.html">2026-09-30</a></li><li><a href="2026-09-29.html">2026-09-29</a></li><li><a href="2026-09-28.html">2026-09-28</a></li><li><a href="2026-09-27.html">2026-09-27</a></li><li><a href="2026-09-26.html">2026-09-26</a></li><li><a href="2026-09-25.html">2026-09-25</a></li><li><a href="2026-09-24.html">2026-09-24</a></li><li><a href="2026-09-23.html">2026-09-23</a></li><li><a href="2026-09-22.html">2026-09-22</a></li><li><a href="2026-09-21.html">2026-09-21</a></li><li><a href="2026-09-20.html">2026-09-20</a></li><li><a href="2026-09-19.html">2026-09-19</a></li><li><a href="2026-09-18.html">2026-09-18</a></li><li><a href="2026-09-17.html">2026-09-17</a></li><li><a href="2026-09-16.html">2026-09-16</a></li><li><a href="2026-09-15.html">2026-09-15</a></li><li><a href="2026-09-14.html">2026-09-14</a></li><li><a href="2026-09-13.html">2026-09-13</a></li><li><a href="2026-09-12.html">2026-09-12</a></li><li><a href="2026-09-11.html">2026-09-11</a></li><li><a href="2026-09-10.html">2026-09-10</a></li><li><a href="2026-09-09.html">2026-09-09</a></li><li><a href="2026-09-08.html">2026-09-08</a></li><li><a href="2026-09-07.html">2026-09-07</a></li><li><a href="2026-09-06.html">2026-09-06</a></li><li><a href="2026-09-05.html">2026-09-05</a></li><li><a href="2026-09-04.html">2026-09-04</a></li><li><a href="2026-09-03.html">2026-09-03</a></li><li><a href="2026-09-02.html">2026-09-02</a></li><li><a href="2026-09-01.html">2026-09-01</a></li><li><a href="2026-08-31.html">2026-08-31</a></li><li><a href="2026-08-30.html">2026-08-30</a></li><li><a href="2026-08-29.html">2026-08-29</a></li><li><a href="2026-08-28.html">2026-08-28</a></li><li><a href="2026-08-27.html">2026-08-27</a></li><li><a href="2026-08-26.html">2026-08-26</a></li><li><a href="2026-08-25.html">2026-08-25</a></li><li><a href="2026-08-24.html">2026-08-24</a></li><li><a href="2026-08-23.html">2026-08-23</a></li><li><a href="2026-08-22.html">2026-08-22</a></li><li><a href="2026-08-21.html">2026-08-21</a></li><li><a href="2026-08-20.html">2026-08-20</a></li><li><a href="2026-08-19.html">2026-08-19</a></li><li><a href="2026-08-18.html">2026-08-18</a></li><li><a href="2026-08-17.html">2026-08-17</a></li><li><a href="2026-08-16.html">2026-08-16</a></li><li><a href="2026-08-15.html">2026-08-15</a></li><li><a href="2026-08-14.html">2026-08-14</a></li><li><a href="2026-08-13.html">2026-08-13</a></li><li><a href="2026-08-12.html">2026-08-12</a></li><li><a href="2026-08-11.html">2026-08-11</a></li><li><a href="2026-08-10.html">2026-08-10</a></li><li><a href="2026-08-09.html">2026-08-09</a></li><li><a href="2026-08-08.html">2026-08-08</a></li><li><a href="2026-08-07.html">2026-08-07</a></li><li><a href="2026-08-06.html">2026-08-06</a></li><li><a href="2026-08-05.html">2026-08-05</a></li><li><a href="2026-08-04.html">2026-08-04</a></li><li><a href="2026-08-03.html">2026-08-03</a></li><li><a href="2026-08-02.html">2026-08-02</a></li><li><a href="2026-08-01.html">2026-08-01</a></li><li><a href="2026-07-31.html">2026-07-31</a></li><li><a href="2026-07-30.html">2026-07-30</a></li><li><a href="2026-07-29.html">2026-07-29</a></li><li><a href="2026-07-28.html">2026-07-28</a></li><li><a href="2026-07-27.html">2026-07-27</a></li><li><a href="2026-07-26.html">2026-07-26</a></li><li><a href="2026-07-25.html">2026-07-25</a></li><li><a href="2026-07-24.html">2026-07-24</a></li><li><a href="2026-07-23.html">2026-07-23</a></li><li><a href="2026-07-22.html">2026-07-22</a></li><li><a href="2026-07-21.html">2026-07-21</a></li><li><a href="2026-07-20.html">2026-07-20</a></li><li><a href="2026-07-19.html">2026-07-19</a></li><li><a href="2026-07-18.html">2026-07-18</a></li><li><a href="2026-07-17.html">2026-07-17</a></li><li><a href="2026-07-16.html">2026-07-16</a></li><li><a href="2026-07-15.html">2026-07-15</a></li><li><a href="2026-07-14.html">2026-07-14</a></li><li><a href="2026-07-13.html">2026-07-13</a></li><li><a href="2026-07-12.html">2026-07-12</a></li><li><a href="2026-07-11.html">2026-07-11</a></li><li><a href="2026-07-10.html">2026-07-10</a></li><li><a href="2026-07-09.html">2026-07-09</a></li><li><a href="2026-07-08.html">2026-07-08</a></li><li><a href="2026-07-07.html">2026-07-07</a></li><li><a href="2026-07-06.html">2026-07-06</a></li><li><a href="2026-07-05.html">2026-07-05</a></li><li><a href="2026-07-04.html">2026-07-04</a></li><li><a href="2026-07-03.html">2026-07-03</a></li><li><a href="2026-07-02.html">2026-07-02</a></li><li><a href="2026-07-01.html">2026-07-01</a></li><li><a href="2026-06-30.html">2026-06-30</a></li><li><a href="2026-06-29.html">2026-06-29</a></li><li><a href="2026-06-28.html">2026-06-28</a></li><li><a href="2026-06-27.html">2026-06-27</a></li><li><a href="2026-06-26.html">2026-06-26</a></li><li><a href="2026-06-25.html">2026-06-25</a></li><li><a href="2026-06-24.html">2026-06-24</a></li><li><a href="2026-06-23.html">2026-06-23</a></li><li><a href="2026-06-22.html">2026-06-22</a></li><li><a href="2026-06-21.html">2026-06-21</a></li><li><a href="2026-06-20.html">2026-06-20</a></li><li><a href="2026-06-19.html">2026-06-19</a></li><li><a href="2026-06-18.html">2026-06-18</a></li><li><a href="2026-06-17.html">2026-06-17</a></li><li><a href="2026-06-16.html">2026-06-16</a></li><li><a href="2026-06-15.html">2026-06-15</a></li><li><a href="2026-06-14.html">2026-06-14</a></li><li><a href="2026-06-13.html">2026-06-13</a></li><li><a href="2026-06-12.html">2026-06-12</a></li><li><a href="2026-06-11.html">2026-06-11</a></li><li><a href="2026-06-10.html">2026-06-10</a></li><li><a href="2026-06-09.html">2026-06-09</a></li><li><a href="2026-06-08.html">2026-06-08</a></li><li><a href="2026-06-07.html">2026-06-07</a></li><li><a href="2026-06-06.html">2026-06-06</a></li><li><a href="2026-06-05.html">2026-06-05</a></li><li><a href="2026-06-04.html">2026-06-04</a></li><li><a href="2026-06-03.html">2026-06-03</a></li><li><a href="2026-06-02.html">2026-06-02</a></li><li><a href="2026-06-01.html">2026-06-01</a></li><li><a href="2026-05-31.html">2026-05-31</a></li><li><a href="2026-05-30.html">2026-05-30</a></li><li><a href="2026-05-29.html">2026-05-29</a></li><li><a href="2026-05-28.html">2026-05-28</a></li><li><a href="2026-05-27.html">2026-05-27</a></li><li><a href="2026-05-26.html">2026-05-26</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36905v1" target="_blank" rel="noopener">From Code Changes to Slowdowns: An Empirical Study of Performance Regressions in Open-Source Database Kernels</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.SE</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.355</span></div>
+            <p class="paper-authors">Xueli Sun, Shuangxiang Kan</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究隐私信息检索、查询优化、扫描相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Database kernels change continuously, and a change that leaves every query result correct can still make a workload far slower. Because results stay correct, result-checking tests cannot reveal such regressions, and although several detectors target database performance problems, little is known about the regressions that code changes introduce. We present, to our knowledge, the first cross-system study of code-change-induced performance regressions in database kernels. Scanning over 2.1 million commits and related reports of nine open-source systems, from embedded SQLite to distributed TiDB, we identify 668 publicly confirmed regression families in kernel code and analyze where they occur, how changes cause them, and how completely they can be traced to code. We find that regressions span the kernel: query optimization is the largest module (27.4%), but execution and storage together account for more (36.8%), and the leading module differs by architecture. Extra work on a hot path, plan changes, and concurrency or coordination changes cause 61.8% of families. Over 95% of families map to changed code, but only 43.7% identify the introducing change, a subset that over-represents plan changes. Replaying 22 regressions on historical builds, we evaluate nine configurations of four detectors, including APOLLO and AMOEBA, and three developer benchmarks. Most timing alerts are slowdowns that the regression&#x27;s fix does not remove; the detectors reach only seven regressions and the benchmarks none, mainly because their workloads never contain the trigger. These results call for change-directed testing that varies the workload dimensions a change puts at risk.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦隐私信息检索、查询优化、扫描，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36905v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36905v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36532v1" target="_blank" rel="noopener">Beyond the Bulk-Load Honeymoon: Longitudinal Benchmarking of Learned Indexes Under Sustained Storage Workloads</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.346</span></div>
+            <p class="paper-authors">Emmilly Immaculate Namuganga, Laurent Bindschaedler</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究B 树索引、延迟优化、吞吐量相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Learned indexes are often reported to be much faster than B-trees, but the benchmarks behind those numbers collapse a whole workload into one average throughput value. That average mixes the fast early operations, run just after the model was fitted, with the slower ones that come later. We call the fast early period the bulk-load honeymoon, and a single-shot benchmark cannot separate it from the throughput an index keeps up over time. We propose a longitudinal benchmarking protocol. It runs an index across many batches without ever resetting it, and records throughput, tail latency and memory for every batch. We run nine indexes on four real-world datasets and one synthetic dataset, with three seeds per configuration. On the four real-world datasets LIPP and DILI lose 36 to 45% of their first-batch throughput by the last batch, and ALEX loses 25 to 32%. Sampled P99 read latency grows by up to $2.2\times$, and memory per stored key grows by up to 78%. This changes which index looks best. On libio the standard GRE benchmark ranks LIPP 13% ahead of ARTunsync, but by the end of our run LIPP is 11% behind it. Of the nine cases where a learned index starts ahead of ARTunsync, five end behind it. The decline continues out to 800M keys and 24 batches, and it also appears with 8 to 32 threads, with updates and deletes, at read-heavy and write-heavy mixes, and at three batch sizes. Comparing runs that end with the same table but bulk-load different amounts shows that for LIPP and DILI the loss comes from inserting keys, not from holding more of them. ALEX barely notices how the keys arrived. Rebuilding every two batches makes LIPP&#x27;s last batch on libio 66% faster, at a cost of 25 to 106 seconds per rebuild at 200M keys.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦B 树索引、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 改进内存管理策略</dd></div></dl>
+            <p class="paper-reasons">与硬件架构或数据系统相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36532v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36532v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.35438v1" target="_blank" rel="noopener">Toward Relational-Vector Databases with Schema-Structured Embeddings</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.343</span></div>
+            <p class="paper-authors">Abolfazl Asudeh, Mohsen Dehghankar, Mahdi Erfanian</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究查询处理、查询优化、向量数据库、聚合相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Vector databases use embeddings for similarity search while relying on traditional attributes for relational query processing. This separation limits their applicability to domains where the semantic attributes required for database operations are not explicitly available. In this paper, we introduce Relational-Vector Databases (rVecDBs), a database model in which the relational structure is encoded within the embeddings. The enabling representation is the Schema-Structured Embedding (SSE), where different coordinate blocks are geometrically aligned with different semantic facets, and nested prefixes within a block represent different levels of semantic abstraction. Unlike materialized categorical attributes, SSEs represent semantic facets as continuous geometric spaces, allowing semantic comparisons beyond a predefined set of labels. We formulate a range query model over SSEs and use it to define relational database operations, including semantic filtering, similarity ranking, and joins. We further formulate grouping and aggregation over the learned semantic spaces. We present two complementary approaches for learning SSEs and address schema compatibility across relations through sequential alignment of shared semantic join keys. Our experiments on four real-world datasets demonstrate the effectiveness of SSEs in capturing facet-specific and hierarchical semantics while preserving general similarity search quality.
+  This paper takes the first step toward the development of rVecDBs, opening up a range of research directions in indexing, query optimization, and physical database design. The authors hope this work lays the foundation for a new generation of vector databases where relational query processing and similarity search operate directly over learned representations.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦查询处理、查询优化、向量数据库，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.35438v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.35438v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.35522v1" target="_blank" rel="noopener">RedMem-Store: Characterizing and Optimizing Storage Engine for LLM User Memory at Production Scale</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.279</span></div>
+            <p class="paper-authors">Bing Tian, Xiao Chen, Haikun Liu, Rui Ma 等 14 人</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究向量数据库、存储引擎、网络、延迟优化相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Memory systems enable LLM applications to personalize question answering, recommendation, and semantic search using information retained from previous interactions. At RedNote, a global social networking platform serving 400 million users, the workload is heavily skewed: the vast majority of users hold only a few memories and often remain idle. Existing memory frameworks store memories in general-purpose vector databases, posing a fundamental scalability dilemma: isolating each user incurs prohibitively high storage overhead, whereas pooling all users into a shared index significantly increases query I/Os to the global corpus rather than the target user&#x27;s data. We present RedMem-Store, a storage engine for production-scale user memory that resolves this dilemma through a virtual collection abstraction, providing logical per-user isolation over physically shared storage. This design eliminates per-user fixed storage overhead while keeping memory usage proportional to active users and confining each request&#x27;s I/O to individual user data. Specifically, RedMem-Store incorporates three novel designs: 1) an access-aware virtual collection layout to locate active users in memory and read only required disk blocks, 2) user-batched in-place updates to coalesce small writes and amortize update I/Os, and 3) in-collection hybrid retrieval to filter vectors and search keywords over shared ordinals, deferring the read of texts in users&#x27; memory to mitigate unnecessary I/Os. Across production-scale workloads, RedMem-Store preserves P99 query latency at about 1ms regardless of the number of users. Compared with Qdrant and Milvus, RedMem-Store reduces P50 query latency by up to 25.8X and 14.8X, respectively. RedMem-Store has been deployed and served 400 million users stably for several months, significantly reducing the hardware cost of RedNote&#x27;s production memory service by over 90%.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦向量数据库、存储引擎、网络，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 改进内存管理策略</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.35522v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.35522v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.35595v1" target="_blank" rel="noopener">ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.DB</span> <span class="tag">cs.AI</span> <span class="tag">cs.LG</span> <span class="score-badge">主题相关度 0.199</span></div>
+            <p class="paper-authors">Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究查询处理、数据库系统、延迟优化相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Emerging semantic database systems use Large Language Models (LLMs) to evaluate natural language predicates during query processing. However, invoking an expensive frontier model for every tuple is prohibitively costly and induces high latency. Model cascades mitigate these limitations by using a cheap proxy to score all tuples, escalating only uncertain predictions to an expensive LLM oracle. To be deployed reliably, cascades are tuned on a sample of oracle-labeled tuples to satisfy precision and recall targets with high probability. Our comprehensive audit reveals that several existing tuning methods frequently violate these guarantees: state-of-the-art techniques are certified unsound on up to 90.5% of benchmarks and can miss accuracy targets by more than 70 percentage points.
+  To improve efficiency and ensure soundness guarantees for semantic databases, we design ACTIS, an adaptive cascade tuning framework. ACTIS acquires oracle labels incrementally using anytime-valid tests with finite-sample safeguards, avoiding the over- or under-sampling pitfalls of a fixed pilot sample. A decoupled fixed-sequence search explores fine-grained threshold grids without conservative multiple-testing corrections, while a variance-minimizing importance sampling distribution reduces labels spent on uninformative negatives for selective queries. A value-of-information stopping rule halts tuning when additional oracle labeling costs exceed expected savings across the remaining workload. Across 42 benchmarks with cloud and local proxies, ACTIS matches or outperforms the only sound baseline on 39 of 42 settings, reducing oracle calls by up to 5.1$\times$.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦查询处理、数据库系统、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.35595v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.35595v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.33074v1" target="_blank" rel="noopener">On the Creation of Object-Centric Event Logs from Patient Journeys</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-24</span> <span class="tag">cs.DB</span> <span class="tag">cs.AI</span> <span class="score-badge">主题相关度 0.199</span></div>
+            <p class="paper-authors">Saimir Bala, Neven Borak, Maximilian König, Anjo Seidel 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Interactions between patients and health systems as well as conditions that individuals experience during a disease are represented in patient journeys. Therefore, patient journeys are important assets to investigate how care is being provided, and how health systems can be designed to better suit the needs of patients. While there is initial work on patient journeys from a process mining perspective with traditional case notions, object-centric process mining techniques have yet to be covered. This is unfortunate, since due to the rich structure of objects and their relationships, object-centric process mining approaches are particularly promising in this context. This paper addresses this gap by investigating object-centric event log (OCEL) generation from patient journeys. Based on a list of challenges and requirements, the paper presents an approach for the creation of OCELs from patient journey data. The approach is evaluated on a synthetic patient cohort provided by our industry partner.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 针对特定场景提出优化方案</dd></div></dl>
+            <p class="paper-reasons">与硬件架构或数据系统相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.33074v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.33074v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36963v1" target="_blank" rel="noopener">SURF: Substring Filtered Approximate Nearest Neighbor Search</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.197</span></div>
+            <p class="paper-authors">Jiadong Xie, Hao Jiang, Yingfan Liu, Jeffrey Xu Yu 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究近邻搜索相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Given a collection of objects ${O}$ with high-dimensional vectors and associated strings, such as product images and their textual descriptions, filtered approximate nearest neighbor (ANN) search retrieves vectors similar to a query vector $q$ while satisfying a user-specified predicate. We study substring filtered ANN search, where eligible objects are those whose string attributes contain a query string as a substring. Existing methods are sensitive to query selectivity: they either enumerate large qualifying sets or traverse many non-qualifying objects, incurring redundant distance computations. Although VectorMaton introduces a dedicated index for this problem, its fine-grained automaton states and heuristic index reuse strategy without global optimality guarantees lead to substantial indexing overhead. We propose SURF, an index featuring a provably minimal suffix automaton that confines graph traversal to objects satisfying the substring predicate. To further reduce its index cost, we develop ComSURF, which introduces path and ancestor compression and optimally combines them through a dynamic programming algorithm. We also extend our approach to support SQL LIKE predicate queries with two wildcards. We conduct extensive performance studies and confirm the accuracy and efficiency of our approach in comparison with the state-of-the-art approaches.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36963v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36963v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.34363v1" target="_blank" rel="noopener">Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-25</span> <span class="tag">cs.LG</span> <span class="tag">cs.CL</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.187</span></div>
+            <p class="paper-authors">Shreshth Rai, Rishii Kumar Singh, Aksh Aggarwal</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form). On 1,302 synthetic audit questions, the strict form lowers the share of buggy queries paid in full from 29.5% to 16.8% and of reward hacks from 54.1% to 1.9%, rejecting 0 of 2,847 correct queries; copies from a family-blind generator do about as well. In a controlled GRPO comparison on a 3.35B model with three seeds per arm, training on the mean form did not improve in-domain accuracy (8.4% vs 11.7%), because the two rewards disagreed on only 5-7% of rollouts; on Spider it gained 1.6 points. One seed reverses both signs, so single-seed reward comparisons mislead. Code: https://github.com/RishiiGamer2201/counterfactual-sql-rewards ; data, models, demo: https://huggingface.co/counterfactual-sql</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.34363v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.34363v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.32073v1" target="_blank" rel="noopener">Efficient Semantic ORDER BY via Transitivity-Aware LLM Batch Sorting</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-24</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.182</span></div>
+            <p class="paper-authors">Akinkunle Akintayo Akinola, Arijit Khan</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究排序相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Large language models (LLMs) enable declarative semantic sorting through LLM-ORDER BY operators that rank tuples according to natural-language criteria over unstructured data. Executing such operators efficiently is challenging because LLM comparisons are expensive, stochastic, and sometimes inconsistent. Pairwise approaches require many costly calls. Listwise approaches such as external merge sort rank several items per call, but they follow a fixed merge schedule and keep no record of earlier answers: each merge call re-asks orderings that previous calls have already revealed, directly or by transitivity. We present Transitive Batched Sort (TBS), a transitivity-aware physical operator for semantic sorting that records every revealed preference in a global acyclic preference graph and issues a listwise request only for items whose relative order is not yet implied. To scale, TBS stores only directly observed preferences and answers transitivity queries through a memory-efficient reachability index; to handle noisy LLM outputs, it validates responses and rejects cycle-inducing updates. We evaluate TBS on six benchmarks spanning structured sorting, product price ranking, passage ranking, and personalized recommendation with four LLMs. TBS reduces API calls by 12-20x relative to pairwise quicksort and, at the same batch size, uses 1.1-1.6x fewer calls and 1.3-5.3x lower cost than listwise merge sort while achieving competitive or higher ranking quality across most benchmarks; on Amazon it scales to one million products. These results show that reusing previously inferred preference relations, rather than re-querying them, is an effective foundation for scalable semantic ORDER BY operators.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦排序，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 改进内存管理策略</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.32073v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.32073v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.32894v1" target="_blank" rel="noopener">Alert-Preserving Lossy Compression of Monitoring Time Series</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-24</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.142</span></div>
+            <p class="paper-authors">Bogdan Serykh</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Monitoring systems store large volumes of floating-point time series, and most of these data are read only by alerting rules: threshold tests on window aggregates with a hold duration. A lossy compressor with one error bound for all samples either wastes space far from the thresholds or changes alerts near them. We use the alert decisions as the correctness criterion. For every rule, the reconstructed series must produce the same sequence of alert states (Inactive, Pending, Firing) as the original, at any evaluation interval and phase. For PromQL threshold rules over last, avg/sum/min/max_over_time and rate we derive a sound error budget for each sample, computable in linear time. It is the smallest value, over all windows that contain the sample, of the window&#x27;s distance to the threshold divided by a Lipschitz constant. Because the aggregates are monotone, the budget splits into separate bounds for downward and upward errors. For Prometheus&#x27; extrapolated rate, an order-preserving quantizer leaves only the first and last sample of each window constrained. Our codec combines predictive coding, a range coder and a lazy step choice that keeps the prediction whenever the budget allows, which suits the asymmetric budget. After encoding, it decodes the output, re-evaluates every rule and repairs any changed decision, so the guarantee holds for the floating-point output. Parts of the floating-point argument are machine-checked with Kani. On 13 real series from the public Prometheus demo servers (7 and 30 days), the codec keeps every alert decision (9,055 firings) at 1.0-1.5 bits per value. This is 4-6.5 times less than a uniform bound tuned on the same data and less than Compression Safeguards over SZ3 on 19 of 26 rule variants. In an ablation, the one-sided budget and the lazy step choice together reduce the size by a factor of 2.4-2.5</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 针对特定场景提出优化方案</dd></div></dl>
+            <p class="paper-reasons">与硬件架构或数据系统相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.32894v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.32894v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-11-30T17:11+08:00">2026-11-30 17:11</time>（北京时间）</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,284 @@
+[
+  {
+    "id": "2611.36905",
+    "title": "From Code Changes to Slowdowns: An Empirical Study of Performance Regressions in Open-Source Database Kernels",
+    "authors": [
+      "Xueli Sun",
+      "Shuangxiang Kan"
+    ],
+    "abstract": "Database kernels change continuously, and a change that leaves every query result correct can still make a workload far slower. Because results stay correct, result-checking tests cannot reveal such regressions, and although several detectors target database performance problems, little is known about the regressions that code changes introduce. We present, to our knowledge, the first cross-system study of code-change-induced performance regressions in database kernels. Scanning over 2.1 million commits and related reports of nine open-source systems, from embedded SQLite to distributed TiDB, we identify 668 publicly confirmed regression families in kernel code and analyze where they occur, how changes cause them, and how completely they can be traced to code. We find that regressions span the kernel: query optimization is the largest module (27.4%), but execution and storage together account for more (36.8%), and the leading module differs by architecture. Extra work on a hot path, plan changes, and concurrency or coordination changes cause 61.8% of families. Over 95% of families map to changed code, but only 43.7% identify the introducing change, a subset that over-represents plan changes. Replaying 22 regressions on historical builds, we evaluate nine configurations of four detectors, including APOLLO and AMOEBA, and three developer benchmarks. Most timing alerts are slowdowns that the regression's fix does not remove; the detectors reach only seven regressions and the benchmarks none, mainly because their workloads never contain the trigger. These results call for change-directed testing that varies the workload dimensions a change puts at risk.",
+    "published_date": "2026-11-27T05:08:29Z",
+    "updated_date": "2026-11-27T05:08:29Z",
+    "categories": [
+      "cs.SE",
+      "cs.DB"
+    ],
+    "primary_category": "cs.SE",
+    "pdf_url": "https://arxiv.org/pdf/2611.36905v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.36905v1",
+    "source": "arxiv",
+    "score": 0.3546349096298218,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、查询优化、扫描相关技术。\n\n核心内容：Database kernels change continuously, and a change that leaves every query result correct can still make a workload far slower. Because results stay correct, result-checking tests cannot reveal such regressions, and although several detectors target database performance problems, little is known abo...。",
+    "takeaway": "本文聚焦隐私信息检索、查询优化、扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2611.36532",
+    "title": "Beyond the Bulk-Load Honeymoon: Longitudinal Benchmarking of Learned Indexes Under Sustained Storage Workloads",
+    "authors": [
+      "Emmilly Immaculate Namuganga",
+      "Laurent Bindschaedler"
+    ],
+    "abstract": "Learned indexes are often reported to be much faster than B-trees, but the benchmarks behind those numbers collapse a whole workload into one average throughput value. That average mixes the fast early operations, run just after the model was fitted, with the slower ones that come later. We call the fast early period the bulk-load honeymoon, and a single-shot benchmark cannot separate it from the throughput an index keeps up over time. We propose a longitudinal benchmarking protocol. It runs an index across many batches without ever resetting it, and records throughput, tail latency and memory for every batch. We run nine indexes on four real-world datasets and one synthetic dataset, with three seeds per configuration. On the four real-world datasets LIPP and DILI lose 36 to 45% of their first-batch throughput by the last batch, and ALEX loses 25 to 32%. Sampled P99 read latency grows by up to $2.2\\times$, and memory per stored key grows by up to 78%. This changes which index looks best. On libio the standard GRE benchmark ranks LIPP 13% ahead of ARTunsync, but by the end of our run LIPP is 11% behind it. Of the nine cases where a learned index starts ahead of ARTunsync, five end behind it. The decline continues out to 800M keys and 24 batches, and it also appears with 8 to 32 threads, with updates and deletes, at read-heavy and write-heavy mixes, and at three batch sizes. Comparing runs that end with the same table but bulk-load different amounts shows that for LIPP and DILI the loss comes from inserting keys, not from holding more of them. ALEX barely notices how the keys arrived. Rebuilding every two batches makes LIPP's last batch on libio 66% faster, at a cost of 25 to 106 seconds per rebuild at 200M keys.",
+    "published_date": "2026-11-26T18:35:01Z",
+    "updated_date": "2026-11-26T18:35:01Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.36532v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.36532v1",
+    "source": "arxiv",
+    "score": 0.3457512402534485,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究B 树索引、延迟优化、吞吐量相关技术。\n\n核心内容：Learned indexes are often reported to be much faster than B-trees, but the benchmarks behind those numbers collapse a whole workload into one average throughput value. That average mixes the fast early operations, run just after the model was fitted, with the slower ones that come later。",
+    "takeaway": "本文聚焦B 树索引、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2611.35438",
+    "title": "Toward Relational-Vector Databases with Schema-Structured Embeddings",
+    "authors": [
+      "Abolfazl Asudeh",
+      "Mohsen Dehghankar",
+      "Mahdi Erfanian"
+    ],
+    "abstract": "Vector databases use embeddings for similarity search while relying on traditional attributes for relational query processing. This separation limits their applicability to domains where the semantic attributes required for database operations are not explicitly available. In this paper, we introduce Relational-Vector Databases (rVecDBs), a database model in which the relational structure is encoded within the embeddings. The enabling representation is the Schema-Structured Embedding (SSE), where different coordinate blocks are geometrically aligned with different semantic facets, and nested prefixes within a block represent different levels of semantic abstraction. Unlike materialized categorical attributes, SSEs represent semantic facets as continuous geometric spaces, allowing semantic comparisons beyond a predefined set of labels. We formulate a range query model over SSEs and use it to define relational database operations, including semantic filtering, similarity ranking, and joins. We further formulate grouping and aggregation over the learned semantic spaces. We present two complementary approaches for learning SSEs and address schema compatibility across relations through sequential alignment of shared semantic join keys. Our experiments on four real-world datasets demonstrate the effectiveness of SSEs in capturing facet-specific and hierarchical semantics while preserving general similarity search quality.\n  This paper takes the first step toward the development of rVecDBs, opening up a range of research directions in indexing, query optimization, and physical database design. The authors hope this work lays the foundation for a new generation of vector databases where relational query processing and similarity search operate directly over learned representations.",
+    "published_date": "2026-11-26T02:45:34Z",
+    "updated_date": "2026-11-26T02:45:34Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.35438v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.35438v1",
+    "source": "arxiv",
+    "score": 0.34258624792099,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理、查询优化、向量数据库、聚合相关技术。\n\n核心内容：Vector databases use embeddings for similarity search while relying on traditional attributes for relational query processing. This separation limits their applicability to domains where the semantic attributes required for database operations are not explicitly available。",
+    "takeaway": "本文聚焦查询处理、查询优化、向量数据库，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.35522",
+    "title": "RedMem-Store: Characterizing and Optimizing Storage Engine for LLM User Memory at Production Scale",
+    "authors": [
+      "Bing Tian",
+      "Xiao Chen",
+      "Haikun Liu",
+      "Rui Ma",
+      "Yiping Sun",
+      "Jinwei Zhang",
+      "Xiangrui Yang",
+      "Zhuohui Duan",
+      "Lipeng Liang",
+      "Fengjun Zhang",
+      "Yue Chen",
+      "Xiaocheng Zhong",
+      "Zhiyong Wang",
+      "Xiaofei Liao"
+    ],
+    "abstract": "Memory systems enable LLM applications to personalize question answering, recommendation, and semantic search using information retained from previous interactions. At RedNote, a global social networking platform serving 400 million users, the workload is heavily skewed: the vast majority of users hold only a few memories and often remain idle. Existing memory frameworks store memories in general-purpose vector databases, posing a fundamental scalability dilemma: isolating each user incurs prohibitively high storage overhead, whereas pooling all users into a shared index significantly increases query I/Os to the global corpus rather than the target user's data. We present RedMem-Store, a storage engine for production-scale user memory that resolves this dilemma through a virtual collection abstraction, providing logical per-user isolation over physically shared storage. This design eliminates per-user fixed storage overhead while keeping memory usage proportional to active users and confining each request's I/O to individual user data. Specifically, RedMem-Store incorporates three novel designs: 1) an access-aware virtual collection layout to locate active users in memory and read only required disk blocks, 2) user-batched in-place updates to coalesce small writes and amortize update I/Os, and 3) in-collection hybrid retrieval to filter vectors and search keywords over shared ordinals, deferring the read of texts in users' memory to mitigate unnecessary I/Os. Across production-scale workloads, RedMem-Store preserves P99 query latency at about 1ms regardless of the number of users. Compared with Qdrant and Milvus, RedMem-Store reduces P50 query latency by up to 25.8X and 14.8X, respectively. RedMem-Store has been deployed and served 400 million users stably for several months, significantly reducing the hardware cost of RedNote's production memory service by over 90%.",
+    "published_date": "2026-11-26T04:20:20Z",
+    "updated_date": "2026-11-26T04:20:20Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.35522v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.35522v1",
+    "source": "arxiv",
+    "score": 0.27909447193145753,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究向量数据库、存储引擎、网络、延迟优化相关技术。\n\n核心内容：Memory systems enable LLM applications to personalize question answering, recommendation, and semantic search using information retained from previous interactions. At RedNote, a global social networking platform serving 400 million users, the workload is heavily skewed: the vast majority of users h...。",
+    "takeaway": "本文聚焦向量数据库、存储引擎、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2611.35595",
+    "title": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees",
+    "authors": [
+      "Neil Marchant",
+      "Renata Borovica-Gajic",
+      "Benjamin Rubinstein",
+      "Olga Ohrimenko"
+    ],
+    "abstract": "Emerging semantic database systems use Large Language Models (LLMs) to evaluate natural language predicates during query processing. However, invoking an expensive frontier model for every tuple is prohibitively costly and induces high latency. Model cascades mitigate these limitations by using a cheap proxy to score all tuples, escalating only uncertain predictions to an expensive LLM oracle. To be deployed reliably, cascades are tuned on a sample of oracle-labeled tuples to satisfy precision and recall targets with high probability. Our comprehensive audit reveals that several existing tuning methods frequently violate these guarantees: state-of-the-art techniques are certified unsound on up to 90.5% of benchmarks and can miss accuracy targets by more than 70 percentage points.\n  To improve efficiency and ensure soundness guarantees for semantic databases, we design ACTIS, an adaptive cascade tuning framework. ACTIS acquires oracle labels incrementally using anytime-valid tests with finite-sample safeguards, avoiding the over- or under-sampling pitfalls of a fixed pilot sample. A decoupled fixed-sequence search explores fine-grained threshold grids without conservative multiple-testing corrections, while a variance-minimizing importance sampling distribution reduces labels spent on uninformative negatives for selective queries. A value-of-information stopping rule halts tuning when additional oracle labeling costs exceed expected savings across the remaining workload. Across 42 benchmarks with cloud and local proxies, ACTIS matches or outperforms the only sound baseline on 39 of 42 settings, reducing oracle calls by up to 5.1$\\times$.",
+    "published_date": "2026-11-26T05:55:33Z",
+    "updated_date": "2026-11-26T05:55:33Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.35595v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.35595v1",
+    "source": "arxiv",
+    "score": 0.19944313049316406,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理、数据库系统、延迟优化相关技术。\n\n核心内容：Emerging semantic database systems use Large Language Models (LLMs) to evaluate natural language predicates during query processing. However, invoking an expensive frontier model for every tuple is prohibitively costly and induces high latency。",
+    "takeaway": "本文聚焦查询处理、数据库系统、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.33074",
+    "title": "On the Creation of Object-Centric Event Logs from Patient Journeys",
+    "authors": [
+      "Saimir Bala",
+      "Neven Borak",
+      "Maximilian König",
+      "Anjo Seidel",
+      "Zeinab Soleimani",
+      "Lorenzo Famiglini",
+      "Lev Petrov",
+      "Jonas Witt",
+      "Mathias Weske"
+    ],
+    "abstract": "Interactions between patients and health systems as well as conditions that individuals experience during a disease are represented in patient journeys. Therefore, patient journeys are important assets to investigate how care is being provided, and how health systems can be designed to better suit the needs of patients. While there is initial work on patient journeys from a process mining perspective with traditional case notions, object-centric process mining techniques have yet to be covered. This is unfortunate, since due to the rich structure of objects and their relationships, object-centric process mining approaches are particularly promising in this context. This paper addresses this gap by investigating object-centric event log (OCEL) generation from patient journeys. Based on a list of challenges and requirements, the paper presents an approach for the creation of OCELs from patient journey data. The approach is evaluated on a synthetic patient cohort provided by our industry partner.",
+    "published_date": "2026-11-24T18:11:19Z",
+    "updated_date": "2026-11-24T18:11:19Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.33074v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.33074v1",
+    "source": "arxiv",
+    "score": 0.1988835334777832,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Interactions between patients and health systems as well as conditions that individuals experience during a disease are represented in patient journeys. Therefore, patient journeys are important assets to investigate how care is being provided, and how health systems can be designed to better suit t...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2611.36963",
+    "title": "SURF: Substring Filtered Approximate Nearest Neighbor Search",
+    "authors": [
+      "Jiadong Xie",
+      "Hao Jiang",
+      "Yingfan Liu",
+      "Jeffrey Xu Yu",
+      "Hui Li",
+      "Jiangtao Cui"
+    ],
+    "abstract": "Given a collection of objects ${O}$ with high-dimensional vectors and associated strings, such as product images and their textual descriptions, filtered approximate nearest neighbor (ANN) search retrieves vectors similar to a query vector $q$ while satisfying a user-specified predicate. We study substring filtered ANN search, where eligible objects are those whose string attributes contain a query string as a substring. Existing methods are sensitive to query selectivity: they either enumerate large qualifying sets or traverse many non-qualifying objects, incurring redundant distance computations. Although VectorMaton introduces a dedicated index for this problem, its fine-grained automaton states and heuristic index reuse strategy without global optimality guarantees lead to substantial indexing overhead. We propose SURF, an index featuring a provably minimal suffix automaton that confines graph traversal to objects satisfying the substring predicate. To further reduce its index cost, we develop ComSURF, which introduces path and ancestor compression and optimally combines them through a dynamic programming algorithm. We also extend our approach to support SQL LIKE predicate queries with two wildcards. We conduct extensive performance studies and confirm the accuracy and efficiency of our approach in comparison with the state-of-the-art approaches.",
+    "published_date": "2026-11-27T06:27:13Z",
+    "updated_date": "2026-11-27T06:27:13Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.36963v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.36963v1",
+    "source": "arxiv",
+    "score": 0.19685739278793335,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索相关技术。\n\n核心内容：Given a collection of objects ${O}$ with high-dimensional vectors and associated strings, such as product images and their textual descriptions, filtered approximate nearest neighbor (ANN) search retrieves vectors similar to a query vector $q$ while satisfying a user-specified predicate. We study su...。",
+    "takeaway": "本文聚焦近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.34363",
+    "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
+    "authors": [
+      "Shreshth Rai",
+      "Rishii Kumar Singh",
+      "Aksh Aggarwal"
+    ],
+    "abstract": "Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form). On 1,302 synthetic audit questions, the strict form lowers the share of buggy queries paid in full from 29.5% to 16.8% and of reward hacks from 54.1% to 1.9%, rejecting 0 of 2,847 correct queries; copies from a family-blind generator do about as well. In a controlled GRPO comparison on a 3.35B model with three seeds per arm, training on the mean form did not improve in-domain accuracy (8.4% vs 11.7%), because the two rewards disagreed on only 5-7% of rollouts; on Spider it gained 1.6 points. One seed reverses both signs, so single-seed reward comparisons mislead. Code: https://github.com/RishiiGamer2201/counterfactual-sql-rewards ; data, models, demo: https://huggingface.co/counterfactual-sql",
+    "published_date": "2026-11-25T13:30:26Z",
+    "updated_date": "2026-11-25T13:30:26Z",
+    "categories": [
+      "cs.LG",
+      "cs.CL",
+      "cs.DB"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2611.34363v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34363v1",
+    "source": "arxiv",
+    "score": 0.18660506546497346,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.32073",
+    "title": "Efficient Semantic ORDER BY via Transitivity-Aware LLM Batch Sorting",
+    "authors": [
+      "Akinkunle Akintayo Akinola",
+      "Arijit Khan"
+    ],
+    "abstract": "Large language models (LLMs) enable declarative semantic sorting through LLM-ORDER BY operators that rank tuples according to natural-language criteria over unstructured data. Executing such operators efficiently is challenging because LLM comparisons are expensive, stochastic, and sometimes inconsistent. Pairwise approaches require many costly calls. Listwise approaches such as external merge sort rank several items per call, but they follow a fixed merge schedule and keep no record of earlier answers: each merge call re-asks orderings that previous calls have already revealed, directly or by transitivity. We present Transitive Batched Sort (TBS), a transitivity-aware physical operator for semantic sorting that records every revealed preference in a global acyclic preference graph and issues a listwise request only for items whose relative order is not yet implied. To scale, TBS stores only directly observed preferences and answers transitivity queries through a memory-efficient reachability index; to handle noisy LLM outputs, it validates responses and rejects cycle-inducing updates. We evaluate TBS on six benchmarks spanning structured sorting, product price ranking, passage ranking, and personalized recommendation with four LLMs. TBS reduces API calls by 12-20x relative to pairwise quicksort and, at the same batch size, uses 1.1-1.6x fewer calls and 1.3-5.3x lower cost than listwise merge sort while achieving competitive or higher ranking quality across most benchmarks; on Amazon it scales to one million products. These results show that reusing previously inferred preference relations, rather than re-querying them, is an effective foundation for scalable semantic ORDER BY operators.",
+    "published_date": "2026-11-24T06:58:32Z",
+    "updated_date": "2026-11-24T06:58:32Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.32073v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.32073v1",
+    "source": "arxiv",
+    "score": 0.18193447589874268,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究排序相关技术。\n\n核心内容：Large language models (LLMs) enable declarative semantic sorting through LLM-ORDER BY operators that rank tuples according to natural-language criteria over unstructured data. Executing such operators efficiently is challenging because LLM comparisons are expensive, stochastic, and sometimes inconsi...。",
+    "takeaway": "本文聚焦排序，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2611.32894",
+    "title": "Alert-Preserving Lossy Compression of Monitoring Time Series",
+    "authors": [
+      "Bogdan Serykh"
+    ],
+    "abstract": "Monitoring systems store large volumes of floating-point time series, and most of these data are read only by alerting rules: threshold tests on window aggregates with a hold duration. A lossy compressor with one error bound for all samples either wastes space far from the thresholds or changes alerts near them. We use the alert decisions as the correctness criterion. For every rule, the reconstructed series must produce the same sequence of alert states (Inactive, Pending, Firing) as the original, at any evaluation interval and phase. For PromQL threshold rules over last, avg/sum/min/max_over_time and rate we derive a sound error budget for each sample, computable in linear time. It is the smallest value, over all windows that contain the sample, of the window's distance to the threshold divided by a Lipschitz constant. Because the aggregates are monotone, the budget splits into separate bounds for downward and upward errors. For Prometheus' extrapolated rate, an order-preserving quantizer leaves only the first and last sample of each window constrained. Our codec combines predictive coding, a range coder and a lazy step choice that keeps the prediction whenever the budget allows, which suits the asymmetric budget. After encoding, it decodes the output, re-evaluates every rule and repairs any changed decision, so the guarantee holds for the floating-point output. Parts of the floating-point argument are machine-checked with Kani. On 13 real series from the public Prometheus demo servers (7 and 30 days), the codec keeps every alert decision (9,055 firings) at 1.0-1.5 bits per value. This is 4-6.5 times less than a uniform bound tuned on the same data and less than Compression Safeguards over SZ3 on 19 of 26 rule variants. In an ablation, the one-sided budget and the lazy step choice together reduce the size by a factor of 2.4-2.5",
+    "published_date": "2026-11-24T16:22:46Z",
+    "updated_date": "2026-11-24T16:22:46Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.32894v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.32894v1",
+    "source": "arxiv",
+    "score": 0.14150822162628174,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Monitoring systems store large volumes of floating-point time series, and most of these data are read only by alerting rules: threshold tests on window aggregates with a hold duration. A lossy compressor with one error bound for all samples either wastes space far from the thresholds or changes aler...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]

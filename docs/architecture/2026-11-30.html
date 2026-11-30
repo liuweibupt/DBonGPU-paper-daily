@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-11-30</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-11-30</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-11-30" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 8 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-11-30.html" aria-current="page">2026-11-30</a></li>
+<li><a href="2026-11-29.html">2026-11-29</a></li>
+<li><a href="2026-11-28.html">2026-11-28</a></li>
+<li><a href="2026-11-27.html">2026-11-27</a></li>
+<li><a href="2026-11-26.html">2026-11-26</a></li>
+<li><a href="2026-11-25.html">2026-11-25</a></li>
+<li><a href="2026-11-24.html">2026-11-24</a></li>
+<li><a href="2026-11-23.html">2026-11-23</a></li></ul>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.37738v1" target="_blank" rel="noopener">Scaling Engram Inference with Tiered CXL Memory and Cross-Block Execution</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Haojia Zhang, Hanzhi Xun, Yang Ou, Jiaqing Xu 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Engram用稀疏的外观取代了大语言模型中的部分知识检索,为组成推理保留了更多的变形器块. 然而,其嵌入的缩放带来了两个挑战:平衡内存容量,成本,以及访问延迟横跨Engram块,以及隐藏-隐藏状态依赖门和Conv执行,同时限制隐藏状态差异. 我们提出FlexEngram,一个有三种机制的以解码为重点的框架。 首先,区块分类投放使用HBM表示主干状态,主机DRAM表示嵌入输出,CXL-DRAM表示早期Engram块的嵌入,其余则表示CXL-PCM. 分享、分批阅读和可重复使用的固定缓冲装置可降低交付成本。 第二,依赖意识异构执行使用早先隐藏的状态,通过CPU,GPU,或ASIC加速,与主干线计算重叠Gate和Conv. 目标块将由此产生的三角洲加入其隐藏状态,而CUDA聚变则减少残余GPU的俯冲. 第三,一个适应性调度器预测最小的CPU-accelerated外观距离Gate-Conv以及转移成本和观测到的区块时间. GPU和ASIC加速使用单块望头. 在Qwen3-4B和Llama-3.1-8B-Instruct上,FlexEngram的平均解码吞吐量比VanillaEngram提高了3.15%,比PoolingEngram提高了3.23%. 调度器在预测和测量到的跨多个工作负载最小视距之间实现100%的匹配. 【该句原文】Eight Engrams outperform two-module VanillaEngram in throughput. 通过这三条路径,每条新增的Engram都会发生0.24%的平均吞吐量损失,比VanillaEngram下降83.46%,支持较大的有条件内存,且间接费用最小.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Engram replaces part of knowledge retrieval in large language models with sparse lookup, reserving more Transformer blocks for compositional reasoning. However, scaling its embeddings poses two challenges: balancing memory capacity, cost, and access latency across Engram blocks, and hiding hidden-state-dependent Gate and Conv execution while limiting hidden-state differences. We present FlexEngram, a decode-focused framework with three mechanisms. First, block-wise disaggregated placement uses HBM for backbone state, host DRAM for Embedding outputs, CXL-DRAM for early Engram blocks&#x27; embeddings, and CXL-PCM for the rest. Sharing, batched reads, and reusable pinned buffers reduce delivery costs. Second, dependency-aware heterogeneous execution uses earlier hidden states to overlap Gate and Conv with backbone computation through CPU, GPU, or ASIC acceleration. The target block adds the resulting delta to its hidden state, while CUDA fusion reduces residual GPU overhead. Third, an adaptive scheduler predicts the minimum CPU-accelerated lookahead distance from Gate-Conv and transfer costs and observed block times. GPU and ASIC acceleration use one-block lookahead. On Qwen3-4B and Llama-3.1-8B-Instruct, FlexEngram improves average decode throughput by 3.15% over VanillaEngram and 3.23% over PoolingEngram. The scheduler achieves a 100% match between predicted and measured minimum lookahead distances across multiple workloads. Eight Engrams outperform two-module VanillaEngram in throughput. Across the three paths, each added Engram incurs 0.24% mean throughput loss, an 83.46% smaller decline than VanillaEngram, supporting larger conditional memory with minimal overhead.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在Qwen3-4B和Llama-3.1-8B-Instruct上,FlexEngram的平均解码吞吐量比VanillaEngram提高了3.15%,比PoolingEngram提高了3.23%. 调度器在预测和测量到的跨多个工作负载最小视距之间实现100%的匹配.</dd></div><div><dt>创新点</dt><dd>1. 我们提出FlexEngram,一个有三种机制的以解码为重点的框架。；2. 首先,区块分类投放使用HBM表示主干状态,主机DRAM表示嵌入输出,CXL-DRAM表示早期Engram块的嵌入,其余则表示CXL-PCM.；3. 第二,依赖意识异构执行使用早先隐藏的状态,通过CPU,GPU,或ASIC加速,与主干线计算重叠Gate和Conv.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.37738v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.37738v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.37679v1" target="_blank" rel="noopener">ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated Memory</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span> <span class="tag">cs.MA</span></div>
+            <p class="paper-authors">Kaili Wang, Ben Stoffelen, Alejandra Lopez de Aberasturi Gomez, Diederik M. Roijers 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>寄存器传输级(RTL])代码在时间,面积和能量方面必须既在功能上正确又在物理上有效,然而LLM-basedRTL代理起草的假想设计却无法证明正确性或可靠地引导修复. 我们提出ChipArc,这是一个可审计的多代理框架,其中模型提出RTL并诊断失败,而确定性控制器则核查每个候选人,只促进严格核实的改进,记录所有决定,供离线审计。 一个关键的设计选择是单个经验证的全球内存,共享于同时代代理:每个代理存储一个经评价的修复的有限度记录(伪称,更改,以及经验证的测量结果),因此代理相互重复了经过核实的跨任务经验,同时排除了当前任务和隐藏资产(如金色参考). 使用Kimi K3,ChipArc在CVDP的非商业性智能体式代码生成子集中解决了92项任务中的89项,在被评价系统中以每通过一次的最低平均模型成本. 在43个验证-验证 ChipBench Verilog-generation任务上,它解决了38个任务的平均值,相比之下,ACE-RTL有34个,MAGE有27个. 受控衰竭显示共享内存提升了约12%的修复覆盖率. 最后,我们带着同样的核查器控制的纪律,一路对一个GCD/RSA加速器进行物理优化,报告面积、延迟和能量的减少;一个有界限的正式大门也暴露出一个协议错误,它既能发挥功能,又能产生一个单独的24个测试回归。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Register-transfer level (RTL) code must be both functionally correct and physically efficient in timing, area, and energy, yet LLM-based RTL agents draft plausible designs without being able to certify correctness or reliably guide repair. We present ChipArc, an auditable multi-agent framework in which models propose RTL and diagnose failures while a deterministic controller verifies each candidate and promotes only strictly verified improvements, recording every decision for offline audit. A key design choice is a single verifier-gated global memory shared across concurrent agents: each stores a bounded record of an evaluated repair (hypothesis, change, and verifier-measured outcome), so agents reuse one another&#x27;s verified experiences across tasks, while excluding current-task and hidden assets (e.g., golden references). Using Kimi K3, ChipArc solves 89 of 92 tasks in CVDP&#x27;s non-commercial agentic code-generation subset at the lowest mean model cost per pass among the evaluated systems. On the 43 verifier-valid ChipBench Verilog-generation tasks, it solves a mean of 38 tasks, compared with 34 for ACE-RTL and 27 for MAGE. A controlled ablation shows the shared memory raises repair coverage by about 12%. Finally, we carry the same verifier-controlled discipline all the way to physical optimization of a GCD/RSA accelerator, reporting reductions in area, delay, and energy; a bounded formal gate also exposes a protocol bug that both the functional harness and a separate 24-test regression miss.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们提出ChipArc,这是一个可审计的多代理框架,其中模型提出RTL并诊断失败,而确定性控制器则核查每个候选人,只促进严格核实的改进,记录所有决定,供离线审计。；2. 最后,我们带着同样的核查器控制的纪律,一路对一个GCD/RSA加速器进行物理优化,报告面积、延迟和能量的减少;一个有界限的正式大门也暴露出一个协议错误,它既能发挥功能,又能产生一个单独的24个测试回归。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.37679v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.37679v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.37169v1" target="_blank" rel="noopener">NoP Generator: Package-Aware Co-Design of Chiplet Systems</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Yishan Zhang, Lei Shen</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>芯片集成使系统能够超越单一死亡的面积限制,并为设计再利用和降低成本创造了机会。 要实现这些好处,就必须共同探索芯片界限、制造工艺、芯片间网络和包装技术。 我们提出NoP 发电机,一个Network-on-Package(NoP)共同设计框架。 建筑师指定了一个系统的功能区块,它们之间的通信要求,以及可用的技术. 从这些投入中,框架通过共同确定芯片边界,流程任务,芯片间地形和路由,以及底板等来合成一个可行的包设计. 利用每个阶段的相同通信要求,框架探索2.5D互联和3D堆叠的组合,以尽量减少包成本,或在成本上限下,芯片间提供的总带宽(内置容量). 【该句原文】Our seven benchmarks model chiplet-based designs used in commercial processors and accelerators. 【该句原文】At a production volume of one million units, cost-oriented search lowers geometric mean package cost by 26.9% relative to the manual references. 每个参考软件包作为上限的成本,面向容量的搜索满足相同的通信要求,同时将安装容量的几何手段和软件包的成本分别降低16.8%和2.1%。 这些结果显示,将包装作为主动设计变量进行自动化勘探的价值。 源代码和基准是公开的。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Chiplet integration enables systems beyond a single die&#x27;s area limit and creates opportunities for design reuse and cost reduction. Realizing these benefits requires exploring chiplet boundaries, fabrication processes, inter-chiplet networks, and packaging technologies together. We present NoP Generator, a Network-on-Package (NoP) co-design framework. Architects specify a system&#x27;s functional blocks, the communication requirements between them, and the available technologies. From these inputs, the framework synthesizes a feasible package design by jointly determining chiplet boundaries, process assignments, inter-chiplet topology and routing, and the floorplan. Using the same communication requirements at each stage, the framework explores combinations of 2.5D interconnects and 3D stacking to minimize package cost or, under a cost ceiling, the total bandwidth provisioned between chiplets (installed capacity). Our seven benchmarks model chiplet-based designs used in commercial processors and accelerators. At a production volume of one million units, cost-oriented search lowers geometric mean package cost by 26.9% relative to the manual references. With each reference&#x27;s package cost as the ceiling, capacity-oriented search meets the same communication requirements while reducing the geometric means of installed capacity and package cost by 16.8% and 2.1%, respectively. These results demonstrate the value of automated exploration with packaging as an active design variable. The source code and benchmarks are publicly available.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>每个参考软件包作为上限的成本,面向容量的搜索满足相同的通信要求,同时将安装容量的几何手段和软件包的成本分别降低16.8%和2.1%。</dd></div><div><dt>创新点</dt><dd>1. 我们提出NoP 发电机,一个Network-on-Package(NoP)共同设计框架。；2. 利用每个阶段的相同通信要求,框架探索2.5D互联和3D堆叠的组合,以尽量减少包成本,或在成本上限下,芯片间提供的总带宽(内置容量).</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.37169v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.37169v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.37032v1" target="_blank" rel="noopener">Phase-Aware Monte Carlo Tree Search with LLM-Guided Proposal for Multi-Objective Physical Design Tuning</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Jongho Yoon, Jeonghyun Choi, Jaemin Seo, Seokhyeong Kang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>物理设计调试必须在昂贵的全流处决预算有限的情况下搜索一个大参数空间. 这项任务很困难,因为设计决定是相交的,失败可能只在后期出现,必须用多个PPA目标来换取清洁可行的解决方案。 我们提出PILOT-Agent,一个相感知框架,将这个问题表述为蒙特卡洛树搜索在配置前缀上与设计流程的指令阶段一致. 在每个前缀中,一个LLM提议代理生成符合上下文条件的下一阶段候选人. 一项代用筛选政策预测哪些候选人值得执行,一项了解档案的树政策将评价预算分配给预期改善Pareto战线的候选人。 在同一预算下,PILOT-Agent比巴伊西亚优化和LLM-agent基线更准确地恢复清洁可行的帕雷托战线,将超量和覆盖误差比最强基线减少31%和52%。 PILOT-Agent还一贯认为,设计点可以改进一个PPA的目标,而不贬低其他目标。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Physical design tuning must search a large parameter space under a limited budget of expensive full-flow executions. The task is hard because design decisions are phase-coupled, failures may surface only in later stages, and multiple PPA objectives must be traded off over clean-feasible solutions. We present PILOT-Agent, a phase-aware framework that formulates this problem as Monte Carlo Tree Search over configuration prefixes aligned with the ordered stages of the design flow. At each prefix, an LLM Proposal Agent generates context-conditioned next-phase candidates. A surrogate screening policy predicts which candidates are worth executing, and an archive-aware tree policy allocates the evaluation budget to candidates expected to improve the Pareto front. Under the same budget, PILOT-Agent recovers clean-feasible Pareto fronts more accurately than Bayesian optimization and LLM-agent baselines, cutting hypervolume and coverage error by 31% and 52% over the strongest baselines. PILOT-Agent also consistently finds design points improving one PPA objective without degrading the others.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>一项代用筛选政策预测哪些候选人值得执行,一项了解档案的树政策将评价预算分配给预期改善Pareto战线的候选人。 PILOT-Agent还一贯认为,设计点可以改进一个PPA的目标,而不贬低其他目标。</dd></div><div><dt>创新点</dt><dd>1. 我们提出PILOT-Agent,一个相感知框架,将这个问题表述为蒙特卡洛树搜索在配置前缀上与设计流程的指令阶段一致.；2. 在每个前缀中,一个LLM提议代理生成符合上下文条件的下一阶段候选人.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.37032v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.37032v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36892v1" target="_blank" rel="noopener">A Repeating Analog Finite-Element Circuit Block for 3D Continuous and Discontinuous Galerkin Methods</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Arash Ghasemi</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>有限元素组装图 自然上线 。 我们为四面体元素提出一个重复的模拟电路块,该电路块存储元素的硬度系数,并给予每个元素行自己的缓冲. 一个数字程序员在解前设置系数和开关,所以相同的块要么组装连续的Galerkin(CG),要么组装对称的内-平面不连续的Galerkin(SIPG)方程,而不需要通用的场-可编程的模拟阵列. 我们得到的缩放,使每个元素在保留Gallerkin两个系统的同时,将其系数与可用的导线范围相匹配。 在LTspice模拟scalar扩散中,精细的线性(P1)和四极(P2)CG带理想系数导电的电路将数字有限元素溶液复制到1.342和5.161μV根正方内部. 【该句原文】With fixed-state memristor reads and transistor buffers, a 25 mV drive chosen on one family of meshes holds the circuit error to 1.76-3.73% of the digital discretization error on six new P2 CG and SIPG cases, well inside a 10% budget. 对于三维弹性的基板式Stanford兔子,用精确的系数电阻器和晶体管缓冲器模拟,重新编程电压极和元件电流尺度将最佳P1CG电路误差从更细的P2解决方案估计的146%降至3.98%,局部的跟踪电流校正在准确得分时恢复数字SIPG解决方案.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Finite element assembly maps naturally onto wiring. We present a repeating analog circuit block for a tetrahedral element that stores the element&#x27;s stiffness coefficients and gives every element row its own buffer. A digital programmer sets the coefficients and switches before the solve, so the same blocks assemble either continuous Galerkin (CG) or symmetric interior-penalty discontinuous Galerkin (SIPG) equations without a general-purpose field-programmable analog array. We derive the scaling that lets each element fit its coefficients to the available conductance range while preserving both Galerkin systems. In LTspice simulations of scalar diffusion, refined linear (P1) and quadratic (P2) CG circuits with ideal coefficient conductances reproduce digital finite element solutions to within 1.342 and 5.161 $μ$V root mean square. With fixed-state memristor reads and transistor buffers, a 25 mV drive chosen on one family of meshes holds the circuit error to 1.76-3.73% of the digital discretization error on six new P2 CG and SIPG cases, well inside a 10% budget. For three-dimensional elasticity of a base-clamped Stanford bunny, simulated with exact coefficient resistors and transistor buffers, reprogramming the voltage polarities and element current scales lowers the finest P1 CG circuit error from 146% to 3.98% of the discretization error estimated from a finer P2 solution, and a local tracking-current correction recovers the digital SIPG solution when its gains are exact.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们为四面体元素提出一个重复的模拟电路块,该电路块存储元素的硬度系数,并给予每个元素行自己的缓冲.；2. 我们得到的缩放,使每个元素在保留Gallerkin两个系统的同时,将其系数与可用的导线范围相匹配。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36892v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36892v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36857v1" target="_blank" rel="noopener">QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-27</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span> <span class="tag">cs.LO</span></div>
+            <p class="paper-authors">Chenrui Cao, Chongxiao Li, Yutong Wu, Hongqin Lyu 等 14 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>随着LLMs加速自动化的寄存器传输级(RTL)代码生成,验证生成的设计满足其规格成为关键瓶颈. 我们提出TheoremV,一个使用Lean 4定理证明的智能体式框架,可以自动建立大规模RTL设计与高级参考模型之间端到端功能等同的完整证明. TheoremV弥合了两个差距:循环精确度RTL和高级参考模型之间的抽象差距,以及RTL和证明语言之间的表达差距. 对于抽象差距,TheoremV引入了Speculated IRs:一个LLM代理提出候选中间模型,通过差分模拟迅速过滤出坏模型,并使用证明反馈对其进行修正,打破了跨抽象层次的端到端证明,形成一个等效的lemmas链. 对于表示空白,一个基于Yosys的RTL-to-Lean编译器在保留词级信号和模块层次的同时保持工业前端覆盖,端口级依赖性分析在模块接口中消除虚假的组合循环. 关于商业高等值检查器超时和现有自动验证器故障的任务,TheoremV证明硅经证明的浮点和矩阵单元(XiangShan Fudian和NVDLA CMAC)与高级参考模型的功能等同,以及PicoRV32核心对官方RISC-V Sail spec,在PicoRV32中找到一个真实的RISC-V spec bug(在FENCE指令中).</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specs has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models. TheoremV bridges two gaps: the abstraction gap between cycle-accurate RTL and high-level reference models, and the representation gap between RTL and proof languages. For the abstraction gap, TheoremV introduces Speculated IRs: an LLM agent proposes candidate intermediate models, quickly filters out bad ones via differential simulation, and revises them using proof feedback, breaking an end-to-end proof across abstraction levels into a chain of equivalence lemmas. For the representation gap, a Yosys-based RTL-to-Lean compiler keeps industrial frontend coverage while preserving word-level signals and module hierarchy, and port-level dependency analysis removes false combinational loops at module interfaces.
+  On tasks where commercial high-level equivalence checkers time out and existing automated provers fail, TheoremV proves the functional equivalence of silicon-proven floating-point and matrix units (XiangShan Fudian and NVDLA CMAC) against high-level reference models, as well as the PicoRV32 core against the official RISC-V Sail spec, finding a real RISC-V spec bug (in the FENCE instruction) in PicoRV32.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对于抽象差距,TheoremV引入了Speculated IRs:一个LLM代理提出候选中间模型,通过差分模拟迅速过滤出坏模型,并使用证明反馈对其进行修正,打破了跨抽象层次的端到端证明,形成一个等效的lemmas链.</dd></div><div><dt>创新点</dt><dd>1. 我们提出TheoremV,一个使用Lean 4定理证明的智能体式框架,可以自动建立大规模RTL设计与高级参考模型之间端到端功能等同的完整证明.；2. 对于表示空白,一个基于Yosys的RTL-to-Lean编译器在保留词级信号和模块层次的同时保持工业前端覆盖,端口级依赖性分析在模块接口中消除虚假的组合循环.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36857v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36857v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36723v1" target="_blank" rel="noopener">Power-Aware Simulation and Formal Equivalence for Unmodified SystemC and SystemVerilog RTL</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.AR</span> <span class="tag">cs.LO</span></div>
+            <p class="paper-authors">Mayur Kubavat</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>现代的系统-芯片在外部IEEE Std 1801 United Power Format (.upf) Tcl脚本中指定了功率Gating,域位隔离,以及状态保留,这样RTL模块就可以在模拟,合成,以及正式的签注中保持便携式. 建立在SystemC,Verilator,和UVM-SystemC上的C++17验证环境对这些脚本没有运行时间: 之前的SystemC功率库或者在不腐蚀硬件状态的情况下估算交易级别能量,或者在RTL模块内嵌入自定义的C++宏,打破合成和形式等同. 来自外部观察者的强制信号也违反了IEEE1666-2023排程器和单写无变体,而可合成SystemC整数和Verilator模型则使用两种状态类型来降低Verilog &#x27;X值并遮掩缺失的隔离细胞. 我们提出一个Systemc-lp,一个C++17 IEEE 1801引擎,基于一个UPF-agnostic,+256线的政策接口在SystemC 3.0.3内核中. 将电源意图保留在 RTL 中,允许一个未修改的设计和.upf 规格驱动器在 UPF 被禁用时绕过功能运行; 循环精确模拟使用过程 gating,四态 &#x27;X/&#x27; Z 和二态 CORRUPT_JITTER 腐败, 激活时只使用标题 UVM/TLM/FC4SC 适配器; 和 svcc 和 InFormal 中的词级 Btor2 和 SystemVerilog 正式证明. 【该句原文】Across the open Accellera C++17 verification stack (969/969 SystemC kernel tests, ASan+UBSan clean) and an APB PMU-timer subsystem, disabling UPF stays within 5% of unhooked SystemC, formal proofs finish within 70 ms, and cross-checking all three tools uncovered three bugs in systemc-lp alongside six RTL, UPF, and firmware-sequencing defects missed by directed simulation.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Modern systems-on-chip specify power gating, domain isolation, and state retention in external IEEE Std 1801 Unified Power Format (.upf) Tcl scripts so that RTL modules stay portable across simulation, synthesis, and formal sign-off. C++17 verification environments built on SystemC, Verilator, and UVM-SystemC have no runtime for those scripts: prior SystemC power libraries either estimate transaction-level energy without corrupting hardware state or embed custom C++ macros inside RTL modules, breaking synthesis and formal equivalence. Forcing signals from external observers also violates IEEE 1666-2023 scheduler and single-writer invariants, while synthesizable SystemC integers and Verilator models use two-state types that drop Verilog &#x27;X values and mask missing isolation cells. We present systemc-lp, a C++17 IEEE 1801 engine built on a UPF-agnostic, +256-line policy interface in the SystemC 3.0.3 kernel. Keeping power intent out of RTL lets one unmodified design and .upf specification drive bypassed functional runs when UPF is disabled; cycle-accurate simulation with process gating, four-state &#x27;X/&#x27;Z and two-state CORRUPT_JITTER corruption, and header-only UVM/TLM/FC4SC adapters when active; and word-level Btor2 and SystemVerilog formal proofs in svcc and InFormal. Across the open Accellera C++17 verification stack (969/969 SystemC kernel tests, ASan+UBSan clean) and an APB PMU-timer subsystem, disabling UPF stays within 5% of unhooked SystemC, formal proofs finish within 70 ms, and cross-checking all three tools uncovered three bugs in systemc-lp alongside six RTL, UPF, and firmware-sequencing defects missed by directed simulation.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们提出一个Systemc-lp,一个C++17 IEEE 1801引擎,基于一个UPF-agnostic,+256线的政策接口在SystemC 3.0.3内核中.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36723v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36723v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36579v1" target="_blank" rel="noopener">A Principled Architecture-Level Error Model for Understanding, Evaluating, and Mitigating DRAM Read Disturbance</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.AR</span> <span class="tag">cs.CR</span></div>
+            <p class="paper-authors">Haocong Luo, Zhaoqiang Bai, Ataberk Olgun, İsmail Emir Yüksel 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>DRAM读作扰动(如RowHammer和RowPress)是一个根本性的DRAM安全性,可靠性和强性问题,在未访问的DRAM行中引起比特flips. 现有架构级错误模型过度简化了读取扰动比特弗利普的复杂条件(访问模式,时间,和数据模式),而现有设备级工程并不直接为架构级和系统级模型提供实用的方法. 我们的目标是构建一个架构级 DRAM 读取扰动错误模型 1 的原则性设备级错误机制, 2 忠实地复制 HC_first (最小的侵略者行激活计数以诱导至少一个比特flip) 跨越访问模式和时间. 我们的关键想法是:1)代表一个受害者行,它有三个不同的受害者细胞类型,易受到不同设备级别错误机制的影响;2)每个细胞类型如何用设备级别机制响应其两个相邻的词条(邻接的词条,NWL,和通过词条,PWL)的打开和关闭. 【该句原文】We validate our model on 24 commercial DDR4 modules from five manufacturers and one HBM2 stack. 对于每个模块,我们把模型与72个HC_first的测量值相匹配,并对照178个新的测量值进行验证,这些测量值涵盖新的受害者行和新的进入模式和时间(包括超出适值范围)。 【该句原文】Overall, 94.4% of predicted HC_first values agree with validation measurements (+/-15%, median error 5.4%), with similar accuracy on new rows (95.0%), new patterns/timings (94.7%), and HBM2 (93.8%). 【该句原文】We demonstrate two use cases: 1) integrating our model with gem5 and Ramulator 2 to reproduce key RowPress bitflip characteristics of a real RowPress program in full-system simulation, and 2) guiding RowPress-aware read-disturbance mitigation design and configuration more accurately than prior models. 我们将开放我们的模型。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>DRAM read disturbance (e.g., RowHammer and RowPress) is a fundamental DRAM security, reliability, and robustness issue that causes bitflips in unaccessed DRAM rows. Existing architecture-level error models oversimplify the sophisticated conditions (access patterns, timings, and data patterns) of read-disturbance bitflips, while existing device-level works do not directly provide a practical methodology for architecture- and system-level modeling.
+  Our goal is to build an architecture-level DRAM read disturbance error model that 1) is principled on device-level error mechanisms, and 2) faithfully reproduces HC_first (the minimum aggressor row activation count to induce at least one bitflip) across access patterns and timings. Our key idea is to 1) represent a victim row with three distinct victim cell types susceptible to different device-level error mechanisms, and 2) model how each cell type responds to the opening and closing of its two adjacent wordlines (the neighboring wordline, NWL, and the passing wordline, PWL) using device-level mechanisms.
+  We validate our model on 24 commercial DDR4 modules from five manufacturers and one HBM2 stack. For each module, we fit our model to 72 HC_first measurements and validate against 178 new measurements covering new victim rows and new access patterns and timings (including beyond the fitted range). Overall, 94.4% of predicted HC_first values agree with validation measurements (+/-15%, median error 5.4%), with similar accuracy on new rows (95.0%), new patterns/timings (94.7%), and HBM2 (93.8%).
+  We demonstrate two use cases: 1) integrating our model with gem5 and Ramulator 2 to reproduce key RowPress bitflip characteristics of a real RowPress program in full-system simulation, and 2) guiding RowPress-aware read-disturbance mitigation design and configuration more accurately than prior models. We will open-source our model.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】We demonstrate two use cases: 1) integrating our model with gem5 and Ramulator 2 to reproduce key RowPress bitflip characteristics of a real RowPress program in full-system simulation, and 2) guiding RowPress-aware read-disturbance mitigation design and configuration more accurately than prior models.</dd></div><div><dt>创新点</dt><dd>1. 我们的关键想法是:1)代表一个受害者行,它有三个不同的受害者细胞类型,易受到不同设备级别错误机制的影响;2)每个细胞类型如何用设备级别机制响应其两个相邻的词条(邻接的词条,NWL,和通过词条,PWL)的打开和关闭.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36579v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36579v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36480v1" target="_blank" rel="noopener">Ternix: Learning and Deploying Ternary Language Models with Shared Scaling</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span> <span class="tag">cs.CL</span></div>
+            <p class="paper-authors">Guoxiang Xu, Guozhen Ji, Qi Sun, Cheng Zhuo</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>最近,在边缘设备上运行大型语言模型(LLMs)的需求继续增长。 CPU-centric 部署将设备上的智能扩展至没有专用的硬件GPUs,因为CPUs是这些系统中最无处不在的处理器. 我们介绍Ternix-9B,它通过从Quen3.5-9B的在线蒸馏,共同学习所有文本参数的三角连接和共享组和源尺度。 为了提高CPU推理的效率,我们结合了紧凑的重量编码,表观计算,以及平行的排程. 【该句原文】Evaluations across seven full benchmarks and nine x86 and ARM CPUs show that Ternix-9B achieves a 50.16% mean score (76.9% of the BF16 teacher) with a 2.53 GB CPU execution weight file, while decoding at 32.19 tokens/s on an Intel Core Ultra 5 laptop and 51.85 tokens/s on Apple M6.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Demand for running large language models (LLMs) on edge devices has continued to grow recently. CPU-centric deployment extends on-device intelligence to hardware without dedicated GPUs, as CPUs are the most ubiquitous processors across these systems. We present Ternix-9B, which jointly learns ternary connections and shared group and source scales across all text parameters through online distillation from Qwen3.5-9B. To improve CPU inference efficiency, we combine compact weight encoding, table-lookup computation, and parallel scheduling. Evaluations across seven full benchmarks and nine x86 and ARM CPUs show that Ternix-9B achieves a 50.16% mean score (76.9% of the BF16 teacher) with a 2.53 GB CPU execution weight file, while decoding at 32.19 tokens/s on an Intel Core Ultra 5 laptop and 51.85 tokens/s on Apple M6.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>为了提高CPU推理的效率,我们结合了紧凑的重量编码,表观计算,以及平行的排程. 【该句原文】Evaluations across seven full benchmarks and nine x86 and ARM CPUs show that Ternix-9B achieves a 50.16% mean score (76.9% of the BF16 teacher) with a 2.53 GB CPU execution weight file, while decoding at 32.19 tokens/s on an Intel Core Ultra 5 laptop and 51.85 tokens/s on Apple M6.</dd></div><div><dt>创新点</dt><dd>1. 我们介绍Ternix-9B,它通过从Quen3.5-9B的在线蒸馏,共同学习所有文本参数的三角连接和共享组和源尺度。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36480v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36480v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2611.36267v1" target="_blank" rel="noopener">Do Inference Optimisations Survive the Closed Loop? A Cross-Layer Time-Budget Analysis of SmolVLA with Jetson Orin Nano Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-11-26</span> <span class="tag">cs.AR</span> <span class="tag">cs.RO</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Yuhang Huang, Yueheng Zhang, Xinrui Shen, Zhiqiang Que</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>推理 理想语言行动(VLA)政策的优化往往在一个组成部分或政策呼号边界上加以衡量,尽管部署结果取决于这些收益是否在远程执行和封闭循环中存活。 我们追踪一个SmolVLA检查站的优化转移,跨越固定形状组件、政策电话、PC-Jetson请求和LIBERO-Spatial事件。 PC保留了模拟和评价,而一个Jetson Orin Nano服务于政策推理 超过HTTP;每个闭路配置包含50集. 【该句原文】Relative to the released (N,E,H)=(10,1,50) setting, the selected (2,20,20) schedule reduced mean PC-local episode time from 90.8 to 28.5 s (68.6%), with observed success of 78% versus 72% and overlapping Wilson intervals. 仅限重量的训练后量化将存储参数的尺寸缩小了35.3%,峰值分配则减少了25.0%,但没有任何一个配置能击败FP16意味着Jetson托管的硬件内置(HIL)中的政策缓冲性. ATensorRT连接器相对于语言恢复了3.1%INT8,然而综合政策仍然比FP16全政策基线慢3.5%. 政策推理提供了96.1%至96.8%的平均请求延迟时间,而已完成的远程请求仅占平均集期的18.7%至22.7%。 E=20的反事实追踪重播覆盖395/395FP16请求,但0/423混合4/8位请求在1s的截止日期内. 这些结果表明,优化决定随测量界限和要求预算而变化。 它们不构成同步控制验证,仅限于一个检查站、一个边缘装置和模拟任务。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Inference optimisations for vision-language-action (VLA) policies are often measured at a component or policy-call boundary, although deployment outcomes depend on whether those gains survive remote execution and the closed loop. We trace optimisation transfer for one SmolVLA checkpoint across fixed-shape components, policy calls, PC-Jetson requests and LIBERO-Spatial episodes. The PC retains simulation and evaluation, while a Jetson Orin Nano serves policy inference over HTTP; each closed-loop configuration contains 50 episodes. Relative to the released (N,E,H)=(10,1,50) setting, the selected (2,20,20) schedule reduced mean PC-local episode time from 90.8 to 28.5 s (68.6%), with observed success of 78% versus 72% and overlapping Wilson intervals. Weight-only post-training quantisation reduced stored-parameter size by up to 35.3% and peak allocation by 25.0%, but none of the configurations beat FP16 mean policy latency in Jetson-hosted hardware-in-the-loop (HIL). A TensorRT connector recovered 3.1% relative to language INT8, yet the integrated policy remained 3.5% slower than the FP16 full-policy baseline. Policy inference contributed 96.1-96.8% of mean request latency, whereas completed remote requests accounted for only 18.7-22.7% of mean episode duration. Counterfactual trace replay at E=20 covered 395/395 FP16 requests but 0/423 mixed 4/8-bit requests under a 1 s deadline. These results show that optimisation decisions change with measurement boundary and request budget. They do not constitute asynchronous control validation and are limited to one checkpoint, one edge device and simulated tasks.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>仅限重量的训练后量化将存储参数的尺寸缩小了35.3%,峰值分配则减少了25.0%,但没有任何一个配置能击败FP16意味着Jetson托管的硬件内置(HIL)中的政策缓冲性. 政策推理提供了96.1%至96.8%的平均请求延迟时间,而已完成的远程请求仅占平均集期的18.7%至22.7%。</dd></div><div><dt>创新点</dt><dd>1. 【该句原文】Relative to the released (N,E,H)=(10,1,50) setting, the selected (2,20,20) schedule reduced mean PC-local episode time from 90.8 to 28.5 s (68.6%), with observed success of 78% versus 72% and overlapping Wilson intervals.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.36267v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2611.36267v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-11-30T17:12+08:00">2026-11-30 17:12</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
