@@ -1,0 +1,281 @@
+[
+  {
+    "id": "2611.38913",
+    "title": "MAP-Bench: Benchmarking Cross-Model Analytical Pipelines in Multi-Model Database Systems",
+    "authors": [
+      "Yuhan He",
+      "Tiezheng Nie",
+      "Zihao Wen",
+      "Zhenyu Gou",
+      "Derong Shen",
+      "Yue Kou",
+      "Sheng Wang",
+      "Jiaheng Lu"
+    ],
+    "abstract": "Multi-model database systems are evolving to natively support relational, document, graph, and increasingly vector data. This trend is driven by applications like Retrieval-Augmented Generation (RAG), which require cross-model analytical pipelines. However, existing multi-model benchmarks lack vector integration, rely on synthetic data struggling to preserve cross-model semantic consistency, and organize workloads by application domains rather than execution characteristics. To bridge this gap, we present MAP-Bench, a benchmark for cross-model analytical pipelines over these data models. Derived from OpenAlex, an open scholarly dataset, MAP-Bench offers a semantically consistent dataset where entities are coherently represented across models and linked via global identifiers. Its workload suite organizes queries into four execution patterns, including hybrid-lookup, attribute-aggregation, vector-similarity, and graph-traversal to reflect realistic analytical workflows. Beyond latency, MAP-Bench also evaluates resource usage and query complexity. Results show that pattern-oriented workloads reveal distinct performance bottlenecks related to join strategies, parallelism, vector search placement, and graph traversal mechanisms. No single system dominates across all patterns, while polyglot orchestration requires an estimated 2-4 times the query-writing effort of unified multi-model query languages.",
+    "published_date": "2026-11-28T15:30:42Z",
+    "updated_date": "2026-11-28T15:30:42Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.38913v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.38913v1",
+    "source": "arxiv",
+    "score": 0.35920406818389894,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究聚合、数据库系统、延迟优化相关技术。\n\n核心内容：Multi-model database systems are evolving to natively support relational, document, graph, and increasingly vector data. This trend is driven by applications like Retrieval-Augmented Generation (RAG), which require cross-model analytical pipelines。",
+    "takeaway": "本文聚焦聚合、数据库系统、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.40459",
+    "title": "Decisionhouse: Prescriptive Analytics in the Data Stack",
+    "authors": [
+      "Matteo Brucato",
+      "Fjodor Kholodkov",
+      "Soren Little",
+      "Jakob Mayer",
+      "Duc Nguyen"
+    ],
+    "abstract": "Data platforms have evolved by making data-intensive workloads native: SQL and query optimizers eliminated bespoke data-retrieval programs; Lakehouses added first-class support for ML training and serving over the same data. Prescriptive analytics (computing optimal actions subject to constraints over data) is equally data-intensive, yet remains outside the platform: every optimization problem requires a hand-built pipeline from data extraction to solver invocation, rebuilt from scratch whenever the data or the requirements change. We propose Decisionhouses, a new class of data infrastructure that makes prescriptive analytics native. A Decisionhouse provides (i) DeQL (Decision Query Language), a declarative SQL extension where users express decision problems over relational data; (ii) automatic formulation selection that exploits query and data semantics to pick the right problem class and solver, a choice that can change a query's complexity class from NP-hard to polynomial; and (iii) end-to-end integration of optimization into the data platform, from query parsing through solver execution. Decisionhouses can help address several challenges that have kept optimization outside data platforms, including pipeline brittleness, formulation expertise, structural blindness, and scalability cliffs, and make decision-making as accessible as querying data.",
+    "published_date": "2026-11-30T05:15:50Z",
+    "updated_date": "2026-11-30T05:15:50Z",
+    "categories": [
+      "cs.DB",
+      "math.OC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.40459v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40459v1",
+    "source": "arxiv",
+    "score": 0.35744014382362366,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Data platforms have evolved by making data-intensive workloads native: SQL and query optimizers eliminated bespoke data-retrieval programs; Lakehouses added first-class support for ML training and serving over the same data. Prescriptive analytics (computing optimal actions subject to constraints ov...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.41404",
+    "title": "TimeVault: A B+ Tree with RCU-based Multi-Versioning",
+    "authors": [
+      "Constantin Pestka",
+      "Marcus Paradies"
+    ],
+    "abstract": "As CPU core counts grow, concurrent indexes require synchronization that scales efficiently. In pursuit of scalability, some indexes have adopted Read-Copy-Update (RCU). And while RCU is indeed highly scalable, especially in read-heavy scenarios, RCU's potential extends beyond efficient synchronization. RCU implementations internally create and manage multiple versions of the protected data for synchronization purposes, but do not expose access to older versions to the user. At the same time, MVCC requires multi-version capabilities, such as access to older versions, which DBMSs typically implement separately on top of the used indexes. We present TimeVault, an RCU-based B+ tree that fuses both multi-versioning systems into one dual-purpose system. To this end, we extend traditional QSBR-RCU to Multi-Version RCU, which enables support for atomic range queries and time-travel queries. We further devise Speculative Traversal Locking, a novel, highly efficient locking scheme based on the existence guarantees provided by RCU. In workloads including writes or range queries, TimeVault achieves on average 2-4x and up to 160x higher throughput and up to three orders of magnitude lower tail latency than state-of-the-art indexes.",
+    "published_date": "2026-11-30T15:30:36Z",
+    "updated_date": "2026-11-30T15:30:36Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.41404v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.41404v1",
+    "source": "arxiv",
+    "score": 0.34944024682044983,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：As CPU core counts grow, concurrent indexes require synchronization that scales efficiently. In pursuit of scalability, some indexes have adopted Read-Copy-Update (RCU)。",
+    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2611.39540",
+    "title": "Natural-Language-to-GPML: Dual-Oracle Witness Synthesis, Orthogonal Subspace Merging, and Live Schema-Constrained Decoding for ISO/IEC 39075 Graph Queries",
+    "authors": [
+      "Madhulatha Mandarapu",
+      "Sandeep Kunkunuru"
+    ],
+    "abstract": "ISO/IEC 39075:2024 (GQL) and SQL/PGQ standardize sixteen Graph Pattern Matching Language (GPML) path modes pairing restrictors (WALK, TRAIL, ACYCLIC, SIMPLE) with endpoint-partitioned selectors (ALL, ANY, ALL SHORTEST, ANY SHORTEST), twelve of which yield distinct answers on cyclic multigraphs. Yet public Text-to-Cypher datasets omit GPML modes, mix unexecuted outputs or proprietary procedures, and test acyclic graphs where omitting restrictors accidentally returns identical rows. We introduce Natural-Language-to-GPML for samyama-graph using 312.1M- and 1,065.1M-parameter open-weight models trained with 0.0% Neo4j-scraped or non-commercial data. First, we release Samyama-GPML-Bench-100 (v2) and Samyama-RealKG-NLQ-Bench-160, dual-oracle benchmarks co-verified against the SIGMOD 2022 GPML reference evaluator and samyama-graph (100.0% canonical agreement; 0.0% pass rate across 260 foils; 0 SHA-256 leaks across 913 tasks). Second, per-row infinite-schema synthesis, quarter-epoch NLQPipeline slow-fitting (95.83% peak at 1.25 epochs), Jacobi SVD KnOTS merging, Step-GRPO, and dialect-shift AdvKD ($β_{\\mathrm{anc}}=0.0$) lift unconstrained GPML-Bench-50 from 0.0% to 72.0% on Shoonya-Cypher-1.3B-v2.4 (64.0% on GPML-Bench-100 v2, 36.88% on RealKG-NLQ-160, 20.0% on Cypher-Bench-100, 24/24 ideal layers) and 54.0% on 350M-v1.5 (33.46% MBPP-Sanitized). Third, Schema-FSM v5.8 and MVCC verification solve 100.0% (36/36) of Samyama-InProc-36 in 390.3 MiB INT8 RSS at 0.0% leak, while shoonya-nlq-server reaches 80.0% on unseen NLQPipeline GPML and 35.63% on RealKG-NLQ-160.",
+    "published_date": "2026-11-29T10:54:33Z",
+    "updated_date": "2026-11-29T10:54:33Z",
+    "categories": [
+      "cs.DB",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.39540v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.39540v1",
+    "source": "arxiv",
+    "score": 0.3016200661659241,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：ISO/IEC 39075:2024 (GQL) and SQL/PGQ standardize sixteen Graph Pattern Matching Language (GPML) path modes pairing restrictors (WALK, TRAIL, ACYCLIC, SIMPLE) with endpoint-partitioned selectors (ALL, ANY, ALL SHORTEST, ANY SHORTEST), twelve of which yield distinct answers on cyclic multigraphs. Yet ...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2611.40912",
+    "title": "Fixed-Capacity Limits of Linearizable Mergeable Cardinality Sketches: Tight Bounds and CapPCSA",
+    "authors": [
+      "Bowen Jiang",
+      "Xue Wang",
+      "Tao Yao"
+    ],
+    "abstract": "Strictly mergeable cardinality sketches evaluate COUNT(DISTINCT) across arbitrary aggregation trees with states bit-identical to sequential union. Variable-length or overflow-prone designs (e.g., Apache CPC and multi-cell Fishmonger) approach Pettie and Wang's linearizable Shannon-entropy floor of 1.980. Yet fixed-width Parquet columns and bounded-slot frames require zero-overflow (delta = 0) fixed wire capacity, where prior fixed-size linearizable sketches suffer memory-variance products (MVPs) strictly above 3.00 on 64-bit universes.\n  We close this gap with three contributions. First, we prove that deterministic fixed capacity raises the asymptotically tight linearizable limits to 2.45926 (+24.2% above 1.980) for inverse-Fisher MVP and 1.82043 (+11.8% above 1.62862) for state-change rate, alongside an implication-DAG criterion and linearizable top-collapse corollary. On matched 64-bit windows, a left-shifted integration window converges at O((ln ln d)/d) and certifies non-vacuous bounds 2.355-2.363. Second, we construct CapPCSA, a pooled-tail PCSA closure matching both limits asymptotically and certifying five 64-bit configurations with inverse-Fisher UB below 3.00 (+14.7%-+25.5% Exact / +14.9%-+26.9% Fast above matched lower bounds), paired with zero-allocation delta = 0 codecs (CapPCSA-Fast, 15.9-34.3 us at g = 2,048 on M5; RawEF). Across 16 real-hash phases, Fast achieves 2.79-2.83 mean MVP (cutting 23.6%-26.5% vs. ExaLogLog-28/32b). Dual-host and Parquet runs map the system trade-offs: CapPCSA leads fixed-wire catalog size and FLBA NONE/LZ4 storage, ties ULL-8b and CPC on 16-phase ZSTD MVP, and trades higher working RAM and small-n hashing cost for provable delta = 0. Third, we prove a continuous smoothed ExaLogLog relaxation diverges as (ln Lambda + ln ln Lambda)/I_0 + O(1) for Lambda = log_2 log_2 U.",
+    "published_date": "2026-11-30T11:06:09Z",
+    "updated_date": "2026-11-30T11:06:09Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS",
+      "cs.IT"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.40912v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40912v1",
+    "source": "arxiv",
+    "score": 0.28410470485687256,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究聚合相关技术。\n\n核心内容：Strictly mergeable cardinality sketches evaluate COUNT(DISTINCT) across arbitrary aggregation trees with states bit-identical to sequential union. Variable-length or overflow-prone designs (e.g., Apache CPC and multi-cell Fishmonger) approach Pettie and Wang's linearizable Shannon-entropy floor of 1...。",
+    "takeaway": "本文聚焦聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2611.40431",
+    "title": "Blocked Bloom Filters for Overlap Estimation",
+    "authors": [
+      "Alexandre Evfimievski",
+      "Anup Rao",
+      "Yeshwanth Vijayakumar",
+      "Tung Mai"
+    ],
+    "abstract": "Estimating the cardinality of set overlaps and set-algebra expressions over sketched sets is a common operation in marketing research and audience analytics. We develop efficient methods for these estimates over large-capacity single and blocked Bloom filters (BFs). We study cardinality and overlap estimation from truncated BFs and derive first-order variance approximations to guide partial-read budgeting. We extend these estimators to multi-block Bloom filters (MBFs) that partition a sketch into hash-routed blocks for efficient parallelization in relational databases. Truncation in MBFs becomes a choice of how many blocks we must read. Building on this, we give a three-phase method for accuracy-limited cardinality estimation of set-algebra expressions and implement it for pairwise overlaps, where reading only enough blocks to meet a user-specified precision yields a 10-100x speedup. We scale the method to the cross-overlap problem: estimating all pairwise overlaps between two collections of MBFs to the same target accuracy. Our SQL cross-overlap implementation controls I/O and storage costs through careful shared-block management, adaptive batching, and compressed block representation. We adapt a known rANS codec to compress run-length encoded sparse bit-vectors to within a few percent of the Shannon bound. We evaluate the framework on Snowflake and analyze how MBF parameters shape the accuracy vs. efficiency vs. storage trade-off.",
+    "published_date": "2026-11-30T04:48:44Z",
+    "updated_date": "2026-11-30T04:48:44Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.40431v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40431v1",
+    "source": "arxiv",
+    "score": 0.24243463516235353,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Estimating the cardinality of set overlaps and set-algebra expressions over sketched sets is a common operation in marketing research and audience analytics. We develop efficient methods for these estimates over large-capacity single and blocked Bloom filters (BFs)。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2611.38297",
+    "title": "Where Should the Vectors Live? Locality-Aware Retrieval for RAG on Geo-Distributed SQL",
+    "authors": [
+      "Sharath Chandra Kampili",
+      "Abhilash Rao Mesala",
+      "Ramakrishna Kommineni"
+    ],
+    "abstract": "Enterprise retrieval-augmented generation (RAG) increasingly runs vector search inside geo-distributed SQL databases, where the corpus is fresh, transactional, and subject to data-residency rules. Where the vectors live relative to their users then decides retrieval latency, freshness, and compliance. We compare five placement strategies on a three-region deployment of a commercially available geo-distributed SQL database with emulated wide-area latency and its native vector index: a centralized table, follower reads, a global table, and home-region partitioning searched globally or locally. The workload is 20,963 SQuAD passages with real questions. Approximate nearest neighbor search amplifies network distance: a remote top-10 query costs 4.2 round trips beyond its local cost, so medians span 6.4 ms to over 700 ms (112x) across strategies that differ only in placement. Local strategies pay elsewhere, in staleness, write latency, or missed answers. We propose LARR, a locality-aware retrieval router that searches the home partition first and escalates to a cross-region fan-out only when the best local distance exceeds a calibrated threshold. With 90% of questions issued from the answer's home region, LARR matches the fan-out's hit@10 (70.7% vs. 70.5%; 95% CI of the difference [-1.4, +1.9] points) at 5.9x lower mean latency. The result holds live on held-out questions, with production-style three-node-per-region replication, and on three real cloud regions (6.1x). With a second, transformer-based embedding model, LARR matches the fan-out at 3.5x lower latency, and its throughput advantage persists under concurrent load. A replicated centroid sketch (LARR-S) sharpens escalation when locality is weaker. We also report a pitfall with partitioned vector indexes.",
+    "published_date": "2026-11-27T21:32:44Z",
+    "updated_date": "2026-11-27T21:32:44Z",
+    "categories": [
+      "cs.DB",
+      "cs.DC",
+      "cs.IR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.38297v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.38297v1",
+    "source": "arxiv",
+    "score": 0.23888494014739992,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、SHARP 集合计算、网络、延迟优化、吞吐量相关技术。\n\n核心内容：Enterprise retrieval-augmented generation (RAG) increasingly runs vector search inside geo-distributed SQL databases, where the corpus is fresh, transactional, and subject to data-residency rules. Where the vectors live relative to their users then decides retrieval latency, freshness, and complianc...。",
+    "takeaway": "本文聚焦近邻搜索、SHARP 集合计算、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2611.41192",
+    "title": "Ledger: Learned Budget Allocation For Approximate Nearest Neighbor Search",
+    "authors": [
+      "Raghav Mittal",
+      "Minghao Li",
+      "Nick Koudas",
+      "Gautam Das"
+    ],
+    "abstract": "Approximate nearest neighbor (ANN) search is increasingly used to power retrieval-augmented generation (a.k.a. RAG) pipelines, which are used to ground LLMs in external data. To keep retrieval accurate, existing methods set the search effort of a query before it runs, with the goal of hitting a predefined \"recall target\" at any cost. For a growing class of compute- or time-constrained workloads, this is not possible. Instead, their goal is to maximize recall under a fixed budget. Recall gains are known to diminish with search effort, and spending a budget uniformly across a query workload either (i) overspends effort on easy queries whose recall has flattened, or (ii) underspends it on hard queries whose recall is climbing. Adaptive methods, meanwhile, remain tied to recall targets. Either way, downstream tasks that operate under tight budgets suffer.\n  This paper presents the Learned Effort BuDGEting for Recall (a.k.a. Ledger) framework, which maximizes the total recall of a workload under a fixed budget of effort. Given a batch of queries, Ledger first executes a \"probe\" up to the sparse upper layer of a hierarchical graph (e.g., HNSW), where a sample of features tells us how hard a query is. Ledger then groups the queries with similar hardness feature points into hierarchical spherical clusters that are indexed by the Budget-Allocation tree, a.k.a. Ball-tree. The Ball-tree uses tables to record cost-recall growth across varying search efforts. With these tables, we show that our problem can be seen as an instance of the multiple-choice knapsack problem, which Ledger solves to allocate budgets across a mix of easy and hard queries in the workload. Ledger provides guarantees on the quality of budgets given and replaces both (a) fixed-effort searches and (b) recall-tuning methods (that are budget-agnostic) with fast and principled allocations.",
+    "published_date": "2026-11-30T13:43:10Z",
+    "updated_date": "2026-11-30T13:43:10Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.CG",
+      "cs.IR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.41192v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.41192v1",
+    "source": "arxiv",
+    "score": 0.22065144777297974,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索相关技术。\n\n核心内容：Approximate nearest neighbor (ANN) search is increasingly used to power retrieval-augmented generation (a.k.a. RAG) pipelines, which are used to ground LLMs in external data。",
+    "takeaway": "本文聚焦近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.38183",
+    "title": "Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL",
+    "authors": [
+      "Duoduo Liao",
+      "Sehaj Gill",
+      "Shubham Sandeep Nirgude",
+      "Callie C. Liao"
+    ],
+    "abstract": "Agentic Text-to-SQL systems often decompose complex questions into intermediate sub-questions before SQL generation. However, the independent contribution of decomposition remains unclear, as existing approaches typically combine it with other architectural components. To address this gap, we propose a controlled experimental framework to isolate the effects of decomposition and conduct a controlled pilot study. The evaluation compares 100 human-crafted natural-language question-gold SQL pairs from a real-world database and 62 additional questions from selected BIRD benchmark databases. Specifically, we compare direct generation with Large Language Model (LLM)-based manager-orchestrated decomposition under selective and forced routing, while keeping databases, schema, prompts, verification mechanisms, and evaluation protocol fixed across multiple model families. The results show no statistically significant performance improvement from manager-orchestrated decomposition under the evaluated conditions. Direct generation achieves the highest execution accuracy (90% strict, 91% normalized, 92% LLM-judge-gated) while requiring substantially fewer inference calls. Although selective decomposition occasionally solves questions that direct generation fails, these improvements are offset by errors in other cases. Moreover, decomposition more than doubles end-to-end latency without improving accuracy. Human evaluation indicates that decomposition process generally produces valid intermediate sub-questions, suggesting that downstream SQL generation and composition remain key sources of error. These findings suggest that the decomposition should be applied selectively rather than assumed to provide consistent benefits, highlighting the need for more effective routing policies and SQL composition strategies to enhance the reliability and efficiency of agentic Text-to-SQL systems.",
+    "published_date": "2026-11-27T19:04:33Z",
+    "updated_date": "2026-11-27T19:04:33Z",
+    "categories": [
+      "cs.AI",
+      "cs.DB",
+      "cs.IR"
+    ],
+    "primary_category": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2611.38183v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.38183v1",
+    "source": "arxiv",
+    "score": 0.20918957829475404,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：Agentic Text-to-SQL systems often decompose complex questions into intermediate sub-questions before SQL generation. However, the independent contribution of decomposition remains unclear, as existing approaches typically combine it with other architectural components。",
+    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2611.40750",
+    "title": "Hybrid-PDP: Simultaneously Enforcing both Record-level and User-level Personalized Differential Privacy",
+    "authors": [
+      "Hao Ding",
+      "Xinghe Chen",
+      "Wei Dong"
+    ],
+    "abstract": "Traditional differential privacy (DP) offers two levels of privacy protection across a dataset, namely record-level DP and user-level DP. Both of these protections are applied uniformly across records or users, failing to accommodate the heterogeneous privacy requirements that arise in practice. To address this limitation, personalized differential privacy (PDP) was introduced to support non-uniform privacy budgets. However, existing work focuses on either record-level PDP or user-level PDP, without enabling simultaneous personalized protection at both levels. In practice, such hybrid privacy protection is essential under the PDP setting: assigning personalized privacy budgets disrupts the traditional dominance of user-level protection over individual records, particularly in realistic scenarios where users contribute multiple records and datasets may be aggregated from multiple parties. Motivated by these limitations, we introduce hybrid personalized differential privacy (Hybrid-PDP), a new privacy model that simultaneously enforces personalized protections at both the record- and user-levels. We develop a general framework for achieving Hybrid-PDP, built upon two novel primitives. The first, prefix-truncation, breaks the bidirectional privacy dependencies between records and users. The second, doubly-truncation, builds on prefix-truncation to address unbounded privacy loss arising from heterogeneous record-level budgets. Furthermore, doubly-truncation mitigates the stringent constraints imposed by user-level personalization. Extensive experimental results demonstrate the high utility of our framework. For count, sum, and max queries, our framework achieves an average error reduction of 16.56$\\times$ and a median reduction of 6.61$\\times$ compared with the best-performing baseline in each setting.",
+    "published_date": "2026-11-30T09:19:41Z",
+    "updated_date": "2026-11-30T09:19:41Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.40750v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40750v1",
+    "source": "arxiv",
+    "score": 0.1926846206188202,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究异构计算相关技术。\n\n核心内容：Traditional differential privacy (DP) offers two levels of privacy protection across a dataset, namely record-level DP and user-level DP. Both of these protections are applied uniformly across records or users, failing to accommodate the heterogeneous privacy requirements that arise in practice。",
+    "takeaway": "本文聚焦异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 异构 CPU-GPU 协同执行策略"
+  }
+]
