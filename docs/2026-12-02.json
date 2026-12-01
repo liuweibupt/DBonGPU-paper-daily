@@ -26,9 +26,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究聚合、数据库系统、延迟优化相关技术。\n\n核心内容：Multi-model database systems are evolving to natively support relational, document, graph, and increasingly vector data. This trend is driven by applications like Retrieval-Augmented Generation (RAG), which require cross-model analytical pipelines。",
-    "takeaway": "本文聚焦聚合、数据库系统、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "多模型数据库系统正逐步原生支持关系、文档和图数据，并日益将向量数据纳入支持范围。检索增强生成（RAG）等需要跨模型分析流水线的应用推动了这一趋势。然而，现有多模型基准缺乏向量集成，所依赖的合成数据难以保持跨模型语义一致性，工作负载也按应用领域组织，而非按执行特征组织。为弥补这些不足，我们提出 MAP-Bench，用于评测涵盖上述数据模型的跨模型分析流水线。MAP-Bench 基于开放学术数据集 OpenAlex 构建，提供语义一致的数据集，使同一实体在不同模型中得到一致表征，并通过全局标识符关联。其工作负载套件将查询组织为 4 种执行模式，即混合查找、属性聚合、向量相似度搜索和图遍历，以反映实际分析流程。除延迟外，MAP-Bench 还评估资源使用量和查询复杂度。结果表明，按执行模式组织的工作负载能够揭示与连接策略、并行性、向量搜索在执行流程中的位置以及图遍历机制相关的不同性能瓶颈。没有单一系统在所有模式中都占优，而多语言编排所需的查询编写工作量估计是使用统一多模型查询语言的 2–4 倍。",
+    "takeaway": "按 4 种执行模式评测能够揭示不同的性能瓶颈，没有单一系统在所有模式中都占优。多语言编排的查询编写工作量估计是使用统一多模型查询语言的 2–4 倍。",
+    "innovation": "1. 基于 OpenAlex 构建覆盖关系、文档、图和向量模型的语义一致数据集，通过全局标识符关联各模型中的同一实体；2. 按混合查找、属性聚合、向量相似度搜索和图遍历 4 种执行模式组织跨模型查询工作负载；3. 将资源使用量和查询复杂度纳入基准评估，与延迟一并衡量。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40459",
@@ -55,9 +56,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Data platforms have evolved by making data-intensive workloads native: SQL and query optimizers eliminated bespoke data-retrieval programs; Lakehouses added first-class support for ML training and serving over the same data. Prescriptive analytics (computing optimal actions subject to constraints ov...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "数据平台通过原生支持数据密集型工作负载而不断演进。SQL 和查询优化器消除了编写专用数据检索程序的需要，湖仓则将基于同一份数据的机器学习训练与模型服务纳入核心功能。处方性分析（基于数据计算满足约束的最优行动）同样是数据密集型任务，却仍游离在平台之外。每个优化问题都需要手工搭建从数据提取到调用求解器的流水线，每当数据或需求变化时，又得从头搭建。我们提出 Decisionhouse，这是一类原生支持处方性分析的数据基础设施。Decisionhouse 提供三项能力。第一，DeQL（决策查询语言）是 SQL 的声明式扩展，让用户能够在关系数据上表达决策问题。第二，系统利用查询与数据的语义自动选择适当的问题类别和求解器，这一选择有可能将查询的复杂度类别从 NP 难降至多项式时间。第三，平台端到端集成优化过程，覆盖从查询解析到求解器执行的各个环节。Decisionhouse 有助于解决阻碍优化融入数据平台的若干问题，包括流水线脆弱、依赖专业建模知识、无法识别问题结构以及规模增大时性能骤降，从而使决策制定像查询数据一样容易。",
+    "takeaway": "Decisionhouse 将从决策问题表达到求解器执行的优化流程纳入数据平台。利用查询和数据语义自动选择问题表述及求解器，有可能将查询的复杂度从 NP 难降至多项式时间。",
+    "innovation": "1. 提出声明式 SQL 扩展 DeQL，用于在关系数据上表达决策问题；2. 利用查询和数据的语义，自动选择适当的问题类别和求解器；3. 将从查询解析到求解器执行的完整优化流程集成到数据平台。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.41404",
@@ -80,9 +82,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：As CPU core counts grow, concurrent indexes require synchronization that scales efficiently. In pursuit of scalability, some indexes have adopted Read-Copy-Update (RCU)。",
-    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "随着 CPU 核心数量增加，并发索引需要能够高效扩展的同步机制。为提高可扩展性，一些索引采用了读-复制-更新（RCU）。RCU 的可扩展性很强，尤其是在读密集场景下，其潜力还超出了高效同步本身。RCU 实现在内部为同步而创建并管理受保护数据的多个版本，但不向用户开放对旧版本的访问。与此同时，多版本并发控制（MVCC）需要访问旧版本等多版本能力，数据库管理系统通常在所用索引之上单独实现这些能力。我们提出 TimeVault，这是一种基于 RCU 的 B+ 树，将这两套多版本机制合为一体，同时服务于同步和多版本访问。为此，我们将传统的基于静默状态的回收机制 QSBR-RCU 扩展为多版本 RCU（Multi-Version RCU），以支持原子范围查询和时间旅行查询。我们还设计了推测式遍历加锁（Speculative Traversal Locking），这是一种利用 RCU 所提供的对象存续保证实现的新型高效加锁机制。在包含写入或范围查询的工作负载中，与当前最先进的索引相比，TimeVault 的吞吐量平均为其 2–4 倍，最高达 160 倍，尾延迟最多降低 3 个数量级。",
+    "takeaway": "TimeVault 在基于 RCU 的 B+ 树中统一实现并发同步和多版本访问，支持原子范围查询和时间旅行查询。在包含写入或范围查询的工作负载中，其吞吐量平均为当前最先进索引的 2–4 倍，最高达 160 倍，尾延迟最多降低 3 个数量级。",
+    "innovation": "1. 构建 TimeVault，在同一棵基于 RCU 的 B+ 树中统一 RCU 内部版本管理和 MVCC 所需的多版本访问；2. 将 QSBR-RCU 扩展为多版本 RCU，以支持原子范围查询和时间旅行查询；3. 利用 RCU 的对象存续保证设计推测式遍历加锁机制。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.39540",
@@ -106,9 +109,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：ISO/IEC 39075:2024 (GQL) and SQL/PGQ standardize sixteen Graph Pattern Matching Language (GPML) path modes pairing restrictors (WALK, TRAIL, ACYCLIC, SIMPLE) with endpoint-partitioned selectors (ALL, ANY, ALL SHORTEST, ANY SHORTEST), twelve of which yield distinct answers on cyclic multigraphs. Yet ...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "ISO/IEC 39075:2024（GQL）和 SQL/PGQ 标准化了图模式匹配语言（GPML）的 16 种路径模式。这些模式将路径限制符（WALK、TRAIL、ACYCLIC、SIMPLE）与按端点划分的选择器（ALL、ANY、ALL SHORTEST、ANY SHORTEST）配对，其中 12 种在有环多重图上会产生不同的答案。然而，公开的 Text-to-Cypher 数据集遗漏了 GPML 模式，混入未经执行验证的输出或专有过程，并在无环图上测试，导致即使遗漏限制符，也可能碰巧返回相同的结果行。我们面向 samyama-graph 提出 Natural-Language-to-GPML，使用参数量分别为 312.1M 和 1,065.1M 的开放权重模型，训练数据中从 Neo4j 抓取的数据或非商业数据占 0.0%。第一，我们发布 Samyama-GPML-Bench-100（v2）和 Samyama-RealKG-NLQ-Bench-160。这两个双预言机基准由 SIGMOD 2022 的 GPML 参考求值器和 samyama-graph 共同验证，规范化结果的一致率为 100.0%，260 个干扰样例的通过率为 0.0%，913 个任务中经 SHA-256 检出的泄漏为 0。第二，结合逐行无限模式合成、以 1/4 个训练轮次为间隔的 NLQPipeline 慢拟合（在 1.25 个训练轮次时达到 95.83% 的峰值）、基于 Jacobi SVD 的 KnOTS 合并、Step-GRPO 和用于方言迁移的 AdvKD（βₐₙ꜀ = 0.0），在无约束的 GPML-Bench-50 上，Shoonya-Cypher-1.3B-v2.4 的成绩从 0.0% 升至 72.0%（在 GPML-Bench-100 v2 上为 64.0%，在 RealKG-NLQ-160 上为 36.88%，在 Cypher-Bench-100 上为 20.0%，24 层中有 24 层达到理想条件），350M-v1.5 达到 54.0%（在 MBPP-Sanitized 上为 33.46%）。第三，Schema-FSM v5.8 与 MVCC 验证结合，在 INT8 下以 390.3 MiB 的常驻内存（RSS）解决了 Samyama-InProc-36 的 100.0%（36/36）任务，泄漏率为 0.0%。shoonya-nlq-server 在未见过的 NLQPipeline GPML 任务上达到 80.0%，在 RealKG-NLQ-160 上达到 35.63%。",
+    "takeaway": "无约束设置下，Shoonya-Cypher-1.3B-v2.4 在 GPML-Bench-50 上从 0.0% 提升至 72.0%，在 RealKG-NLQ-160 上达到 36.88%。结合 Schema-FSM v5.8 和 MVCC 验证后，系统在 INT8 下以 390.3 MiB 的常驻内存完成 Samyama-InProc-36 的全部 36 个任务，泄漏率为 0.0%。",
+    "innovation": "1. 发布 Samyama-GPML-Bench-100（v2）和 Samyama-RealKG-NLQ-Bench-160，以 SIGMOD 2022 GPML 参考求值器和 samyama-graph 作为双预言机进行验证；2. 结合逐行无限模式合成、1/4 轮次间隔的 NLQPipeline 慢拟合、基于 Jacobi SVD 的 KnOTS 合并、Step-GRPO 和用于方言迁移的 AdvKD，改善无约束 GPML 生成；3. 将 Schema-FSM v5.8 的模式约束解码与 MVCC 验证结合，用于生成和验证 GPML 查询。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40912",
@@ -134,9 +138,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究聚合相关技术。\n\n核心内容：Strictly mergeable cardinality sketches evaluate COUNT(DISTINCT) across arbitrary aggregation trees with states bit-identical to sequential union. Variable-length or overflow-prone designs (e.g., Apache CPC and multi-cell Fishmonger) approach Pettie and Wang's linearizable Shannon-entropy floor of 1...。",
-    "takeaway": "本文聚焦聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 改进内存管理策略"
+    "abstract_cn": "严格可合并的基数草图能够在任意聚合树上计算 COUNT(DISTINCT)，所得到的状态与顺序求并集所得的状态逐位相同。变长或可能溢出的设计（如 Apache CPC 和多单元 Fishmonger）接近 Pettie 和 Wang 给出的可线性化香农熵下限 1.980。然而，定宽 Parquet 列和槽位数有上限的帧要求编码容量固定且零溢出（δ = 0）。在这一约束下，已有的定长可线性化草图在 64 位全集上的内存—方差乘积（MVP）严格大于 3.00。\n\n我们通过 3 项贡献弥补这一差距。第一，我们证明，确定性固定容量会将渐近紧的可线性化极限分别提高到 2.45926（逆 Fisher 信息 MVP，较 1.980 高 24.2%）和 1.82043（状态变化率，较 1.62862 高 11.8%），同时给出一个基于蕴含关系有向无环图（DAG）的判据，以及关于顶态折叠可线性化的推论。在相匹配的 64 位窗口上，左移积分窗口的收敛速率为 O((ln ln d)/d)，并能证得 2.355–2.363 的非平凡界。第二，我们构造 CapPCSA，这是一种共享尾部的 PCSA 闭包构造，能在渐近意义下同时达到上述两项极限。我们证实 5 个 64 位配置的逆 Fisher 信息 MVP 上界低于 3.00，其中 Exact 比相应下界高 14.7%–25.5%，Fast 高 14.9%–26.9%。该构造配有无需内存分配且满足 δ = 0 的编解码器，包括 CapPCSA-Fast（在 M5 上，g = 2,048 时耗时 15.9–34.3 μs）和 RawEF。在 16 个实际哈希相位上，Fast 的平均 MVP 为 2.79–2.83，较 ExaLogLog-28/32b 降低 23.6%–26.5%。双主机和 Parquet 实验揭示了系统层面的权衡。CapPCSA 在固定编码容量下的目录大小以及 FLBA 采用 NONE 或 LZ4 时的存储占用方面领先，在 16 个相位的 ZSTD MVP 指标上与 ULL-8b 和 CPC 持平，并以更高的工作内存占用和小 n 时的哈希开销换取可证明的 δ = 0。第三，我们证明，当 Λ = log₂(log₂ U) 时，ExaLogLog 的连续平滑松弛按 (ln Λ + ln ln Λ)/I₀ + O(1) 发散。",
+    "takeaway": "在确定性固定容量下，逆 Fisher 信息 MVP 和状态变化率的渐近紧极限分别为 2.45926 和 1.82043，CapPCSA 可渐近达到两者。在 16 个实际哈希相位上，满足零溢出的 CapPCSA-Fast 平均 MVP 为 2.79–2.83，较 ExaLogLog-28/32b 降低 23.6%–26.5%。",
+    "innovation": "1. 证明确定性固定容量下逆 Fisher 信息 MVP 与状态变化率的渐近紧极限，给出蕴含关系 DAG 判据和顶态折叠可线性化推论，并用左移积分窗口证得匹配的 64 位窗口上的非平凡界；2. 构造渐近达到两项极限的共享尾部 PCSA 闭包 CapPCSA，证实 5 个 64 位配置的逆 Fisher 信息 MVP 上界低于 3.00，并配套提供无需内存分配的零溢出编解码器；3. 证明 ExaLogLog 的连续平滑松弛的渐近发散率。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40431",
@@ -161,9 +166,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Estimating the cardinality of set overlaps and set-algebra expressions over sketched sets is a common operation in marketing research and audience analytics. We develop efficient methods for these estimates over large-capacity single and blocked Bloom filters (BFs)。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "在市场调研和受众分析中，对以草图表示的集合估计其交集及集合代数表达式结果的基数，是一种常见操作。我们针对大容量的单体布隆过滤器和分块布隆过滤器（BF），开发了高效的估计方法。我们研究如何利用截断后的 BF 估计集合基数和交集基数，并推导方差的一阶近似，以指导部分读取的预算分配。我们将这些估计方法扩展到多块布隆过滤器（MBF），按哈希值将元素路由到草图的不同块，以便在关系数据库中高效并行处理。在 MBF 中，截断转化为确定需要读取多少个块。在此基础上，我们提出一种按精度要求估计集合代数表达式结果基数的三阶段方法，并将其用于成对交集估计。仅读取满足用户指定精度所需的块，即可实现 10–100 倍加速。我们进一步将该方法扩展到跨集合交集估计问题，即以相同的目标精度估计两个 MBF 集合之间所有跨集合配对的交集基数。我们的 SQL 实现通过管理共享块、自适应分批和压缩块表示来控制 I/O 与存储成本。我们改造了一种已有的 rANS 编解码器，使经过游程编码的稀疏位向量的压缩大小与香农下界仅相差几个百分点。我们在 Snowflake 上评估了该框架，并分析了 MBF 参数如何影响精度、效率和存储开销之间的权衡。",
+    "takeaway": "在成对交集基数估计中，仅读取满足用户指定精度所需的 MBF 块，相较于读取全部块可实现 10–100 倍加速。该方法还可在统一的目标精度下估计两个 MBF 集合之间的全部跨集合配对交集。",
+    "innovation": "1. 为截断 BF 上的基数与交集估计推导一阶方差近似，用于分配部分读取预算；2. 将估计方法扩展到按哈希路由分块的 MBF，通过选择读取块数控制精度，并提出用于集合代数表达式基数估计的三阶段方法；3. 将方法扩展到跨集合的全配对交集估计，在 SQL 中通过共享块管理、自适应分批和压缩块表示控制成本；4. 改造已有的 rANS 编解码器，用于压缩经过游程编码的稀疏位向量。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.38297",
@@ -189,9 +195,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究近邻搜索、SHARP 集合计算、网络、延迟优化、吞吐量相关技术。\n\n核心内容：Enterprise retrieval-augmented generation (RAG) increasingly runs vector search inside geo-distributed SQL databases, where the corpus is fresh, transactional, and subject to data-residency rules. Where the vectors live relative to their users then decides retrieval latency, freshness, and complianc...。",
-    "takeaway": "本文聚焦近邻搜索、SHARP 集合计算、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "企业级检索增强生成（RAG）越来越多地在地理分布式 SQL 数据库中执行向量搜索。这些数据库中的语料保持更新、受事务管理，并须遵守数据驻留规定。因此，向量与用户的相对地理位置决定了检索延迟、数据新鲜度和合规性。我们在一款商用地理分布式 SQL 数据库的三地域部署上，使用其原生向量索引并模拟广域网延迟，比较了 5 种放置策略，包括集中式表、从副本读取、全局表，以及按归属地域分区后分别执行全局搜索和本地搜索。工作负载包含 SQuAD 的 20,963 个文本段落及真实问题。近似最近邻搜索会放大网络距离的影响。一次远程 top-10 查询比本地查询多花费 4.2 次网络往返，因此，仅放置方式不同的策略之间，延迟中位数从 6.4 ms 到超过 700 ms，相差 112 倍。本地策略则可能读到陈旧数据、增加写入延迟或漏掉答案。我们提出了局部性感知检索路由器 LARR。它先搜索归属地域分区，仅当最佳本地匹配的距离超过经校准的阈值时，才向多个地域并行发起检索。当 90% 的问题从答案的归属地域发起时，LARR 的 hit@10 与跨地域并行检索相当（70.7% 对 70.5%，差值的 95% 置信区间为 [−1.4, +1.9] 个百分点），平均延迟为后者的 1/5.9。这一结果在留出问题的实时测试、每个地域 3 节点的生产式副本部署以及 3 个真实云地域中均得到验证，在真实云地域中，平均延迟为跨地域并行检索的 1/6.1。采用另一个基于 Transformer 的嵌入模型时，LARR 仍达到与跨地域并行检索相当的命中率，延迟为其 1/3.5，并在并发负载下保持吞吐量优势。在局部性较弱时，使用复制到各地域的质心草图（LARR-S）可以更准确地判断何时启动跨地域检索。我们还报告了分区向量索引中的一个问题。",
+    "takeaway": "当 90% 的问题从答案的归属地域发起时，LARR 的 hit@10 与跨地域并行检索相当（70.7% 对 70.5%，差值的 95% 置信区间为 [−1.4, +1.9] 个百分点），平均延迟为后者的 1/5.9。在 3 个真实云地域中，平均延迟为该基线的 1/6.1，换用另一种嵌入模型时，延迟为该基线的 1/3.5，命中率仍相当。",
+    "innovation": "1. 提出 LARR，先检索归属地域分区，根据经校准的最佳本地匹配距离阈值决定是否向多个地域并行发起检索；2. 提出 LARR-S，利用复制到各地域的质心草图，在局部性较弱时更准确地判断是否启动跨地域检索。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.41192",
@@ -219,9 +226,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究近邻搜索相关技术。\n\n核心内容：Approximate nearest neighbor (ANN) search is increasingly used to power retrieval-augmented generation (a.k.a. RAG) pipelines, which are used to ground LLMs in external data。",
-    "takeaway": "本文聚焦近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "近似最近邻（ANN）搜索越来越多地用于检索增强生成（RAG）流程，为大语言模型（LLM）提供外部数据作为生成依据。为保证检索准确性，现有方法在执行查询前设定搜索开销，力求不计成本地达到预设的召回率目标。越来越多的工作负载受计算资源或时间限制，无法采用这一做法，其目标是在固定预算下最大化召回率。已有研究表明，随着搜索开销增加，召回率的增益逐渐递减。将预算均匀分配给各查询，会在召回率已趋于平稳的简单查询上投入过多，或在召回率仍在上升的困难查询上投入不足。与此同时，自适应方法依然围绕召回率目标运行。这两种做法都会影响预算紧张的下游任务。\n\n本文提出 Ledger（Learned Effort BuDGEting for Recall），一个在固定搜索开销预算下最大化整个工作负载总召回率的框架。给定一批查询，Ledger 首先进行一次探测，搜索到分层图（如 HNSW）的稀疏上层为止，并根据采集的特征判断查询难度。随后，Ledger 将难度特征点相近的查询组织成层次化的球状簇，并用预算分配树（Ball-tree，球树）为这些簇建立索引。球树通过表格记录不同搜索开销下的成本与召回率变化。借助这些表格，我们证明该预算分配问题可以表述为多选背包问题。Ledger 通过求解这一问题，将预算分配给工作负载中难度各异的查询。Ledger 对所得预算分配的质量提供保证，并用快速且有理论依据的分配方法替代固定开销搜索和不考虑预算的召回率调节方法。",
+    "takeaway": "Ledger 面向固定搜索开销预算下的批量 ANN 查询，通过轻量探测估计查询难度，再求解多选背包问题，为不同查询分配开销，以最大化总召回率。框架对预算分配的质量提供保证。",
+    "innovation": "1. 在分层图的稀疏上层执行探测，采集用于估计查询难度的特征；2. 将难度特征点相近的查询组织成层次化球状簇，用预算分配树建立索引，并记录各档搜索开销对应的成本与召回率；3. 将固定总预算下的查询开销分配表述为多选背包问题并求解，对分配质量提供保证。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.38183",
@@ -248,9 +256,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：Agentic Text-to-SQL systems often decompose complex questions into intermediate sub-questions before SQL generation. However, the independent contribution of decomposition remains unclear, as existing approaches typically combine it with other architectural components。",
-    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "基于智能体的 Text-to-SQL 系统通常在生成 SQL 前将复杂问题拆解为若干中间子问题。现有方法通常将分解与其他架构组件结合使用，因此分解本身的贡献仍不明确。为此，我们提出一个用于单独衡量分解效果的受控实验框架，并开展了一项受控先导研究。评估使用了来自一个真实数据库的 100 对人工编写的自然语言问题与参考 SQL，以及从 BIRD 基准中选定的数据库另取的 62 道问题。具体而言，我们比较直接生成和由大语言模型（LLM）充当管理器、编排问题分解的方案，后者分别采用选择性路由和强制路由。在多个模型系列上，比较所用的数据库、模式、提示词、验证机制和评估协议均保持一致。结果显示，在所评估的条件下，由管理器编排的分解未带来统计显著的性能提升。直接生成取得了最高的执行准确率（严格判定为 90%，归一化判定为 91%，经 LLM 裁判把关时为 92%），所需的推理调用也明显更少。选择性分解偶尔能解决直接生成失败的问题，但其收益被其他样例中引入的错误抵消。此外，分解使端到端延迟增至两倍以上，准确率没有提高。人工评估表明，分解过程通常能生成有效的中间子问题，提示下游 SQL 生成和组合仍是主要误差来源。研究结果表明，应按情况使用分解，其收益并不稳定。要提高基于智能体的 Text-to-SQL 系统的可靠性和效率，还需要更有效的路由策略和 SQL 组合策略。",
+    "takeaway": "在受控先导实验中，管理器编排的分解未带来统计显著的性能提升，端到端延迟却增至直接生成的两倍以上。直接生成所需的推理调用明显更少，执行准确率最高，在严格判定、归一化判定和经 LLM 裁判把关时分别为 90%、91% 和 92%。",
+    "innovation": "1. 提出受控实验框架，在多个模型系列中固定数据库、模式、提示词、验证机制和评估协议，对照直接生成与选择性或强制路由下由 LLM 管理器编排的分解，以单独衡量分解的效果。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40750",
@@ -274,8 +283,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究异构计算相关技术。\n\n核心内容：Traditional differential privacy (DP) offers two levels of privacy protection across a dataset, namely record-level DP and user-level DP. Both of these protections are applied uniformly across records or users, failing to accommodate the heterogeneous privacy requirements that arise in practice。",
-    "takeaway": "本文聚焦异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 异构 CPU-GPU 协同执行策略"
+    "abstract_cn": "传统差分隐私（DP）为数据集提供记录级和用户级两个层次的隐私保护。这两种保护分别对所有记录或所有用户统一实施，难以满足实际应用中各不相同的隐私需求。个性化差分隐私（PDP）由此提出，支持分配不同的隐私预算。现有研究主要关注记录级 PDP 或用户级 PDP，尚无法同时在两个层级实施个性化保护。在 PDP 场景中，这种混合保护在实践中十分必要。分配个性化隐私预算后，用户级保护不再像传统 DP 那样必然涵盖单条记录所需的保护，尤其是当用户贡献多条记录、数据集可能由多方数据汇总而成时。为此，我们提出混合个性化差分隐私（Hybrid-PDP），一种同时在记录级和用户级实施个性化保护的新隐私模型。我们基于两种新原语构建了实现 Hybrid-PDP 的通用框架。第一种原语是前缀截断（prefix-truncation），用于解除记录与用户之间的双向隐私依赖。第二种原语是双重截断（doubly-truncation），它以前缀截断为基础，解决记录级预算不同时隐私损失可能无界的问题，同时缓解用户级个性化带来的严格约束。大量实验表明，该框架具有较高的数据效用。对于计数、求和和最大值查询，与每种设置下表现最好的基线相比，该框架的误差降低倍数平均为 16.56 倍，中位数为 6.61 倍。",
+    "takeaway": "Hybrid-PDP 同时在记录级和用户级实施个性化差分隐私。对于计数、求和和最大值查询，与每种设置下表现最好的基线相比，框架的误差降低倍数平均为 16.56 倍，中位数为 6.61 倍。",
+    "innovation": "1. 提出 Hybrid-PDP 隐私模型及通用实现框架，同时实施记录级和用户级个性化保护；2. 提出前缀截断原语，解除记录与用户之间的双向隐私依赖；3. 在前缀截断的基础上提出双重截断原语，处理记录级预算不同导致的无界隐私损失，并缓解用户级个性化带来的严格约束。",
+    "enrichment_method": "codex"
   }
 ]
