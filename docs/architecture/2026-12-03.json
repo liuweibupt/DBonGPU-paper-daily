@@ -19,17 +19,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.01783v1",
     "arxiv_url": "https://arxiv.org/abs/2612.01783v1",
     "source": "arxiv",
-    "abstract_cn": "自动 RTL 优化通过逻辑等同方式进行常规验证. 优化后的设计必须复制参考文献的周期I/O行为,它会修正时间表和内存访问模式. 我们把核查合同放宽到任务一级,其中唯一的要求是给定输入数据输出数据的正确性,使周期时间表,内存访问命令和内部架构自由. 在从矩阵乘法到RISC-VALU的六个基准上,一个LLM优化剂在两种配方下改进了基线RTL设计. 作为目标,我们在固定的工作负载上使用循环认识成本度量:地区运行时间产品及其能量加权延伸. 等效节制优化将地区运行时间产品减少62%,而任务级自由度达到82%. 然而,中标的设计可能会消耗比基线更多的能量. 关于矩阵乘法,当出现这种情况时,我们显示,以能源为导向的优化产生更精细的设计,比竞争性地区运行时间产品的基线减少28%的能源使用量。 对矩阵乘法基准的进一步分析通过数据移动计数对成本进行加权,并显示移动术语的推论者在加速器设计空间上起到拨号作用,将优化架构从一个乘数通过操作-再使用瓦片引导到一个完全缓冲的平行阵列.",
-    "takeaway": "等效节制优化将地区运行时间产品减少62%,而任务级自由度达到82%. 关于矩阵乘法,当出现这种情况时,我们显示,以能源为导向的优化产生更精细的设计,比竞争性地区运行时间产品的基线减少28%的能源使用量。",
-    "innovation": "1. 作为目标,我们在固定的工作负载上使用循环认识成本度量:地区运行时间产品及其能量加权延伸.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Equivalence-constrained optimization reduces the area-runtime product by up to 62%, while task-level freedom reaches up to 82%.",
-      "On matrix multiplication, where this occurs, we show that energy-directed optimization yields leaner designs that use 28% less energy than the baseline at competitive area-runtime product."
-    ],
-    "innovation_source": [
-      "As objectives we use cycle-aware cost metrics on a fixed workload: the area-runtime product and its energy-weighted extension."
-    ]
+    "abstract_cn": "自动化 RTL 优化通常采用逻辑等价性验证。优化后的设计必须复现参考设计逐周期的输入输出行为，这就固定了执行调度和访存模式。我们将验证约束放宽到任务级，仅要求给定输入数据时输出数据正确，允许自由调整周期调度、访存顺序和内部体系结构。在从矩阵乘法到 RISC-V 算术逻辑单元（ALU）的 6 项基准测试中，大语言模型（LLM）优化智能体在两种验证约束下都改进了基线 RTL 设计。我们在固定工作负载下采用计入周期数的代价指标作为优化目标，包括面积–运行时间积及其能耗加权扩展。等价性约束下的优化使面积–运行时间积最多降低 62%，任务级约束下则最多降低 82%。不过，按该指标选出的最优设计可能比基线消耗更多能量。矩阵乘法基准中出现了这种情况，我们展示了以能耗为导向的优化能够得到更精简的设计，其能耗比基线低 28%，同时面积–运行时间积仍具竞争力。对矩阵乘法基准的进一步分析按数据搬移次数对代价加权，结果表明，调节搬移项的指数可以改变加速器设计空间中的最优选择，使最优架构从单乘法器，经由复用操作数的分块架构，变化到带完整缓冲的并行阵列。",
+    "takeaway": "在 6 项基准测试的固定工作负载下，LLM 智能体在逻辑等价性约束和任务级约束下分别使基线 RTL 的面积–运行时间积最多降低 62% 和 82%。在按面积–运行时间积选出的最优设计比基线更耗能的矩阵乘法基准上，面向能耗的优化比基线节能 28%，同时维持有竞争力的面积–运行时间积。",
+    "innovation": "（1）提出任务级验证约束，仅要求给定输入数据时输出数据正确，使 LLM 智能体可以调整周期调度、访存顺序和内部架构；（2）采用面积–运行时间积及其能耗加权扩展作为固定工作负载下的优化目标；（3）按数据搬移次数对代价加权，并通过调节搬移项指数引导矩阵乘法加速器的架构选择。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.01452",
@@ -49,18 +42,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.01452v1",
     "arxiv_url": "https://arxiv.org/abs/2612.01452v1",
     "source": "arxiv",
-    "abstract_cn": "多用户多输入多输出接收器必须用有限的计算来分离干扰流. 精确的检测是难以解决的。 高uristic Ising探测器翻转二进制旋转,但应用所有平行的翻转决定可以引起振荡. 我们的三角码Ising引擎 共享一个Gram矩阵的自旋副本。 这两项政策同时进行测试,每个周期进行一次翻转,并更新所有字段。 和弦执行一个快照接受的所有翻转。 每个坐标激活一个副本(复制色),惩罚翻转(平宁)稳定其更新. 阿尔佩吉奥采用现有的第一接受规则,每次翻转后再进行回旋测试. 在Chord的模拟周期预算内,一次一次的无线电击在16个用户中拥有2.2倍Chord的比特误差率,在32个用户中拥有4.5倍的比特误差率,并配有16倍的四倍振幅调制. Arpeggio在16个用户和64个用户在分别减少16个和28%的时间时(在等时钟进行放出后估计)实现比默认弦更低的误差率. 【该句原文】It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles. 【该句原文】Code: https://github.com/skethz/Arpeggio",
-    "takeaway": "Arpeggio在16个用户和64个用户在分别减少16个和28%的时间时(在等时钟进行放出后估计)实现比默认弦更低的误差率. 【该句原文】It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles.",
-    "innovation": "1. 每个坐标激活一个副本(复制色),惩罚翻转(平宁)稳定其更新.；2. 阿尔佩吉奥采用现有的第一接受规则,每次翻转后再进行回旋测试.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Arpeggio achieves lower error rates than default Chord at 16 and 64 users in 16 and 28 percent less time, respectively (post-layout estimates at equal clocks).",
-      "It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles."
-    ],
-    "innovation_source": [
-      "Activating one copy per coordinate (copy coloring) and penalizing flips (pinning) stabilize its updates.",
-      "Arpeggio uses the existing first-accept rule and re-tests later spins after each flip."
-    ]
+    "abstract_cn": "多用户多输入多输出（MIMO）接收机必须在有限的计算资源下分离相互干扰的数据流。精确检测在计算上难以实现。启发式伊辛检测器通过翻转二值自旋进行检测，但同时执行所有并行判定的翻转可能引发振荡。我们提出的增量编码伊辛引擎让多个自旋副本共用一个格拉姆矩阵。两种策略都并行测试候选翻转，每周期提交一次翻转，并更新所有局部场。Chord 提交基于同一状态快照获准的全部翻转。每个坐标仅激活一个副本（副本着色），并对翻转施加惩罚（钉扎），以稳定其更新过程。Arpeggio 采用已有的首个可接受翻转规则，并在每次翻转后重新测试顺序在后的自旋。在采用 16 阶正交幅度调制（16-QAM）且受 Chord 的建模周期预算约束时，逐个翻转的退火方法在 16 和 32 个用户下的误比特率分别为 Chord 的 2.2 倍和 4.5 倍。与默认配置的 Chord 相比，Arpeggio 在 16 和 64 个用户下均达到更低的错误率，耗时分别缩短 16% 和 28%（相同时钟频率下的布局布线后估算）。与重新调优的 Chord 相比，Arpeggio 在 32 和 64 个用户下也达到更低的错误率，所需建模周期数未增加。代码见 https://github.com/skethz/Arpeggio。",
+    "takeaway": "在 16-QAM 和 Chord 的建模周期预算下，逐个翻转退火在 16 和 32 个用户时的误比特率分别为 Chord 的 2.2 倍和 4.5 倍。按相同时钟频率下的布局布线后估算，Arpeggio 在 16 和 64 个用户下比默认 Chord 错误率更低，且分别少用 16% 和 28% 的时间，在 32 和 64 个用户下也以至多相同的建模周期数取得比重新调优的 Chord 更低的错误率。",
+    "innovation": "（1）提出增量编码伊辛引擎，让多个自旋副本共用一个格拉姆矩阵，并行测试候选翻转，每周期提交一次翻转并更新所有局部场；（2）在 Chord 中逐次提交同一状态快照下获准的全部翻转，以副本着色和钉扎稳定更新；（3）在 Arpeggio 中采用已有的首个可接受翻转规则，每次翻转后重新测试顺序在后的自旋。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.01391",
@@ -88,17 +73,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.01391v1",
     "arxiv_url": "https://arxiv.org/abs/2612.01391v1",
     "source": "arxiv",
-    "abstract_cn": "随着互联网上对语音激活设备的需求增加(IoT),优化关键词定位(KWS)以降低延迟、电力和硬件成本仍然是一项关键的挑战。 本文介绍EchoChat,一种智能的系统对芯片(SoC),其特点是超低纬度,低功率KWS加速器,适合实时语音交互. 我们对轻量级KWS模型进行多维优化,实现内存使用率降低98.3%,计算速度提高98.2%. 加速器中自定义的计算,包括管道衬线,伸缩,近似,以及积极的对角计算,进一步提高了效率. 在40 nm CMOS 过程中的后传模拟显示,KWS加速器实现2.98ms latency,28.33  ??  mathrm{W} 耗电量,和0.28\\ mathrm{mm ?? 2 区域. 与尖端作品相比,加速器提供了一个紧凑的区域和低空. EchoChat,带有紧凑的1.34\\mathrm{mm ?? 2足迹,在其它IoT-oriented音频SoCs中提供竞争性性能. 在FPGA原型上证明,EchoChat代表了节能实时语音处理方面的重大进步,为更聪明和更能反应的嵌入式系统铺平了道路.",
-    "takeaway": "我们对轻量级KWS模型进行多维优化,实现内存使用率降低98.3%,计算速度提高98.2%. 在40 nm CMOS 过程中的后传模拟显示,KWS加速器实现2.98ms latency,28.33  ??  mathrm{W} 耗电量,和0.28\\ mathrm{mm ?? 2 区域.",
-    "innovation": "1. 本文介绍EchoChat,一种智能的系统对芯片(SoC),其特点是超低纬度,低功率KWS加速器,适合实时语音交互.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We apply multi-dimensional optimizations to a lightweight KWS model, achieving a 98.3% reduction in memory usage and a 98.2% improvement in computation speed.",
-      "Postlayout simulations in a 40 nm CMOS process show that the KWS accelerator achieves 2.98 ms latency, 28.33 μ\\mathrm{W} power consumption, and 0.28 \\mathrm{mm}^2 area."
-    ],
-    "innovation_source": [
-      "This paper introduces EchoChat, an intelligent system-on-chip (SoC) featuring an ultra-low latency, low-power KWS accelerator tailored for real-time voice interaction."
-    ]
+    "abstract_cn": "随着物联网（IoT）中对语音唤醒设备的需求上升，如何在关键词检测（KWS）中尽可能降低延迟、功耗和硬件成本仍是一项关键挑战。本文提出 EchoChat，这是一款面向实时语音交互的智能片上系统（SoC），集成了超低延迟、低功耗的 KWS 加速器。我们对轻量级 KWS 模型进行多维度优化，使内存用量减少 98.3%，计算速度提高 98.2%。加速器通过流水线处理、利用稀疏性、采用近似计算和激进的对角计算等定制计算技术进一步提高效率。采用 40 nm CMOS 工艺的布局布线后仿真表明，KWS 加速器的延迟为 2.98 ms，功耗为 28.33 μW，面积为 0.28 mm²。与前沿工作相比，该加速器具有面积小、延迟低的特点。EchoChat 的面积仅为 1.34 mm²，在面向 IoT 的音频 SoC 中表现出有竞争力的性能。EchoChat 已在 FPGA 原型上得到演示，体现了高能效实时语音处理的显著进展，为更智能、响应更快的嵌入式系统奠定了基础。",
+    "takeaway": "多维度模型优化使内存用量减少 98.3%，计算速度提高 98.2%。在 40 nm CMOS 工艺的布局布线后仿真中，EchoChat 的 KWS 加速器延迟为 2.98 ms、功耗为 28.33 μW、面积为 0.28 mm²，整颗 SoC 面积为 1.34 mm²，并已在 FPGA 原型上演示。",
+    "innovation": "（1）提出面向实时语音交互的 EchoChat 音频 SoC，集成超低延迟、低功耗 KWS 加速器；（2）对轻量级 KWS 模型进行多维度优化；（3）在加速器中采用流水线处理、稀疏性利用、近似计算和激进的对角计算。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.01314",
@@ -121,17 +99,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.01314v1",
     "arxiv_url": "https://arxiv.org/abs/2612.01314v1",
     "source": "arxiv",
-    "abstract_cn": "Spiking变形器已显示出对图像进行分类的强大潜力,但由于二进制突起的表示能力有限以及注意力和投影层的计算成本很高,因此在资源紧张的边缘设备上部署这些变形器仍然很困难. 在这部作品中,我们呈现TriSpark,一个用于FPGA边缘平台的稀疏的三角螺旋变形器框架. TriSpark在Q/K/V分支中引入三角突起,以保持正反反应,同时采用块状可学习的缩放来调整关注产出的大小. RIA-guided 8:16半结构重推进一步应用于Q/K/V和MLP投影层,以减少冗余计算和存储间接费用,同时保留重要重量并保持分类精度. TriSpark采用一个ExSpikeinspired事件驱动架构,非零事件检测,8:16 sparsity,以及一个支持正负突起计算的注意力核心,将突起和重量突起转化为实用硬件加速. 实验评价表明,TriSpark保持了分类的准确性,同时将突起和重量的溅射转化为测量速度和能量增益。 在PYNQ-Z2FPGA,TriSpark达到10.32GOPS/W/kLUTs的面积正常能效,比ExSpike和FireFly-T高1.46x和2.8x,RIA8:16将每幅图像的能量比密集重量低25%。",
-    "takeaway": "RIA-guided 8:16半结构重推进一步应用于Q/K/V和MLP投影层,以减少冗余计算和存储间接费用,同时保留重要重量并保持分类精度.",
-    "innovation": "1. 在这部作品中,我们呈现TriSpark,一个用于FPGA边缘平台的稀疏的三角螺旋变形器框架.；2. TriSpark在Q/K/V分支中引入三角突起,以保持正反反应,同时采用块状可学习的缩放来调整关注产出的大小.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "RIA-guided 8:16 semi-structured weight pruning is further applied to the Q/K/V and MLP projection layers to reduce redundant computation and storage overhead while retaining important weights and preserving classification accuracy."
-    ],
-    "innovation_source": [
-      "In this work, we present TriSpark, a sparse ternary Spiking Transformer framework for FPGA edge platforms.",
-      "TriSpark introduces ternary spikes into the Q/K/V branches to preserve positive and negative responses, while block-wise learnable scaling is employed to adjust the magnitude of attention outputs."
-    ]
+    "abstract_cn": "脉冲 Transformer 在图像分类中展现出很大潜力，但二值脉冲的表征能力有限，且注意力层和投影层的计算成本较高，因此在资源受限的边缘设备上仍难以部署。本文提出 TriSpark，一种面向边缘 FPGA 平台的稀疏三值脉冲 Transformer 框架。TriSpark 在 Q/K/V 分支中引入三值脉冲以保留正、负响应，并使用按块学习的缩放因子调节注意力输出的幅值。TriSpark 还在 Q/K/V 和 MLP 投影层采用 RIA 引导的 8:16 半结构化权重剪枝，在保留重要权重和维持分类准确率的同时减少冗余计算与存储开销。TriSpark 采用受 ExSpike 启发的事件驱动架构，结合非零事件检测、8:16 稀疏性以及支持正、负脉冲计算的注意力核心，将脉冲和权重的稀疏性转化为实际的硬件加速。实验表明，TriSpark 在维持分类准确率的同时，利用脉冲和权重的稀疏性实现了实测加速和节能。在 PYNQ-Z2 FPGA 上，TriSpark 的面积归一化能效达到 10.32 GOPS/W/kLUTs，分别为 ExSpike 和 FireFly-T 的 1.46 倍和 2.8 倍。与使用稠密权重相比，采用 RIA 8:16 剪枝使 TriSpark 的单张图像处理能耗降低 25%。",
+    "takeaway": "TriSpark 在维持分类准确率的同时，实现了实测加速和节能，在 PYNQ-Z2 FPGA 上的面积归一化能效为 10.32 GOPS/W/kLUTs，分别为 ExSpike 和 FireFly-T 的 1.46 倍和 2.8 倍。与使用稠密权重相比，RIA 8:16 剪枝使单张图像处理能耗降低 25%。",
+    "innovation": "（1）在 Q/K/V 分支引入三值脉冲以保留正、负响应，并通过按块学习的缩放因子调节注意力输出幅值；（2）在 Q/K/V 和 MLP 投影层采用 RIA 引导的 8:16 半结构化权重剪枝；（3）采用受 ExSpike 启发的事件驱动架构，结合非零事件检测、8:16 稀疏性支持和可处理正、负脉冲的注意力核心。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.01084",
@@ -153,16 +124,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.01084v1",
     "arxiv_url": "https://arxiv.org/abs/2612.01084v1",
     "source": "arxiv",
-    "abstract_cn": "我们引入VeriPower,一种用于编码剂的芯片前端开发方法,作为通用剂牵引装置的插件执行. 基于芯片前端开发的正式模型和分析,VeriPower采取螺旋式方法,在共享需求下,设计和检查在多个迭代中共同演化. 特定领域的技能指导设计、核查和PPA(能力、业绩和领域)评价方面的技术工作。 它们支持通过早期检查基于原始要求的反馈来改进设计,并通过诊断和变化影响评估来指导修订工作。 工作流程引擎通过文物依赖来协调受影响的工作,并维持检查结论和当前文物之间的对应关系,支持后续重复和当前交付的完成评估. 我们评价VeriPower的三项任务:变形器推理核心gateGPT,FlashAttention核心FSA,以及Coral-NPU处理器子系统. 编码代理在两个任务上通过完全接受VeriPower,而单独运行时则没有. 在Coral-NPU上,两个配置都没有完全通过验收,但代理通过19个独立功能检查中的12个使用VeriPower,而仅6个. 代码见https://github.com/chipweaver/veripower.",
-    "takeaway": "工作流程引擎通过文物依赖来协调受影响的工作,并维持检查结论和当前文物之间的对应关系,支持后续重复和当前交付的完成评估.",
-    "innovation": "1. 我们引入VeriPower,一种用于编码剂的芯片前端开发方法,作为通用剂牵引装置的插件执行.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "The workflow engine coordinates affected work through artifact dependencies and maintains the correspondence between checking conclusions and current artifacts, supporting subsequent iterations and completion assessment for the current delivery."
-    ],
-    "innovation_source": [
-      "We introduce VeriPower, a chip front-end development method for coding agents, implemented as a plugin for general-purpose agent harnesses."
-    ]
+    "abstract_cn": "我们提出 VeriPower，这是一种面向编码智能体的芯片前端开发方法，以插件形式集成到通用智能体运行框架中。基于对芯片前端开发的形式化建模与分析，VeriPower 采用螺旋式方法，使设计和检查围绕共同的需求在多轮迭代中同步演进。领域专用技能指导设计、验证以及功耗、性能和面积（PPA）评估等技术工作。它们依据原始需求提供早期检查反馈，支持设计细化，并通过问题诊断和变更影响评估来指导修订。工作流引擎根据各项产物之间的依赖关系协调受影响的工作，并维护检查结论与当前产物的对应关系，以支持后续迭代和判断当前交付是否完成。我们在 3 项任务上评估 VeriPower，分别是 Transformer 推理核心 gateGPT、FlashAttention 核心 FSA 和 Coral-NPU 处理器子系统。使用 VeriPower 时，编码智能体在其中 2 项任务上通过了完整验收，独立运行时通过了 0 项。在 Coral-NPU 上，两种配置均未通过完整验收，但在 19 项独立功能检查中，智能体使用 VeriPower 时通过了 12 项，独立运行时通过了 6 项。代码见 https://github.com/chipweaver/veripower。",
+    "takeaway": "在 3 项芯片前端开发任务中，编码智能体使用 VeriPower 时有 2 项通过完整验收，独立运行时有 0 项通过。Coral-NPU 在两种配置下均未通过完整验收，但使用 VeriPower 后，通过的独立功能检查从 19 项中的 6 项增至 12 项。",
+    "innovation": "（1）基于芯片前端开发的形式化模型和分析提出螺旋式开发方法，将其实现为通用智能体运行框架的插件，使设计和检查围绕共同需求同步迭代；（2）提供设计、验证和 PPA 评估的领域专用技能，依据原始需求提供早期检查反馈，并通过诊断和变更影响评估指导修订；（3）构建工作流引擎，按产物依赖关系协调受影响的工作，并维护检查结论与当前产物的对应关系。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.00754",
@@ -188,18 +153,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.00754v1",
     "arxiv_url": "https://arxiv.org/abs/2612.00754v1",
     "source": "arxiv",
-    "abstract_cn": "机器人的数据在DMA-capable设备与处理它的软件节点之间传递,并坐落于DRAM整个的纯文本中,暴露在受损的内核或无赖DMA设备中. 现有 TEEs 要么关闭受保护内存中的设备,要么只允许它们进入一个整体 VM 或两个世界中的一个,从未进入消耗其数据的单个节点的域. 我们在 WorldClave 上呈现 TEE a RISC-V WorldGuard在其中,一个检查器规则将一个节点的代码及其装置承认给一个命名空间的世界 IDs (WIDs)的记忆. 给每个节点一个WID,需要虚拟化硬件的32WIDs,我们显示恢复总线级身份是全系统的撤销:在撤销其许可之前,必须从每个核心的缓存中移除身份的行,而共享一个区域的宿主和器件的许可必须保持完好,因为它们不能错误地收回它们. 通过硬件追踪这些要求,我们发现一个公开的WorldGuard执行中存在三个缺陷,其缓存被错误地传播WIDs,找出了向主机和无赖设备开放的此类缓存的驱离通道,并在硬件中将其关闭,并且认为规格必须说明TEE所依赖的缓存行为. 【该句原文】We validate WorldClave on an FPGA and QEMU with ROS 2, supplying DDS inside the enclave and sharing memory among nodes and devices without the host. 它屏蔽了一个失密的主机,未经授权的飞地,和未注册的装置,并比Keystone更快地唤醒一个等待的节点5x. ASLAM和由DMA设备提供的规划管道,在ROS2的单线段子集内,以ROS2客户端堆栈不变地运行.",
-    "takeaway": "给每个节点一个WID,需要虚拟化硬件的32WIDs,我们显示恢复总线级身份是全系统的撤销:在撤销其许可之前,必须从每个核心的缓存中移除身份的行,而共享一个区域的宿主和器件的许可必须保持完好,因为它们不能错误地收回它们. 通过硬件追踪这些要求,我们发现一个公开的WorldGuard执行中存在三个缺陷,其缓存被错误地传播WIDs,找出了向主机和无赖设备开放的此类缓存的驱离通道,并在硬件中将其关闭,并且认为规格必须说明TEE所依赖的缓存行为.",
-    "innovation": "1. 我们在 WorldClave 上呈现 TEE a RISC-V WorldGuard在其中,一个检查器规则将一个节点的代码及其装置承认给一个命名空间的世界 IDs (WIDs)的记忆.；2. ASLAM和由DMA设备提供的规划管道,在ROS2的单线段子集内,以ROS2客户端堆栈不变地运行.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Giving each node a WID requires virtualizing the hardware's 32 WIDs, and we show that reclaiming a bus-level identity is a system-wide revocation: the identity's lines must be removed from every core's caches before its permission is withdrawn, and the permissions of the host and devices sharing a region must be left intact, since they cannot fault to recover them.",
-      "Tracing these requirements through the hardware, we found three defects in an open WorldGuard implementation whose caches propagated WIDs incorrectly, identified an eviction channel such caches open to the host and to rogue devices and closed it in hardware, and argue that the specification must state the cache behavior a TEE relies on."
-    ],
-    "innovation_source": [
-      "We present WorldClave, a TEE on RISC-V WorldGuard in which one checker rule admits a node's code and its devices to the node's memory, under World IDs (WIDs) of one namespace.",
-      "A SLAM and planning pipeline fed by a DMA device runs with the ROS 2 client stack unchanged, within a single-threaded subset of ROS 2."
-    ]
+    "abstract_cn": "机器人的数据在具备直接内存访问（DMA）能力的设备与处理数据的软件节点之间传输，并始终以明文驻留在 DRAM 中，可能暴露给已被攻陷的内核或恶意 DMA 设备。现有可信执行环境（TEE）要么禁止设备访问受保护内存，要么只允许设备访问整个虚拟机或两个世界中的一个，始终无法将设备的访问范围限定在使用其数据的单个节点的保护域内。我们提出 WorldClave，一种基于 RISC-V WorldGuard 的 TEE。它只需一条访问检查规则，就能依据同一命名空间中的世界标识符（WID），允许节点代码及其设备访问该节点的内存。为每个节点分配一个 WID，需要对硬件支持的 32 个 WID 进行虚拟化。我们证明，回收总线级标识符涉及全系统范围的权限撤销。撤销该标识符的访问权限前，必须从所有核心的缓存中移除与其关联的缓存行，同时保留共享该内存区域的宿主和设备的权限，因为它们无法通过触发异常来恢复权限。沿着这些要求检查硬件实现时，我们在一个开放的 WorldGuard 实现中发现了 3 处与缓存错误传播 WID 有关的缺陷，并识别出这类缓存为宿主和恶意设备打开的一条缓存驱逐通道。我们在硬件中封堵了该通道，并指出规范必须明确 TEE 所依赖的缓存行为。我们在 FPGA 和 QEMU 上使用 ROS 2 验证了 WorldClave，在飞地内提供 DDS，并在宿主不参与的情况下实现节点与设备之间的内存共享。WorldClave 可阻止已被攻陷的宿主、未经授权的飞地和未注册设备的访问，唤醒等待节点的速度是 Keystone 的 5 倍。在 ROS 2 的单线程子集内，由 DMA 设备提供输入的 SLAM 与规划流水线可直接使用原有的 ROS 2 客户端栈运行。",
+    "takeaway": "WorldClave 将软件节点及其 DMA 设备纳入同一节点级保护域，在 FPGA 和 QEMU 的 ROS 2 验证中可阻止已被攻陷的宿主、未经授权的飞地和未注册设备的访问，唤醒等待节点的速度是 Keystone 的 5 倍。在 ROS 2 的单线程子集内，DMA 设备供数的 SLAM 与规划流水线可沿用原有客户端栈。",
+    "innovation": "1）在 RISC-V WorldGuard 上使用同一命名空间中的 WID 和单条访问检查规则，将节点代码及其设备纳入同一内存保护域；2）虚拟化硬件的 32 个 WID，在回收标识符时先跨核心清除关联缓存行，再撤销其权限，同时保留宿主和设备对共享区域的权限；3）识别 WID 传播缺陷及其引出的缓存驱逐通道，并在硬件中封堵该通道；4）在飞地内提供 DDS，使节点与设备无需宿主参与即可共享内存。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.00193",
@@ -223,14 +180,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.00193v1",
     "arxiv_url": "https://arxiv.org/abs/2612.00193v1",
     "source": "arxiv",
-    "abstract_cn": "量子错误校正将一个量子计算机转变为分布式实时系统:每1.0-3.2μs圆形,数百个控制器向一组解码器发送综合征,在一个向导点,结果必须到达其补丁在圆形内的控制器. 后期结果会拖住整个回合的依赖门,花费高达1.5×个qubit. 今天的运输提供速度或达到:一个原始的串联符合两张卡之间的圆,而PCIe,RDMA,NVQLink,以及FPGA,RoCE则需要2.7-8×更低的空闲度. 计算Express Link(CXL)3.1同时提供:其载荷和存储量均以170-400ns完成,其开关将它们对等到最多4,096个在路径上没有主机的设备之间的对等. 每个循环状态的片段每次有一个写手和一个预定的读数,所以如果读到检查版本,张贴的商店就足够了. 我们提出QCXL,这是CXL上的第一个QEC控制平面,它由四个机制构建:版本的线条记录,插播的最后期限锁定,多播的分支屏障,以及重新绑定的划时代切换. 在模拟中,QCXL是将环圈在1.1微秒圆范围内按尺度关闭的唯一运输:p99.9的0.91微秒,2.1-9.0×比PCIe,RDMA,和NVQLink快,没有增加运行时间,它们加起来的运行时间高达53%;它将这个反应时间从13到410个控制器,在四分之一圆内进行重置解码器.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出QCXL,这是CXL上的第一个QEC控制平面,它由四个机制构建:版本的线条记录,插播的最后期限锁定,多播的分支屏障,以及重新绑定的划时代切换.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding."
-    ]
+    "abstract_cn": "量子纠错（QEC）使量子计算机成为一个分布式实时系统。每轮持续 1.0–3.2 μs，数百个控制器向一组解码器发送纠错综合征。到达前馈节点时，解码结果必须在本轮内送达对应量子比特补丁的控制器。结果迟到会使依赖它的量子门整轮停顿，所需量子比特数最高可达原来的 1.5 倍。现有传输方案只能在低时延和互连规模之间取舍。裸串行链路可在两块板卡之间满足单轮时限，而 PCIe、RDMA、NVQLink 和 FPGA RoCE 的时延需降至当前水平的 1/2.7–1/8。\n\nCompute Express Link（CXL）3.1 兼具低时延和大规模互连能力。其加载和存储操作可在 170–400 ns 内完成，交换机支持最多 4,096 个设备之间的点对点路由，传输路径无需经过宿主。闭环中的每项状态在任一时刻只有一个写入方，且读取按计划进行，因此只要读取时检查版本，就可以使用无需等待完成应答的写入（posted stores）。我们提出 QCXL，这是首个基于 CXL 的 QEC 控制平面，由 4 项机制构成：带版本的缓存行记录、用于多对一汇聚的截止时间锁存机制、用于组播的分支屏障，以及用于重新绑定的纪元切换。在仿真中，QCXL 是唯一能在大规模配置下于 1.1 μs 轮次内闭合控制回路的传输方案。其第 99.9 百分位（p99.9）响应时间为 0.91 μs，速度是 PCIe、RDMA 和 NVQLink 的 2.1–9.0 倍，且未增加运行时间，而这些基线使运行时间最多增加 53%。控制器数量从 13 增至 410 时，QCXL 仍能维持这一响应时间，并能在四分之一轮内完成解码器的重新绑定。",
+    "takeaway": "在仿真比较中，QCXL 是唯一能在大规模配置下于 1.1 μs 轮次内完成量子纠错闭环的传输方案。控制器数量从 13 增至 410 时，其 p99.9 响应时间维持在 0.91 μs，速度是 PCIe、RDMA 和 NVQLink 的 2.1–9.0 倍，且未增加运行时间。",
+    "innovation": "1）构建首个基于 CXL 的 QEC 控制平面 QCXL，以带版本的缓存行记录支持读取时校验版本；2）引入截止时间锁存机制处理多对一汇聚；3）使用分支屏障协调组播；4）通过纪元切换重新绑定解码器。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40493",
@@ -255,17 +208,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.40493v1",
     "arxiv_url": "https://arxiv.org/abs/2611.40493v1",
     "source": "arxiv",
-    "abstract_cn": "了解物理地址映射到DRAM银行坐标如何支撑了Rowhammer的开发与内存-安全分析,然而现代的CPUs却将他们的XOR银行功能置之不理. 现有的逆向工程工具沿着三个轴进行斗争:固定的对偶比特-flip探测器错过了单比特函数和交叉函数比特共享,全球线性系统解析器在剩余计时假阳性下断裂,野蛮力量面具的搜索会发生具有大量内存足迹的指数性超高. 我们提出 ABLE (Anchor-Based Linear Equivalence),一个通过\\mathb{F ?? 2线性等值重构银行映射重建的框架 。 观察到任何分区保存基础在功能上与硬件库指数完全相同,ABLE针对的是每个独立功能拥有独有的非共享锚位的缩小基础. 在过滤非银行比特和分组对称比特后,ABLE选择了锚基,并通过控制下的联合比特翻转来分配剩余比特,通过多数人对独立冲突配对的投票来稳定. 跨12英特尔和AMDDDR4/DDR5设置,ABLE在2-15s没有大页的情况下达到99%的平均成功率(94-100%),运行速度比DARE快12-27x.",
-    "takeaway": "观察到任何分区保存基础在功能上与硬件库指数完全相同,ABLE针对的是每个独立功能拥有独有的非共享锚位的缩小基础.",
-    "innovation": "1. 我们提出 ABLE (Anchor-Based Linear Equivalence),一个通过\\mathb{F ?? 2线性等值重构银行映射重建的框架 。；2. 在过滤非银行比特和分组对称比特后,ABLE选择了锚基,并通过控制下的联合比特翻转来分配剩余比特,通过多数人对独立冲突配对的投票来稳定.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Observing that any partition-preserving basis is functionally identical to hardware bank indices, ABLE targets a reduced basis where each independent function holds a unique non-shared anchor bit."
-    ],
-    "innovation_source": [
-      "We present ABLE (Anchor-Based Linear Equivalence), a framework that reframes bank-mapping reconstruction via \\mathbb{F}_2 linear equivalence.",
-      "After filtering non-bank bits and grouping symmetric bits, ABLE selects an anchor basis and assigns remaining bits via controlled joint bit flipping stabilized by majority voting over independent conflict pairs."
-    ]
+    "abstract_cn": "理解物理地址如何映射到 DRAM 存储体（bank）坐标，是 Rowhammer 漏洞利用和内存安全分析的基础，但现代 CPU 并未公开其基于异或的存储体映射函数。现有反向工程工具在探测覆盖、对计时误报的鲁棒性和搜索开销方面面临困难。我们提出 ABLE（Anchor-Based Linear Equivalence，基于锚点的线性等价），通过二元有限域 F₂ 上的线性等价性来刻画存储体映射重建问题。本文对可直接用于逆向重建的探测与求解步骤作了概述性处理。在 12 套采用 Intel 或 AMD 处理器、搭配 DDR4 或 DDR5 的配置上，ABLE 无需使用大页即可在 2–15 秒内完成重建，平均成功率为 99%（范围为 94%–100%），速度是 DARE 的 12–27 倍。",
+    "takeaway": "在 12 套 Intel 和 AMD DDR4/DDR5 配置上，ABLE 无需大页即可在 2–15 秒内完成 DRAM 存储体映射重建，平均成功率为 99%（范围为 94%–100%），速度是 DARE 的 12–27 倍。",
+    "innovation": "1）以 F₂ 上的线性等价性重新表述 DRAM 存储体映射重建问题，并以基于锚点的等价基表示映射；2）提出用于提高重建鲁棒性的探测与判定方法，具体步骤在此作概述性处理。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40457",
@@ -290,17 +236,10 @@
     "pdf_url": "https://arxiv.org/pdf/2611.40457v1",
     "arxiv_url": "https://arxiv.org/abs/2611.40457v1",
     "source": "arxiv",
-    "abstract_cn": "高波段width flash(HBF)提供可与高波段width内存相当的读带宽,容量要高得多,足以持有重量和大语言模型(LLMs)的键值缓存(KV). 然而,闪光在有限的程序/erase周期后会磨损,HBF被集成到包中,不能被替换,所以磨损平分对于HBF-basedLLM服务系统来说是必不可少的. 然而,没有现有的HBF设计提供它,设备的故障远早于其擦除预算允许的时间,因为按要求的KV拆解会放大写字,块选择会忽略擦除的计数,而持有重量的块永远不会被擦除. 为了应付这些挑战,我们提议TAMER,第一个运行时级的磨级框架HBF,没有硬件闪存翻译层,不需要硬件修改,几乎全部取消带有会话包装和垃圾收集的书写放大,甚至用磨损的块选择来磨损. 此外,TAMER引入定期weight-KV旋转,将静态重量迁移到严重磨损的区块上,使所有区块均匀分享被擦除的预算. 【该句原文】Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5× to 123.1× with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure.",
-    "takeaway": "【该句原文】Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5× to 123.1× with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure.",
-    "innovation": "1. 为了应付这些挑战,我们提议TAMER,第一个运行时级的磨级框架HBF,没有硬件闪存翻译层,不需要硬件修改,几乎全部取消带有会话包装和垃圾收集的书写放大,甚至用磨损的块选择来磨损.；2. 此外,TAMER引入定期weight-KV旋转,将静态重量迁移到严重磨损的区块上,使所有区块均匀分享被擦除的预算.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5× to 123.1× with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure."
-    ],
-    "innovation_source": [
-      "To address these challenges, we propose TAMER, the first runtime-level wear-leveling framework for HBF without hardware flash translation layer, which requires no hardware modification, removes almost all write amplification with session packing and garbage collection, and evens out wear with wear-aware block selection.",
-      "Moreover, TAMER introduces periodic weight-KV rotation to migrate static weights onto heavily worn blocks, allowing all blocks to evenly share the erase budget."
-    ]
+    "abstract_cn": "高带宽闪存（HBF）的读取带宽与高带宽内存相当，容量则高得多，足以容纳大语言模型（LLM）的权重和键值（KV）缓存。然而，闪存只能承受有限次数的编程/擦除循环，而 HBF 集成在封装内，无法更换，因此磨损均衡对基于 HBF 的 LLM 服务系统至关重要。现有 HBF 设计均未提供磨损均衡，导致器件在擦除预算耗尽前很久就失效。原因包括逐请求驱逐 KV 缓存导致写放大、选择闪存块时未考虑擦除次数，以及存放权重的块从不擦除。为应对这些问题，我们提出 TAMER，这是首个面向无硬件闪存转换层（FTL）的 HBF 的运行时磨损均衡框架，无需修改硬件。它通过会话打包和垃圾回收消除几乎所有写放大，并根据磨损情况选择闪存块，使磨损分布更均匀。TAMER 还引入周期性的权重与 KV 轮换，将静态权重迁移到磨损较重的块上，使所有块均匀分担擦除预算。在 4 个 LLM 和 4 份生产环境轨迹上的评估表明，TAMER 将写放大降低至最多 1.01，并以可忽略的开销将 HBF 寿命延长至原来的 8.5–123.1 倍，展现了使用耐用 HBF 构建下一代 AI 基础设施的潜力。",
+    "takeaway": "在 4 个 LLM 和 4 份生产环境轨迹上的评估中，TAMER 无需修改 HBF 硬件，即可将写放大降至最多 1.01，并以可忽略的开销将 HBF 寿命延长至原来的 8.5–123.1 倍。",
+    "innovation": "1）为无硬件闪存转换层的 HBF 构建无需修改硬件的运行时磨损均衡框架；2）结合会话打包与垃圾回收，消除几乎所有写放大；3）依据磨损情况选择闪存块，以均衡磨损；4）周期性轮换权重与 KV，将静态权重迁移到磨损较重的块，使所有块均匀分担擦除预算。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.40410",
@@ -323,13 +262,9 @@
     "pdf_url": "https://arxiv.org/pdf/2611.40410v1",
     "arxiv_url": "https://arxiv.org/abs/2611.40410v1",
     "source": "arxiv",
-    "abstract_cn": "在科学计算中,储存量的精度影响精度,在适应方法中,影响数字法选择的空间分辨率. 此处的目标是确定个别业务所需的精确性,并将这些要求适用于AMR. 【该句原文】For this purpose, selected Lean-verified arithmetic results, analytical precision bounds and 6,480 evaluations of 60 scientific kernels are organized in a Precision Atlas. 控制的时间整合问题首先用于区分时间进步,状态积累和产出的要求. 然后分析扩展到AMR,其中四舍五入的传感器决定了哪些细胞被精炼. 对一个细胞进行标记和在结构轮廓下选择精细块的概率由此推导出来. 显示四舍五入可以标记一个统一的字段,当浮点间距超过精度阈值时产生奇幻梯度. 对于一个固定的梯度阈值,排除这些标记,每将网间距减半,需要增加一个符号和比特. shock-vortex(SV)和Rayleigh-Taylor(RT)的计算证实,在违反这个条件的地方出现了额外的改进. 在更细 SV 的情况下,stochtic BF16 标记需要2.69倍于 FP64 标记的单元格更新. Atlas边界用于构建一个不包括这些额外标记的标记标准。 本标准保留了Stochtic BF16,FP16和FP32传感器四舍五入的参考标记的20.03%,61.67%和99.99%. 当被保存状态也存储在FP16中时,约束必须包括从被保存的变量中进行压力重建,94.73%的决定在扭曲的四舍五入下仍未解决. Atlas显示,储存的数量何时不能确定所要求的改进决定,是科学计算优先精准选择的一个步骤。",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. Atlas边界用于构建一个不包括这些额外标记的标记标准。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "The Atlas bounds are used to construct a tagging criterion that excludes these extra tags."
-    ]
+    "abstract_cn": "在科学计算中，存储量的精度会影响计算准确性。在自适应方法中，它还会影响数值方法选取的空间分辨率。本文旨在确定各项运算所需的精度，并将这些精度要求应用于自适应网格加密（AMR）。为此，我们将选定的经 Lean 验证的算术结果、解析精度界限，以及对 60 个科学计算内核进行的 6,480 次评估汇编成一份精度图谱（Precision Atlas）。我们首先使用受控的时间积分问题，区分时间推进、状态累积和输出各自的精度要求。随后将分析扩展至 AMR，其中依据经舍入的加密传感量来决定哪些网格单元需要加密。我们推导了随机舍入下标记单元和选中加密块的概率。结果表明，当浮点数间距超过加密阈值时，舍入会产生虚假梯度，使均匀场中的单元也被标记。在梯度阈值固定时，网格间距每减半一次，便需增加 1 个有效数位的二进制位才能排除这些标记。激波–涡相互作用（SV）和瑞利–泰勒（RT）算例证实，额外加密出现在不满足这一条件的区域。在网格较细的 SV 算例中，使用随机舍入的 BF16 进行标记所需的单元更新次数是使用 FP64 标记的 2.69 倍。我们利用精度图谱中的界限构造了一个能排除这些额外标记的判据。对传感量分别采用 BF16、FP16 和 FP32 随机舍入时，该判据分别保留参考标记的 20.03%、61.67% 和 99.99%。当守恒状态也以 FP16 存储时，精度界限必须计入由守恒变量重构压力的过程，且在随机舍入下仍有 94.73% 的加密判定无法确定。精度图谱可以指出何时仅凭已存储的量无法作出所需的加密判定，为科学计算中的先验精度选择迈出一步。",
+    "takeaway": "在固定梯度阈值下，网格间距每减半一次，就需增加 1 个有效数位的二进制位来排除舍入所致的虚假加密标记。较细网格的激波–涡算例中，随机 BF16 标记需要 FP64 标记的 2.69 倍单元更新次数。基于精度界限的判据在传感量采用 BF16、FP16 和 FP32 随机舍入时分别保留 20.03%、61.67% 和 99.99% 的参考标记。",
+    "innovation": "1）整合经 Lean 验证的算术结果、解析精度界限和科学计算内核评估，构建精度图谱，并用受控的时间积分问题区分各阶段的精度要求；2）推导随机舍入下标记单元与选中加密块的概率，以及固定梯度阈值下避免虚假标记所需的有效数位位数；3）利用精度图谱的界限构造排除额外加密标记的判据，并在低精度存储守恒状态时将压力重构纳入界限。",
+    "enrichment_method": "codex"
   }
 ]
