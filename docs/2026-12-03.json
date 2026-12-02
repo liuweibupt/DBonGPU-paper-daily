@@ -1,0 +1,281 @@
+[
+  {
+    "id": "2612.02127",
+    "title": "Trigger-Aware-Finechop: Serializable Execution of Chopped Transactions in the Presence of Triggers",
+    "authors": [
+      "Zenon Zacouris",
+      "Benedikt Jutz",
+      "Ralf Reussner",
+      "Maribel Acosta"
+    ],
+    "abstract": "Database systems use a variety of triggers to satisfy integrity constraints and keep derived values up to date. These triggers induce additional work per transaction and so also increase contention in the system. The natural solution here would be transaction chopping. However, in the particular case of triggers, chopping may cause non-serializable executions. The reason is that the algorithms of classic transaction chopping fail to consider the conflicts induced by triggers. In this paper, we introduce Trigger-Aware-Finechop, an extension of the FineChop algorithm to allow considering the triggers of a transaction. We show formally in the proofs of the transaction chopping that final choppings produced by Trigger-Aware-Finechop are ensured to be serializable executions. We provide a complexity analysis of our \\textsc{Trigger-Aware-Finechop} algorithm, and we evaluate our approach using the Payment transaction from the TPC-C benchmark. The results show that for 8 clients per warehouse, the chopped transaction performs 4 times better than the unchopped variant. Although the improvement is highly dependent on the lock hold time of the data item with the highest contention, we are able to define a deterministic rule for when chopping provides benefits.",
+    "published_date": "2026-12-01T16:07:57Z",
+    "updated_date": "2026-12-01T16:07:57Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.02127v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02127v1",
+    "source": "arxiv",
+    "score": 0.2808102512359619,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究数据库系统相关技术。\n\n核心内容：Database systems use a variety of triggers to satisfy integrity constraints and keep derived values up to date. These triggers induce additional work per transaction and so also increase contention in the system。",
+    "takeaway": "本文聚焦数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.00247",
+    "title": "Beyond Standalone Indexes: A Pairing Paradigm for Approximate Nearest Neighbor Search",
+    "authors": [
+      "Ahmed Samin Yeaser Kabir",
+      "Xiao Luo",
+      "Dimitris Dimitropoulos",
+      "Nikos Mamoulis",
+      "John Paparrizos"
+    ],
+    "abstract": "Similarity search is a core database operation, and large-scale deployments rely on approximate nearest neighbor search (ANNS) methods from four main families: graph, quantization, hashing, and tree methods. Each family offers distinct recall--search--construction trade-offs. Prior evaluations provide limited insight into how the results of different ANNS methods relate, or how stable they remain across datasets and parameter choices. Motivated by these gaps, we conduct an empirical study of representative ANNS methods on 20 real-world datasets that reveals substantial behavioral differences between methods and complementarity between their results. Guided by these observations, we investigate the effectiveness of combining ANNS results from different methods, and systematically compare the performance of ANNS index pairings against standalone methods. We demonstrate that index pairings attain accuracy comparable to, and often exceeding, that of tuned standalone indices under identical search and construction latency budgets, limiting the need for per-dataset parameter tuning. Furthermore, we demonstrate that shared vector storage substantially reduces storage overhead and improves query efficiency, with limited impact on construction time.",
+    "published_date": "2026-11-30T19:27:49Z",
+    "updated_date": "2026-11-30T19:27:49Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.00247v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00247v1",
+    "source": "arxiv",
+    "score": 0.2662752711772919,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、近邻搜索、延迟优化相关技术。\n\n核心内容：Similarity search is a core database operation, and large-scale deployments rely on approximate nearest neighbor search (ANNS) methods from four main families: graph, quantization, hashing, and tree methods. Each family offers distinct recall--search--construction trade-offs。",
+    "takeaway": "本文聚焦隐私信息检索、近邻搜索、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.01313",
+    "title": "Diagnose Before You Tune: Agentic Bottleneck Diagnosis for Database Tuning",
+    "authors": [
+      "Xinyue Yang",
+      "Chaozheng Wang",
+      "Chen Zheng",
+      "Heng Zhang",
+      "Yanjun Wu"
+    ],
+    "abstract": "Modern database management systems (DBMSs) expose hundreds of interacting configuration knobs that critically govern workload performance. Existing automated tuning methods often narrow the knob space based on initial workload characteristics and search within this reduced space using performance feedback. However, database performance is fundamentally constrained by runtime resource bottlenecks, and resolving one bottleneck through configuration updates often surfaces another. Relying solely on performance feedback within a statically narrowed knob space neither reveals which resource currently limits execution nor adapts to newly exposed bottlenecks. Such tuning incurs costly trial-and-error that prolongs search and leads to suboptimal performance. Therefore, we propose DiagTune, an agentic database tuning framework built on a diagnose-before-you-tune principle to iteratively diagnose and resolve resource bottlenecks. Specifically, we (1) design a structured bottleneck diagnosis mechanism that coordinates specialized large language model (LLM) agents across seven resource categories to distill runtime state into unified evidence documents; (2) develop an adaptive bottleneck selection strategy that balances bottleneck severity estimates, discounted historical reward, and exploration to favor severe bottlenecks while avoiding stagnation on exhausted ones and uncovering under-explored potential; and (3) formulate an evidence-guided recommendation mechanism in which an LLM-based decision agent draws on the selected diagnostic evidence to derive targeted knob adjustments for alleviating the identified bottleneck. Evaluations demonstrate that compared to the state-of-the-art baseline, DiagTune improves performance by an average of 106.72% and converges 2.3xfaster.",
+    "published_date": "2026-12-01T09:02:38Z",
+    "updated_date": "2026-12-01T09:02:38Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.01313v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01313v1",
+    "source": "arxiv",
+    "score": 0.262150331735611,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Modern database management systems (DBMSs) expose hundreds of interacting configuration knobs that critically govern workload performance. Existing automated tuning methods often narrow the knob space based on initial workload characteristics and search within this reduced space using performance fe...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.00962",
+    "title": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models",
+    "authors": [
+      "Oktie Hassanzadeh",
+      "Long Vu",
+      "Dharmashankar Subramanian"
+    ],
+    "abstract": "Semantic query engines let SQL filter and aggregate rows by what their text says, by prompting a large language model (LLM) for every row they read. Most return the rows the model accepts without a probability for each answer, and those that bound their errors do so relative to an LLM or to labels collected for one query, not to a reading of the text that the user chooses. Decision models, small models that return the probability of a yes instead of generating text, make per-answer probabilities cheap, and probabilistic databases have long known how to query such probabilities. We present DecideSQL, a semantic query engine on DuckDB that treats a natural-language predicate as a probabilistic relation whose probabilities a model supplies on demand. A decision store keys every decision by its decider, question and text, so a stored decision is not requested again, and Explain counts the decisions a query needs before any model is called. Calibration maps turn a model's scores into the probability that a reference of the user's choice says yes, where the reference can be the labels that came with the data or what the text says. References are stored like deciders, so one SQL query yields both an answer and the reference's answer. Answer probabilities are SQL aggregates that implement the independent project of safe plans, and for the benchmark's queries a label planner follows each answer's lineage to the decisions whose labels would most reduce its expected error. DecideSQL is an open-source Python package with a web interface, and it served as the testbed of an experimental study of decision models. On that study's benchmark, it answers every query from its store in tens of milliseconds on a laptop, and Explain predicts exactly the decisions of every query that carries probabilities to its answers.",
+    "published_date": "2026-12-01T04:51:19Z",
+    "updated_date": "2026-12-01T04:51:19Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.00962v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00962v1",
+    "source": "arxiv",
+    "score": 0.22970053434371948,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理相关技术。\n\n核心内容：Semantic query engines let SQL filter and aggregate rows by what their text says, by prompting a large language model (LLM) for every row they read. Most return the rows the model accepts without a probability for each answer, and those that bound their errors do so relative to an LLM or to labels c...。",
+    "takeaway": "本文聚焦查询处理，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.01727",
+    "title": "YiGraph: Enabling Autonomous Graph Data Analysis with Algorithm-centric Agentic Workflow Construction",
+    "authors": [
+      "Chaoyi Chen",
+      "Qiange Wang",
+      "Zihan Wang",
+      "Jingqi Gao",
+      "Hao Yuan",
+      "Xiaofei Gao",
+      "Zhenbo Fu",
+      "Peizheng Li",
+      "Ge Yu",
+      "Yanfeng Zhang"
+    ],
+    "abstract": "Due to the semantic complexity of graph data and the diversity of graph analysis algorithms, non-expert users struggle to effectively translate high-level business requests into executable graph analysis workflows. In particular, solving real problems typically requires a multi-stage workflow involving multiple graph algorithms and graph queries. This hinders the broader adoption of graph analytics algorithms. To bridge the gap between end users and graph analytics techniques, we present YiGraph, an agentic system for autonomous graph data analytics. YiGraph employs the LLM as intelligent coordination hub and deterministic graph analytics algorithms as its core computational engine. Through an algorithm-centric unified orchestration framework, it bridges high-level intent and low-level execution, enabling automatic construction of multi-stage workflows over diverse graph algorithms, dependency-aware intermediate data transforming, and robust multi-step execution with effective failure recovery model. Experiments on both publicly available benchmarks and a complex problem benchmark derived from real-world business scenarios show that YiGraph achieves accuracy comparable to human experts, reduces end-to-end deployment and execution overhead by 75.62%-95.74%, and improves accuracy by 0.33%-86.00% over representative agentic baselines.",
+    "published_date": "2026-12-01T12:59:12Z",
+    "updated_date": "2026-12-01T12:59:12Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.01727v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01727v1",
+    "source": "arxiv",
+    "score": 0.2184240072965622,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Due to the semantic complexity of graph data and the diversity of graph analysis algorithms, non-expert users struggle to effectively translate high-level business requests into executable graph analysis workflows. In particular, solving real problems typically requires a multi-stage workflow involv...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.00949",
+    "title": "Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models",
+    "authors": [
+      "Oktie Hassanzadeh",
+      "Long Vu",
+      "Dharmashankar Subramanian"
+    ],
+    "abstract": "Semantic query processing engines (SQPEs) evaluate predicates written in natural language inside SQL by prompting large language models (LLMs), and many send the decisions a cheaper model is unsure of to a larger LLM. Yet a predicate often asks a question with a fixed set of answers, such as whether a review is positive, and a new kind of model targets such questions: decision models, small models that answer yes/no, choice and score questions with a probability for every answer. We present an experimental study of whether semantic query engines still need LLMs. Its key idea is to treat the reference as a variable. Every decision is scored against two references, the gold that people entered and what its text says, and every engine is calibrated with labels from the reference it is scored against. We run the study on SemBench and on DecideBench, a new benchmark whose answers combine many decisions through joins, quantifiers, negation and aggregates, in DecideSQL, a DuckDB-based engine in which decision models, LLMs, cascades and recorded decisions are interchangeable. Without labels, a 9B decision model matches or beats a 120B LLM on most of the SemBench queries it can answer, at a twelfth of the cost. With 200 labels per predicate, the best decision model answers DecideBench's queries more accurately than every open-weight LLM against the gold, and escalating its uncertain decisions to an LLM whose answers are taken as final mostly makes answers worse. Against the text, which engine wins depends on what a predicate is taken to mean.",
+    "published_date": "2026-12-01T04:37:05Z",
+    "updated_date": "2026-12-01T04:37:05Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.00949v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00949v1",
+    "source": "arxiv",
+    "score": 0.21561051845550538,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理相关技术。\n\n核心内容：Semantic query processing engines (SQPEs) evaluate predicates written in natural language inside SQL by prompting large language models (LLMs), and many send the decisions a cheaper model is unsure of to a larger LLM. Yet a predicate often asks a question with a fixed set of answers, such as whether...。",
+    "takeaway": "本文聚焦查询处理，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.40716",
+    "title": "MOON, an Operational Modeling of the Medical Pathway",
+    "authors": [
+      "Jean Hommet",
+      "Daniel Cussol"
+    ],
+    "abstract": "The use of digitized medical records is growing in importance. Unfortunately digitized medical records suffer from a lack of coordination between medical actors and medical departments, furthermore the proposed standards focus more on data than on medical practices themselves. In this context, reconstructing a patient's global medical history is virtually impossible. Even worse, the management of this global medical pathway falls to the patient, who lacks the necessary medical knowledge to handle it efficiently. We propose a new framework named MOON whose underlying concepts and structures allow for a specification of medical practices across virtually any medical field and then can describe any medical pathway involving the specified practices. This approach also enables the creation of comprehensive, patient-centered medical records that can be shared among all medical stakeholders. Adopting this type of framework would help improve the efficiency of care and, consequently, patient health.",
+    "published_date": "2026-11-30T09:01:05Z",
+    "updated_date": "2026-11-30T09:01:05Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.40716v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40716v1",
+    "source": "arxiv",
+    "score": 0.19025865197181702,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The use of digitized medical records is growing in importance. Unfortunately digitized medical records suffer from a lack of coordination between medical actors and medical departments, furthermore the proposed standards focus more on data than on medical practices themselves。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.02237",
+    "title": "The Selfish Models Property: Bounding the Complexity of Query Containment and Entailment Problems",
+    "authors": [
+      "Hubie Chen"
+    ],
+    "abstract": "Query containment is the fundamental problem of deciding, given two database queries, if the result of the first query is always contained in the result of the second query. For a number of established query classes, an instance of this problem can be decided by computing a set of models of the first query, and then evaluating the second query on each of the models. We formalize this phenomenon by introducing the selfish models property; this property gives an avenue for establishing both the decidability of and complexity upper bounds for containment problems. Using this property, we show how existing results can be uniformly derived, and we present two significant novel positive results for first-order query containment problems, exhibiting complexity upper bounds for containment problems that were not previously known to be decidable.",
+    "published_date": "2026-12-01T17:11:18Z",
+    "updated_date": "2026-12-01T17:11:18Z",
+    "categories": [
+      "cs.DB",
+      "cs.LO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.02237v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02237v1",
+    "source": "arxiv",
+    "score": 0.19010025203227998,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Query containment is the fundamental problem of deciding, given two database queries, if the result of the first query is always contained in the result of the second query. For a number of established query classes, an instance of this problem can be decided by computing a set of models of the firs...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2611.40712",
+    "title": "Adapting Graph Construction with Learned Matrices for Cross-Modal Vector Search",
+    "authors": [
+      "Zekai Wu",
+      "Rong-Hua Li",
+      "Junjie Yao",
+      "Qiangqiang Dai",
+      "Guoren Wang",
+      "Xiaowei Zhu",
+      "Kai Zeng"
+    ],
+    "abstract": "Recent advances in multimodal retrieval-augmented generation (RAG) have increased the demand for efficient out-of-distribution (OOD) vector search, in which query and base vectors follow different distributions. Mainstream graph-based indexes perform well for in-distribution (ID) queries but often require substantially more distance computations for OOD queries to achieve the same recall. Despite using historical queries to improve graph construction, existing OOD indexes still lead to inefficient search paths. In this paper, we propose Matrix, a graph-based index that calibrates construction distances by matching the second moments of distance differences induced by base vectors and OOD queries. We derive a unique symmetric positive definite solution and prove that paired transformations preserve the original distances between queries and base vectors. To efficiently reach scattered nearest neighbors, we learn a binary tree from historical OOD queries and their nearest neighbors to quickly select suitable entry vertices. Extensive experiments on four real-world OOD datasets show that, at matched Recall@100, Matrix achieves up to 2.97x the throughput of the fastest state-of-the-art OOD index and up to 43% fewer distance computations than the baseline with the lowest count, while maintaining a modest index cost. With only 1/40 as many historical queries, Matrix outperforms all evaluated baselines on LAION.",
+    "published_date": "2026-11-30T08:58:26Z",
+    "updated_date": "2026-12-01T13:14:20Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2611.40712v2",
+    "arxiv_url": "https://arxiv.org/abs/2611.40712v2",
+    "source": "arxiv",
+    "score": 0.18250320851802826,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、吞吐量相关技术。\n\n核心内容：Recent advances in multimodal retrieval-augmented generation (RAG) have increased the demand for efficient out-of-distribution (OOD) vector search, in which query and base vectors follow different distributions. Mainstream graph-based indexes perform well for in-distribution (ID) queries but often r...。",
+    "takeaway": "本文聚焦近邻搜索、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.00785",
+    "title": "SQL2SQLBench: A Benchmark for Database Dialect Translation",
+    "authors": [
+      "Yuyang Gao",
+      "Zhaoyan Sun",
+      "Guoliang Li"
+    ],
+    "abstract": "SQL dialect translation refers to converting a SQL query from one dialect to its equivalent in another dialect. Automating this process is crucial for streamlining database migrations and ensuring cross-system compatibility. Although there are many rule-based and LLM-based dialect translators, the field lacks comprehensive benchmarks to evaluate their effectiveness across diverse real-world scenarios. To address this problem, we propose SQL2SQLBench, a comprehensive benchmark for database dialect translation. First, we generate a comprehensive dataset with broad coverage in schemas, data values, and diverse dialects, grounded in real-world sources. Second, we propose Translation Point Definition Language (TPDL) to break down translation behaviors into a sequence of translation points (i.e., atomic translation of individual SQL syntactic segments across dialects). Using TPDL, we generate a comprehensive set of SQL translation pairs with fine-grained coverage of translation points, mimicking real-world queries. Third, to evaluate whether SQL dialect translators can correctly translate a source query from one dialect to a target query in another dialect, we design a progressive translation equivalence verification pipeline that combines execution-based verification with dialect-adapted formal verification. Finally, we evaluate state-of-the-art dialect translators using our open-sourced testbed and provide detailed insights.",
+    "published_date": "2026-12-01T02:39:59Z",
+    "updated_date": "2026-12-01T02:39:59Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.00785v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00785v1",
+    "source": "arxiv",
+    "score": 0.1625912630558014,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：SQL dialect translation refers to converting a SQL query from one dialect to its equivalent in another dialect. Automating this process is crucial for streamlining database migrations and ensuring cross-system compatibility。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  }
+]

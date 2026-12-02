@@ -1,0 +1,335 @@
+[
+  {
+    "id": "2612.01783",
+    "title": "Beyond Equivalence: Task-Level Verification Unlocks Architectural Optimizations by LLM Agents",
+    "authors": [
+      "Felix Arnold",
+      "Ryan Amaudruz",
+      "Renzo Andri",
+      "Lukas Cavigelli"
+    ],
+    "abstract": "Automated RTL optimization is conventionally verified by logical equivalence. The optimized design must reproduce the reference's cycle-by-cycle I/O behavior, which fixes the schedule and the memory access pattern. We relax the verification contract to the task level, where the only requirement is correctness of the output data for given input data, leaving the cycle schedule, memory access order, and internal architecture free. On six benchmarks ranging from matrix multiplication to a RISC-V ALU, an LLM optimization agent improves the baseline RTL design under both formulations. As objectives we use cycle-aware cost metrics on a fixed workload: the area-runtime product and its energy-weighted extension. Equivalence-constrained optimization reduces the area-runtime product by up to 62%, while task-level freedom reaches up to 82%. However, the winning design may consume more energy than the baseline. On matrix multiplication, where this occurs, we show that energy-directed optimization yields leaner designs that use 28% less energy than the baseline at competitive area-runtime product. A further analysis on the matrix multiplication benchmark weights the cost by data-movement count and shows that an exponent on the movement term acts as a dial over the accelerator design space, steering the optimal architecture from a single multiplier through operand-reuse tiles to a fully buffered parallel array.",
+    "published_date": "2026-12-01T13:27:29Z",
+    "updated_date": "2026-12-01T13:27:29Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.01783v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01783v1",
+    "source": "arxiv",
+    "abstract_cn": "自动 RTL 优化通过逻辑等同方式进行常规验证. 优化后的设计必须复制参考文献的周期I/O行为,它会修正时间表和内存访问模式. 我们把核查合同放宽到任务一级,其中唯一的要求是给定输入数据输出数据的正确性,使周期时间表,内存访问命令和内部架构自由. 在从矩阵乘法到RISC-VALU的六个基准上,一个LLM优化剂在两种配方下改进了基线RTL设计. 作为目标,我们在固定的工作负载上使用循环认识成本度量:地区运行时间产品及其能量加权延伸. 等效节制优化将地区运行时间产品减少62%,而任务级自由度达到82%. 然而,中标的设计可能会消耗比基线更多的能量. 关于矩阵乘法,当出现这种情况时,我们显示,以能源为导向的优化产生更精细的设计,比竞争性地区运行时间产品的基线减少28%的能源使用量。 对矩阵乘法基准的进一步分析通过数据移动计数对成本进行加权,并显示移动术语的推论者在加速器设计空间上起到拨号作用,将优化架构从一个乘数通过操作-再使用瓦片引导到一个完全缓冲的平行阵列.",
+    "takeaway": "等效节制优化将地区运行时间产品减少62%,而任务级自由度达到82%. 关于矩阵乘法,当出现这种情况时,我们显示,以能源为导向的优化产生更精细的设计,比竞争性地区运行时间产品的基线减少28%的能源使用量。",
+    "innovation": "1. 作为目标,我们在固定的工作负载上使用循环认识成本度量:地区运行时间产品及其能量加权延伸.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Equivalence-constrained optimization reduces the area-runtime product by up to 62%, while task-level freedom reaches up to 82%.",
+      "On matrix multiplication, where this occurs, we show that energy-directed optimization yields leaner designs that use 28% less energy than the baseline at competitive area-runtime product."
+    ],
+    "innovation_source": [
+      "As objectives we use cycle-aware cost metrics on a fixed workload: the area-runtime product and its energy-weighted extension."
+    ]
+  },
+  {
+    "id": "2612.01452",
+    "title": "Test in Parallel, Flip in Sequence: A Delta-Encoded Ising Engine for MIMO Detection",
+    "authors": [
+      "Seungki Hong",
+      "Taekwang Jang"
+    ],
+    "abstract": "Multiuser multiple-input multiple-output receivers must separate interfering streams with limited computation. Exact detection is intractable. Heuristic Ising detectors flip binary spins, but applying all parallel flip decisions can cause oscillations. Our delta-encoded Ising engine shares one Gram matrix across spin copies. Both policies test in parallel, commit one flip per cycle and update all fields. Chord commits all flips accepted from one snapshot. Activating one copy per coordinate (copy coloring) and penalizing flips (pinning) stabilize its updates. Arpeggio uses the existing first-accept rule and re-tests later spins after each flip. Within Chord's modeled cycle budget, one-at-a-time annealing has 2.2 times Chord's bit error rate at 16 users and 4.5 times at 32 with 16-ary quadrature amplitude modulation. Arpeggio achieves lower error rates than default Chord at 16 and 64 users in 16 and 28 percent less time, respectively (post-layout estimates at equal clocks). It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles. Code: https://github.com/skethz/Arpeggio",
+    "published_date": "2026-12-01T10:07:57Z",
+    "updated_date": "2026-12-01T10:07:57Z",
+    "categories": [
+      "cs.IT",
+      "cs.AR"
+    ],
+    "primary_category": "cs.IT",
+    "pdf_url": "https://arxiv.org/pdf/2612.01452v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01452v1",
+    "source": "arxiv",
+    "abstract_cn": "多用户多输入多输出接收器必须用有限的计算来分离干扰流. 精确的检测是难以解决的。 高uristic Ising探测器翻转二进制旋转,但应用所有平行的翻转决定可以引起振荡. 我们的三角码Ising引擎 共享一个Gram矩阵的自旋副本。 这两项政策同时进行测试,每个周期进行一次翻转,并更新所有字段。 和弦执行一个快照接受的所有翻转。 每个坐标激活一个副本(复制色),惩罚翻转(平宁)稳定其更新. 阿尔佩吉奥采用现有的第一接受规则,每次翻转后再进行回旋测试. 在Chord的模拟周期预算内,一次一次的无线电击在16个用户中拥有2.2倍Chord的比特误差率,在32个用户中拥有4.5倍的比特误差率,并配有16倍的四倍振幅调制. Arpeggio在16个用户和64个用户在分别减少16个和28%的时间时(在等时钟进行放出后估计)实现比默认弦更低的误差率. 【该句原文】It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles. 【该句原文】Code: https://github.com/skethz/Arpeggio",
+    "takeaway": "Arpeggio在16个用户和64个用户在分别减少16个和28%的时间时(在等时钟进行放出后估计)实现比默认弦更低的误差率. 【该句原文】It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles.",
+    "innovation": "1. 每个坐标激活一个副本(复制色),惩罚翻转(平宁)稳定其更新.；2. 阿尔佩吉奥采用现有的第一接受规则,每次翻转后再进行回旋测试.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Arpeggio achieves lower error rates than default Chord at 16 and 64 users in 16 and 28 percent less time, respectively (post-layout estimates at equal clocks).",
+      "It also achieves lower error rates than re-tuned Chord at 32 and 64 users using no more modeled cycles."
+    ],
+    "innovation_source": [
+      "Activating one copy per coordinate (copy coloring) and penalizing flips (pinning) stabilize its updates.",
+      "Arpeggio uses the existing first-accept rule and re-tests later spins after each flip."
+    ]
+  },
+  {
+    "id": "2612.01391",
+    "title": "EchoChat: An Intelligent Audio SoC Featuring an Ultra-Low Latency, Low-Power Keyword Spotting Accelerator",
+    "authors": [
+      "Huihong Liang",
+      "Longtao Huang",
+      "Zhiyi Zeng",
+      "Youquan Wang",
+      "Dongxuan Jia",
+      "Shida Zhong",
+      "Luping Xiang",
+      "Kun Yang",
+      "Tao Yuan"
+    ],
+    "abstract": "With the rising demand for voice-activated devices in the internet of things (IoT), optimizing keyword spotting (KWS) for minimal latency, power, and hardware cost remains a critical challenge. This paper introduces EchoChat, an intelligent system-on-chip (SoC) featuring an ultra-low latency, low-power KWS accelerator tailored for real-time voice interaction. We apply multi-dimensional optimizations to a lightweight KWS model, achieving a 98.3% reduction in memory usage and a 98.2% improvement in computation speed. Customized computations in the accelerator, including pipelining, sparsity, approximation, and aggressive diagonal computation, further boost efficiency. Postlayout simulations in a 40 nm CMOS process show that the KWS accelerator achieves 2.98 ms latency, 28.33 $μ\\mathrm{W}$ power consumption, and 0.28 $\\mathrm{mm}^2$ area. Compared with cutting-edge works, the accelerator provides a compact area and low latency. The EchoChat, with a compact 1.34 $\\mathrm{mm}^2$ footprint, delivers competitive performance among other IoT-oriented audio SoCs. Demonstrated on an FPGA prototype, EchoChat represents a significant advancement in energy-efficient, real-time voice processing, paving the way for smarter and more responsive embedded systems.",
+    "published_date": "2026-12-01T09:37:46Z",
+    "updated_date": "2026-12-01T09:37:46Z",
+    "categories": [
+      "cs.AR",
+      "cs.HC",
+      "cs.SD"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.01391v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01391v1",
+    "source": "arxiv",
+    "abstract_cn": "随着互联网上对语音激活设备的需求增加(IoT),优化关键词定位(KWS)以降低延迟、电力和硬件成本仍然是一项关键的挑战。 本文介绍EchoChat,一种智能的系统对芯片(SoC),其特点是超低纬度,低功率KWS加速器,适合实时语音交互. 我们对轻量级KWS模型进行多维优化,实现内存使用率降低98.3%,计算速度提高98.2%. 加速器中自定义的计算,包括管道衬线,伸缩,近似,以及积极的对角计算,进一步提高了效率. 在40 nm CMOS 过程中的后传模拟显示,KWS加速器实现2.98ms latency,28.33  ??  mathrm{W} 耗电量,和0.28\\ mathrm{mm ?? 2 区域. 与尖端作品相比,加速器提供了一个紧凑的区域和低空. EchoChat,带有紧凑的1.34\\mathrm{mm ?? 2足迹,在其它IoT-oriented音频SoCs中提供竞争性性能. 在FPGA原型上证明,EchoChat代表了节能实时语音处理方面的重大进步,为更聪明和更能反应的嵌入式系统铺平了道路.",
+    "takeaway": "我们对轻量级KWS模型进行多维优化,实现内存使用率降低98.3%,计算速度提高98.2%. 在40 nm CMOS 过程中的后传模拟显示,KWS加速器实现2.98ms latency,28.33  ??  mathrm{W} 耗电量,和0.28\\ mathrm{mm ?? 2 区域.",
+    "innovation": "1. 本文介绍EchoChat,一种智能的系统对芯片(SoC),其特点是超低纬度,低功率KWS加速器,适合实时语音交互.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We apply multi-dimensional optimizations to a lightweight KWS model, achieving a 98.3% reduction in memory usage and a 98.2% improvement in computation speed.",
+      "Postlayout simulations in a 40 nm CMOS process show that the KWS accelerator achieves 2.98 ms latency, 28.33 μ\\mathrm{W} power consumption, and 0.28 \\mathrm{mm}^2 area."
+    ],
+    "innovation_source": [
+      "This paper introduces EchoChat, an intelligent system-on-chip (SoC) featuring an ultra-low latency, low-power KWS accelerator tailored for real-time voice interaction."
+    ]
+  },
+  {
+    "id": "2612.01314",
+    "title": "TriSpark: A Sparse Ternary Spiking Transformer with Event-Driven Acceleration on Edge FPGAs",
+    "authors": [
+      "Jun Yang",
+      "Yingxuan Xiao",
+      "Feiyang Li",
+      "Tingyang Zou",
+      "Yumeng Cao",
+      "Changhong Li"
+    ],
+    "abstract": "Spiking Transformers have shown strong potential for image classification, but their deployment on resource-constrained edge devices remains difficult due to the limited representation capability of binary spikes and the high computational cost of attention and projection layers. In this work, we present TriSpark, a sparse ternary Spiking Transformer framework for FPGA edge platforms. TriSpark introduces ternary spikes into the Q/K/V branches to preserve positive and negative responses, while block-wise learnable scaling is employed to adjust the magnitude of attention outputs. RIA-guided 8:16 semi-structured weight pruning is further applied to the Q/K/V and MLP projection layers to reduce redundant computation and storage overhead while retaining important weights and preserving classification accuracy. TriSpark adopts an ExSpikeinspired event-driven architecture with nonzero event detection, 8:16 sparsity, and an attention core supporting positive and negative spike computation to translate spike and weight sparsity into practical hardware acceleration. Experimental evaluation demonstrates that TriSpark preserves classification accuracy while turning spike and weight sparsity into measured speed and energy gains. On a PYNQ-Z2 FPGA, TriSpark reaches an areanormalised energy efficiency of 10.32 GOPS/W/kLUTs, which is 1.46x and 2.8x higher than ExSpike and FireFly-T, and RIA 8:16 lowers its energy per image by 25% over dense weights.",
+    "published_date": "2026-12-01T09:03:16Z",
+    "updated_date": "2026-12-01T09:03:16Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.01314v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01314v1",
+    "source": "arxiv",
+    "abstract_cn": "Spiking变形器已显示出对图像进行分类的强大潜力,但由于二进制突起的表示能力有限以及注意力和投影层的计算成本很高,因此在资源紧张的边缘设备上部署这些变形器仍然很困难. 在这部作品中,我们呈现TriSpark,一个用于FPGA边缘平台的稀疏的三角螺旋变形器框架. TriSpark在Q/K/V分支中引入三角突起,以保持正反反应,同时采用块状可学习的缩放来调整关注产出的大小. RIA-guided 8:16半结构重推进一步应用于Q/K/V和MLP投影层,以减少冗余计算和存储间接费用,同时保留重要重量并保持分类精度. TriSpark采用一个ExSpikeinspired事件驱动架构,非零事件检测,8:16 sparsity,以及一个支持正负突起计算的注意力核心,将突起和重量突起转化为实用硬件加速. 实验评价表明,TriSpark保持了分类的准确性,同时将突起和重量的溅射转化为测量速度和能量增益。 在PYNQ-Z2FPGA,TriSpark达到10.32GOPS/W/kLUTs的面积正常能效,比ExSpike和FireFly-T高1.46x和2.8x,RIA8:16将每幅图像的能量比密集重量低25%。",
+    "takeaway": "RIA-guided 8:16半结构重推进一步应用于Q/K/V和MLP投影层,以减少冗余计算和存储间接费用,同时保留重要重量并保持分类精度.",
+    "innovation": "1. 在这部作品中,我们呈现TriSpark,一个用于FPGA边缘平台的稀疏的三角螺旋变形器框架.；2. TriSpark在Q/K/V分支中引入三角突起,以保持正反反应,同时采用块状可学习的缩放来调整关注产出的大小.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "RIA-guided 8:16 semi-structured weight pruning is further applied to the Q/K/V and MLP projection layers to reduce redundant computation and storage overhead while retaining important weights and preserving classification accuracy."
+    ],
+    "innovation_source": [
+      "In this work, we present TriSpark, a sparse ternary Spiking Transformer framework for FPGA edge platforms.",
+      "TriSpark introduces ternary spikes into the Q/K/V branches to preserve positive and negative responses, while block-wise learnable scaling is employed to adjust the magnitude of attention outputs."
+    ]
+  },
+  {
+    "id": "2612.01084",
+    "title": "VeriPower: A Spiral Approach to Agentic Chip Design and Verification",
+    "authors": [
+      "Haocheng Ma",
+      "Guanyuan Chen",
+      "Yier Jin"
+    ],
+    "abstract": "We introduce VeriPower, a chip front-end development method for coding agents, implemented as a plugin for general-purpose agent harnesses. Based on a formal model and analysis of chip front-end development, VeriPower takes a spiral approach in which design and checking evolve together across iterations under shared requirements. Domain-specific skills guide technical work in design, verification, and PPA (power, performance, and area) evaluation. They support design refinement through early checking feedback grounded in the original requirements and guide revisions through diagnosis and change-impact assessment. The workflow engine coordinates affected work through artifact dependencies and maintains the correspondence between checking conclusions and current artifacts, supporting subsequent iterations and completion assessment for the current delivery. We evaluate VeriPower on three tasks: the Transformer inference core gateGPT, the FlashAttention core FSA, and the Coral-NPU processor subsystem. The coding agent passes full acceptance on two tasks with VeriPower, compared with none when running alone. On Coral-NPU, neither configuration passes full acceptance, but the agent passes 12 of 19 independent functional checks with VeriPower, compared with 6 alone. Code is available at https://github.com/chipweaver/veripower.",
+    "published_date": "2026-12-01T06:28:51Z",
+    "updated_date": "2026-12-01T06:28:51Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.01084v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01084v1",
+    "source": "arxiv",
+    "abstract_cn": "我们引入VeriPower,一种用于编码剂的芯片前端开发方法,作为通用剂牵引装置的插件执行. 基于芯片前端开发的正式模型和分析,VeriPower采取螺旋式方法,在共享需求下,设计和检查在多个迭代中共同演化. 特定领域的技能指导设计、核查和PPA(能力、业绩和领域)评价方面的技术工作。 它们支持通过早期检查基于原始要求的反馈来改进设计,并通过诊断和变化影响评估来指导修订工作。 工作流程引擎通过文物依赖来协调受影响的工作,并维持检查结论和当前文物之间的对应关系,支持后续重复和当前交付的完成评估. 我们评价VeriPower的三项任务:变形器推理核心gateGPT,FlashAttention核心FSA,以及Coral-NPU处理器子系统. 编码代理在两个任务上通过完全接受VeriPower,而单独运行时则没有. 在Coral-NPU上,两个配置都没有完全通过验收,但代理通过19个独立功能检查中的12个使用VeriPower,而仅6个. 代码见https://github.com/chipweaver/veripower.",
+    "takeaway": "工作流程引擎通过文物依赖来协调受影响的工作,并维持检查结论和当前文物之间的对应关系,支持后续重复和当前交付的完成评估.",
+    "innovation": "1. 我们引入VeriPower,一种用于编码剂的芯片前端开发方法,作为通用剂牵引装置的插件执行.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "The workflow engine coordinates affected work through artifact dependencies and maintains the correspondence between checking conclusions and current artifacts, supporting subsequent iterations and completion assessment for the current delivery."
+    ],
+    "innovation_source": [
+      "We introduce VeriPower, a chip front-end development method for coding agents, implemented as a plugin for general-purpose agent harnesses."
+    ]
+  },
+  {
+    "id": "2612.00754",
+    "title": "WorldClave: Extending Enclave Boundaries to Devices for Trusted Robotic Workloads",
+    "authors": [
+      "Hayoung Kang",
+      "Sujin Park",
+      "Seonghwan Park",
+      "Taesoo Kim",
+      "Donghyun Kwon",
+      "Shinyoung Ahn",
+      "Sungin Jung"
+    ],
+    "abstract": "A robot's data passes between DMA-capable devices and the software nodes that process it, and sits in DRAM in plaintext throughout, exposed to a compromised kernel or a rogue DMA device. Existing TEEs either shut devices out of protected memory or admit them only into a whole VM or one of two worlds, never into the domain of the individual node that consumes their data. We present WorldClave, a TEE on RISC-V WorldGuard in which one checker rule admits a node's code and its devices to the node's memory, under World IDs (WIDs) of one namespace. Giving each node a WID requires virtualizing the hardware's 32 WIDs, and we show that reclaiming a bus-level identity is a system-wide revocation: the identity's lines must be removed from every core's caches before its permission is withdrawn, and the permissions of the host and devices sharing a region must be left intact, since they cannot fault to recover them. Tracing these requirements through the hardware, we found three defects in an open WorldGuard implementation whose caches propagated WIDs incorrectly, identified an eviction channel such caches open to the host and to rogue devices and closed it in hardware, and argue that the specification must state the cache behavior a TEE relies on. We validate WorldClave on an FPGA and QEMU with ROS 2, supplying DDS inside the enclave and sharing memory among nodes and devices without the host. It blocks a compromised host, unauthorized enclaves, and unregistered devices, and wakes a waiting node 5x faster than Keystone. A SLAM and planning pipeline fed by a DMA device runs with the ROS 2 client stack unchanged, within a single-threaded subset of ROS 2.",
+    "published_date": "2026-12-01T02:25:31Z",
+    "updated_date": "2026-12-01T02:25:31Z",
+    "categories": [
+      "cs.CR",
+      "cs.AR",
+      "cs.RO"
+    ],
+    "primary_category": "cs.CR",
+    "pdf_url": "https://arxiv.org/pdf/2612.00754v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00754v1",
+    "source": "arxiv",
+    "abstract_cn": "机器人的数据在DMA-capable设备与处理它的软件节点之间传递,并坐落于DRAM整个的纯文本中,暴露在受损的内核或无赖DMA设备中. 现有 TEEs 要么关闭受保护内存中的设备,要么只允许它们进入一个整体 VM 或两个世界中的一个,从未进入消耗其数据的单个节点的域. 我们在 WorldClave 上呈现 TEE a RISC-V WorldGuard在其中,一个检查器规则将一个节点的代码及其装置承认给一个命名空间的世界 IDs (WIDs)的记忆. 给每个节点一个WID,需要虚拟化硬件的32WIDs,我们显示恢复总线级身份是全系统的撤销:在撤销其许可之前,必须从每个核心的缓存中移除身份的行,而共享一个区域的宿主和器件的许可必须保持完好,因为它们不能错误地收回它们. 通过硬件追踪这些要求,我们发现一个公开的WorldGuard执行中存在三个缺陷,其缓存被错误地传播WIDs,找出了向主机和无赖设备开放的此类缓存的驱离通道,并在硬件中将其关闭,并且认为规格必须说明TEE所依赖的缓存行为. 【该句原文】We validate WorldClave on an FPGA and QEMU with ROS 2, supplying DDS inside the enclave and sharing memory among nodes and devices without the host. 它屏蔽了一个失密的主机,未经授权的飞地,和未注册的装置,并比Keystone更快地唤醒一个等待的节点5x. ASLAM和由DMA设备提供的规划管道,在ROS2的单线段子集内,以ROS2客户端堆栈不变地运行.",
+    "takeaway": "给每个节点一个WID,需要虚拟化硬件的32WIDs,我们显示恢复总线级身份是全系统的撤销:在撤销其许可之前,必须从每个核心的缓存中移除身份的行,而共享一个区域的宿主和器件的许可必须保持完好,因为它们不能错误地收回它们. 通过硬件追踪这些要求,我们发现一个公开的WorldGuard执行中存在三个缺陷,其缓存被错误地传播WIDs,找出了向主机和无赖设备开放的此类缓存的驱离通道,并在硬件中将其关闭,并且认为规格必须说明TEE所依赖的缓存行为.",
+    "innovation": "1. 我们在 WorldClave 上呈现 TEE a RISC-V WorldGuard在其中,一个检查器规则将一个节点的代码及其装置承认给一个命名空间的世界 IDs (WIDs)的记忆.；2. ASLAM和由DMA设备提供的规划管道,在ROS2的单线段子集内,以ROS2客户端堆栈不变地运行.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Giving each node a WID requires virtualizing the hardware's 32 WIDs, and we show that reclaiming a bus-level identity is a system-wide revocation: the identity's lines must be removed from every core's caches before its permission is withdrawn, and the permissions of the host and devices sharing a region must be left intact, since they cannot fault to recover them.",
+      "Tracing these requirements through the hardware, we found three defects in an open WorldGuard implementation whose caches propagated WIDs incorrectly, identified an eviction channel such caches open to the host and to rogue devices and closed it in hardware, and argue that the specification must state the cache behavior a TEE relies on."
+    ],
+    "innovation_source": [
+      "We present WorldClave, a TEE on RISC-V WorldGuard in which one checker rule admits a node's code and its devices to the node's memory, under World IDs (WIDs) of one namespace.",
+      "A SLAM and planning pipeline fed by a DMA device runs with the ROS 2 client stack unchanged, within a single-threaded subset of ROS 2."
+    ]
+  },
+  {
+    "id": "2612.00193",
+    "title": "CXL Is All You Need for Real-Time Quantum Error Correction",
+    "authors": [
+      "Emmanouil Giortamis",
+      "Nicolò Carpentieri",
+      "Anubhav Panda",
+      "Harshavardhan Unnibhavi",
+      "Pramod Bhatotia"
+    ],
+    "abstract": "Quantum error correction turns a quantum computer into a distributed real-time system: every 1.0-3.2 $μ$s round, hundreds of controllers send syndromes to a set of decoders, and at a feed-forward point the outcome must reach its patch's controllers within the round. A late outcome stalls dependent gates for whole rounds and costs up to $1.5\\times$ as many qubits. Today's transports offer speed or reach: a raw serial link fits the round between two cards, while PCIe, RDMA, NVQLink, and FPGA RoCE need 2.7-8$\\times$ lower latency.\n  Compute Express Link (CXL) 3.1 offers both: its loads and stores complete in 170-400 ns, and its switches route them peer to peer among up to 4,096 devices with no host on the path. Every piece of the loop's state has one writer at a time and a scheduled read, so posted stores suffice if reads check versions. We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding. In simulation, QCXL is the only transport that closes the loop within a 1.1 $μ$s round at scale: 0.91 $μ$s at p99.9, 2.1-9.0$\\times$ faster than PCIe, RDMA, and NVQLink, with no added runtime where they add up to 53%; it holds this reaction time from 13 to 410 controllers and rebinds decoders within a quarter round.",
+    "published_date": "2026-11-30T19:04:21Z",
+    "updated_date": "2026-11-30T19:04:21Z",
+    "categories": [
+      "quant-ph",
+      "cs.AR",
+      "cs.DC"
+    ],
+    "primary_category": "quant-ph",
+    "pdf_url": "https://arxiv.org/pdf/2612.00193v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00193v1",
+    "source": "arxiv",
+    "abstract_cn": "量子错误校正将一个量子计算机转变为分布式实时系统:每1.0-3.2μs圆形,数百个控制器向一组解码器发送综合征,在一个向导点,结果必须到达其补丁在圆形内的控制器. 后期结果会拖住整个回合的依赖门,花费高达1.5×个qubit. 今天的运输提供速度或达到:一个原始的串联符合两张卡之间的圆,而PCIe,RDMA,NVQLink,以及FPGA,RoCE则需要2.7-8×更低的空闲度. 计算Express Link(CXL)3.1同时提供:其载荷和存储量均以170-400ns完成,其开关将它们对等到最多4,096个在路径上没有主机的设备之间的对等. 每个循环状态的片段每次有一个写手和一个预定的读数,所以如果读到检查版本,张贴的商店就足够了. 我们提出QCXL,这是CXL上的第一个QEC控制平面,它由四个机制构建:版本的线条记录,插播的最后期限锁定,多播的分支屏障,以及重新绑定的划时代切换. 在模拟中,QCXL是将环圈在1.1微秒圆范围内按尺度关闭的唯一运输:p99.9的0.91微秒,2.1-9.0×比PCIe,RDMA,和NVQLink快,没有增加运行时间,它们加起来的运行时间高达53%;它将这个反应时间从13到410个控制器,在四分之一圆内进行重置解码器.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们提出QCXL,这是CXL上的第一个QEC控制平面,它由四个机制构建:版本的线条记录,插播的最后期限锁定,多播的分支屏障,以及重新绑定的划时代切换.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding."
+    ]
+  },
+  {
+    "id": "2611.40493",
+    "title": "ABLE: Anchor-Based Linear Equivalence for Reconstructing DRAM Address Mappings",
+    "authors": [
+      "Jiajie Wen",
+      "Xin Xin",
+      "Hengyue Kang",
+      "Jian Chen",
+      "Mingyang Liu",
+      "Congming Gao",
+      "Jiwu Shu"
+    ],
+    "abstract": "Understanding how physical addresses map to DRAM bank coordinates underpins Rowhammer exploitation and memory-security analysis, yet modern CPUs leave their XOR bank functions undocumented. Existing reverse-engineering tools struggle along three axes: fixed pairwise bit-flip probes miss single-bit functions and cross-function bit sharing, global linear-system solvers break under residual timing false positives, and brute-force mask search incurs exponential overhead with large memory footprints. We present ABLE (Anchor-Based Linear Equivalence), a framework that reframes bank-mapping reconstruction via $\\mathbb{F}_2$ linear equivalence. Observing that any partition-preserving basis is functionally identical to hardware bank indices, ABLE targets a reduced basis where each independent function holds a unique non-shared anchor bit. After filtering non-bank bits and grouping symmetric bits, ABLE selects an anchor basis and assigns remaining bits via controlled joint bit flipping stabilized by majority voting over independent conflict pairs. Across 12 Intel and AMD DDR4/DDR5 setups, ABLE reaches a 99% mean success rate (94-100%) in 2-15 s without huge pages, running 12-27x faster than DARE.",
+    "published_date": "2026-11-30T05:39:50Z",
+    "updated_date": "2026-11-30T05:39:50Z",
+    "categories": [
+      "cs.AR",
+      "cs.CR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.40493v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40493v1",
+    "source": "arxiv",
+    "abstract_cn": "了解物理地址映射到DRAM银行坐标如何支撑了Rowhammer的开发与内存-安全分析,然而现代的CPUs却将他们的XOR银行功能置之不理. 现有的逆向工程工具沿着三个轴进行斗争:固定的对偶比特-flip探测器错过了单比特函数和交叉函数比特共享,全球线性系统解析器在剩余计时假阳性下断裂,野蛮力量面具的搜索会发生具有大量内存足迹的指数性超高. 我们提出 ABLE (Anchor-Based Linear Equivalence),一个通过\\mathb{F ?? 2线性等值重构银行映射重建的框架 。 观察到任何分区保存基础在功能上与硬件库指数完全相同,ABLE针对的是每个独立功能拥有独有的非共享锚位的缩小基础. 在过滤非银行比特和分组对称比特后,ABLE选择了锚基,并通过控制下的联合比特翻转来分配剩余比特,通过多数人对独立冲突配对的投票来稳定. 跨12英特尔和AMDDDR4/DDR5设置,ABLE在2-15s没有大页的情况下达到99%的平均成功率(94-100%),运行速度比DARE快12-27x.",
+    "takeaway": "观察到任何分区保存基础在功能上与硬件库指数完全相同,ABLE针对的是每个独立功能拥有独有的非共享锚位的缩小基础.",
+    "innovation": "1. 我们提出 ABLE (Anchor-Based Linear Equivalence),一个通过\\mathb{F ?? 2线性等值重构银行映射重建的框架 。；2. 在过滤非银行比特和分组对称比特后,ABLE选择了锚基,并通过控制下的联合比特翻转来分配剩余比特,通过多数人对独立冲突配对的投票来稳定.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Observing that any partition-preserving basis is functionally identical to hardware bank indices, ABLE targets a reduced basis where each independent function holds a unique non-shared anchor bit."
+    ],
+    "innovation_source": [
+      "We present ABLE (Anchor-Based Linear Equivalence), a framework that reframes bank-mapping reconstruction via \\mathbb{F}_2 linear equivalence.",
+      "After filtering non-bank bits and grouping symmetric bits, ABLE selects an anchor basis and assigns remaining bits via controlled joint bit flipping stabilized by majority voting over independent conflict pairs."
+    ]
+  },
+  {
+    "id": "2611.40457",
+    "title": "TAMER: Taming Write Amplification and Wear to Extend High-Bandwidth Flash Lifetime for LLM Serving",
+    "authors": [
+      "Yi Sun",
+      "Weikai Xu",
+      "Shuzhang Zhong",
+      "Xin Fan",
+      "Qi Liu",
+      "Tongbin Zhao",
+      "Meng Li",
+      "Yuan Xie"
+    ],
+    "abstract": "High-bandwidth flash (HBF) offers read bandwidth comparable to that of high-bandwidth memory at a much higher capacity, enough to hold the weights and the key-value (KV) cache of large language models (LLMs). However, flash wears out after a limited number of program/erase cycles, and HBF is integrated into the package and cannot be replaced, so wear leveling is essential for HBF-based LLM serving systems. Yet no existing HBF design provides it, and the device fails far earlier than its erase budget allows, because per-request KV eviction amplifies writes, block selection ignores erase counts, and the blocks that hold weights are never erased. To address these challenges, we propose TAMER, the first runtime-level wear-leveling framework for HBF without hardware flash translation layer, which requires no hardware modification, removes almost all write amplification with session packing and garbage collection, and evens out wear with wear-aware block selection. Moreover, TAMER introduces periodic weight-KV rotation to migrate static weights onto heavily worn blocks, allowing all blocks to evenly share the erase budget. Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5$\\times$ to 123.1$\\times$ with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure.",
+    "published_date": "2026-11-30T05:12:48Z",
+    "updated_date": "2026-11-30T05:12:48Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2611.40457v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40457v1",
+    "source": "arxiv",
+    "abstract_cn": "高波段width flash(HBF)提供可与高波段width内存相当的读带宽,容量要高得多,足以持有重量和大语言模型(LLMs)的键值缓存(KV). 然而,闪光在有限的程序/erase周期后会磨损,HBF被集成到包中,不能被替换,所以磨损平分对于HBF-basedLLM服务系统来说是必不可少的. 然而,没有现有的HBF设计提供它,设备的故障远早于其擦除预算允许的时间,因为按要求的KV拆解会放大写字,块选择会忽略擦除的计数,而持有重量的块永远不会被擦除. 为了应付这些挑战,我们提议TAMER,第一个运行时级的磨级框架HBF,没有硬件闪存翻译层,不需要硬件修改,几乎全部取消带有会话包装和垃圾收集的书写放大,甚至用磨损的块选择来磨损. 此外,TAMER引入定期weight-KV旋转,将静态重量迁移到严重磨损的区块上,使所有区块均匀分享被擦除的预算. 【该句原文】Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5× to 123.1× with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure.",
+    "takeaway": "【该句原文】Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5× to 123.1× with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure.",
+    "innovation": "1. 为了应付这些挑战,我们提议TAMER,第一个运行时级的磨级框架HBF,没有硬件闪存翻译层,不需要硬件修改,几乎全部取消带有会话包装和垃圾收集的书写放大,甚至用磨损的块选择来磨损.；2. 此外,TAMER引入定期weight-KV旋转,将静态重量迁移到严重磨损的区块上,使所有区块均匀分享被擦除的预算.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Evaluations across four LLMs and four production traces show that TAMER reduces write amplification to at most 1.01 and extends HBF lifetime by 8.5× to 123.1× with negligible overhead, demonstrating the strong potential of durable HBF-based next-generation AI infrastructure."
+    ],
+    "innovation_source": [
+      "To address these challenges, we propose TAMER, the first runtime-level wear-leveling framework for HBF without hardware flash translation layer, which requires no hardware modification, removes almost all write amplification with session packing and garbage collection, and evens out wear with wear-aware block selection.",
+      "Moreover, TAMER introduces periodic weight-KV rotation to migrate static weights onto heavily worn blocks, allowing all blocks to evenly share the erase budget."
+    ]
+  },
+  {
+    "id": "2611.40410",
+    "title": "Precision Atlas for Scientific Kernels and Its Application to Adaptive Mesh Refinement",
+    "authors": [
+      "Vansh Sharma",
+      "Venkat Raman"
+    ],
+    "abstract": "In scientific calculations, precision of the stored quantities affects accuracy and, in adaptive methods, the spatial resolution selected by the numerical method. The objective here is to determine the precision required by individual operations and to apply these requirements to AMR. For this purpose, selected Lean-verified arithmetic results, analytical precision bounds and 6,480 evaluations of 60 scientific kernels are organized in a Precision Atlas. Controlled time integration problems are first used to distinguish the requirements for time advancement, state accumulation and output. The analysis is then extended to AMR, where a rounded sensor determines which cells are refined. The probabilities of tagging a cell and selecting a refinement block under stochastic rounding are derived. It is shown that rounding can tag a uniform field, producing a phantom gradient, when the floating-point spacing exceeds the refinement threshold. For a fixed gradient threshold, excluding these tags requires one additional significand bit for each halving of the mesh spacing. Shock--vortex (SV) and Rayleigh--Taylor (RT) calculations confirm that the extra refinement appears where this condition is violated. In finer SV case, stochastic BF16 tagging requires 2.69 times the cell updates of FP64 tagging. The Atlas bounds are used to construct a tagging criterion that excludes these extra tags. This criterion retains 20.03%, 61.67% and 99.99% of the reference tags under stochastic BF16, FP16 and FP32 sensor rounding. When the conserved state is also stored in FP16, the bound must include pressure reconstruction from conserved variables, and 94.73% of the decisions remain unresolved under stochastic rounding. The Atlas indicates when the stored quantities cannot establish the requested refinement decision and is a step toward a-priori precision selection for scientific calculations.",
+    "published_date": "2026-11-30T04:24:06Z",
+    "updated_date": "2026-11-30T04:24:06Z",
+    "categories": [
+      "cs.MS",
+      "cs.AR",
+      "math.AP",
+      "physics.comp-ph",
+      "physics.flu-dyn"
+    ],
+    "primary_category": "cs.MS",
+    "pdf_url": "https://arxiv.org/pdf/2611.40410v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.40410v1",
+    "source": "arxiv",
+    "abstract_cn": "在科学计算中,储存量的精度影响精度,在适应方法中,影响数字法选择的空间分辨率. 此处的目标是确定个别业务所需的精确性,并将这些要求适用于AMR. 【该句原文】For this purpose, selected Lean-verified arithmetic results, analytical precision bounds and 6,480 evaluations of 60 scientific kernels are organized in a Precision Atlas. 控制的时间整合问题首先用于区分时间进步,状态积累和产出的要求. 然后分析扩展到AMR,其中四舍五入的传感器决定了哪些细胞被精炼. 对一个细胞进行标记和在结构轮廓下选择精细块的概率由此推导出来. 显示四舍五入可以标记一个统一的字段,当浮点间距超过精度阈值时产生奇幻梯度. 对于一个固定的梯度阈值,排除这些标记,每将网间距减半,需要增加一个符号和比特. shock-vortex(SV)和Rayleigh-Taylor(RT)的计算证实,在违反这个条件的地方出现了额外的改进. 在更细 SV 的情况下,stochtic BF16 标记需要2.69倍于 FP64 标记的单元格更新. Atlas边界用于构建一个不包括这些额外标记的标记标准。 本标准保留了Stochtic BF16,FP16和FP32传感器四舍五入的参考标记的20.03%,61.67%和99.99%. 当被保存状态也存储在FP16中时,约束必须包括从被保存的变量中进行压力重建,94.73%的决定在扭曲的四舍五入下仍未解决. Atlas显示,储存的数量何时不能确定所要求的改进决定,是科学计算优先精准选择的一个步骤。",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. Atlas边界用于构建一个不包括这些额外标记的标记标准。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "The Atlas bounds are used to construct a tagging criterion that excludes these extra tags."
+    ]
+  }
+]
