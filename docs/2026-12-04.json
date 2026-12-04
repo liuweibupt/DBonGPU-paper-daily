@@ -20,9 +20,10 @@
     "reasons": [
       "涉及 GPU 计算技术"
     ],
-    "abstract_cn": "本文研究近邻搜索、多 GPU、带宽优化相关技术。\n\n核心内容：GPUs have been used to accelerate approximate nearest neighbor search (ANNS). While recent quantized graph ANNS has made significant progress on CPU, we find that directly porting CPU-side methods to GPU is ineffective。",
-    "takeaway": "本文聚焦近邻搜索、多 GPU、带宽优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "GPU 已被用于加速近似最近邻搜索（ANNS）。近年来，基于量化的图 ANNS 在 CPU 上取得了显著进展，但我们发现，将 CPU 端的方法直接移植到 GPU 上效果不佳。原因在于，使用量化距离对搜索束中的节点排序会改变遍历路径，增加搜索跳数，并可能抵消降低距离计算成本所带来的收益。\n\n我们提出 fastGANN，这是一种兼顾准确性和 GPU 硬件特性的图 ANNS 方法，旨在自适应地找到准确性与工作量之间的最佳平衡，并提高 GPU 硬件利用率。fastGANN 采用混合精度搜索策略，在搜索束排序和待扩展节点选择等对精度敏感的决策中保留精确距离，仅在能够容忍误差的邻居剪枝中使用量化距离估计。这减少了对原始精度向量的访问，同时保持收敛速度。单独使用剪枝仍会导致 GPU 带宽利用不足。为此，我们引入面向硬件的推测扩展，在每轮迭代中探索搜索束中的多个节点，利用剪枝减少的工作量和节省的带宽提高并行度。我们还引入了带边界约束的阶段自适应控制器，根据搜索进度在线调整剪枝，并根据 GPU 带宽和占用率通过解析方法确定推测扩展程度，免去手动调参。在 L40S GPU 上，针对 6 个数据集，在 recall@100 为 95% 时，fastGANN 的每秒查询数（QPS）相对 CAGRA、PathWeaver 和 Jasper 的几何平均倍数分别为 6.5 倍、5.2 倍和 4.6 倍。在不同 GPU 型号、图类型与度数、召回率目标及量化器下，我们均观察到显著加速。fastGANN 可扩展至多 GPU，在 4 块 H200 GPU 上处理十亿级数据时，性能达到 cuVS 的 3.4 倍。",
+    "takeaway": "fastGANN 以精确距离维持搜索收敛速度，在邻居剪枝中用量化距离减少原始精度向量访问，再通过推测扩展提高 GPU 并行度。在 L40S 上的 6 个数据集上达到 95% 的 recall@100 时，其 QPS 的几何平均值分别为 CAGRA、PathWeaver 和 Jasper 的 6.5 倍、5.2 倍和 4.6 倍，在 4 块 H200 上处理十亿级数据时，性能为 cuVS 的 3.4 倍。",
+    "innovation": "（1）采用混合精度搜索，对搜索束排序和待扩展节点选择使用精确距离，仅对可容忍误差的邻居剪枝使用量化估计；（2）引入面向硬件的推测扩展，每轮探索多个搜索束节点，利用剪枝释放的资源提高并行度；（3）设计带边界约束的阶段自适应控制器，根据搜索进度在线调整剪枝，并由 GPU 带宽和占用率解析确定推测扩展程度",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.04185",
@@ -47,9 +48,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Pangenome graphs represent the complete genomes of multiple individuals as annotated graphs. Their nodes represent nucleotide (A, C, G, T) sequences originating from the genomes。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "泛基因组图以带注释的图表示多个个体的完整基因组。图中的节点表示源自这些基因组的核苷酸（A、C、G、T）序列。生物学变异（如核苷酸的替换、插入或缺失）在图中表现为拓扑模式，其中许多涉及长度无上界的路径。泛基因组图规模庞大，需要借助数据库技术进行处理，而这些模式的性质要求查询语言具备足够的表达能力。\n\n本研究考察如何使用数据库引擎查询这些图。我们识别具有生物学意义的模式，并使用关系数据库和图数据库引擎中最常见的查询语言来表达这些模式，包括递归 SQL、SQL/PGQ、SPARQL、Cypher 和 Datalog。我们还考察了在数据库存储的数据上运行图算法的混合方案，并针对每种技术讨论如何选择数据库模式以充分发挥其能力。最后，我们在规模多达 4000 万个节点和 20 亿个核苷酸的真实泛基因组上，对选定引擎开展性能基准测试。\n\n本研究指出了部分受测查询语言和引擎的具体局限，主要目的是帮助数据库研究社区了解生物信息学对查询表达能力和性能的具体要求。",
+    "takeaway": "研究比较了多种数据库查询语言表达生物学相关拓扑模式的能力，并在多达 4000 万个节点和 20 亿个核苷酸的真实泛基因组上评测了选定引擎。研究指出了部分受测语言和引擎的局限，并梳理了生物信息学对查询表达能力和性能的需求。",
+    "innovation": "（1）识别具有生物学意义的拓扑查询模式，并用递归 SQL、SQL/PGQ、SPARQL、Cypher 和 Datalog 表达；（2）考察在数据库存储的数据上运行图算法的混合方案，并讨论各项技术适用的数据库模式；（3）在大规模真实泛基因组上对选定数据库引擎开展性能基准测试",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.02918",
@@ -77,9 +79,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究隐私信息检索、查询处理、数据库系统、延迟优化、吞吐量相关技术。\n\n核心内容：Semantic database systems extend SQL with foundation-model inference over unstructured data, but scaling mixed relational-semantic queries remains bottlenecked by a massive time-scale gap: relational operators run in nanoseconds to microseconds, whereas frontier LLMs take seconds per call at high mo...。",
-    "takeaway": "本文聚焦隐私信息检索、查询处理、数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "语义数据库系统将基础模型对非结构化数据的推理能力引入 SQL，但关系与语义混合查询的扩展性仍受巨大的时间尺度差距制约。关系算子耗时为纳秒至微秒量级，而前沿大语言模型（LLM）每次调用需数秒，且费用高昂。现有引擎使用参数规模超出任务所需的生成式模型处理离散关系谓词（布尔值、枚举值和分数），并孤立地优化各个语义算子，缺乏全局质量控制。我们提出可扩展的语义数据库系统 UniBays，将高吞吐的非生成式判别模型与有明确依据的剪枝和全局优化结合起来。由于判别模型仍慢于关系算子，且输出未经校准的原始分数，UniBays 分 3 个阶段执行查询。（1）受 Yannakakis 算法启发，在查询骨架上执行关系约简，在语义求值前剔除不符合条件的元组。（2）使用可复用的命题式语义索引，推导记录级必要条件，以跨查询和数据快照筛选候选记录。（3）基于查询的布尔溯源表达式进行质量感知的全局优化，通过在线分数分箱校准、批量推理和选择性调用前沿 LLM，在满足查询级精确率和召回率目标的前提下，共同最小化成本和延迟。在 SemBench 和两个新工作负载（基于 TPC-DS 构建的 Shelob-Maintenance 和 Shelob-Ops）上与 Palimpzest、LOTUS 和 SEMA 比较时，UniBays 在 SemBench 的全部 21 个查询上均取得最低延迟（速度为基线的 56.8–82.4 倍，成本为基线的 1/3.2 至 1/7.9），且平均质量最高，达 0.858。在 Shelob 工作负载中，多表连接的候选空间超过 10 亿种组合，基线在大多数查询上触及 2,000 秒的超时上限，而 UniBays 在 5.8–209.4 秒内完成了全部 27 个查询实例，F1 分数为 0.77–1.00。",
+    "takeaway": "相较于 Palimpzest、LOTUS 和 SEMA，UniBays 在 SemBench 的全部 21 个查询上均取得最低延迟，速度为基线的 56.8–82.4 倍，平均质量最高，为 0.858。在多表连接候选空间超过 10 亿种组合的 Shelob 上，基线在大多数查询上触及 2,000 秒超时，而 UniBays 的全部 27 个查询实例均在 5.8–209.4 秒内完成，F1 为 0.77–1.00。",
+    "innovation": "（1）在查询骨架上执行受 Yannakakis 启发的关系约简，在语义求值前剔除不合格元组；（2）构建可复用的命题式语义索引，以记录级必要条件跨查询和数据快照筛选候选记录；（3）基于查询的布尔溯源表达式进行全局优化，结合在线分数分箱校准、批量推理和选择性调用前沿 LLM，在查询级精确率与召回率约束下共同优化成本和延迟",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03125",
@@ -119,9 +122,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究分布式查询、PyTorch相关技术。\n\n核心内容：Traditional database machine learning (DBMS-ML) systems rely on task-specific model training, which introduces operational complexity, resource-intensive training phases, and artifact-management overhead. Foundation Models (FMs) for time series (e.g., TimesFM) and tabular data (e.g., TabFM) enable t...。",
-    "takeaway": "本文聚焦分布式查询、PyTorch，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 支持分布式/多 GPU 扩展；4. 基于张量计算运行时构建查询引擎"
+    "abstract_cn": "传统的数据库机器学习（DBMS-ML）系统依赖针对具体任务的模型训练，由此增加了运维复杂性，并带来资源密集的训练阶段和模型产物管理开销。面向时间序列（如 TimesFM）和表格数据（如 TabFM）的基础模型（FM）能够通过零样本预测和上下文学习，直接在数据库表上执行免训练的 SQL 推理。然而，将拥有数亿参数的模型集成到 BigQuery 这样的分布式查询引擎中，在工作节点的内存消耗、注意力计算的二次复杂度 O(n² + nm²) 以及与分布式执行机制的协调方面都面临严峻挑战。\n\n本文介绍 BigQuery 中 TimesFM（AI.FORECAST）和 TabFM（AI.PREDICT）的原生设计及生产部署。针对两种模型各自的计算瓶颈，我们开发了专门的执行架构和系统优化。对于 TabFM，我们采用预填充与解码解耦的两阶段架构，配合按 1 MB 分块广播 KV 缓存、在各阶段内复用共享内存以及确定性的类别均衡子采样，消除各工作节点间重复的上下文学习，并限制单个节点的解码内存用量。对于 TimesFM，采用哈希分区的单阶段 C++ TFLite 运行时，相较 Python PyTorch 实现取得 2.29 倍加速。8 位整数量化将常驻内存进一步降至原来的 1/2.53（综合降至原来的 1/4.15），使冷启动初始化速度达到原来的 3.58 倍，平均 MASE 变化为 −0.29%。我们在 GIFT-Eval 的 56 项时间序列基准、扩展至 1000 万条时间序列的企业预测工作负载以及 TabArena 的 51 项表格任务上评估了该系统。实验验证了集成的有效性，表明零样本基础模型可扩展至数十亿行，并且无需手动搭建训练流水线即可达到或超过 XGBoost 等经过完整训练的模型的表现。",
+    "takeaway": "BigQuery 原生集成了 TimesFM 和 TabFM，实验表明零样本基础模型可扩展至数十亿行，并可达到或超过完整训练的 XGBoost 等模型的表现。TimesFM 的 C++ TFLite 运行时相较 Python PyTorch 加速 2.29 倍，8 位整数量化使常驻内存进一步降至量化前的 1/2.53，平均 MASE 变化为 −0.29%。",
+    "innovation": "（1）在 BigQuery 中原生集成并部署 TimesFM（AI.FORECAST）和 TabFM（AI.PREDICT）；（2）为 TabFM 设计预填充与解码解耦的两阶段架构，结合 1 MB 分块 KV 缓存广播、阶段内共享内存复用和确定性的类别均衡子采样；（3）为 TimesFM 采用哈希分区的单阶段 C++ TFLite 运行时和 8 位整数量化",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03847",
@@ -146,9 +150,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Zero-knowledge (ZK) proofs can be used by a vector-search service to verify approximate nearest-neighbor (ANN) search over a committed index without revealing private vectors. However, these query proofs do not verify how the index was constructed: a provider can omit records and still pass every su...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "向量搜索服务可以使用零知识（ZK）证明，在不泄露私有向量的情况下验证基于已承诺索引执行的近似最近邻（ANN）搜索。然而，这些查询证明无法验证索引的构建过程，服务商即使遗漏部分记录，仍可通过后续每次查询的验证。为解决这一缺口，我们提出 VISTA（面向可信 ANN 的可验证索引合成）。它使客户端无需访问数据或重建索引，即可验证随机投影森林（RPF）是否忠实地根据已承诺的原始数据库构建。VISTA 将 RPF 组织成固定容量的桶，直接验证构建后的索引。桶证明验证每条记录满足划分约束，与记录顺序无关的摘要则验证每棵树恰好包含已承诺的记录。对于后续查询，VISTA 复用由此生成的构建证书来验证路由和候选重排序，从而将搜索结果关联到已承诺的数据库。在 SIFT1M 和 GIST1M 上，我们基于 Plonky2 的原型将单份证明所需的内存控制在服务器 RAM 容量以内，并行生成证明最高实现 6.8 倍加速，查询证明小于 10 MiB，验证耗时为 0.13–2.7 秒。使用公开的主成分分析（PCA）进行路由可进一步提高 GIST 上的召回率，将其线性映射合并到记录摘要中可将构建证明的工作量最多减少 57%。",
+    "takeaway": "VISTA 让客户端无需访问原始数据或重建索引，即可验证随机投影森林是否忠实地根据已承诺的数据库构建，并复用构建证书验证后续查询。在 SIFT1M 和 GIST1M 上，Plonky2 原型的查询证明小于 10 MiB，验证耗时为 0.13–2.7 秒，并行生成证明最高加速 6.8 倍。",
+    "innovation": "（1）将随机投影森林组织为固定容量的桶，使用桶证明验证逐记录的划分约束，并用顺序无关的记录摘要验证每棵树恰好包含所有已承诺的记录；（2）复用构建证书验证后续查询的路由和候选重排序，将搜索结果关联到已承诺的数据库；（3）使用公开 PCA 进行路由，并将其线性映射合并到记录摘要中，以减少构建证明的工作量",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03064",
@@ -175,9 +180,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究内存数据库、近邻搜索相关技术。\n\n核心内容：Hierarchical navigable small world (HNSW) indexes are widely used for in-memory approximate nearest neighbor search. Increasingly, many applications also require support for querying earlier states of an evolving vector collection, such as agent memory services whose revisions need to be inspected o...。",
-    "takeaway": "本文聚焦内存数据库、近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "分层可导航小世界（HNSW）索引广泛用于内存中的近似最近邻搜索。越来越多的应用还需要查询持续演变的向量集合的历史状态，例如需要检查历史修订或执行回滚的智能体记忆服务。然而，在 HNSW 中支持版本管理并不容易。搜索依赖图拓扑，而插入或替换向量会改变图的连接关系，因此搜索历史版本既需要知道该版本中哪些向量可见，也需要获得该版本的图拓扑。现有方法通常为每个版本或每次更新保留一份完整索引，导致内存占用膨胀，并带来不可忽视的性能开销。\n\n我们提出 Rewind-HNSW，这是一种兼顾内存效率和查询性能的多版本 HNSW 索引。其核心思想是以单个邻接表为粒度对图进行版本管理。Rewind-HNSW 对每个向量及其最新邻接表各只存储一份，并使用反向增量按需回滚到旧版本。反向增量以相对于较新邻接表的差异来表示较旧的邻接表。每次历史查询遍历的图与其目标版本的图完全一致。在多个数据集上，与已有方法相比，Rewind-HNSW 的内存用量平均减少 86.9%，同时保持了查询最新索引版本的高性能。",
+    "takeaway": "Rewind-HNSW 通过邻接表级版本管理和按需回滚，使历史查询能够遍历目标版本的图。在多个数据集上，其内存用量比已有方法平均减少 86.9%，同时保持了最新索引版本的查询性能。",
+    "innovation": "1. 以单个邻接表为粒度管理 HNSW 图的版本，每个向量及其最新邻接表各只存储一份；2. 用反向增量表示较旧邻接表相对于较新邻接表的差异，按需恢复目标版本的图拓扑。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.04074",
@@ -212,9 +218,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究扫描相关技术。\n\n核心内容：Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstr...。",
-    "takeaway": "本文聚焦扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "大语言模型（LLM）合并已成为现代 LLM 开发流程中的一项关键技术，可在无需重新训练的情况下整合多个面向特定任务或领域的专家模型。然而，随着专家模型数量增加，现有合并实现将模型参数视为无结构的文件，以无状态、一次性的方式执行合并，导致 I/O 过量、参数扫描重复且可扩展性较差。本文提出 MergePipe，一个面向可扩展 LLM 合并的数据管理系统。MergePipe 是首个将 LLM 合并视为数据管理与执行问题的系统，为模型参数、合并计划和执行血缘引入了由目录驱动的抽象。其核心由成本感知的计划器和后续的执行引擎组成。计划器对专家参数 I/O 进行显式建模，并强制遵守用户指定的 I/O 预算。执行引擎将合并结果物化为完整的检查点，并提供支持重放的清单。我们的关键观察是，读取基础模型和写入输出不可避免，而读取专家参数占合并成本的主要部分，也是最主要的可控优化目标。MergePipe 在规划与执行的全过程中按预算访问专家参数，从而减少对专家模型的重复全量扫描。在实际的基础模型检查点及规模不断扩大的专用专家模型池上，MergePipe 在 25% 的 I/O 预算下最多减少 78.7% 的专家模型读取量，并在重复合并复用算子准备工作的情况下实现 6.86 倍端到端加速。在 8 项基准测试中，仅使用约四分之一的专家模型访问量，稠密合并和稀疏合并仍具有竞争力，并且有时可超过全量读取的合并。系统可在 https://github.com/wyy-code/mergepipe 获取。",
+    "takeaway": "在实际的基础模型检查点及规模不断扩大的专用专家模型池上，MergePipe 在 25% 的 I/O 预算下最多减少 78.7% 的专家模型读取量，重复合并复用算子准备工作时实现 6.86 倍端到端加速。在 8 项基准测试中，稠密和稀疏合并使用约四分之一的专家访问量仍具竞争力，有时可超过全量读取的合并。",
+    "innovation": "1. 将 LLM 合并作为数据管理与执行问题处理，以目录驱动的抽象统一描述模型参数、合并计划和执行血缘；2. 采用成本感知的计划器显式建模专家参数 I/O，并执行用户指定的 I/O 预算；3. 由执行引擎按预算访问专家参数，将合并结果物化为完整检查点，并提供支持重放的清单。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.02670",
@@ -239,9 +246,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：AI answer engines learn about the web through three types of crawlers: training crawlers collect pages for future models, search crawlers keep the engine's index up-to-date, and user fetchers retrieve a page when a user's prompt triggers it. When a publisher changes a page, an answer engine can show...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "AI 问答引擎通过 3 类爬虫获取网页信息。训练爬虫为未来的模型收集网页，搜索爬虫持续更新引擎的索引，用户触发型抓取器则在用户提示触发时获取网页。发布者修改网页后，必须等其中一种爬虫重新抓取该页面，问答引擎才能呈现这项变更。已有研究分析过请求次数和不同网页的数量，但尚无研究测量爬虫需要多久才会重新抓取某个网页。本研究采用 Kaplan–Meier 生存分析，在 Prerender 客户站点上测量 10 种爬虫（其中 8 种是 AI 爬虫）的重抓取时间，并在相同域名、相同月份与 Googlebot 进行比较。在典型客户的站点上，Googlebot 在 13 天内重新抓取了一半曾抓取的网页。AI 搜索爬虫更慢，OpenAI 的爬虫需要 28 天，Perplexity 的超过 90 天。训练爬虫的重抓取时间因运营方而异，Meta 为 6 天，Anthropic 为 46 天，OpenAI 为 66 天。用户触发型抓取器的重访频率取决于用户的请求频率，OpenAI 的抓取器需要 10 天。以客户账户为单位进行的自助法分析和符号检验表明，这些差异具有统计显著性，且在稳健性检验中依然成立。我们得出结论，网页更新传入 AI 搜索索引可能比传入 Google 搜索索引多花数周，而被 OpenAI 和 Anthropic 的训练爬虫抓取则可能需要 1 个半月到 2 个月。这对所有需要更新价格、库存或事实信息的发布者都有影响。",
+    "takeaway": "在 Prerender 客户站点的同域名、同月份配对比较中，典型站点上半数网页被重新抓取所需的时间为 Googlebot 13 天、OpenAI 搜索爬虫 28 天、Perplexity 搜索爬虫超过 90 天。Anthropic 和 OpenAI 的训练爬虫分别需要 46 天和 66 天，客户账户层面的统计检验表明这些差异显著，且通过了稳健性检验。",
+    "innovation": "1. 采用 Kaplan–Meier 生存分析估计 10 种爬虫的网页重抓取时间，其中包括 8 种 AI 爬虫；2. 在相同域名和月份与 Googlebot 进行配对比较，并以客户账户为单位使用自助法和符号检验评估差异，辅以稳健性检验。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.01680",
@@ -294,9 +302,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Every data practitioner who has integrated datasets across repositories, mapped local schemas to community standards, or reconciled conflicting vocabularies knows that mappings are the invisible glue holding a fragmented data landscape together. As data integration is increasingly automated, transpa...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "凡是跨存储库整合过数据集、将本地模式映射到社区标准，或协调过相互冲突的词汇表的数据从业者，都知道映射在衔接分散的数据资源时发挥着隐而不显的作用。随着数据集成日益自动化，映射的透明性和可审计性变得愈发重要。然而，映射背后的智力投入往往得不到充分认可，这些工作通常需要专家花费数月进行整理、协商和验证。这些过程产出的映射规范很少作为独立成果记录，也很少以可复用的形式共享，且几乎从未被引用。本文报告了由研究数据联盟（Research Data Alliance）召集的国际工作组所开展的工作。通过分析 28 个案例，我们归纳出一个区分实体映射与命题映射的概念模型，并提出一种符合 FAIR 指导原则的映射描述元数据模型。我们主张将映射作为正式的研究成果进行整理、发布和引用，使目前大多不为人所见的整理工作成为可引用的贡献。",
+    "takeaway": "国际工作组通过 28 个案例归纳出区分实体映射与命题映射的概念模型，并提出符合 FAIR 指导原则的映射元数据模型。作者主张将映射作为正式的研究成果整理、发布和引用。",
+    "innovation": "1. 基于 28 个案例归纳出区分实体映射与命题映射的概念模型；2. 提出符合 FAIR 指导原则的元数据模型，用于描述映射。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03551",
@@ -319,8 +328,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：Longitudinal laboratory and diabetes-clinic records from Iran are not available for independent research. We describe a synthetic cohort generated from the records of a clinical laboratory and a diabetes clinic covering 2012 to 2025。",
-    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "伊朗的纵向医学检验和糖尿病门诊记录无法用于独立研究。我们介绍了一个基于某医学检验实验室和某糖尿病门诊 2012 至 2025 年记录生成的合成队列。第 1 版包含 194,745 份合成患者纵向记录，其中 12,456 份附有结构化的糖尿病门诊档案，包括用药、生命体征、就诊问询项目和临床风险评分。医学检验记录由序列条件树模型生成，门诊文档由独立的生成层生成。仅使用该版本训练的模型在留作测试的真实患者数据上，对后续出现糖化血红蛋白偏高、空腹血糖偏高和低密度脂蛋白胆固醇（LDL-C）偏高的预测，其 ROC 曲线下面积分别为 0.729、0.850 和 0.710。研究通过比较记录被用于生成队列的患者与记录未被使用的患者，实证评估了隐私性。判断患者记录是否被使用的表现与随机猜测无异，且前一组患者的任何敏感字段都没有更容易被推断。合成的门诊记录仍可与真实记录区分，多项门诊数据保真度检查未通过，隐私规则是在获知早期结果后修订的，且该版本没有形式化的隐私保证。该版本仅授权指定接收方使用，另有评估样本公开提供。",
+    "takeaway": "仅用第 1 版合成队列训练的模型在留出的真实患者数据上预测后续糖化血红蛋白、空腹血糖和 LDL-C 偏高，ROC 曲线下面积分别为 0.729、0.850 和 0.710。实证测试中的成员身份推断表现与随机猜测无异，但多项门诊保真度检查未通过，且该版本没有形式化隐私保证。",
+    "innovation": "1. 采用序列条件树模型生成纵向医学检验记录，并以独立的生成层构建结构化糖尿病门诊文档；2. 仅用合成队列训练模型，并在留出的真实患者数据上评估预测效用；3. 比较记录被使用和未被使用的患者，实证评估成员身份和敏感字段的可推断性。",
+    "enrichment_method": "codex"
   }
 ]
