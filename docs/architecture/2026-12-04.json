@@ -1,5 +1,65 @@
 [
   {
+    "id": "2612.04877",
+    "title": "PDG-CORDIC: A Posit-Decode-Guided Low-Latency CORDIC for Activation Function",
+    "authors": [
+      "Yibo Rui",
+      "Jiajun Zhang"
+    ],
+    "abstract": "In edge-AI accelerators, nonlinear activation functions such as tanh, sigmoid, and softmax are key latency and cost contributors in post-accumulation datapaths. CORDIC-based designs provide an efficient hardware approach to these activation functions, and recent work has replaced IEEE 754 with the Posit format to improve accuracy at low bit widths. However, existing Posit-CORDIC designs still rely on fixed iteration schedules. Posit decoding is used mainly for format conversion, while the decoded regime, exponent, and fraction fields remain underutilized for computation control. This paper presents PDG-CORDIC, a low-latency Posit-decode-guided CORDIC algorithm that uses decoded Posit fields to guide hyperbolic and linear CORDIC iterations. The proposed method supports input-scale-aware scheduling, bypass selection, and adaptive termination while maintaining bounded numerical error. Based on PDG-CORDIC, we develop a parallel tanh architecture and extend it to sigmoid and softmax units. PDG-CORDIC reduces the critical path delay by 41.7 to 45.2 percent for 12-bit tanh, 37.8 to 42.1 percent for sigmoid, and 20.2 to 30.9 percent for softmax within a 28 nm TSMC physical-synthesis evaluation.",
+    "published_date": "2026-12-03T03:02:43Z",
+    "updated_date": "2026-12-03T03:02:43Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.04877v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04877v1",
+    "source": "arxiv",
+    "abstract_cn": "在edge-AI加速器中,tanh,sigmoid,和softmax等非线性激活功能是蓄积后数据路径中的关键延迟和成本促进因素. CORDIC-based设计为这些激活功能提供了高效的硬件方法,最近的工作用波西特格式取代了IEEE754,以提高低位宽度的精度. 然而,现有的Posit-CORDIC设计仍然依赖于固定的迭代时间表. Posit解码主要用于格式转换,而解码的系统,exponent,和分数字段仍然未充分利用用于计算控制. 本文介绍PDG-CORDIC,一种低纬度的Posit-decode-guidedCORDIC算法,使用解码的Posit字段来引导双曲和线性CORDIC迭代. 提议的方法支持输入-尺度-意识调度,绕行选择,以及适应性的终止,同时保持受限的数值误差. 基于PDG-CORDIC,我们开发了一个平行的tanh架构,并将其扩展至sigmoid和softmax单位. 【该句原文】PDG-CORDIC reduces the critical path delay by 41.7 to 45.2 percent for 12-bit tanh, 37.8 to 42.1 percent for sigmoid, and 20.2 to 30.9 percent for softmax within a 28 nm TSMC physical-synthesis evaluation.",
+    "takeaway": "【该句原文】PDG-CORDIC reduces the critical path delay by 41.7 to 45.2 percent for 12-bit tanh, 37.8 to 42.1 percent for sigmoid, and 20.2 to 30.9 percent for softmax within a 28 nm TSMC physical-synthesis evaluation.",
+    "innovation": "1. 本文介绍PDG-CORDIC,一种低纬度的Posit-decode-guidedCORDIC算法,使用解码的Posit字段来引导双曲和线性CORDIC迭代.；2. 基于PDG-CORDIC,我们开发了一个平行的tanh架构,并将其扩展至sigmoid和softmax单位.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "PDG-CORDIC reduces the critical path delay by 41.7 to 45.2 percent for 12-bit tanh, 37.8 to 42.1 percent for sigmoid, and 20.2 to 30.9 percent for softmax within a 28 nm TSMC physical-synthesis evaluation."
+    ],
+    "innovation_source": [
+      "This paper presents PDG-CORDIC, a low-latency Posit-decode-guided CORDIC algorithm that uses decoded Posit fields to guide hyperbolic and linear CORDIC iterations.",
+      "Based on PDG-CORDIC, we develop a parallel tanh architecture and extend it to sigmoid and softmax units."
+    ]
+  },
+  {
+    "id": "2612.04797",
+    "title": "HARP: Rethinking ATPG-Augmented On-Chip Random Patterns to Enhance Test Efficiency",
+    "authors": [
+      "Md Rezoan Ferdous",
+      "Aritra Dasgupta",
+      "Sudipta Paria",
+      "Swarup Bhunia"
+    ],
+    "abstract": "Increasing design complexity, coupled with the emerging trend of chiplet-based heterogeneous 3D integration, necessitates substantial improvements in test efficiency in terms of the number of ATPG patterns and/or test cycles. While test cost has been a major driver behind this, 3D integration with high I/O density may also benefit from reduced external pattern application. In this paper, we present \\STAR, a hybrid test generation framework that addresses the above issue by using ATPG-augmented on-chip random patterns to achieve a significant reduction in ATPG pattern count as well as overall test cycles at equivalent fault coverage compared to the same hybrid flow with fully pseudo-random patterns. Each pattern takes its primary-input bits from ATPG and its state bits from an on-chip pseudo-random number generator (PRNG), and is applied without a per-pattern scan load or unload. We show that the insertion of appropriate Design-for-Test (DFT) logic, e.g., test points, can further enhance test efficiency. We specifically note that DFT-enabled ATPG-augmented random patterns alone can provide considerably high structural coverage (avg. $\\sim$89\\%), leaving a small subset of random-resistant faults to be covered by structural ATPG. We have implemented \\STAR~as a standalone tool integrated into a commercial test automation tool flow. Experimental analysis on open-source benchmarks, including four AI accelerators, shows promising results with 33\\% improvement on average in ATPG test patterns and an average of 27\\% reduction in test cycles.",
+    "published_date": "2026-12-03T01:23:24Z",
+    "updated_date": "2026-12-03T01:23:24Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.04797v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04797v1",
+    "source": "arxiv",
+    "abstract_cn": "【该句原文】Increasing design complexity, coupled with the emerging trend of chiplet-based heterogeneous 3D integration, necessitates substantial improvements in test efficiency in terms of the number of ATPG patterns and/or test cycles. 虽然测试成本一直是其背后的主要驱动力,但具有高I/O密度的3D集成也可能得益于外部模式应用的减少. 在本文中,我们提出\\STAR,即一个混合测试生成框架,通过使用ATPG-augmented在芯片上随机模式来解决上述问题,实现ATPG模式计数的大幅降低,以及与完全伪随机模式的同一混合流相比,在等效断层覆盖下实现总体测试周期. 每个图案都从ATPG中取出其主输入比特,其状态比特从一个芯片上的伪随机数生成器(PRNG)中取出,在应用时不用每模扫描负载或卸载. 我们显示,插入适当的Design-for-Test(DFT)逻辑,例如测试点,可以进一步提高测试效率. 我们特别注意到,仅DFT-enabledATPG-augmented随机模式就能够提供相当高的结构覆盖(avg. \\sim89%),留下一个小子集的随机抗断层被结构ATPG覆盖. 我们实施\\STAR~作为一个独立工具,整合到商业测试自动化工具流中. 对开源基准的实验分析,包括四个AI加速器,显示有希望的结果,在ATPG试验模式中平均有33%的改进,试验周期平均减少27%。",
+    "takeaway": "我们显示,插入适当的Design-for-Test(DFT)逻辑,例如测试点,可以进一步提高测试效率. 对开源基准的实验分析,包括四个AI加速器,显示有希望的结果,在ATPG试验模式中平均有33%的改进,试验周期平均减少27%。",
+    "innovation": "1. 在本文中,我们提出\\STAR,即一个混合测试生成框架,通过使用ATPG-augmented在芯片上随机模式来解决上述问题,实现ATPG模式计数的大幅降低,以及与完全伪随机模式的同一混合流相比,在等效断层覆盖下实现总体测试周期.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We show that the insertion of appropriate Design-for-Test (DFT) logic, e.g., test points, can further enhance test efficiency.",
+      "Experimental analysis on open-source benchmarks, including four AI accelerators, shows promising results with 33% improvement on average in ATPG test patterns and an average of 27% reduction in test cycles."
+    ],
+    "innovation_source": [
+      "In this paper, we present \\STAR, a hybrid test generation framework that addresses the above issue by using ATPG-augmented on-chip random patterns to achieve a significant reduction in ATPG pattern count as well as overall test cycles at equivalent fault coverage compared to the same hybrid flow with fully pseudo-random patterns."
+    ]
+  },
+  {
     "id": "2612.04296",
     "title": "NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation",
     "authors": [
@@ -209,52 +269,6 @@
     "abstract_cn": "随着模型规模与上下文长度增长，高带宽闪存（HBF）有望满足大语言模型（LLM）推理服务的容量需求。相比高带宽内存（HBM），HBF 能以更低的每比特成本提供相当的带宽。然而，存储成本优势能在多大程度上转化为推理成本节省仍不明确。评估 HBF 的经济效益需要跨层分析它对推理服务的影响。现有研究对成本效益关注有限，采用的往往是粗粒度的 HBF 抽象或耗时的事件驱动模型，并且主要考察孤立的架构或场景。这妨碍了公平比较，限制了对成本分析的准确、高效建模，也使多层次设计空间未得到充分探索。\n\n为弥补这一缺口，本文提出 HBFCostSim，一个面向 HBF 增强型 LLM 推理服务的跨层成本分析框架。所提出的成本模型量化每 token 的资本支出，并计入服务级别目标（SLO）约束下的吞吐率、购置成本、使用寿命和残值。HBFCostSim 集成了 vLLM 原生调度机制，支持多种架构和数据放置方式，并采用能反映闪存内部机制的高效 HBF 行为模型。通过对调度与执行之间的反馈以及闪存的细粒度行为建模，框架相对于 GPU 实测结果和自研事件驱动 HBF 模型的平均误差分别为 2.01% 和 5.10%。对 HBF 组织方式、架构设计和系统资源配置的多层次探索，从经济角度为设计提供了参考。",
     "takeaway": "HBFCostSim 在服务级别目标约束下估算采用 HBF 的 LLM 推理服务每 token 的资本支出，并支持探索闪存组织、架构和资源配置。框架相对于 GPU 实测结果和自研事件驱动 HBF 模型的平均误差分别为 2.01% 和 5.10%。",
     "innovation": "（1）构建每 token 资本支出模型，纳入 SLO 约束下的吞吐率、购置成本、使用寿命和残值；（2）在 HBFCostSim 中集成 vLLM 原生调度、多种架构与数据放置方式以及刻画闪存内部机制的高效 HBF 行为模型，对调度与执行之间的反馈建模；（3）跨 HBF 组织、架构设计和系统资源配置三个层次探索设计空间的成本效益。",
-    "enrichment_method": "codex"
-  },
-  {
-    "id": "2612.03431",
-    "title": "svlang-sdk: A Zero-Dependency Multi-Domain Compiler SDK for Modular VLSI Frontend Verification and EDA",
-    "authors": [
-      "Mayur Kubavat"
-    ],
-    "abstract": "VLSI frontend flows parse the same chip five times across SystemVerilog, UPF, SDC, SystemRDL/IP-XACT, and SystemC. Disconnected tools maintain separate elaboration graphs, cache stale state, and expose unstable C++ ABIs or text dumps, forcing brittle glue scripts while IDEs and AI agents stall on full-chip re-elaboration and megabyte JSON payloads.\n  We present svlang-sdk, a 73,892-line zero-dependency C++23 (-fno-exceptions -fno-rtti) hardware compiler spine and frozen C11 SDK (libsvlang_sdk_c). Five acyclic layers separate: (0) a Salsa-style incremental query host (AnalysisHost/AnalysisSnapshot) with durability tiers, early cutoff, cooperative cancellation, and epoch-scoped arenas; (1) five pluggable frontends (SV, UPF 3.1, SystemC 3.0, SDC, RDL/IP-XACT) bound onto one dense EntityId graph with OpenUSD-style overlays and ExplainValueSource provenance; (2) a word-level SSA RTL netlist, immutable .svdb snapshots, Hydra-style merging views, and macro-aware AtomicChange refactoring; (3) a dual-plane ABI pairing 39 C11 symbols (zero leaked C++ _Z* symbols) with the header-only Apache Arrow C Data Interface and C++23, Python, Rust, and TypeScript bindings; and (4) LSP 3.17, MCP 2026-07-28, DAP v1.71, and Surfer WCP servers.\n  Linking svlang-sdk deleted 16,351 duplicated frontend lines from our 88,254-line sv++ simulator, drives 436 lint rules in svlang-lint, and isolates a 42,472-line consolidation seam in our 159,225-line Rust formal verifier InFormal. On arm64 macOS, all 14 C++23 test suites pass under Debug, ASan+UBSan, TSan, and Release; comment edits hit early cutoff in 10 us with flat RSS across 1,000 epochs; Arrow exports 53,005 entities in 0.9 ms (37.3x faster than JSON); and four polyglot small-tool proofs each fit under 150 lines.",
-    "published_date": "2026-12-02T08:57:55Z",
-    "updated_date": "2026-12-02T08:57:55Z",
-    "categories": [
-      "cs.AR",
-      "cs.PL",
-      "cs.SE"
-    ],
-    "primary_category": "cs.AR",
-    "pdf_url": "https://arxiv.org/pdf/2612.03431v1",
-    "arxiv_url": "https://arxiv.org/abs/2612.03431v1",
-    "source": "arxiv",
-    "abstract_cn": "VLSI 前端流程分别面向 SystemVerilog、UPF、SDC、SystemRDL/IP-XACT 和 SystemC，将同一芯片解析 5 次。彼此独立的工具各自维护设计展开图，缓存过时状态，并对外暴露不稳定的 C++ ABI 或仅提供文本转储，迫使开发者编写脆弱的胶水脚本。集成开发环境（IDE）和 AI 智能体也因全芯片重新展开和兆字节级 JSON 数据而陷入等待。\n\n我们提出 svlang-sdk，这是一个由 73,892 行零依赖 C++23 代码构成的硬件编译器主干（使用 -fno-exceptions 和 -fno-rtti），并提供接口冻结的 C11 SDK（libsvlang_sdk_c）。系统分为 5 个依赖无环的层次。（0）采用 Salsa 风格的增量查询宿主（AnalysisHost/AnalysisSnapshot），支持持久性分级、提前截断、协作式取消和按纪元划分生命周期的内存分配区。（1）将 5 个可插拔前端（SV、UPF 3.1、SystemC 3.0、SDC、RDL/IP-XACT）接入同一张稠密 EntityId 图，并支持 OpenUSD 风格的叠加层和 ExplainValueSource 来源追溯。（2）提供字级静态单赋值（SSA）RTL 网表、不可变的 .svdb 快照、Hydra 风格的合并视图，以及能够处理宏的 AtomicChange 重构。（3）采用双平面 ABI，将 39 个 C11 符号（无任何 C++ _Z* 符号泄露）与仅需头文件的 Apache Arrow C 数据接口相结合，并提供 C++23、Python、Rust 和 TypeScript 绑定。（4）提供 LSP 3.17、MCP 2026-07-28、DAP v1.71 和 Surfer WCP 服务器。\n\n链接 svlang-sdk 后，我们从原有 88,254 行的 sv++ 仿真器中删除了 16,351 行重复的前端代码，为 svlang-lint 的 436 条静态检查规则提供支持，并在原有 159,225 行的 Rust 形式验证器 InFormal 中划定了 42,472 行可整合的代码。在 arm64 macOS 上，全部 14 套 C++23 测试在 Debug、ASan+UBSan、TSan 和 Release 配置下均通过。编辑注释时，增量查询在 10 μs 内触发提前截断，常驻内存大小（RSS）在 1,000 个纪元中保持稳定。Arrow 导出 53,005 个实体耗时 0.9 ms，速度为 JSON 的 37.3 倍。4 个使用不同语言编写的小工具概念验证各自均少于 150 行。",
-    "takeaway": "接入共享编译器前端后，sv++ 从原有 88,254 行代码中移除了 16,351 行重复的前端代码。在 arm64 macOS 上，注释编辑在 10 μs 内触发增量查询的提前截断，Arrow 导出 53,005 个实体耗时 0.9 ms，速度为 JSON 的 37.3 倍。",
-    "innovation": "（1）以零依赖 C++23 构建硬件编译器主干，采用 Salsa 风格的增量查询宿主，支持持久性分级、提前截断、协作式取消和按纪元管理内存；（2）将 5 个可插拔前端统一到稠密 EntityId 图，支持叠加层和来源追溯；（3）提供字级 SSA RTL 网表、不可变快照、合并视图和支持宏的原子重构；（4）以双平面 ABI 结合接口冻结的 C11 SDK 与 Apache Arrow C 数据接口，并提供多语言绑定；（5）提供 LSP、MCP、DAP 和 Surfer WCP 服务器。",
-    "enrichment_method": "codex"
-  },
-  {
-    "id": "2612.03410",
-    "title": "Gradus: Reaching Hard-to-Hit Functional Coverage Targets via Contract-Guided Waypoints",
-    "authors": [
-      "Nanbing Li",
-      "Yansong Xu",
-      "Yun Liang"
-    ],
-    "abstract": "Functional coverage closure in register-transfer-level (RTL) verification is often bottlenecked by a long tail of hard-to-hit cross-coverage targets. Reaching these targets requires coupled configuration states, sequential prerequisites, and cycle-accurate events to line up at one sampling event. Simulation and fuzzing rarely align such tightly constrained combinations, whereas bounded model checking (BMC) suffers from state-space explosion at deep sequential bounds. We present Gradus, a semi-formal large language model (LLM) agent framework that closes hard-to-hit functional coverage targets via contract-guided waypoints. From statically sliced RTL context, Gradus formulates lightweight agentic contracts to detect and resolve waypoint orderings that conflict with RTL guards, realizing segments via simulation while solving tight transitions with localized BMC. By extracting verified transitions into a persistent Kernel Memory with counterexample-guided refinement, Gradus reuses valid stimulus fragments across coupled targets and amortizes verification effort. Gradus closes an average of 94.4% of RISC-V processor targets and 92.1% of IP targets while reducing token usage and runtime by up to 48.5% and 40.9% relative to state-of-the-art agentic baselines.",
-    "published_date": "2026-12-02T08:41:55Z",
-    "updated_date": "2026-12-02T08:41:55Z",
-    "categories": [
-      "cs.AR"
-    ],
-    "primary_category": "cs.AR",
-    "pdf_url": "https://arxiv.org/pdf/2612.03410v1",
-    "arxiv_url": "https://arxiv.org/abs/2612.03410v1",
-    "source": "arxiv",
-    "abstract_cn": "寄存器传输级（RTL）验证中的功能覆盖率收敛，常受一长串难以命中的交叉覆盖目标制约。命中这些目标要求相互耦合的配置状态、时序前置条件和精确到时钟周期的事件在同一次采样时满足约束。仿真和模糊测试很少能使约束如此严格的条件组合同时成立，而有界模型检验（BMC）在时序边界较深时会面临状态空间爆炸。我们提出 Gradus，一个半形式化的大语言模型（LLM）智能体框架，通过契约引导的中间目标实现难命中功能覆盖目标的收敛。Gradus 从静态切片所得的 RTL 上下文中构造供智能体使用的轻量级契约，以识别并解决中间目标的达成顺序与 RTL 守卫条件之间的冲突。它通过仿真实现各个片段，并通过局部 BMC 求解约束紧密的状态转移。Gradus 将已验证的状态转移提取到持久化的 Kernel Memory 中，并利用反例引导细化，从而在相互耦合的覆盖目标间复用有效的激励片段，分摊验证开销。Gradus 平均完成了 94.4% 的 RISC-V 处理器覆盖目标和 92.1% 的 IP 覆盖目标。与最先进的智能体基线相比，token 用量和运行时间分别最多降低 48.5% 和 40.9%。",
-    "takeaway": "Gradus 平均完成 94.4% 的 RISC-V 处理器覆盖目标和 92.1% 的 IP 覆盖目标。与最先进的智能体基线相比，token 用量和运行时间分别最多降低 48.5% 和 40.9%。",
-    "innovation": "（1）从静态切片所得的 RTL 上下文构造轻量级契约，识别并解决中间目标顺序与 RTL 守卫条件的冲突；（2）用仿真实现各片段，并用局部有界模型检验求解约束紧密的状态转移；（3）将已验证的状态转移存入持久化的 Kernel Memory，利用反例引导细化，在耦合目标间复用有效激励片段。",
     "enrichment_method": "codex"
   }
 ]
