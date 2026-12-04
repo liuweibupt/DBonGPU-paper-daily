@@ -1,0 +1,326 @@
+[
+  {
+    "id": "2612.03007",
+    "title": "Ultra-fast GPU Graph ANNS via Accuracy-Efficiency Co-design",
+    "authors": [
+      "ZeAi Sun",
+      "Xuhao Chen"
+    ],
+    "abstract": "GPUs have been used to accelerate approximate nearest neighbor search (ANNS). While recent quantized graph ANNS has made significant progress on CPU, we find that directly porting CPU-side methods to GPU is ineffective. This is because using quantized distances to rank the beam perturbs traversal paths, increases search hops, and can offset the savings from cheaper distance computation.\n  We present fastGANN, an accuracy- and hardware-aware GPU graph-ANNS method, to adaptively find the best accuracy-work balance and enhance GPU hardware utilization. fastGANN adopts a hybrid-precision search strategy. It preserves exact distances for precision-critical decisions, including beam ranking and expander selection, while using quantized estimates only for error-tolerant neighbor pruning. This reduces exact vector accesses without degrading convergence speed. However, pruning alone does not fully unlock the GPU; it leaves bandwidth underutilized. We thus introduce hardware-aware speculative expansion to explore multiple beam nodes per iteration, so that the work/bandwidth saved by pruning is converted into more parallelism. We also introduce a bounded phase-adaptive controller that adjusts pruning online from search progress and derives the speculation degree analytically from GPU bandwidth and occupancy, avoiding manual tuning. On an L40S GPU, across six datasets, fastGANN improves QPS at 95% recall@100 on average (geomean) by 6.5x over CAGRA, 5.2x over PathWeaver, and 4.6x over Jasper. We consistently observe significant speedups across various GPU models, graph types/degrees, recall targets, and quantizers. fastGANN scales to multi-GPU and outperforms cuVS by 3.4x on four H200 GPUs at billion scale.",
+    "published_date": "2026-12-02T02:27:47Z",
+    "updated_date": "2026-12-02T02:27:47Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.03007v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03007v1",
+    "source": "arxiv",
+    "score": 0.4396669709682465,
+    "reasons": [
+      "涉及 GPU 计算技术"
+    ],
+    "abstract_cn": "本文研究近邻搜索、多 GPU、带宽优化相关技术。\n\n核心内容：GPUs have been used to accelerate approximate nearest neighbor search (ANNS). While recent quantized graph ANNS has made significant progress on CPU, we find that directly porting CPU-side methods to GPU is ineffective。",
+    "takeaway": "本文聚焦近邻搜索、多 GPU、带宽优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.04185",
+    "title": "Benchmarking Topological Queries in Pangenome Graphs",
+    "authors": [
+      "Rémi Morvan",
+      "Iovka Boneva",
+      "Charles Paperman",
+      "Camille Marchet"
+    ],
+    "abstract": "Pangenome graphs represent the complete genomes of multiple individuals as annotated graphs. Their nodes represent nucleotide (A, C, G, T) sequences originating from the genomes. Biological variations (e.g. substitutions, insertions, or deletions of nucleotides) manifest in these graphs as topological patterns, many of which involve paths with unbounded length. The large size of pangenome graphs calls for the use of database technology to process them, while the nature of the patterns requires expressive query languages.\n  This work studies how database engines can be used to query these graphs. We identify biologically relevant patterns and express them in the most common query languages of relational and graph database engines (recursive SQL, SQL/PGQ, SPARQL, Cypher and Datalog). Additionally, we consider hybrid approaches that run graph algorithms on data stored in a database. For each technology, we discuss the schema choices that make the best use of it. Finally, we benchmark the performance of selected engines on real pangenomes of up to 40 million nodes and 2 billion nucleotides.\n  While this work pinpoints the limitations of some query languages and engines we tested, our primary goal is to give the database community insight into the specific expressiveness and performance needed by the bioinformatics community.",
+    "published_date": "2026-12-02T17:11:16Z",
+    "updated_date": "2026-12-02T17:11:16Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.04185v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04185v1",
+    "source": "arxiv",
+    "score": 0.39694504380226137,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Pangenome graphs represent the complete genomes of multiple individuals as annotated graphs. Their nodes represent nucleotide (A, C, G, T) sequences originating from the genomes。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.02918",
+    "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+    "authors": [
+      "Zhengle Wang",
+      "Hanxu Yan",
+      "Weizheng Wang",
+      "Kyoungmin Kim",
+      "Fuheng Zhao",
+      "Chunwei Liu"
+    ],
+    "abstract": "Semantic database systems extend SQL with foundation-model inference over unstructured data, but scaling mixed relational-semantic queries remains bottlenecked by a massive time-scale gap: relational operators run in nanoseconds to microseconds, whereas frontier LLMs take seconds per call at high monetary cost. Existing engines apply over-parameterized generative models to discrete relational predicates (Booleans, Enums, and Scores) and optimize semantic operators in isolation without global quality control. We present UniBays, a scalable semantic database system that couples high-throughput, non-generative decision models with principled pruning and global optimization. Because decision models still lag relational operators and output uncalibrated raw scores, UniBays executes queries in three stages: (1) Yannakakis-inspired relational reduction over the query skeleton to eliminate unqualified tuples before semantic evaluation; (2) a reusable, proposition-based semantic index that derives record-level necessary conditions to screen candidates across queries and data snapshots; and (3) a quality-aware global optimizer over Boolean query lineage that uses online score-bin calibration, batched inference, and selective frontier-LLM escalation to jointly minimize cost and latency under query-level precision and recall targets. Evaluated on SemBench and two new workloads (Shelob-Maintenance and Shelob-Ops built on TPC-DS) against Palimpzest, LOTUS, and SEMA, UniBays achieves the lowest latency on all 21 SemBench queries (56.8x-82.4x faster, 3.2x-7.9x cheaper, and highest mean quality at 0.858). On Shelob--whose multi-join candidate spaces reach over a billion combinations and where baselines hit the 2,000 s timeout on most queries--UniBays completes all 27 query instances in 5.8-209.4 s with F1 scores of 0.77-1.00.",
+    "published_date": "2026-12-02T00:20:11Z",
+    "updated_date": "2026-12-02T00:20:11Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.02918v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02918v1",
+    "source": "arxiv",
+    "score": 0.3655640769004822,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、查询处理、数据库系统、延迟优化、吞吐量相关技术。\n\n核心内容：Semantic database systems extend SQL with foundation-model inference over unstructured data, but scaling mixed relational-semantic queries remains bottlenecked by a massive time-scale gap: relational operators run in nanoseconds to microseconds, whereas frontier LLMs take seconds per call at high mo...。",
+    "takeaway": "本文聚焦隐私信息检索、查询处理、数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.03125",
+    "title": "Supporting Time Series and Tabular Foundation Models in BigQuery",
+    "authors": [
+      "Haoming Chen",
+      "Qiang Hao",
+      "Xi Cheng",
+      "Haiyang Qi",
+      "Jenny Ortiz",
+      "Jiashang Liu",
+      "Chaoyi Shen",
+      "Zehao Xu",
+      "Omid Fatemieh",
+      "Jing Jing Long",
+      "Yichen Zhou",
+      "Rajat Sen",
+      "Weihao Kong",
+      "Ayush Jain",
+      "Erez Louidor Ilan",
+      "Petros Mol",
+      "Abhimanyu Das",
+      "Steve Thomas",
+      "Weijie Shen"
+    ],
+    "abstract": "Traditional database machine learning (DBMS-ML) systems rely on task-specific model training, which introduces operational complexity, resource-intensive training phases, and artifact-management overhead. Foundation Models (FMs) for time series (e.g., TimesFM) and tabular data (e.g., TabFM) enable training-free SQL inference -- via zero-shot forecasting and in-context learning -- directly on database tables. However, integrating multi-hundred-million-parameter models into a distributed query engine like BigQuery presents severe challenges in worker memory consumption, quadratic O(n^2 + nm^2) attention complexity, and distributed execution alignment.\n  In this paper, we present the design and production deployment of native TimesFM (AI.FORECAST) and TabFM (AI.PREDICT) in BigQuery. To address their distinct computational bottlenecks, we develop tailored execution architectures and systems optimizations: for TabFM, a decoupled two-stage prefill-decode architecture with 1 MB chunked Key-Value cache broadcast, stage-scoped shared-memory reuse, and deterministic class-balanced subsampling eliminates redundant in-context learning across workers and bounds per-worker decode memory; for TimesFM, a one-stage hash-partitioned C++ TFLite runtime delivers a 2.29x speedup over Python PyTorch, while 8-bit integer quantization provides an additional 2.53x resident memory reduction (4.15x combined) and 3.58x faster cold initialization with a -0.29% mean MASE shift. We evaluate our system across 56 GIFT-Eval time series benchmarks, enterprise forecasting workloads scaling to 10 million time series, and 51 TabArena tabular tasks. Our results prove the effectiveness of the integration, demonstrating that zero-shot foundation models scale to billions of rows and match or outperform fully trained models like XGBoost without manual training pipelines.",
+    "published_date": "2026-12-02T04:27:16Z",
+    "updated_date": "2026-12-02T04:27:16Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.03125v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03125v1",
+    "source": "arxiv",
+    "score": 0.2974969291687012,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究分布式查询、PyTorch相关技术。\n\n核心内容：Traditional database machine learning (DBMS-ML) systems rely on task-specific model training, which introduces operational complexity, resource-intensive training phases, and artifact-management overhead. Foundation Models (FMs) for time series (e.g., TimesFM) and tabular data (e.g., TabFM) enable t...。",
+    "takeaway": "本文聚焦分布式查询、PyTorch，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 支持分布式/多 GPU 扩展；4. 基于张量计算运行时构建查询引擎"
+  },
+  {
+    "id": "2612.03847",
+    "title": "VISTA: Verifiable Index Synthesis for Trusted ANN",
+    "authors": [
+      "Zipeng Qiu",
+      "Chenyue Li",
+      "Fengmei Jin",
+      "Binhang Yuan"
+    ],
+    "abstract": "Zero-knowledge (ZK) proofs can be used by a vector-search service to verify approximate nearest-neighbor (ANN) search over a committed index without revealing private vectors. However, these query proofs do not verify how the index was constructed: a provider can omit records and still pass every subsequent query proof. To address this gap, we present VISTA, Verifiable Index Synthesis for Trusted ANN, which enables a client to verify that a random projection forest (RPF) was faithfully constructed from a committed raw database without accessing the data or rebuilding the index. Rather than verifying construction step by step, VISTA directly verifies the resulting index by organizing the RPF into fixed-capacity buckets: bucket proofs verify each record's splitting constraints, while order-independent record summaries verify that each tree holds exactly the committed records. For subsequent queries, VISTA reuses the resulting construction certificate to verify routing and candidate reranking, linking search results back to the committed database. On SIFT1M and GIST1M, our Plonky2 prototype keeps per-proof memory within server RAM, scales parallel proving by up to 6.8x, and keeps query proofs under 10 MiB with 0.13-2.7 s verification. Routing via public PCA further lifts GIST recall, while folding its linear map into the record summary cuts construction proving work by up to 57%.",
+    "published_date": "2026-12-02T13:46:57Z",
+    "updated_date": "2026-12-02T13:46:57Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.03847v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03847v1",
+    "source": "arxiv",
+    "score": 0.28486008882522584,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Zero-knowledge (ZK) proofs can be used by a vector-search service to verify approximate nearest-neighbor (ANN) search over a committed index without revealing private vectors. However, these query proofs do not verify how the index was constructed: a provider can omit records and still pass every su...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.03064",
+    "title": "Rewind-HNSW: Memory-Efficient Rewindable HNSW",
+    "authors": [
+      "Victor Harry Shea",
+      "Qi Chen",
+      "Baotong Lu",
+      "Qianxi Zhang",
+      "Tianzheng Wang",
+      "Kaisong Huang"
+    ],
+    "abstract": "Hierarchical navigable small world (HNSW) indexes are widely used for in-memory approximate nearest neighbor search. Increasingly, many applications also require support for querying earlier states of an evolving vector collection, such as agent memory services whose revisions need to be inspected or rolled back. However, providing such versioning support in HNSW is non-trivial: search follows graph topology which is rewired by vector inserts and replacements, so searching for an earlier version requires that version's topology, not only visible vectors. Existing approaches often keep a full index per version or per update, which bloat memory usage and add non-trivial performance overhead.\n  We present Rewind-HNSW, a memory-efficient, multi-version HNSW index that retains high query performance. The key idea is to version the graph at the granularity of individual adjacency lists. Rewind-HNSW stores each vector and its latest adjacency list only once, and rolls back to older versions on demand using reverse deltas that store older adjacency lists as differences from newer ones. Each historical query traverses exactly the graph of its target version. Rewind-HNSW uses on average 86.9% less memory than prior approaches on various datasets, while retaining high performance for querying the latest index version.",
+    "published_date": "2026-12-02T03:22:19Z",
+    "updated_date": "2026-12-02T03:22:19Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.03064v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03064v1",
+    "source": "arxiv",
+    "score": 0.2480774223804474,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究内存数据库、近邻搜索相关技术。\n\n核心内容：Hierarchical navigable small world (HNSW) indexes are widely used for in-memory approximate nearest neighbor search. Increasingly, many applications also require support for querying earlier states of an evolving vector collection, such as agent memory services whose revisions need to be inspected o...。",
+    "takeaway": "本文聚焦内存数据库、近邻搜索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.04074",
+    "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
+    "authors": [
+      "Yuanyi Wang",
+      "Guanghao Zhu",
+      "Yanggan Gu",
+      "Su Lu",
+      "Yifan Yang",
+      "Xijun Xiang",
+      "Xuhuan Li",
+      "Kunxi Li",
+      "Zihao Wang",
+      "Zhaoyi Yan",
+      "Congkai Xie",
+      "Jianmin Wu",
+      "Hongxia Yang"
+    ],
+    "abstract": "Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstructured files and execute merges in a stateless, one-shot manner, leading to excessive I/O, redundant parameter scans, and poor scalability. In this paper, we present MergePipe, a data management system for scalable LLM merging. MergePipe is the first system that treats LLM merging as a data management and execution problem, and introduces a catalog-driven abstraction over model parameters, merge plans, and execution lineage. At its core, MergePipe employs a cost-aware planner that explicitly models expert parameter I/O and enforces user-specified I/O budgets, followed by an execution engine that materializes complete merged checkpoints with replayable manifests. Our key insight is that while base model reads and output writes are unavoidable, expert parameter reads dominate merge cost and constitute the primary controllable optimization target. By making expert access budget-aware throughout planning and execution, MergePipe reduces repeated full-expert scans. On real-world foundation-model checkpoints with growing pools of specialized experts, MergePipe reduces expert reads by up to 78.7% under a 25% I/O budget and achieves a 6.86x end-to-end speedup when repeated merges reuse operator preparation. Across eight benchmarks, dense and sparse merges remain competitive at about one-quarter expert access and can outperform full-read merging. Our system is available at https://github.com/wyy-code/mergepipe.",
+    "published_date": "2026-12-02T16:07:42Z",
+    "updated_date": "2026-12-02T16:07:42Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.04074v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04074v1",
+    "source": "arxiv",
+    "score": 0.2243032455444336,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究扫描相关技术。\n\n核心内容：Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstr...。",
+    "takeaway": "本文聚焦扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.02670",
+    "title": "Refetch times of AI crawlers: a paired comparison with Googlebot",
+    "authors": [
+      "Jens E. d'Hondt",
+      "Joe Walsh"
+    ],
+    "abstract": "AI answer engines learn about the web through three types of crawlers: training crawlers collect pages for future models, search crawlers keep the engine's index up-to-date, and user fetchers retrieve a page when a user's prompt triggers it. When a publisher changes a page, an answer engine can show the change only after one of these crawlers fetches the page again. Previous works have analyzed request counts and distinct pages, but none have measured how long a crawler takes to refetch a page. In this work, we measure the refetch time of ten crawlers (including eight AI crawlers) on Prerender customer sites using a Kaplan-Meier survival analysis, and compare it with Googlebot on the same domains in the same months. Googlebot fetched half of its pages again within 13 days on a typical customer's site. AI search crawlers are slower: OpenAI's took 28 days and Perplexity's more than 90. Training crawlers differ by operator, from 6 days for Meta's to 46 for Anthropic's and 66 for OpenAI's. User fetchers come back as often as users ask: OpenAI's took 10 days. A bootstrap and a sign test over customer accounts find these gaps significant, and they survive our robustness checks. We conclude that a change to a page can take weeks longer to reach AI search indexes than to reach Google's, and one and a half to two months to reach OpenAI's and Anthropic's training crawlers, which matters to every publisher whose prices, stock or facts change.",
+    "published_date": "2026-12-01T19:42:29Z",
+    "updated_date": "2026-12-01T19:42:29Z",
+    "categories": [
+      "cs.DB",
+      "cs.IR",
+      "cs.NI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.02670v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02670v1",
+    "source": "arxiv",
+    "score": 0.16506710648536682,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：AI answer engines learn about the web through three types of crawlers: training crawlers collect pages for future models, search crawlers keep the engine's index up-to-date, and user fetchers retrieve a page when a user's prompt triggers it. When a publisher changes a page, an answer engine can show...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.01680",
+    "title": "A community framework for documenting, sharing, and reusing FAIR mapping specifications",
+    "authors": [
+      "Joonas Kesäniemi",
+      "Damien Goutte-Gattat",
+      "Charles Tapley Hoyt",
+      "Tristan K. Kuehn",
+      "Philip Strömert",
+      "Lars Vogt",
+      "Sophie Aubin",
+      "Roman Baum",
+      "Anita R. Caron",
+      "Alexander Davydov",
+      "John Graybeal",
+      "Sveinung Gundersen",
+      "Melissa A Haendel",
+      "Henriette Harmse",
+      "Emily Hartley",
+      "Sven Hertling",
+      "Clair Kronk",
+      "Yann Le Franc",
+      "Liise Lehtsalu",
+      "Huanyu Li",
+      "Thomas Liener",
+      "Shlomi Linoy",
+      "Barbara Magagna",
+      "Julie A McMurry",
+      "Gwen Moncoiffé",
+      "Sierra Moxon",
+      "Ulrik Stervbo",
+      "Simon Stier",
+      "Jakob Voß",
+      "Lesley Wyborn",
+      "Asiyah Yu Lin",
+      "Nicolas Matentzoglu"
+    ],
+    "abstract": "Every data practitioner who has integrated datasets across repositories, mapped local schemas to community standards, or reconciled conflicting vocabularies knows that mappings are the invisible glue holding a fragmented data landscape together. As data integration is increasingly automated, transparent and auditable mappings become more important, not less. Yet the intellectual effort behind these mappings, often months of expert curation, negotiation, and validation, goes largely unrecognised: mapping specifications, the outcomes of these processes, are rarely documented as standalone outputs, seldom shared in reusable form, and almost never cited. This paper reports on the work of an international working group convened under the Research Data Alliance. From an analysis of 28 case studies, we derive a conceptual model that distinguishes between entity mappings and proposition mappings, and propose a metadata model for describing mappings, aligned with the FAIR Guiding Principles. We argue that mappings should be curated, published, and cited as first-class research outputs, turning today's largely hidden curation work into citable contributions.",
+    "published_date": "2026-12-01T12:28:41Z",
+    "updated_date": "2026-12-01T12:28:41Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.01680v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01680v1",
+    "source": "arxiv",
+    "score": 0.12861984968185425,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Every data practitioner who has integrated datasets across repositories, mapped local schemas to community standards, or reconciled conflicting vocabularies knows that mappings are the invisible glue holding a fragmented data landscape together. As data integration is increasingly automated, transpa...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.03551",
+    "title": "A privacy-assessed synthetic cohort of longitudinal laboratory and diabetes-clinic histories: generation, fidelity, usefulness and limits",
+    "authors": [
+      "M. Amin Yazdi"
+    ],
+    "abstract": "Longitudinal laboratory and diabetes-clinic records from Iran are not available for independent research. We describe a synthetic cohort generated from the records of a clinical laboratory and a diabetes clinic covering 2012 to 2025. Edition 1 contains 194,745 synthetic patient histories, of which 12,456 carry a structured diabetes-clinic profile with medicines, vital signs, visit questions and clinical risk scores. Sequential conditional tree models generated the laboratory histories and a separate layer generated the clinic documentation. Models trained on the edition alone and tested on real held-back patients reached areas under the ROC curve of 0.729, 0.850 and 0.710 for a subsequent high glycated haemoglobin, fasting glucose and LDL cholesterol result. Privacy was assessed empirically by comparing patients whose records were used with patients whose records were not: membership could not be told apart from chance and no sensitive field was easier to infer for the former. The clinic layer remains distinguishable from real records, several clinic fidelity checks fail, the privacy rules were revised after earlier results were known, and the edition carries no formal privacy guarantee. The edition is licensed to named recipients; an evaluation sample is openly available.",
+    "published_date": "2026-12-02T10:08:49Z",
+    "updated_date": "2026-12-02T10:08:49Z",
+    "categories": [
+      "cs.DB",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.03551v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03551v1",
+    "source": "arxiv",
+    "score": 0.11364606022834778,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：Longitudinal laboratory and diabetes-clinic records from Iran are not available for independent research. We describe a synthetic cohort generated from the records of a clinical laboratory and a diabetes clinic covering 2012 to 2025。",
+    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]

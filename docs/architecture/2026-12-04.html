@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-04</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-04</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-04" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 11 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-04.html" aria-current="page">2026-12-04</a></li>
+<li><a href="2026-12-03.html">2026-12-03</a></li>
+<li><a href="2026-12-02.html">2026-12-02</a></li>
+<li><a href="2026-11-30.html">2026-11-30</a></li>
+<li><a href="2026-11-29.html">2026-11-29</a></li>
+<li><a href="2026-11-28.html">2026-11-28</a></li>
+<li><a href="2026-11-27.html">2026-11-27</a></li>
+<li><a href="2026-11-26.html">2026-11-26</a></li>
+<li><a href="2026-11-25.html">2026-11-25</a></li>
+<li><a href="2026-11-24.html">2026-11-24</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.04296v1" target="_blank" rel="noopener">NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Michail Rontionov, Francisco Ayala Le Brun, Nassim Beladel, David Thomas 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>神经形态计算算法和硬件利用神经计算的时间性痉挛,以减少相对于常规神经网络的能量和耐久性. 神经形态硬件和软件平台之间的共同设计差距仍然是该领域进步的重大障碍。 神经形态中间代表(NIR)解决这一问题,将计算形式化为动态系统的平台-独立图表,将神经形态计算作为“原始”的构成,这种结构积累了复杂的模型或尖锐的神经网络(SNNs)。 NIR已被用作跨平台的可比性层,但其在交流语义方面的有效性没有经过测试. 在本文中,我们通过构建一个编译器来测试这个假设,该编译器将一个NIR图降低到一个数字电路中,由一个FPGA执行. 我们 (1) 建立一个理论框架,将NIR原始物携带到各种计算环境中,(2) 实施一个工具链,\NAME,将一个输入NIR图汇编成一个流数据流加速器,优化用于吞吐量,(3) 利用输出加速器对准一个PYNQ-Z2 FPGA来评价我们声称的优势. 为了评价原始层面验证的有效性,我们展示了我们加速器的盘式和量化效应,它概述了如何从下而上地验证加速器. 我们成功地为MIT-BIH数据集和密集的网络溶解MNIST编译了一个尖波编码器,从而证明普遍适用性。 波形编码器能够有效编码一个来自MIT-BIH数据集的信号,每秒2,848个样本,MNIST网络在性能和使用度量标准上比优异,处理的图像比Spiker+多2.8x. 这部作品展示了使用NIR作为输入表示的新型FPGA数据流汇编,并为未来的NIR迭代铺设.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Neuromorphic computing algorithms and hardware exploit temporal sparsity of neural computation to reduce energy and latency relative to conventional neural networks. The co-design gap between neuromorphic hardware and software platforms remains a significant barrier to progress in the field. The Neuromorphic Intermediate Representation (NIR) addresses this by formalising computations as platform-independent graphs of dynamical systems, representing neuromorphic computations as a composition of ``primitives&#x27;&#x27; which build up complex models or spiking neural networks (SNNs). NIR has been used as a comparability layer across platforms, but its effectiveness in communicating semantics is untested. In this paper, we test this assumption by constructing a compiler that lowers a NIR graph into a digital circuit, executable by an FPGA. We (1) establish a theoretical framework to carry NIR primitives across various computational environments, (2) implement a toolchain, \NAME, to compile an input NIR graph into a streaming dataflow accelerator optimised for throughput, and (3) evaluate our claimed advantages using the output accelerator targeting a PYNQ-Z2 FPGA. To evaluate the effectiveness of primitive-level verification, we show the discretisation and quantisation effects of our accelerator, which outlines how an accelerator can be verified bottom up. We demonstrate general applicability by successfully compiling a spiking wavelet encoder for the MIT-BIH dataset and a dense network solving MNIST. The wavelet encoder is able to effectively encode a signal from the MIT-BIH dataset at 2,848 samples per second, and the MNIST network compares favourably in performance and utilisation metrics, processing 2.8x more images than Spiker+. This work demonstrates a novel FPGA dataflow compilation using NIR as the input representation, and lays for future NIR iterations.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>为了评价原始层面验证的有效性,我们展示了我们加速器的盘式和量化效应,它概述了如何从下而上地验证加速器. 我们成功地为MIT-BIH数据集和密集的网络溶解MNIST编译了一个尖波编码器,从而证明普遍适用性。</dd></div><div><dt>创新点</dt><dd>1. 神经形态硬件和软件平台之间的共同设计差距仍然是该领域进步的重大障碍。；2. 波形编码器能够有效编码一个来自MIT-BIH数据集的信号,每秒2,848个样本,MNIST网络在性能和使用度量标准上比优异,处理的图像比Spiker+多2.8x.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.04296v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.04296v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.04238v1" target="_blank" rel="noopener">IPTCD: A CMOS Image Sensor Architecture for In-Pixel Temporal Change Detection</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span> <span class="tag">cs.ET</span></div>
+            <p class="paper-authors">Md Rahatul Islam Udoy, Cagan Ikikardes, Sumeet Kumar Gupta, Deep Jariwala 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>在像素水平上检测时间变化可以通过识别变化来减少不必要的数据移动,然后将完整的图像信息传输到下游处理电路中. 在这部作品中,我们提出了IPTCD,一个用于像素内时间变化检测的CMOS图像传感器架构,将光探测,阈值,状态存储,时间比较,以及事件生成在双层像素结构内. 我们使用14-nmFinFET设备设计像素级处理电路,并在HSPICE中评价其运行情况. 一个垂直结合的双层组织将感知和计算功能分开,导致估计的像素投球量为1.38 um×1.83 um,根据地平图的计算,几何填充系数约为38%. 对于模拟的感应周期持续时间为18个我们,像素处理中的平均能量约为每周期78.3pJ,每像素的quiescent功耗为42nW. 蒙特卡洛利用10,000个样本进行的分析显示,在考虑的工艺变异条件下,像素决定阈值标准偏差从10.4到20.4mV不等. 这些结果显示了将时间变化探测直接纳入CMOS图像传感器的电路级方法.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Detecting temporal changes at the pixel level can reduce unnecessary data movement by identifying changes before complete image information is transferred to downstream processing circuitry. In this work, we present IPTCD, a CMOS image sensor architecture for in-pixel temporal change detection that integrates photodetection, thresholding, state storage, temporal comparison, and event generation within a two-layer pixel structure. We design the pixel-level processing circuitry using 14-nm FinFET devices and evaluate its operation in HSPICE. A vertically integrated two-layer organization separates the sensing and computation functions, resulting in an estimated pixel pitch of 1.38 um x 1.83 um and a geometric fill factor of approximately 38% based on floorplan calculations. For a simulated sensing-cycle duration of 18 us, the average in-pixel processing energy is approximately 78.3 pJ per cycle, with a quiescent power consumption of 42 nW per pixel. Monte Carlo analysis using 10,000 samples shows pixel decision-threshold standard deviations ranging from 10.4 to 20.4 mV under the considered process-variation conditions. These results demonstrate a circuit-level approach to integrating temporal-change detection directly into CMOS image sensors.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 在这部作品中,我们提出了IPTCD,一个用于像素内时间变化检测的CMOS图像传感器架构,将光探测,阈值,状态存储,时间比较,以及事件生成在双层像素结构内.；2. 我们使用14-nmFinFET设备设计像素级处理电路,并在HSPICE中评价其运行情况.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.04238v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.04238v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.04175v1" target="_blank" rel="noopener">SoftmaxPIM: An HBM-Based PIM Architecture for Accelerating GeMV-Softmax Execution Pipeline</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Taewoon Kang, Namhun Kim, Jihun Lee, Murali Annavaram 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>LLM 推理 以注意期间的GeMV和软max计算为主. 这些计算提出了大量计算和内存带宽要求。 先前的作品已经证明HBM-basedPIM架构有效加速GeMV. 然而,由于数据频繁移动,软马克仍然是一个关键的瓶颈. 在这部作品中,我们为在内存中计算软max操作立案,并将其与内膜GeMV操作整合,以提供全面的内膜LLM加速引擎. 我们提出SoftmaxPIM,一种in-HBM计算架构,紧密结合GeMV与轻量级近岸软马克斯单元. 拟议的软max单元采用了一种近似基软max配方,可以去除还原操作,使整个GeMV-softmax管道能够在HBM内存堆栈内执行. 通过取消主机-记忆传动,拟议的设计大大降低了软性马氏纬度. 【该句原文】Our simulation results demonstrate up to 42.7x speedup over a CPU and 2.64x over an RTX3090 GPU, as well as up to 1.45x improvement over the prior in-memory attention accelerator AttAcc.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>LLM inference is dominated by GeMV and softmax computations during attention. These computations impose substantial compute and memory bandwidth demands. Prior works have demonstrated that HBM-based PIM architectures effectively accelerate GeMV. However, softmax remains a critical bottleneck due to frequent data movement. In this work, we make the case for computing softmax operations in memory and integrate them with in-memory GeMV operations to provide a comprehensive in-memory LLM accelerator engine. We propose SoftmaxPIM, an in-HBM compute architecture that tightly integrates GeMV with a lightweight near-bank softmax unit. The proposed softmax unit employs an approximation-based softmax formulation that removes reduction operations, enabling the entire GeMV-softmax pipeline to execute within the HBM memory stack. By eliminating host-memory transfers, the proposed design significantly reduces softmax latency. Our simulation results demonstrate up to 42.7x speedup over a CPU and 2.64x over an RTX3090 GPU, as well as up to 1.45x improvement over the prior in-memory attention accelerator AttAcc.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>通过取消主机-记忆传动,拟议的设计大大降低了软性马氏纬度. 【该句原文】Our simulation results demonstrate up to 42.7x speedup over a CPU and 2.64x over an RTX3090 GPU, as well as up to 1.45x improvement over the prior in-memory attention accelerator AttAcc.</dd></div><div><dt>创新点</dt><dd>1. 我们提出SoftmaxPIM,一种in-HBM计算架构,紧密结合GeMV与轻量级近岸软马克斯单元.；2. 拟议的软max单元采用了一种近似基软max配方,可以去除还原操作,使整个GeMV-softmax管道能够在HBM内存堆栈内执行.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.04175v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.04175v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.04170v1" target="_blank" rel="noopener">SparsePIM+: Accelerating SpMV on HBM-based PIM via logic-die accumulators with opportunistic TSV utilization</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Taewoon Kang, Namhun Kim, Geonwoo Choi, Taeweon Suh 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Sparse矩阵-载体乘法(SpMV)是许多应用中的一个基本内核,但其性能却受到不规则内存访问和常规架构上部分结果的积累的严重限制. 虽然存内计算(PIM)架构利用高内部带宽减轻数据移动间接费用,但有效处理分散存储库中零星的数据布局和减少部分结果仍然是关键的挑战. 本文提出SparsePIM+,一种通过软件硬件共设计加速SpMV的HBM-basedPIM架构. SparsePIM+引入了软件优化,基于行索引相似性的组合矩阵列,同时平衡银行组别之间的非零元素分布,以提高积累并行性. 它还采用DRAM行对齐的稀疏格式(DRAF),将稀疏的操作与DRAM行缓冲颗粒相配合,以减少间接内存访问和冗余数据运动. 在硬件方面,SparsePIM+集成银行-集团累积器(BGAs),用于每个银行集团内部的局部积累,其中银行集团由四家银行组成,而逻辑-die全球累积器(GA)则通过轻量级的仲裁员将各银行集团的部分结果汇总在一起. 累积结果存储在主机内存控制器可访问的在线缓冲器中,从而可以同时执行和积累PIM. 实验结果显示,SparsePIM+大大提高了积累效率,实现了比之前HBM-basedPIM设计SpMV和6.16×设计NVIDIARTX3080GPU基线的平均速度1.38×,最高速度可达15.48×.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Sparse matrix-vector multiplication (SpMV) is a fundamental kernel in many applications, yet its performance is severely limited by irregular memory accesses and the accumulation of partial results on conventional architectures. While processing-in-memory (PIM) architectures mitigate data-movement overhead using high internal bandwidth, efficiently handling sparse data layouts and reducing partial results across distributed memory banks remain key challenges. This paper proposes SparsePIM+, an HBM-based PIM architecture that accelerates SpMV through software-hardware co-design. SparsePIM+ introduces a software optimization that clusters matrix columns based on row-index similarity while balancing non-zero element distribution across bank groups to improve accumulation parallelism. It also employs a DRAM row-aligned sparse format (DRAF) that aligns sparse operands with DRAM row-buffer granularity to reduce indirect memory accesses and redundant data movement. On the hardware side, SparsePIM+ integrates bank-group accumulators (BGAs) for local accumulation within each bank group, where a bank group consists of four banks, and a logic-die global accumulator (GA) that aggregates partial results across bank groups via a lightweight arbitrator. The accumulated results are stored in an on-die buffer accessible by host memory controllers, enabling concurrent PIM execution and accumulation. Experimental results show that SparsePIM+ significantly improves accumulation efficiency and achieves an average speedup of 1.38x over prior HBM-based PIM designs for SpMV and 6.16x over an NVIDIA RTX 3080 GPU baseline, with a maximum speedup of up to 15.48x.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>SparsePIM+引入了软件优化,基于行索引相似性的组合矩阵列,同时平衡银行组别之间的非零元素分布,以提高积累并行性. 实验结果显示,SparsePIM+大大提高了积累效率,实现了比之前HBM-basedPIM设计SpMV和6.16×设计NVIDIARTX3080GPU基线的平均速度1.38×,最高速度可达15.48×.</dd></div><div><dt>创新点</dt><dd>1. 本文提出SparsePIM+,一种通过软件硬件共设计加速SpMV的HBM-basedPIM架构.；2. 它还采用DRAM行对齐的稀疏格式(DRAF),将稀疏的操作与DRAM行缓冲颗粒相配合,以减少间接内存访问和冗余数据运动.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.04170v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.04170v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.04149v1" target="_blank" rel="noopener">In-Network PTP: Offloading IEEE-1588 to SmartNIC for Heterogeneous Cloud Environments</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span> <span class="tag">cs.NI</span></div>
+            <p class="paper-authors">Sounak, Ghosh, Pavani Kuppili, Miriam Leeser 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>精确的时间同步对于不值得称道的云系统和数据中心的应用至关重要,然而在异构环境中重现主机挑战性. 现有IEEE 1588 精密时间协议(PTP)实施依赖于将硬件时间戳与基于软件的控制循环相结合的混合结构,在时间戳生成,抵消计算,然后纠正时钟之间引入非定时延迟. 这些延误可能跨越数千个时钟周期,使计算出来的抵消变得僵化,并限制可实现的同步准确性。 此外,在异构云层环境中,由于增加了虚拟化和管弦化层,这种延时性往往加剧。 在这项工作中,我们提出了一个用于网络内PTP处理的SmartNIC架构,将整个同步循环,包括时间戳,数据包处理,抵消计算,以及PTP硬件时钟(PHC)控制,移动到数据平面中. 我们的设计将一个可编程的P4管道与自定义RTL模块结合,使低纬度和定时同步成为可能,同时保持与IEEE-1588PTP兼容. 【该句原文】We implement our design on an FPGA-based platform and evaluate it on a heterogeneous cloud testbed; demonstrating up to 99.992% or 12,650x reduction in client-side PTP processing latency, up to 20.2x faster convergence time &amp; improved synchronization accuracy.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Precise time synchronization is critical for dis- tributed cloud systems and data center applications, yet re- mains challenging in heterogeneous environments. Existing IEEE 1588 Precision Time Protocol (PTP) implementations rely on a hybrid architecture that combines hardware timestamping with software-based control loops, introducing non-deterministic delays between when timestamps are generated, offsets computed, and then clock is corrected. These delays can span thousands of clock cycles, causing the computed offset to become stale and limiting achievable synchronization accuracy. Furthermore, this latency is often exacerbated in heterogeneous cloud environments due to additional virtualization and orchestration layers. In this work, we present a SmartNIC architecture for in-network PTP processing, that moves the entire synchronization loop, including timestamping, packet processing, offset computation, and PTP Hardware Clock (PHC) control, into the dataplane. Our design integrates a P4-programmable pipeline with custom RTL modules enabling low-latency and deterministic clock synchronization while remaining compatible with IEEE-1588 PTP. We implement our design on an FPGA-based platform and evaluate it on a heterogeneous cloud testbed; demonstrating up to 99.992% or 12,650x reduction in client-side PTP processing latency, up to 20.2x faster convergence time &amp; improved synchronization accuracy.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】We implement our design on an FPGA-based platform and evaluate it on a heterogeneous cloud testbed; demonstrating up to 99.992% or 12,650x reduction in client-side PTP processing latency, up to 20.2x faster convergence time &amp; improved synchronization accuracy.</dd></div><div><dt>创新点</dt><dd>1. 在这项工作中,我们提出了一个用于网络内PTP处理的SmartNIC架构,将整个同步循环,包括时间戳,数据包处理,抵消计算,以及PTP硬件时钟(PHC)控制,移动到数据平面中.；2. 我们的设计将一个可编程的P4管道与自定义RTL模块结合,使低纬度和定时同步成为可能,同时保持与IEEE-1588PTP兼容.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.04149v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.04149v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.03838v1" target="_blank" rel="noopener">MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span> <span class="tag">cs.PF</span></div>
+            <p class="paper-authors">YinChing Zhao, YangKuang Ou, Kenny Gao, Yuanjie Wu</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>【该句原文】Serving dense (27.48 GiB 8-bit 27B) and sparse Mixture-of-Experts (19.03 GiB 4-bit 35B-A3B) models interactively across 7x16 GiB Apple M4 Mac minis exposes three hardware and software walls that break datacenter parallelism: (1) a dual-speed Thunderbolt 4 (TB4) cliff, where macOS L3 forwarding collapses 11.01 Gbps 1-hop links 25.9x-59.1x to 424-186 Mbps -- slower than Gigabit Ethernet (915 Mbps); (2) an M4 two-stage GPU DVFS collapse after 6-7 ms of pipeline idleness (1,577 to 799 MHz at 7 ms in 100 ms telemetry; 2.26x-2.67x Stage-1, 5.39x at 850 ms), causing naive tensor parallelism to regress below pipeline parallelism (2.03 tok/s); and (3) an MoE prefill-to-decode routing shift, where prefill Top-16 experts capture only 28.6% \pm 4.5% of decode dispatches per prompt (12.5% pooled across 40 public prompts) while Expert Parallelism inflates decode wire traffic 91.8x. 【该句原文】We present MiniMesh, a distributed MLX runtime co-designed around these walls via a 100% 1-hop 1 Draft + (TP=2 x PP=3) dual-fabric ring, Single-Pass Snapshot Rollback (SSR) for (K+1) speculative verification (0.15-0.64 ms/round zero-weight-read commit), and decode-only GPU keep-warm with conservative UMA admission control. 【该句原文】Across 10 trials on 7 M4 nodes (orig-64), MiniMesh reaches 9.35 \pm 0.11 tok/s on 27B q8 (2.64x over 5-trial stock mlx.distributed TB4; 41.6% lower GPU energy/tok than non-speculative TP under keep-warm) and 23.63 \pm 0.24 tok/s on 35B-A3B (1.55x over unprofiled PP=7; 13.96x over EP=7) where stock mlx_lm fails disk admission. 40个公共提示(Pub40-128),MiniMesh 平均11.61\pm 3.41吨/秒在q8上(3.38x对PP=7),22.31\pm 5.66吨/秒在35B-A3B上(1.39x对未标注的PP=7;27.30吨/秒/1.71x在HumanEval上),保持100%的地形内位对等,并对应7/10 HumanEval横跨PP=7和TPxPP的通过率.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Serving dense (27.48 GiB 8-bit 27B) and sparse Mixture-of-Experts (19.03 GiB 4-bit 35B-A3B) models interactively across 7x16 GiB Apple M4 Mac minis exposes three hardware and software walls that break datacenter parallelism: (1) a dual-speed Thunderbolt 4 (TB4) cliff, where macOS L3 forwarding collapses 11.01 Gbps 1-hop links 25.9x-59.1x to 424-186 Mbps -- slower than Gigabit Ethernet (915 Mbps); (2) an M4 two-stage GPU DVFS collapse after 6-7 ms of pipeline idleness (1,577 to 799 MHz at 7 ms in 100 ms telemetry; 2.26x-2.67x Stage-1, 5.39x at 850 ms), causing naive tensor parallelism to regress below pipeline parallelism (2.03 tok/s); and (3) an MoE prefill-to-decode routing shift, where prefill Top-16 experts capture only 28.6% $\pm$ 4.5% of decode dispatches per prompt (12.5% pooled across 40 public prompts) while Expert Parallelism inflates decode wire traffic 91.8x.
+  We present MiniMesh, a distributed MLX runtime co-designed around these walls via a 100% 1-hop 1 Draft + (TP=2 x PP=3) dual-fabric ring, Single-Pass Snapshot Rollback (SSR) for $(K+1)$ speculative verification (0.15-0.64 ms/round zero-weight-read commit), and decode-only GPU keep-warm with conservative UMA admission control. Across 10 trials on 7 M4 nodes (orig-64), MiniMesh reaches 9.35 $\pm$ 0.11 tok/s on 27B q8 (2.64x over 5-trial stock mlx.distributed TB4; 41.6% lower GPU energy/tok than non-speculative TP under keep-warm) and 23.63 $\pm$ 0.24 tok/s on 35B-A3B (1.55x over unprofiled PP=7; 13.96x over EP=7) where stock mlx_lm fails disk admission. Across 40 public prompts (Pub40-128), MiniMesh averages 11.61 $\pm$ 3.41 tok/s on q8 (3.38x vs. PP=7) and 22.31 $\pm$ 5.66 tok/s on 35B-A3B (1.39x vs. unprofiled PP=7; 27.30 tok/s / 1.71x on HumanEval), preserving 100% within-topology bitwise parity and matched 7/10 HumanEval pass rates across PP=7 and TPxPP.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 【该句原文】We present MiniMesh, a distributed MLX runtime co-designed around these walls via a 100% 1-hop 1 Draft + (TP=2 x PP=3) dual-fabric ring, Single-Pass Snapshot Rollback (SSR) for (K+1) speculative verification (0.15-0.64 ms/round zero-weight-read commit), and decode-only GPU keep-warm with conservative UMA admission control.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.03838v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.03838v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.03752v1" target="_blank" rel="noopener">No Lease, No Function: ECC-Embedded Hardware Runtime Authorization for Shared IPs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Mohammed Nabeel, Akashdeep Saha, Armin Darjani, Buddhi Perera 等 10 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>基于芯片的多租户系统在互不信任的软件背景中共享加速器和其他硬件IP块. 今天,对共享IP的接入由上游控制,由IOMMU或互联防火墙控制. 如果该检查被错配置或绕过,请求会达到一个完全功能的IP,并像其他任何功能一样得到服务. 我们提议\emph{功能租赁}: IP 本身保持锁定状态,它只履行预定的功能,只针对一个请求, 请求中包含一个有效的, 限时的租赁 。 我们建立在逻辑锁上,把它从制造的一次性激活步骤变成对每一个请求的检查。 信任根每次租借都会以公证书编码方式发布,编码为单个错误校正码单词,其中既包含解锁IP的密钥,也包含谁可能使用它的证据. 在IP的小型包装机验证证书对一个被信任的硬件附着的呼叫器ID,并且保持不每租一次状态;取消租借只是意味着不续签. 我们的原型在Linux中保护一个AES加速器RISC-VSoC. 一个Linux应用程序等待着31.9-32.6 ?? s对无防护加速器的一次加密请求;租赁检查为那个周转时间增加了预计的1.01 ?? s(约合3.1%). 在7~nm过程中,证书解码器占用0.0085~mm^2,完整的包装器占用0.0133~mm^2.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Chiplet-based and multi-tenant systems share accelerators and other hardware IP blocks among mutually distrustful software contexts. Today, access to a shared IP is policed upstream, by an IOMMU or interconnect firewall. If that check is misconfigured or bypassed, the request reaches a fully functional IP and is served like any other.
+  We propose \emph{functional leasing}: the IP itself stays locked, and it performs its intended function only for a request that carries a valid, time-limited lease for that caller. We build on logic locking, turning it from a one-time activation step at manufacturing into a check made on every request. A root of trust issues each lease as a public credential encoded in a single error-correcting-code word, which carries both the key that unlocks the IP and the proof of who may use it. A small wrapper at the IP verifies the credential against a caller ID attached by trusted hardware and keeps no per-lease state; revoking a lease simply means not renewing it.
+  Our prototype protects an AES accelerator in a Linux RISC-V SoC. A Linux application waits 31.9--32.6~$μ$s for one encryption request on the unprotected accelerator; the lease check adds an expected 1.01~$μ$s ($\approx 3.1\%$) to that turnaround time. In a 7~nm process, the credential decoder occupies 0.0085~mm$^2$ and the complete wrapper occupies 0.0133~mm$^2$.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在7~nm过程中,证书解码器占用0.0085~mm^2,完整的包装器占用0.0133~mm^2.</dd></div><div><dt>创新点</dt><dd>1. 我们提议\emph{功能租赁}: IP 本身保持锁定状态,它只履行预定的功能,只针对一个请求, 请求中包含一个有效的, 限时的租赁 。；2. 我们建立在逻辑锁上,把它从制造的一次性激活步骤变成对每一个请求的检查。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.03752v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.03752v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.03685v1" target="_blank" rel="noopener">Is High-Bandwidth Flash Cost-Effective? A Cross-Layer Analysis of When and Where It Pays Off in LLM Serving</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Taixin Li, Yuhan Que, Tianyu Liao, Zekai Chen 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>随着模型大小和上下文长度的增长,高带宽闪存(HBF)为大语言模型(LLM)服务的能力需求提供了一个有希望的解决方案. 与HBM相比,HBF以较低的每位成本提供可比较的带宽. 然而,这些存储成本优势转化为推理成本节约的程度仍然不清楚。 评估HBF的经济效益需要对其对服务的影响进行跨层次的分析。 现有研究对成本效益的关注有限,要么采用粗体HBF抽象,要么采用耗时的事件驱动模型,侧重于孤立的架构或情景. 这影响了公平比较,限制了准确有效的模型制作以支持成本分析,使多层次设计空间的探索不足. 为了弥补这一差距,本工作建议HBFCostSim,在HBF-augmentedLLM中建立一个跨层次的成本分析框架。 拟议成本模型将资本支出量化,计算SLO-constrained吞吐量、购置成本、寿命和剩余价值。 HBFCostSim整合了原生vLLM调度,多样的架构和数据布置,以及高效的行为HBF模型捕获内部闪存机制. 随着调度-执行反馈的模型化和详细的闪存行为,框架实现平均差错2.01%,与GPU的测量值相比,与内部事件驱动的HBF模型相比,平均差错5.10%. 多层次探索HBF组织,建筑设计和系统供给,从经济角度提供设计见解.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>As model sizes and context lengths grow, high-bandwidth flash (HBF) offers a promising solution to the capacity demands of large language model (LLM) serving. Compared with HBM, HBF offers comparable bandwidth at a lower cost per bit. However, the extent to which these storage cost advantages translate into inference cost savings remains unclear. Evaluating the economic benefits of HBF necessitates a cross-layer analysis of its impact on serving. Existing studies give limited attention to cost-effectiveness, either adopt coarse HBF abstractions or time-consuming event-driven models, and focus on isolated architectures or scenarios. This compromises fair comparisons, limits accurate and efficient modeling to support cost analysis, and leaves the multi-level design space underexplored.
+  To address this gap, this work proposes HBFCostSim, a cross-layer framework for cost analysis in HBF-augmented LLM serving. The proposed cost model quantifies capital expenditure per token, accounting for SLO-constrained throughput, acquisition cost, lifetime, and residual value. HBFCostSim integrates native vLLM scheduling, diverse architectures and data placements, and an efficient behavioral HBF model capturing internal flash mechanisms. With the modeling of scheduling-execution feedback and detailed flash behaviors, the framework achieves average errors of 2.01% against GPU measurements and 5.10% against an in-house event-driven HBF model. Multi-level exploration of HBF organization, architecture designs, and system provisioning provides design insights from an economic perspective.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>随着调度-执行反馈的模型化和详细的闪存行为,框架实现平均差错2.01%,与GPU的测量值相比,与内部事件驱动的HBF模型相比,平均差错5.10%.</dd></div><div><dt>创新点</dt><dd>1. 为了弥补这一差距,本工作建议HBFCostSim,在HBF-augmentedLLM中建立一个跨层次的成本分析框架。；2. HBFCostSim整合了原生vLLM调度,多样的架构和数据布置,以及高效的行为HBF模型捕获内部闪存机制.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.03685v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.03685v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.03431v1" target="_blank" rel="noopener">svlang-sdk: A Zero-Dependency Multi-Domain Compiler SDK for Modular VLSI Frontend Verification and EDA</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span> <span class="tag">cs.PL</span> <span class="tag">cs.SE</span></div>
+            <p class="paper-authors">Mayur Kubavat</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>VLSI前端流对同一芯片进行了五次剖析,跨越SystemVerilog,UPF,SDC,SystemRDL/IP-XACT,以及SystemC. 断开连接的工具保持单独的配制图,缓存stale状态,并暴露不稳定的C++ ABIs或文本堆放,在IDEs和AI代理商在全芯片重构和兆字节JSON有效载荷上拖曳时,强迫Brittle胶质脚本. 我们提出svlang-sdk,一个73,892行零依赖性C++23(-fno-例外-fno-rtti)硬件编译器脊椎和冷冻C11 SDK(libsvlang_sdk_c). 【该句原文】Five acyclic layers separate: (0) a Salsa-style incremental query host (AnalysisHost/AnalysisSnapshot) with durability tiers, early cutoff, cooperative cancellation, and epoch-scoped arenas; (1) five pluggable frontends (SV, UPF 3.1, SystemC 3.0, SDC, RDL/IP-XACT) bound onto one dense EntityId graph with OpenUSD-style overlays and ExplainValueSource provenance; (2) a word-level SSA RTL netlist, immutable .svdb snapshots, Hydra-style merging views, and macro-aware AtomicChange refactoring; (3) a dual-plane ABI pairing 39 C11 symbols (zero leaked C++ _Z* symbols) with the header-only Apache Arrow C Data Interface and C++23, Python, Rust, and TypeScript bindings; and (4) LSP 3.17, MCP 2026-07-28, DAP v1.71, and Surfer WCP servers. 链接svlang-sdk从我们88,254线的sv++模拟器中删除了16,351条重复的前端线,在svlang-lint中驱动436 lint规则,并在我们159,225线的Rust正式验证器中隔离了42,472-线的整合接合InFormal. 【该句原文】On arm64 macOS, all 14 C++23 test suites pass under Debug, ASan+UBSan, TSan, and Release; comment edits hit early cutoff in 10 us with flat RSS across 1,000 epochs; Arrow exports 53,005 entities in 0.9 ms (37.3x faster than JSON); and four polyglot small-tool proofs each fit under 150 lines.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>VLSI frontend flows parse the same chip five times across SystemVerilog, UPF, SDC, SystemRDL/IP-XACT, and SystemC. Disconnected tools maintain separate elaboration graphs, cache stale state, and expose unstable C++ ABIs or text dumps, forcing brittle glue scripts while IDEs and AI agents stall on full-chip re-elaboration and megabyte JSON payloads.
+  We present svlang-sdk, a 73,892-line zero-dependency C++23 (-fno-exceptions -fno-rtti) hardware compiler spine and frozen C11 SDK (libsvlang_sdk_c). Five acyclic layers separate: (0) a Salsa-style incremental query host (AnalysisHost/AnalysisSnapshot) with durability tiers, early cutoff, cooperative cancellation, and epoch-scoped arenas; (1) five pluggable frontends (SV, UPF 3.1, SystemC 3.0, SDC, RDL/IP-XACT) bound onto one dense EntityId graph with OpenUSD-style overlays and ExplainValueSource provenance; (2) a word-level SSA RTL netlist, immutable .svdb snapshots, Hydra-style merging views, and macro-aware AtomicChange refactoring; (3) a dual-plane ABI pairing 39 C11 symbols (zero leaked C++ _Z* symbols) with the header-only Apache Arrow C Data Interface and C++23, Python, Rust, and TypeScript bindings; and (4) LSP 3.17, MCP 2026-07-28, DAP v1.71, and Surfer WCP servers.
+  Linking svlang-sdk deleted 16,351 duplicated frontend lines from our 88,254-line sv++ simulator, drives 436 lint rules in svlang-lint, and isolates a 42,472-line consolidation seam in our 159,225-line Rust formal verifier InFormal. On arm64 macOS, all 14 C++23 test suites pass under Debug, ASan+UBSan, TSan, and Release; comment edits hit early cutoff in 10 us with flat RSS across 1,000 epochs; Arrow exports 53,005 entities in 0.9 ms (37.3x faster than JSON); and four polyglot small-tool proofs each fit under 150 lines.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们提出svlang-sdk,一个73,892行零依赖性C++23(-fno-例外-fno-rtti)硬件编译器脊椎和冷冻C11 SDK(libsvlang_sdk_c).</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.03431v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.03431v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.03410v1" target="_blank" rel="noopener">Gradus: Reaching Hard-to-Hit Functional Coverage Targets via Contract-Guided Waypoints</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-02</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Nanbing Li, Yansong Xu, Yun Liang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>功能覆盖率 注册-转移级(RTL)核查中的关闭往往被难以击中的交叉覆盖目标的长尾巴所瓶颈. 实现这些目标需要组合状态、顺序先决条件和周期精确事件,以便在一个抽样活动中排队。 模拟和模糊很少使这种受严格限制的组合对齐,而有界限的模型检查(BMC)则在深度连续边界处受到状态-空间爆炸的影响。 我们提出Gradus,一种半正式的大型语言模型(LLM)代理框架,通过合同制导的路标关闭难以击中功能覆盖率的目标. 从静态切片RTL上下文中,Gradus制定了轻量级智能体式合同,以检测和解决路标命令与RTL卫士发生冲突的问题,通过模拟实现各段,同时通过局部化解决紧凑的过渡BMC. Gradus通过提取经核实的过渡,通过反示例制导的改进,进入持久的内核内存,使有效刺激碎片跨越组合目标再利用,并摊还核查努力。 Gradus平均关闭了94.4%的RISC-V处理器目标,92.1%的IP目标,同时相对于最先进的智能体式基线,将象征性使用量和运行时间减少48.5%和40.9%.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Functional coverage closure in register-transfer-level (RTL) verification is often bottlenecked by a long tail of hard-to-hit cross-coverage targets. Reaching these targets requires coupled configuration states, sequential prerequisites, and cycle-accurate events to line up at one sampling event. Simulation and fuzzing rarely align such tightly constrained combinations, whereas bounded model checking (BMC) suffers from state-space explosion at deep sequential bounds. We present Gradus, a semi-formal large language model (LLM) agent framework that closes hard-to-hit functional coverage targets via contract-guided waypoints. From statically sliced RTL context, Gradus formulates lightweight agentic contracts to detect and resolve waypoint orderings that conflict with RTL guards, realizing segments via simulation while solving tight transitions with localized BMC. By extracting verified transitions into a persistent Kernel Memory with counterexample-guided refinement, Gradus reuses valid stimulus fragments across coupled targets and amortizes verification effort. Gradus closes an average of 94.4% of RISC-V processor targets and 92.1% of IP targets while reducing token usage and runtime by up to 48.5% and 40.9% relative to state-of-the-art agentic baselines.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>Gradus平均关闭了94.4%的RISC-V处理器目标,92.1%的IP目标,同时相对于最先进的智能体式基线,将象征性使用量和运行时间减少48.5%和40.9%.</dd></div><div><dt>创新点</dt><dd>1. 我们提出Gradus,一种半正式的大型语言模型(LLM)代理框架,通过合同制导的路标关闭难以击中功能覆盖率的目标.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.03410v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.03410v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-04T09:35+08:00">2026-12-04 09:35</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
