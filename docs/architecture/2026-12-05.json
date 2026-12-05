@@ -1,0 +1,331 @@
+[
+  {
+    "id": "2612.06132",
+    "title": "Celeritas: Architecture-Aware FHE Kernel Generation Across Diverse GPUs",
+    "authors": [
+      "Siddharth Jayashankar",
+      "Michael B. Sullivan",
+      "Simon Langowski",
+      "Wenting Zheng",
+      "Dimitrios Skarlatos",
+      "Christos Kozyrakis"
+    ],
+    "abstract": "GPUs have emerged as the preferred platform for FHE acceleration. However, modern GPU architectures differ in memory bandwidth, arithmetic throughput, and native instruction support. Consequently, optimizations tuned for one GPU are often suboptimal, or even counterproductive, on another. This problem is compounded by aggressive kernel fusion, which produces diverse call shapes that favor different execution strategies. To address these challenges, we present Celeritas, a code-generation framework that specializes CKKS kernels to the target GPU and fused kernel shape. Guided by an architectural analysis of FHE bottlenecks, Celeritas adapts algorithms and implementations to each GPU's limiting resource, tailoring traffic- or instruction-reducing optimizations to the target GPU's hardware balance. Additionally, Celeritas leverages Tensor Cores in various formats, and implements kernel variants that specialize work mapping and tiling strategies to kernel dimensions. On the NVIDIA B300 GPU, Celeritas runs CKKS bootstrapping in 6.6 ms, 2.0x faster than Cerium, and in 3.8 ms with multi-GPU scaling. Applications run 1.8-2.2x faster: on eight B300s, ResNet-50 classifies an encrypted ImageNet image in 0.89 s, encrypted BERT-Base runs in 4.5 s, and Llama3-8B prefill runs in 22 s. Celeritas on a next-generation VR200 GPU bootstraps in 4.4 ms, and four VR200s roughly match the speed of eight B300s.",
+    "published_date": "2026-12-03T17:35:11Z",
+    "updated_date": "2026-12-03T17:35:11Z",
+    "categories": [
+      "cs.CR",
+      "cs.AR"
+    ],
+    "primary_category": "cs.CR",
+    "pdf_url": "https://arxiv.org/pdf/2612.06132v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.06132v1",
+    "source": "arxiv",
+    "abstract_cn": "GPUs作为FHE加速度的首选平台出现. 然而,现代GPU建筑在内存带宽,算术吞吐量,以及本土教学支持方面有所不同. 【该句原文】Consequently, optimizations tuned for one GPU are often suboptimal, or even counterproductive, on another. 这个问题又因积极的内核聚变而变得更加复杂,这种核聚变产生了不同的呼声形状,有利于不同的执行策略. 为了应对这些挑战,我们提出了Celeritas,一个代码生成框架,它专门将CKKS内核切入目标GPU和引信内核形状. 以FHE瓶颈的建筑分析为指导,Celeritas根据每个GPU的限制资源调整算法和实施,根据目标GPU的硬件平衡量调整流量或指令性减速优化. 此外,Celeritas以不同格式发挥张量核心的杠杆作用,并实施内核变体,将工作映射和堆积策略专用于内核维度. 在NVIDIAB300 GPU上,Celeritas以6.6ms,2.0x快于 ?? ,3.8ms,以multi-GPU缩放方式运行CKKS靴套. 【该句原文】Applications run 1.8-2.2x faster: on eight B300s, ResNet-50 classifies an encrypted ImageNet image in 0.89 s, encrypted BERT-Base runs in 4.5 s, and Llama3-8B prefill runs in 22 s. 【该句原文】Celeritas on a next-generation VR200 GPU bootstraps in 4.4 ms, and four VR200s roughly match the speed of eight B300s.",
+    "takeaway": "以FHE瓶颈的建筑分析为指导,Celeritas根据每个GPU的限制资源调整算法和实施,根据目标GPU的硬件平衡量调整流量或指令性减速优化.",
+    "innovation": "1. 为了应对这些挑战,我们提出了Celeritas,一个代码生成框架,它专门将CKKS内核切入目标GPU和引信内核形状.；2. 此外,Celeritas以不同格式发挥张量核心的杠杆作用,并实施内核变体,将工作映射和堆积策略专用于内核维度.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Guided by an architectural analysis of FHE bottlenecks, Celeritas adapts algorithms and implementations to each GPU's limiting resource, tailoring traffic- or instruction-reducing optimizations to the target GPU's hardware balance."
+    ],
+    "innovation_source": [
+      "To address these challenges, we present Celeritas, a code-generation framework that specializes CKKS kernels to the target GPU and fused kernel shape.",
+      "Additionally, Celeritas leverages Tensor Cores in various formats, and implements kernel variants that specialize work mapping and tiling strategies to kernel dimensions."
+    ]
+  },
+  {
+    "id": "2612.05937",
+    "title": "Modeling the Classical Side of Fault Tolerance: Compilation and Cycle-Level Simulation for FTQC",
+    "authors": [
+      "Alexander Knapen",
+      "Yuewen Hou",
+      "Michael J. Keiser",
+      "Chad Rigetti",
+      "Gokul Subramanian Ravi"
+    ],
+    "abstract": "Fault-tolerant quantum computing (FTQC) requires fine-grained interaction between a classical host CPU and quantum controller to orchestrate real-time execution of complex programs over hundreds of thousands of qubits. In this regime, compilers and resource estimators have proven critical for uncovering optimizations and quantifying program execution costs.\n  However, prior compilers focus on circuit optimization and scheduling, while it is unclear how best to lower circuits into an FTQC-tailored instruction set used by the classical host to drive execution on the quantum controller. Similarly, quantum resource estimation hinges on broad assumptions about logical cycle times without modeling the classical compute needed to meet these cycle times.\n  To address these gaps, we introduce an open-source, end-to-end framework for compiling and simulating FTQC program execution. Our framework takes physical circuits describing fault-tolerant logical primitives and uses an LLVM-based compiler to lower them into executable RISC-V assembly with vector quantum instructions that directly encode the SIMD structure of FTQC primitives. Over several optimization passes, our compiler reduces program size up to 41$\\times$ relative to a scalar ISA encoding. Our simulator extends gem5's RISC-V CPU model and adds a parameterized quantum controller model to simulate the new quantum instructions and fine-grained host-controller interactions cycle by cycle. We perform extensive design space explorations (DSEs) over $>$30,000 simulations, reducing our vector architecture's execution time up to 5.47$\\times$ via iterative fine-tuning. The vector architecture speeds up execution by up to 128$\\times$ relative to a DSE-optimized scalar baseline. Overall, our framework enables low-cost DSE and compiler-architecture co-design, while our results position vectorization as a powerful enabler of scalable FTQC execution.",
+    "published_date": "2026-12-03T15:40:43Z",
+    "updated_date": "2026-12-03T15:40:43Z",
+    "categories": [
+      "quant-ph",
+      "cs.AR",
+      "cs.ET"
+    ],
+    "primary_category": "quant-ph",
+    "pdf_url": "https://arxiv.org/pdf/2612.05937v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05937v1",
+    "source": "arxiv",
+    "abstract_cn": "断层耐量子计算(FTQC)需要古典主机CPU与量子控制器之间精细的相互作用,以协调数十万qubit以上的复杂程序实时执行. 在这个制度中,编译器和资源估计器已证明对发现优化和量化程序执行成本至关重要。 然而,之前的编译器专注于电路优化和调度,同时尚不清楚如何最好地将电路降为经典主机用于驱动量子控制器执行的FTQC-tailored指令集. 同样,量子资源估计取决于对逻辑周期时间的广泛假设,而不模拟满足这些周期时间所需的经典计算. 为了弥补这些差距,我们引入了一个开源的,端到端的框架来编译和模拟FTQC程序执行. 我们的框架采用物理电路来描述容错逻辑原始物,并使用LLVM-based编译器将其降为可执行 RISC-V 组装,并带有矢量量指令,直接编码FTQC原始物的SIMD结构. 通过多次优化,我们的编译器将程序大小相对一个scalarISA编码减少至41x. 我们的模拟器扩展了gem5的RISC-VCPU模型,并增加了一个参数化的量子控制器模型,以模拟新的量子指令和细纹主机-控制器按周期的相互作用周期. 【该句原文】We perform extensive design space explorations (DSEs) over >30,000 simulations, reducing our vector architecture's execution time up to 5.47× via iterative fine-tuning. 矢量架构相对于一个DSE-optimizedscalar基线,执行速度可达128×. 总的来说,我们的框架能够实现低成本DSE和编译器-architecture 共同设计,而我们的成果将矢量化定位为可扩展性FTQC执行的强大促进因素。",
+    "takeaway": "【该句原文】We perform extensive design space explorations (DSEs) over >30,000 simulations, reducing our vector architecture's execution time up to 5.47× via iterative fine-tuning. 矢量架构相对于一个DSE-optimizedscalar基线,执行速度可达128×.",
+    "innovation": "1. 为了弥补这些差距,我们引入了一个开源的,端到端的框架来编译和模拟FTQC程序执行.；2. 总的来说,我们的框架能够实现低成本DSE和编译器-architecture 共同设计,而我们的成果将矢量化定位为可扩展性FTQC执行的强大促进因素。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We perform extensive design space explorations (DSEs) over >30,000 simulations, reducing our vector architecture's execution time up to 5.47× via iterative fine-tuning.",
+      "The vector architecture speeds up execution by up to 128× relative to a DSE-optimized scalar baseline."
+    ],
+    "innovation_source": [
+      "To address these gaps, we introduce an open-source, end-to-end framework for compiling and simulating FTQC program execution.",
+      "Overall, our framework enables low-cost DSE and compiler-architecture co-design, while our results position vectorization as a powerful enabler of scalable FTQC execution."
+    ]
+  },
+  {
+    "id": "2612.05746",
+    "title": "Arrayset Revisited",
+    "authors": [
+      "David Hardin"
+    ],
+    "abstract": "Rust has gained significant popularity as a modern, type-safe, memory-safe, and formally analyzable programming language.  We also see potential for Rust as  a High-Level Synthesis (HLS) language, providing hardware/software co-assurance for critical systems, and have crafted a Rust subset for this purpose inspired by Russinoff's Restricted Algorithmic C (RAC), a language we have imaginatively named Restricted Algorithmic Rust (RAR).  In this paper, we revisit an array-backed set (technically, a multiset) data structure, suitable for hardware implementation and previously implemented using a number of formal and semi-formal tools.  We describe a revised implementation of the RAR arrayset, which has allowed us to prove full functional correctness for arbitrary-sized backing arrays in ACL2.  We compare and contrast the ACL2 formalization to that accomplished in Verus, an SMT-based verification tool employing requires/ensures annotations.  Verus is used in various development efforts at Amazon Web Services, and has been integrated into the INSPECTA Model-Based Systems Engineering toolchain for the DARPA PROVERS program.  On the PROVERS effort, we have adopted a hybrid approach, in which Verus establishes basic correctness properties, and an interactive theorem prover such as ACL2 is employed as needed to discharge more difficult theorems.  We also report on progress toward hardware synthesis capability for the INSPECTA toolchain, allowing engineers to allocate verified system functionality to either hardware or software, and to revisit those  allocations as differing product variants are developed from the same basic system model.",
+    "published_date": "2026-12-03T14:03:44Z",
+    "updated_date": "2026-12-03T14:03:44Z",
+    "categories": [
+      "cs.LO",
+      "cs.AR"
+    ],
+    "primary_category": "cs.LO",
+    "pdf_url": "https://arxiv.org/pdf/2612.05746v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05746v1",
+    "source": "arxiv",
+    "abstract_cn": "Rust作为一种现代,类型安全,记忆安全,正式可分析的编程语言,获得了显著的欢迎. 我们还将Rust作为High-Level合成(HLS)语言的潜力,为关键系统提供硬件/软件共同保证,并为此目的设计了一个Rust子集,灵感来源于Russinoff的Restricted算法C(RAC),我们想象力地将这种语言命名为Restricted算法Rust(RAR). 在本文中,我们重新审视一套以数组为基础的(技术上是多集)数据结构,适合硬件执行,以前使用一些正式和非正式工具加以实施。 我们描述了RAR阵列集的订正执行,它使我们能够证明ACL2中任意大小的后置阵列的功能完全正确。 我们比较和比较ACL2形式化与Verus所完成的形式化,一种使用要求/保证说明的SMT-based核查工具。 Verus被用于亚马逊Web Services的各种开发工作,并被集成到INSPECTAModel-Based系统工程工具链中,用于DARPAPROVERS程序. 【该句原文】On the PROVERS effort, we have adopted a hybrid approach, in which Verus establishes basic correctness properties, and an interactive theorem prover such as ACL2 is employed as needed to discharge more difficult theorems. 【该句原文】We also report on progress toward hardware synthesis capability for the INSPECTA toolchain, allowing engineers to allocate verified system functionality to either hardware or software, and to revisit those allocations as differing product variants are developed from the same basic system model.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们描述了RAR阵列集的订正执行,它使我们能够证明ACL2中任意大小的后置阵列的功能完全正确。；2. 我们比较和比较ACL2形式化与Verus所完成的形式化,一种使用要求/保证说明的SMT-based核查工具。；3. 【该句原文】On the PROVERS effort, we have adopted a hybrid approach, in which Verus establishes basic correctness properties, and an interactive theorem prover such as ACL2 is employed as needed to discharge more difficult theorems.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We describe a revised implementation of the RAR arrayset, which has allowed us to prove full functional correctness for arbitrary-sized backing arrays in ACL2.",
+      "We compare and contrast the ACL2 formalization to that accomplished in Verus, an SMT-based verification tool employing requires/ensures annotations.",
+      "On the PROVERS effort, we have adopted a hybrid approach, in which Verus establishes basic correctness properties, and an interactive theorem prover such as ACL2 is employed as needed to discharge more difficult theorems."
+    ]
+  },
+  {
+    "id": "2612.05716",
+    "title": "SiblingAttention: Efficient Prefill-Decode Attention Parallelism via Tensor-Vector Specialization",
+    "authors": [
+      "Jianxing Xu",
+      "Yuanbo Wen",
+      "Yihan Wang",
+      "Jun Bi",
+      "Jianuo Xin",
+      "Xiyue Yu",
+      "Zidong Du",
+      "Qi Guo"
+    ],
+    "abstract": "To improve GPU utilization, modern large language model (LLM) serving systems leverage hybrid batching and chunked prefill techniques to process prefill and decode requests together. While such batching naturally enables joint processing of prefill and decode tokens in the model's token-wise layers, attention requires dedicated techniques to exploit prefill-decode parallelism. POD-Attention enables concurrent prefill-decode attention execution within the same GPU streaming multiprocessor (SM), but contention between prefill and decode attention for tensor units (Tensor Cores) causes serialization while leaving vector units (CUDA Cores) underutilized. In this paper, we propose SiblingAttention, an attention kernel that enables effective intra-SM prefill-decode parallelism via tensor-vector specialization. SiblingAttention specializes warpgroups within each persistent CTA to execute either prefill or decode attention, mapping their major computations to the tensor and vector units, respectively, thus mitigating compute unit contention. Building on this, we introduce on-chip storage optimizations that reduce the memory footprints of individual warpgroups and asymmetrically allocate the register and shared memory resources, ensuring prefill-decode attention co-residency under hardware constraints. Furthermore, we develop adaptive work-tile scheduling that allows prefill warpgroups to switch roles and atomically acquire remaining decode work tiles, alleviating workload imbalance under decode-heavy scenarios. Evaluations on Hopper GPUs show that SiblingAttention achieves up to 2.07x mean speedup in prefill-decode attention over POD-Attention across diverse hybrid batch configurations, with near-optimal parallelism efficiency. When integrated into vLLM, SiblingAttention further improves end-to-end serving throughput by up to 15.4% and reduces P95 TTFT by up to 27.7% over POD-Attention.",
+    "published_date": "2026-12-03T13:54:55Z",
+    "updated_date": "2026-12-03T13:54:55Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.05716v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05716v1",
+    "source": "arxiv",
+    "abstract_cn": "为了提高GPU的利用率,现代大语言模型(LLM)服务系统利用混合批量和块化预填技术,共同处理预填和解码请求. 虽然这种批量自然可以联合处理模型的代号层中的预填和解码符,但注意需要专门的技术来利用预填-解码并行性. POD-Attention允许在同一 GPU 流式多处理器(SM)内同时进行预填解码注意执行,但争用在预填和解码注意的拉伸单位(张量核心)之间引起序列化,同时离开矢量单位(CUDA Cores)未充分利用. 在本文中,我们提出SiblingAttention,即一个能通过拉伸-vector专门化来有效实现intra-SM预填-解码并行的注意内核. SiblingAttention 在每个持久性 CTA 内专门设置曲率组,执行预填或解码注意,将其主要计算结果分别映射到拉伸和矢量单位,从而减轻计算单位争用. 在此基础上,我们引入了芯片存储优化,以减少单个曲速组的内存足迹,并不对称地分配寄存器和共享的内存资源,确保在硬件限制下预填解码注意力共存. 此外,我们开发了适应性的工作-瓦片排程,使预填曲速组能够切换角色,并在解码工作瓦片上获得剩余的解码工作瓦片,缓解工作负载在解码-重度假想下的不平衡. 对Hopper的评价GPUs显示,SiblingAttention在预填解码关注中实现了最高2.07x的加速速度,超过POD-Attention,跨多个混合批量配置,具有近乎最佳的平行效率. 在并入vLLM时,SiblingAttention进一步提高端对端服务吞吐量,最高可达15.4%,将P95TTFT比POD-Attention减少27.7%.",
+    "takeaway": "对Hopper的评价GPUs显示,SiblingAttention在预填解码关注中实现了最高2.07x的加速速度,超过POD-Attention,跨多个混合批量配置,具有近乎最佳的平行效率. 在并入vLLM时,SiblingAttention进一步提高端对端服务吞吐量,最高可达15.4%,将P95TTFT比POD-Attention减少27.7%.",
+    "innovation": "1. 在本文中,我们提出SiblingAttention,即一个能通过拉伸-vector专门化来有效实现intra-SM预填-解码并行的注意内核.；2. 在此基础上,我们引入了芯片存储优化,以减少单个曲速组的内存足迹,并不对称地分配寄存器和共享的内存资源,确保在硬件限制下预填解码注意力共存.；3. 此外,我们开发了适应性的工作-瓦片排程,使预填曲速组能够切换角色,并在解码工作瓦片上获得剩余的解码工作瓦片,缓解工作负载在解码-重度假想下的不平衡.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Evaluations on Hopper GPUs show that SiblingAttention achieves up to 2.07x mean speedup in prefill-decode attention over POD-Attention across diverse hybrid batch configurations, with near-optimal parallelism efficiency.",
+      "When integrated into vLLM, SiblingAttention further improves end-to-end serving throughput by up to 15.4% and reduces P95 TTFT by up to 27.7% over POD-Attention."
+    ],
+    "innovation_source": [
+      "In this paper, we propose SiblingAttention, an attention kernel that enables effective intra-SM prefill-decode parallelism via tensor-vector specialization.",
+      "Building on this, we introduce on-chip storage optimizations that reduce the memory footprints of individual warpgroups and asymmetrically allocate the register and shared memory resources, ensuring prefill-decode attention co-residency under hardware constraints.",
+      "Furthermore, we develop adaptive work-tile scheduling that allows prefill warpgroups to switch roles and atomically acquire remaining decode work tiles, alleviating workload imbalance under decode-heavy scenarios."
+    ]
+  },
+  {
+    "id": "2612.05714",
+    "title": "Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls",
+    "authors": [
+      "Hanzhang Ma",
+      "Qianjun Zheng",
+      "Bohua Zou",
+      "Debayan Roy",
+      "Sudeep Kanav",
+      "Binqi Sun",
+      "Lin Wang",
+      "Yutao Liu"
+    ],
+    "abstract": "On-device large language model (LLM) inference on heterogeneous edge systems-on-chip (SoCs) can improve privacy, latency, and energy efficiency. However, efficiently exploiting CPU-NPU heterogeneity is challenging because matrix multiplication (MM) performance varies substantially across tensor geometries and accelerator configurations, while NPU execution may also face limited accelerator-addressable memory. We present a two-stage framework for shape-aware MM placement in edge LLM inference. Stage 1 profiles each unique MM geometry across CPU and NPU configurations, while Stage 2 selects MM instances for NPU execution under the memory budget, accounting for activation buffers shared by equal-geometry MMs. We realize this framework in a 3,000-LOC Rockchip NPU backend for llama.cpp supporting fine-grained placement, multi-core NPU execution, and efficient memory and layout management. Across 18 model-quantization pairs, shape-aware placement improves average prefill/decode throughput by 32.9%/20.2% over the shape-unaware first-come, first-served (FCFS) strategy and 253.8%/12.6% over the CPU-only strategy, outperforming both in every pair.",
+    "published_date": "2026-12-03T13:54:06Z",
+    "updated_date": "2026-12-03T13:54:06Z",
+    "categories": [
+      "cs.AR",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.05714v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05714v1",
+    "source": "arxiv",
+    "abstract_cn": "在异构边系统-on-芯片(SoCs)上安装大型语言模型(LLM)推理,可以提高隐私,耐久性和能源效率. 然而,高效利用CPU-NPU异质性具有挑战性,因为基质乘法(MM)的性能在拉伸几何和加速器配置上差别很大,而NPU执行也可能面临有限的加速器-可处理内存. 我们提出了一个两阶段框架,用于在边缘放置LLM推理形状感知MM。 第1阶段剖析每个独特的MM几何,横跨CPU和NPU配置,而第2阶段在内存预算下选择NPU执行的MM实例,核算等位数共享的激活缓冲MMs. 我们在支持精细布置,多核心NPU执行,以及高效的内存和布局管理的一个 3,000-LOC Rockchip NPU 后端中实现这个框架. 在18对模型定量配对中,形状感知的放置提高了平均预填/解码吞吐量的32.9%/20.2%,高于形状-unaware先到先得(FCFS)策略,253.8%/12.6%高于CPU-only策略,每对均表现优异。",
+    "takeaway": "在18对模型定量配对中,形状感知的放置提高了平均预填/解码吞吐量的32.9%/20.2%,高于形状-unaware先到先得(FCFS)策略,253.8%/12.6%高于CPU-only策略,每对均表现优异。",
+    "innovation": "1. 我们提出了一个两阶段框架,用于在边缘放置LLM推理形状感知MM。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across 18 model-quantization pairs, shape-aware placement improves average prefill/decode throughput by 32.9%/20.2% over the shape-unaware first-come, first-served (FCFS) strategy and 253.8%/12.6% over the CPU-only strategy, outperforming both in every pair."
+    ],
+    "innovation_source": [
+      "We present a two-stage framework for shape-aware MM placement in edge LLM inference."
+    ]
+  },
+  {
+    "id": "2612.05664",
+    "title": "Design and Evaluation of Mamba Inference on a Programmable CGLA",
+    "authors": [
+      "Takuto Ando",
+      "Yasuhiko Nakashima"
+    ],
+    "abstract": "As artificial intelligence (AI) applications have expanded in recent years, the computational cost and power consumption of inference have become concerns. The high memory requirements of Transformer architectures have drawn attention to state-space models such as Mamba, which require little memory during generation. Mamba carries a fixed-size recurrent state from one token to the next. A graphics processing unit (GPU) exploits parallelism in conventional AI models. However, the recurrent dependence in Mamba prevents GPUs from parallelizing state updates across tokens. This dependence limits energy efficiency during generation. The CPU-Grounded Linear Array (CGLA) is a general-purpose programmable coarse-grained reconfigurable array (CGRA). Its pipeline suits these ordered updates because each processing element passes intermediate results to the next. We implement Mamba-130M inference on a field-programmable gate array (FPGA) prototype of the CGLA and evaluate token generation. We group independent projection rows into a single call and reuse the packed weights in direct memory access (DMA) buffers within each request. Together, these changes reduced the median model-compute time for generating 128 tokens from 732 to 167 s on the prototype. The projected efficiency of the CGLA application-specific integrated circuit (ASIC) subsystem is 0.64 tokens per joule, compared with 0.19 for the RTX 4090 system at nominal power. The CGLA value is 3.4x that of the RTX 4090 and close to the 0.63 tokens per joule of the Jetson AGX Orin.",
+    "published_date": "2026-12-03T13:18:28Z",
+    "updated_date": "2026-12-03T13:18:28Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.05664v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05664v1",
+    "source": "arxiv",
+    "abstract_cn": "随着人工智能(AI)应用近年来的扩展,推理的计算成本和功耗也成为人们关注的问题. 变形金刚架构的高度内存要求引起了对邦-空域模型如曼巴的注意,这些模型在生成过程中不需要多少内存. Mamba从一个符号到下一个符号都带有固定大小的经常状态. 一个图形处理单元(GPU)在常规AI模型中利用并行性. 然而,在曼巴的反复依赖使得GPUs无法将状态更新在各种符号上平行化. 这种依赖性限制了发电过程中的能源效率. CPU-Grounded线性阵列(CGLA)是通用可编程粗纹重构阵列(CGRA). 它的管道适合这些命令的更新,因为每个处理元素将中间结果传递到下一个。 【该句原文】We implement Mamba-130M inference on a field-programmable gate array (FPGA) prototype of the CGLA and evaluate token generation. 我们把独立的投影线组合成一个单调,并在每个请求中的直接内存访问(DMA)缓冲器中重用所装的重量. 【该句原文】Together, these changes reduced the median model-compute time for generating 128 tokens from 732 to 167 s on the prototype. CGLA应用专用集成电路(ASIC)子系统的预计效率为每焦耳0.64个令牌,而名义功率的RTX4090系统为0.19个令牌. CGLA值为RTX4090的3.4x,接近JetsonAGXOrin每焦耳0.63个令牌.",
+    "takeaway": "【该句原文】Together, these changes reduced the median model-compute time for generating 128 tokens from 732 to 167 s on the prototype.",
+    "innovation": "1. 【该句原文】We implement Mamba-130M inference on a field-programmable gate array (FPGA) prototype of the CGLA and evaluate token generation.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Together, these changes reduced the median model-compute time for generating 128 tokens from 732 to 167 s on the prototype."
+    ],
+    "innovation_source": [
+      "We implement Mamba-130M inference on a field-programmable gate array (FPGA) prototype of the CGLA and evaluate token generation."
+    ]
+  },
+  {
+    "id": "2612.05572",
+    "title": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs",
+    "authors": [
+      "Zhe Dong",
+      "Guanyu Cai",
+      "Jiliang Wang"
+    ],
+    "abstract": "Looped language models reuse weights across rounds, allowing deeper computation to improve reasoning within a fixed weight memory budget. This makes them attractive for smartphones. Sharing weights saves parameters, but generating each token still requires multiple sequential rounds of computation, slowing autoregressive decoding. We use self-speculative decoding on mobile NPUs to accelerate generation. Cross-round methods let a draft token start its first round while an earlier token advances through later rounds. This exposes parallelism within a decoding step, but existing methods struggle to exploit it fully on mobile NPUs. Tokens ready in the same step can share projection weights across rounds, but small batches can finish computing before the next weight block is ready. Even at the same batch size, attention becomes more expensive when tokens span more rounds and must read more distinct histories. At the output head, spare matrix rows offer a way to check drafts early and avoid further work on an incorrect continuation. We present LOON, a training-free inference system that accelerates self-speculative decoding for looped language models on mobile NPUs. StepPack batches projections by step to share weights. Its pipeline transfers and prepares the next block while the NPU multiplies the current one. RoundKV groups queries by round and writes KV entries in the attention kernel's native layout for direct reads. TileCheck uses spare rows in the output projection to check intermediate drafts and correct errors early. We evaluate all 27 combinations of three commercial phones, three looped models, and three benchmarks. Under the same speculative strategy, LOON delivers 1.31 to 3.94 times the decode throughput of the fastest baseline in each configuration, with no statistically significant accuracy loss and lower estimated energy per request.",
+    "published_date": "2026-12-03T12:26:39Z",
+    "updated_date": "2026-12-03T12:26:39Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.05572v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05572v1",
+    "source": "arxiv",
+    "abstract_cn": "循环语言模型跨回合再利用权重,允许更深入的计算,以改善固定权重内存预算范围内的推理. 这使他们对智能手机有吸引力. 共享权重可以节省参数,但生成每个令牌仍然需要多个顺序的计算回合,减慢自旋解码. 我们使用移动NPUs上的自我投机解码来加速生成. 跨回合方法让草稿开始第一轮,而较早的草稿则在以后几轮中取得进展。 这在解码步骤中暴露了平行主义,但现有方法却在努力在移动NPUs上充分利用它. 同步准备的托肯斯可以跨回合分享投影重量,但小批量可以在下一个重量块准备好之前完成计算. 即使在同样的批量规模上,当信物跨越更多的回合时,注意力也变得更加昂贵,必须读出更独特的历史。 在输出头,备用矩阵行提供了一种及早检查草稿的方法,避免进一步进行不正确的续作. 我们提出LOON,一个没有训练推理的系统,可以加速移动NPUs上循环语言模型的自显解码. StepPack分批进行预测,以分享权重. 其输油管转移并准备下一个区块,而NPU乘以目前的区块. RoundKV按回合分组查询,并在关注内核的本土布局中写入KV条目,用于直接读取. TileCheck在输出投影中使用备用行来检查中间的草稿并及早纠正错误. 【该句原文】We evaluate all 27 combinations of three commercial phones, three looped models, and three benchmarks. 根据同样的推测策略,LOON提供每个配置中最快基线的1.31至3.94倍的解码吞吐量,没有统计学上显著的准确性损失,并且每个请求的估计能量较低.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们提出LOON,一个没有训练推理的系统,可以加速移动NPUs上循环语言模型的自显解码.；2. 其输油管转移并准备下一个区块,而NPU乘以目前的区块.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We present LOON, a training-free inference system that accelerates self-speculative decoding for looped language models on mobile NPUs.",
+      "Its pipeline transfers and prepares the next block while the NPU multiplies the current one."
+    ]
+  },
+  {
+    "id": "2612.05355",
+    "title": "LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4",
+    "authors": [
+      "Wenji Fang",
+      "Ziyi Yang",
+      "Peichen Xie",
+      "Xian Zhang",
+      "Ruize Tang",
+      "Tianyu Chen",
+      "Fan Yang",
+      "Jing Wang",
+      "Yao Lu",
+      "Mengming Li",
+      "Wenkai Li",
+      "Zhiyuan Yan",
+      "Hongce Zhang",
+      "Zhiyao Xie"
+    ],
+    "abstract": "As LLMs become increasingly capable of generating RTL, ensuring that AI-generated hardware faithfully implements designer intent remains a fundamental challenge. This requires addressing two correctness gaps: natural-language specifications may not accurately capture intended behavior, and generated RTL may not satisfy the resulting specifications. To address these challenges, we present LeanHardware, a formal-methods-based framework that brings end-to-end assurance to vibe hardware development from designer intent to RTL in two stages. In Stage 1, LeanHardware uses executable LeanSpec models to identify specification uncertainties through concrete execution and clarify intended behavior through designer feedback. In Stage 2, LeanHardware directly generates Verilog, translates it into LeanRTL using a deterministic parser, and constructs Lean-checked refinement proofs against the clarified LeanSpec reference models. Across 329 designs from four benchmarks, LeanHardware achieves 98%, 98%, 94%, and 91% functional correctness on VerilogEval, RTLLM, CVDP, and ChipBench, respectively. With the same backbone LLM, Stage 1 improves RTL correctness from 81.5% to 96.0% on corrected benchmarks, while Stage 2 establishes unbounded refinement proofs for 79.0% and 92.1% of designs against cycle-level and transaction-level specifications, respectively. Our results show that proof-guided correction further improves weaker LLMs, while for stronger LLMs, specification clarification drives most correctness gains and formal proving primarily provides certification.",
+    "published_date": "2026-12-03T09:42:19Z",
+    "updated_date": "2026-12-03T09:42:19Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.05355v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05355v1",
+    "source": "arxiv",
+    "abstract_cn": "随着LLMs越来越有能力生成RTL,确保AI-generated硬件忠实地执行设计师意图仍然是一个根本的挑战. 这需要解决两个正确性差距:自然语言的规格可能无法准确捕捉预期行为,生成的RTL可能无法满足由此产生的规格. 为了应对这些挑战,我们提出了一个基于正式方法的框架LeanHardware,它分两个阶段为从设计者意图到RTL的硬件开发提供端到端的保证。 【该句原文】In Stage 1, LeanHardware uses executable LeanSpec models to identify specification uncertainties through concrete execution and clarify intended behavior through designer feedback. 在第2阶段LeanHardware直接生成Verilog,使用定型解析器将其翻译为LeanRTL,并根据澄清的LeanSpec参考模型构建精益校验的精益证. 在四个基准的329项设计中,LeanHardware在VerilogEval、RTLLM、CVDP和ChipBench上分别实现了98%、98%、94%和91%的功能正确性。 【该句原文】With the same backbone LLM, Stage 1 improves RTL correctness from 81.5% to 96.0% on corrected benchmarks, while Stage 2 establishes unbounded refinement proofs for 79.0% and 92.1% of designs against cycle-level and transaction-level specifications, respectively. 我们的结果表明,由证据指导的校正进一步提高了LLMs,而对于更强的LLMs,规格澄清推动最正确的增益,正式证明主要提供认证.",
+    "takeaway": "在四个基准的329项设计中,LeanHardware在VerilogEval、RTLLM、CVDP和ChipBench上分别实现了98%、98%、94%和91%的功能正确性。 【该句原文】With the same backbone LLM, Stage 1 improves RTL correctness from 81.5% to 96.0% on corrected benchmarks, while Stage 2 establishes unbounded refinement proofs for 79.0% and 92.1% of designs against cycle-level and transaction-level specifications, respectively.",
+    "innovation": "1. 为了应对这些挑战,我们提出了一个基于正式方法的框架LeanHardware,它分两个阶段为从设计者意图到RTL的硬件开发提供端到端的保证。；2. 【该句原文】In Stage 1, LeanHardware uses executable LeanSpec models to identify specification uncertainties through concrete execution and clarify intended behavior through designer feedback.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across 329 designs from four benchmarks, LeanHardware achieves 98%, 98%, 94%, and 91% functional correctness on VerilogEval, RTLLM, CVDP, and ChipBench, respectively.",
+      "With the same backbone LLM, Stage 1 improves RTL correctness from 81.5% to 96.0% on corrected benchmarks, while Stage 2 establishes unbounded refinement proofs for 79.0% and 92.1% of designs against cycle-level and transaction-level specifications, respectively."
+    ],
+    "innovation_source": [
+      "To address these challenges, we present LeanHardware, a formal-methods-based framework that brings end-to-end assurance to vibe hardware development from designer intent to RTL in two stages.",
+      "In Stage 1, LeanHardware uses executable LeanSpec models to identify specification uncertainties through concrete execution and clarify intended behavior through designer feedback."
+    ]
+  },
+  {
+    "id": "2612.05220",
+    "title": "Physics-Grounded Graph Agents for Coordinated DRC Closure",
+    "authors": [
+      "Zihao Zeng",
+      "Xiaoyang Du",
+      "Haiyang Liu",
+      "Qing He",
+      "Yuyang Ye"
+    ],
+    "abstract": "Design rule check (DRC) closure remains challeng- ing because residual violations after routing often span physi- cally coupled regions, where independent repairs may conflict through geometry, connectivity, and routing resources. Existing agentic DRC methods provide limited support for cross-region dependency modeling, coordinated action selection, and reuse of verified repair experience. We propose Physics-Grounded Graph Agents for Coordinated DRC Closure, a multi-agent framework built on three graph-guided components. Graph State constructs an agent dependency graph to capture physical coupling and define collaboration scopes. Graph Experience retrieves context- aware knowledge from verification-grounded successful and failed repairs. Graph Action builds a candidate compatibility graph and selects feasible joint repair bundles under physical constraints, followed by full-layout joint verification before commitment. A Region Repair Engine combines LLM-based symbolic planning with deterministic geometric execution to produce tool-verifiable repairs. Experiments on the DAC26 DRC Benchmark [1] show 91.0% design rule violation (DRV) reduction while preserving connectivity, demonstrating reliable DRC closure. Code and data are available at https://github.com/RainsunYe/DRC-Agent.",
+    "published_date": "2026-12-03T08:20:56Z",
+    "updated_date": "2026-12-03T08:20:56Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.05220v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05220v1",
+    "source": "arxiv",
+    "abstract_cn": "设计规则检查(DRC)关闭仍为Challeng-ing,因为路由之后的剩余违规行为往往跨越physi-cally杂交区域,在这些区域,通过几何、连接和路由资源,独立修理可能会发生冲突。 现有的智能体式 DRC方法为跨区域的依赖性模型构建,协调行动选择,以及经核实的修复经验的再利用提供了有限的支持. 我们提议Physics-Grounded 用于协调的图剂DRC关闭,这是一个基于三个图导组件的多剂框架。 Graph State 构造一个代理依赖图,以捕捉物理耦合并定义协作范围. Graph Experience检索了上下文 -- --从基于核查的成功和失败的修复中了解知识。 Graph Action构建一个候选兼容性图,并在物理限制下选择可行的联合修复捆绑,然后在承诺前进行全程联合核查. 一个区域修理引擎将LLM-based符号规划与确定几何执行结合起来,以产生工具可核查的修理. DAC26 DRC基准 [1] 上的实验显示,在维护连通性的同时减少91.0%的设计规则违反率(DRV),证明了可靠的DRC关闭. 代码和数据见https://github.com/RainsunYe/DRC-Agent。",
+    "takeaway": "DAC26 DRC基准 [1] 上的实验显示,在维护连通性的同时减少91.0%的设计规则违反率(DRV),证明了可靠的DRC关闭.",
+    "innovation": "1. 我们提议Physics-Grounded 用于协调的图剂DRC关闭,这是一个基于三个图导组件的多剂框架。；2. Graph State 构造一个代理依赖图,以捕捉物理耦合并定义协作范围.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Experiments on the DAC26 DRC Benchmark [1] show 91.0% design rule violation (DRV) reduction while preserving connectivity, demonstrating reliable DRC closure."
+    ],
+    "innovation_source": [
+      "We propose Physics-Grounded Graph Agents for Coordinated DRC Closure, a multi-agent framework built on three graph-guided components.",
+      "Graph State constructs an agent dependency graph to capture physical coupling and define collaboration scopes."
+    ]
+  },
+  {
+    "id": "2612.05161",
+    "title": "InFormal: An Open-Source Formal Verifier for SystemVerilog",
+    "authors": [
+      "Mayur Kubavat"
+    ],
+    "abstract": "Hardware teams rely on formal property verification (FPV) to prove control invariants and catch deep bugs. Commercial FPV tools, however, forbid publishing engine comparisons, hide netlist transforms, and block custom solver integration. Existing open tools either read bit-level models without a SystemVerilog front end or rely on synthesis front ends that guess silently.\n  We present InFormal, an Apache-2.0 formal property verifier and open testbed in Rust. InFormal compiles IEEE 1800-2023 SystemVerilog and SVA through svlang to word-level Btor2. It runs a parallel engine portfolio behind a JasperGold- and VC Formal-style Tcl 8.6 shell, desktop workbench, and review-gated MCP server. Two soundness rules govern the flow. First, the front end refuses unmodeled constructs instead of guessing, pairing explicit two-state and reset rules with a four-state contract (proven, cex, vacuous, and not modeled). Second, preprocessing and bit-level solving stay outside the trusted computing base. Every in-house bit-level SAFE or UNSAFE verdict is re-checked on a fresh encoding of the un-preprocessed model. Each proof is screened for conflicting assumptions and unreachable antecedents, and exported for Certifaiger and aigsim. Built as a 29-crate workspace linked to svlang-sdk (svlang-sdk-v1.0.0), InFormal exposes TOML and Rust engine hooks, Btor2/AIGER inputs, and a declarative differential benchmark runner. At pinned baseline commits (2608cf9 / 0ce7ca7), svlang passes 1,024/1,024 non-simulation sv-tests and lowers 1,096/1,567 (69.9%) open-RTL modules strictly (87.0% with waivers). Across 936 properties on 167 SystemVerilog designs, InFormal reads 162 designs (97.0%) and decides 782 properties (versus 467 for SymbiYosys and 134 for EBMC), agreeing on 467/467 (100%) with SymbiYosys and 599/602 (99.5%) overall.",
+    "published_date": "2026-12-03T07:41:37Z",
+    "updated_date": "2026-12-03T07:41:37Z",
+    "categories": [
+      "cs.LO",
+      "cs.AR",
+      "cs.SE"
+    ],
+    "primary_category": "cs.LO",
+    "pdf_url": "https://arxiv.org/pdf/2612.05161v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05161v1",
+    "source": "arxiv",
+    "abstract_cn": "硬件团队依靠正式的属性验证(FPV)来证明控制不常态并捕捉深层bug. 然而,商业FPV工具禁止发布引擎比较,隐藏网列表变换,并屏蔽自定义解析器集成. 现有的开放工具要么在没有SystemVerilog前端的情况下读取比特级模型,要么依赖无声猜测的合成前端. 我们介绍InFormal,一个Apache-2.0正式财产验证器和在Rust的开放测试床. InFormal编译IEEE1800-2023 SystemVerilog和SVA通过svlang到单词级Btor2. 它在 JasperGold-和 VC 后面运行一个平行的引擎组合 正式风格的 Tcl 8.6 shell,桌面工作台,以及评论版的 MCP 服务器. 二声闻法则治流. 首先,前端拒绝未建模的构造而不是猜测,将明确的双态并重设规则与四态合同(经证明,cex,空虚,不建模)对齐. 第二,预处理和比特级解析停留在信任的计算基础之外. 每个内部比特级 SAFE 或 UNSAFE 的判定都会在未经预处理的模型的新鲜编码上重新检查. 每个证据都经过筛选,以了解相互矛盾的假设和无法触及的先例,并出口给Certifaiger和aigsim。 建成后作为29个与svlang-sdk(svlang-sdk-v1.0.0)相连的工作空间,InFormal曝光TOML和Rust引擎钩,Btor2/AIGER输入,以及一个声明差分基准跑者. 【该句原文】At pinned baseline commits (2608cf9 / 0ce7ca7), svlang passes 1,024/1,024 non-simulation sv-tests and lowers 1,096/1,567 (69.9%) open-RTL modules strictly (87.0% with waivers). 在167 SystemVerilog 设计上的936个属性中,InFormal读了162个设计(97.0%),并裁定了782个属性(而SymbiYosys为467个属性,EBMC为134个属性),总体上同意了467/467(100%)与SymbiYosys和599/602(99.5%).",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们介绍InFormal,一个Apache-2.0正式财产验证器和在Rust的开放测试床.；2. 首先,前端拒绝未建模的构造而不是猜测,将明确的双态并重设规则与四态合同(经证明,cex,空虚,不建模)对齐.；3. 第二,预处理和比特级解析停留在信任的计算基础之外.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We present InFormal, an Apache-2.0 formal property verifier and open testbed in Rust.",
+      "First, the front end refuses unmodeled constructs instead of guessing, pairing explicit two-state and reset rules with a four-state contract (proven, cex, vacuous, and not modeled).",
+      "Second, preprocessing and bit-level solving stay outside the trusted computing base."
+    ]
+  }
+]

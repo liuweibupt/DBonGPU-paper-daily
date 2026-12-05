@@ -1,0 +1,314 @@
+[
+  {
+    "id": "2612.05153",
+    "title": "Extending GPU Databases with Semantic Queries over Multimodal Data",
+    "authors": [
+      "Rathijit Sen",
+      "Matteo Interlandi"
+    ],
+    "abstract": "Data analysts increasingly want to run SQL over unstructured, multimodal data (text, images, audio) with AI operators that filter, classify, extract, score, and join rows using large language models. GPU databases accelerate relational queries by running scans, joins, and aggregations on the GPU. Although there is a natural synergy between the two, surprisingly, these capabilities remain separate: semantic query engines run the relational layer on CPUs, while GPU databases lack first-class support for semantic operators.\n  We present GSQ, the first engine to address this gap. GSQ runs the relational operators of a semantic query on the GPU together with its AI operators in-process on the same GPU with cheaper, task-specialized, non-generative proxy models wherever possible. Across text, image, and audio workloads, GSQ runs semantic queries up to two orders of magnitude faster than served multimodal LLMs (MLLMs). GSQ broadens the applicability of GPU databases to GPU-native execution of semantic queries.",
+    "published_date": "2026-12-03T07:29:27Z",
+    "updated_date": "2026-12-03T07:29:27Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.05153v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05153v1",
+    "source": "arxiv",
+    "score": 0.6922626948356628,
+    "reasons": [
+      "直接涉及 GPU 加速数据库操作",
+      "与 GPU 数据库主题中等相关"
+    ],
+    "abstract_cn": "本文研究GPU 数据库、扫描、聚合相关技术。\n\n核心内容：Data analysts increasingly want to run SQL over unstructured, multimodal data (text, images, audio) with AI operators that filter, classify, extract, score, and join rows using large language models. GPU databases accelerate relational queries by running scans, joins, and aggregations on the GPU。",
+    "takeaway": "本文聚焦GPU 数据库、扫描、聚合，与 GPU 数据库主题中等相关，可能提供间接参考价值。",
+    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 优化查询处理流程"
+  },
+  {
+    "id": "2612.06143",
+    "title": "Resource Utilisation and Optimization for Sustainable Computing",
+    "authors": [
+      "Mayank Patel",
+      "Minal Bhise"
+    ],
+    "abstract": "Scientific, smart city, and modern IoT applications continuously generate enormous amounts of heterogeneous data at high velocity. For most scientific experiments, the dataset schema is not known in advance. Traditional database management systems cannot handle real-time data loading to keep up with data generation speeds unless provided with more resources. Therefore, the data is initially stored in raw formats to reduce the storage time. The in-situ engines process queries directly on the raw data, eliminating the need to load data. However, in-situ engines suffer from high query execution time (QET) due to the necessity of parsing raw data each time increasing CPU resource utilization & energy requirements. A comprehensive study of the problems faced during raw data query processing like reparsing, heterogeneous data, high QET for online analytical processing (OLAP) queries are presented here. It discusses raw data processing flow & architecture, which explains the operations that must be performed on raw data to increase data maturity, reduce QET, and redundant resource utilization. The techniques and tools developed by researchers to resolve classified raw data processing challenges are presented in this work. After analyzing each problem category, the open issues related to raw data query processing have been identified and discussed. The efficient utilization of available resources is the core idea of most techniques. Cloud based data processing also requires optimal allocation of resources to reduce application running costs. Therefore, identifying resources needed by a query for Cloud based systems is crucial. A focused literature survey on resource utilization techniques has been done to understand how to monitor resource utilization by employing available tools to optimize required resources or maximize the utilization of existing resources for raw data query processing.",
+    "published_date": "2026-12-03T17:40:23Z",
+    "updated_date": "2026-12-03T17:40:23Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.06143v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.06143v1",
+    "source": "arxiv",
+    "score": 0.4676829254627228,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理、数据处理、OLAP、异构计算相关技术。\n\n核心内容：Scientific, smart city, and modern IoT applications continuously generate enormous amounts of heterogeneous data at high velocity. For most scientific experiments, the dataset schema is not known in advance。",
+    "takeaway": "本文聚焦查询处理、数据处理、OLAP，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 异构 CPU-GPU 协同执行策略"
+  },
+  {
+    "id": "2612.05260",
+    "title": "SemMV: Materialized Views for Semantic Query Processing over Evolving Data",
+    "authors": [
+      "Wanting Li",
+      "Hengze Lu",
+      "Zixin Wei",
+      "Shanghao Liu",
+      "Yongjun He",
+      "Wenqi Jiang"
+    ],
+    "abstract": "Semantic query processing extends databases with semantic predicates evaluated by large language models (LLMs). Since LLM inference dominates the cost of semantic queries, existing systems employ various query optimization strategies to reduce this cost. Optimizing queries in isolation, however, overlooks redundant LLM calls across related queries that repeatedly access incrementally changing data. Exploiting this redundancy poses three challenges: determining which prior results can be reused, efficiently evaluating the rows those results leave undecided, and deciding when to refresh stored results as data change. In this paper, we present SemMV, a system that reduces semantic query processing cost by reusing prior results through materialized views. Specifically, SemMV comprises four components to address the aforementioned challenges. First, the validator conservatively judges relations between predicates to reduce the risk of incorrect reuse. Second, the query rewriter translates these relations into execution plans that reuse stored decisions to eliminate redundant LLM calls. Third, the two-sided scan algorithm reduces LLM calls on undecided rows, stopping when estimated precision and recall reach the specified target. Fourth, the maintenance manager proactively refreshes a view only when the expected savings from its reuse outweigh the refresh cost. Experiments on various real-world datasets and query workloads show that SemMV achieves a 57% reduction in total LLM calls and a 40% reduction in average query latency compared with re-executing every query, while keeping recall and precision against reference labels within 1% of the re-execution baseline.",
+    "published_date": "2026-12-03T08:46:19Z",
+    "updated_date": "2026-12-03T08:46:19Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.05260v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05260v1",
+    "source": "arxiv",
+    "score": 0.33402231216430667,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究大模型推理、查询处理、查询优化、扫描、延迟优化相关技术。\n\n核心内容：Semantic query processing extends databases with semantic predicates evaluated by large language models (LLMs). Since LLM inference dominates the cost of semantic queries, existing systems employ various query optimization strategies to reduce this cost。",
+    "takeaway": "本文聚焦大模型推理、查询处理、查询优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.04074",
+    "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
+    "authors": [
+      "Yuanyi Wang",
+      "Guanghao Zhu",
+      "Yanggan Gu",
+      "Su Lu",
+      "Yifan Yang",
+      "Xijun Xiang",
+      "Xuhuan Li",
+      "Kunxi Li",
+      "Zihao Wang",
+      "Zhaoyi Yan",
+      "Congkai Xie",
+      "Jianmin Wu",
+      "Hongxia Yang"
+    ],
+    "abstract": "Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstructured files and execute merges in a stateless, one-shot manner, leading to excessive I/O, redundant parameter scans, and poor scalability. In this paper, we present MergePipe, a data management system for scalable LLM merging. MergePipe is the first system that treats LLM merging as a data management and execution problem, and introduces a catalog-driven abstraction over model parameters, merge plans, and execution lineage. At its core, MergePipe employs a cost-aware planner that explicitly models expert parameter I/O and enforces user-specified I/O budgets, followed by an execution engine that materializes complete merged checkpoints with replayable manifests. Our key insight is that while base model reads and output writes are unavoidable, expert parameter reads dominate merge cost and constitute the primary controllable optimization target. By making expert access budget-aware throughout planning and execution, MergePipe reduces repeated full-expert scans. On real-world foundation-model checkpoints with growing pools of specialized experts, MergePipe reduces expert reads by up to 78.7% under a 25% I/O budget and achieves a 6.86x end-to-end speedup when repeated merges reuse operator preparation. Across eight benchmarks, dense and sparse merges remain competitive at about one-quarter expert access and can outperform full-read merging. Our system is available at https://github.com/wyy-code/mergepipe.",
+    "published_date": "2026-12-02T16:07:42Z",
+    "updated_date": "2026-12-02T16:07:42Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.04074v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04074v1",
+    "source": "arxiv",
+    "score": 0.22430329024791718,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究扫描相关技术。\n\n核心内容：Large language model (LLM) merging has become a key technique in modern LLM development pipelines, enabling the integration of multiple task- or domain-specific expert models without retraining. However, as the number of experts grows, existing merging implementations treat model parameters as unstr...。",
+    "takeaway": "本文聚焦扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.04651",
+    "title": "Isolation-Aware Migration from Legacy Relational Databases to Distributed SQL: Measuring and Containing Transaction Retry Risk in AI-Assisted Modernization",
+    "authors": [
+      "Sharath Chandra Kampili"
+    ],
+    "abstract": "Large language models (LLMs) are increasingly used to translate schemas and procedural code when enterprises migrate from single-node relational databases to distributed SQL systems. Translation, however, addresses only syntax. When the target uses optimistic, serializable concurrency control, applications written for lock-based read-committed isolation encounter serialization aborts that the original code never handled, and these failures surface under production contention rather than in functional testing. We treat this behavioral gap as a first-class migration concern. We propose eight architecture patterns that wrap probabilistic LLM translation in deterministic verification, and we integrate them into a reference architecture whose cutover is governed by service level objectives. We then evaluate the behavioral core empirically. On a single-hot-row read-modify-write microbenchmark at 32 concurrent clients, two serializable configurations abort 79-86% of transaction attempts. A read-committed configuration aborts none, but for this code it permits lost updates. Welch tests show that the gap between serializable and read-committed isolation is significant from four clients upward. The two serializable engines differ by a smaller, though significant, 6-9 percentage points. Aborts vanish when clients stop sharing rows. A bounded retry envelope converts almost all aborts into commits, at a 5.5-fold throughput cost relative to read committed. On a mixed workload, unmodified code exposes application-visible failures in 11-28% of transactions. Wrapping scanner-flagged transactions in the envelope removes 99.3% of these failures, with a throughput cost that is significant only at 32 clients. A heuristic isolation risk scanner classifies all 21 objects of a small author-built corpus correctly; the 95% confidence interval for its recall is 0.74-1.00.",
+    "published_date": "2026-12-02T21:33:20Z",
+    "updated_date": "2026-12-02T21:33:20Z",
+    "categories": [
+      "cs.DB",
+      "cs.DC",
+      "cs.SE"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.04651v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04651v1",
+    "source": "arxiv",
+    "score": 0.19881838500499727,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、扫描、吞吐量相关技术。\n\n核心内容：Large language models (LLMs) are increasingly used to translate schemas and procedural code when enterprises migrate from single-node relational databases to distributed SQL systems. Translation, however, addresses only syntax。",
+    "takeaway": "本文聚焦隐私信息检索、扫描、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.04701",
+    "title": "dfArena: An Empirical Study of Coding Agent Behavior in DataFrame Programming",
+    "authors": [
+      "Weizheng Lu",
+      "Zhaoyang Ma",
+      "Yanjie Gao",
+      "Wei Lu",
+      "Yueguo Chen"
+    ],
+    "abstract": "As enterprises increasingly adopt AI agents for data analytics, coding agents are emerging as a natural-language interface for building DataFrame-based analysis and preparation workflows. In practice, users may start with unclear requests, refine them through multiple rounds of interaction, and target backends beyond widely used pandas, such as PySpark. In this setting, it remains unclear how reliably agents interpret users' requirements and generate correct DataFrame programs across backends. We present dfArena, an evaluation framework for agentic DataFrame programming. It comprises 472 curated workloads from DataAgentBench, PrepBench, and PandasBench, covering natural-language-driven DataFrame generation and pandas workflow migration. We evaluate configurations based on five models and three agent harnesses on pandas, Polars, Ibis, and PySpark, examining correctness, human-agent interaction behavior, failure mechanisms, and API cost. Our findings reveal three patterns. First, as model capability improves, the main bottleneck shifts from code implementation toward requirement interpretation; with users' clarified requirements, DataFrame backends' differences pose little obstacle to the strongest model. Second, user clarification can help agents resolve unclear requirements, but imprecise replies can be harmful, particularly for strong models. A reusable clarification skill improves the weaker evaluated model's accuracy but provides no gain for the strongest model, suggesting that it may already possess some of the clarification capabilities described by the skill. Third, when the budget allows, stronger models can offer better value on harder workloads. These findings inform when to rely on coding agents, how to communicate analytical requirements, and how to select models and harnesses.",
+    "published_date": "2026-12-02T22:37:27Z",
+    "updated_date": "2026-12-02T22:37:27Z",
+    "categories": [
+      "cs.DB",
+      "cs.SE"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.04701v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04701v1",
+    "source": "arxiv",
+    "score": 0.18884828686714172,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：As enterprises increasingly adopt AI agents for data analytics, coding agents are emerging as a natural-language interface for building DataFrame-based analysis and preparation workflows. In practice, users may start with unclear requests, refine them through multiple rounds of interaction, and targ...。",
+    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.06162",
+    "title": "E8Q: Near-Optimal Low-Bit Vector Quantization Leveraging E8 Lattice Geometry for Fast Vector Search",
+    "authors": [
+      "Shuhang Lu",
+      "Yitong Song",
+      "Pengcheng Zhang",
+      "Minghui Jiang",
+      "Jianliang Xu",
+      "Xuanhe Zhou",
+      "Fan Wu"
+    ],
+    "abstract": "Vector quantization is widely used in vector search systems to reduce storage and computation costs by encoding high-dimensional vectors into compact representations. However, existing quantizers fail to simultaneously provide (1) training-free joint multi-dimensional codebooks, (2) high quantization similarity with strong optimality guarantees, (3) unbiased and FastScan-friendly distance estimation with tight error bounds, and (4) native sub-bit compression. In particular, they are mainly designed for high-accuracy vector quantization using multiple bits per dimension (bpd) and generally cannot operate below 1 bpd.\n  To address these limitations, we propose E8Q, a low-bit directional quantizer based on the roots of the E8 lattice that addresses all four aspects. For codebook design, it uses a geometrically well-distributed E8 root codebook to quantize each 8D subvector, enabling high-quality 1-bit quantization without training. For theoretical guarantees, we prove that its expected quantization similarity reaches 0.825, the highest known for 1-bit quantizers and at least 95.26% of the global optimum. For search performance, E8Q provides unbiased distance estimates with a provably tight error bound. We further develop E8Q-FS, a FastScan-friendly variant enabling parallel lookups on SIMD-register-resident tables. For compression, E8Q uses block-wise codeword selection to natively support bit rates as low as 0.5 bpd while limiting quantization-quality loss. Experiments show that E8Q can improve query throughput by up to 77.8% over the strongest baselines at 99.07% recall. At 0.5 bpd, E8Q improves the achievable recall by up to 10.83%.",
+    "published_date": "2026-12-03T17:48:33Z",
+    "updated_date": "2026-12-03T17:48:33Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.06162v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.06162v1",
+    "source": "arxiv",
+    "score": 0.16823233604431154,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究SIMD 并行、扫描、吞吐量相关技术。\n\n核心内容：Vector quantization is widely used in vector search systems to reduce storage and computation costs by encoding high-dimensional vectors into compact representations. However, existing quantizers fail to simultaneously provide (1) training-free joint multi-dimensional codebooks, (2) high quantizatio...。",
+    "takeaway": "本文聚焦SIMD 并行、扫描、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.02670",
+    "title": "Refetch times of AI crawlers: a paired comparison with Googlebot",
+    "authors": [
+      "Jens E. d'Hondt",
+      "Joe Walsh"
+    ],
+    "abstract": "AI answer engines learn about the web through three types of crawlers: training crawlers collect pages for future models, search crawlers keep the engine's index up-to-date, and user fetchers retrieve a page when a user's prompt triggers it. When a publisher changes a page, an answer engine can show the change only after one of these crawlers fetches the page again. Previous works have analyzed request counts and distinct pages, but none have measured how long a crawler takes to refetch a page. In this work, we measure the refetch time of ten crawlers (including eight AI crawlers) on Prerender customer sites using a Kaplan-Meier survival analysis, and compare it with Googlebot on the same domains in the same months. Googlebot fetched half of its pages again within 13 days on a typical customer's site. AI search crawlers are slower: OpenAI's took 28 days and Perplexity's more than 90. Training crawlers differ by operator, from 6 days for Meta's to 46 for Anthropic's and 66 for OpenAI's. User fetchers come back as often as users ask: OpenAI's took 10 days. A bootstrap and a sign test over customer accounts find these gaps significant, and they survive our robustness checks. We conclude that a change to a page can take weeks longer to reach AI search indexes than to reach Google's, and one and a half to two months to reach OpenAI's and Anthropic's training crawlers, which matters to every publisher whose prices, stock or facts change.",
+    "published_date": "2026-12-01T19:42:29Z",
+    "updated_date": "2026-12-03T07:27:00Z",
+    "categories": [
+      "cs.DB",
+      "cs.IR",
+      "cs.NI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.02670v2",
+    "arxiv_url": "https://arxiv.org/abs/2612.02670v2",
+    "source": "arxiv",
+    "score": 0.16506709158420563,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：AI answer engines learn about the web through three types of crawlers: training crawlers collect pages for future models, search crawlers keep the engine's index up-to-date, and user fetchers retrieve a page when a user's prompt triggers it. When a publisher changes a page, an answer engine can show...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.01680",
+    "title": "A community framework for documenting, sharing, and reusing FAIR mapping specifications",
+    "authors": [
+      "Joonas Kesäniemi",
+      "Damien Goutte-Gattat",
+      "Charles Tapley Hoyt",
+      "Tristan K. Kuehn",
+      "Philip Strömert",
+      "Lars Vogt",
+      "Sophie Aubin",
+      "Roman Baum",
+      "Anita R. Caron",
+      "Alexander Davydov",
+      "John Graybeal",
+      "Sveinung Gundersen",
+      "Melissa A Haendel",
+      "Henriette Harmse",
+      "Emily Hartley",
+      "Sven Hertling",
+      "Clair Kronk",
+      "Yann Le Franc",
+      "Liise Lehtsalu",
+      "Huanyu Li",
+      "Thomas Liener",
+      "Shlomi Linoy",
+      "Barbara Magagna",
+      "Julie A McMurry",
+      "Gwen Moncoiffé",
+      "Sierra Moxon",
+      "Ulrik Stervbo",
+      "Simon Stier",
+      "Jakob Voß",
+      "Lesley Wyborn",
+      "Asiyah Yu Lin",
+      "Nicolas Matentzoglu"
+    ],
+    "abstract": "Every data practitioner who has integrated datasets across repositories, mapped local schemas to community standards, or reconciled conflicting vocabularies knows that mappings are the invisible glue holding a fragmented data landscape together. As data integration is increasingly automated, transparent and auditable mappings become more important, not less. Yet the intellectual effort behind these mappings, often months of expert curation, negotiation, and validation, goes largely unrecognised: mapping specifications, the outcomes of these processes, are rarely documented as standalone outputs, seldom shared in reusable form, and almost never cited. This paper reports on the work of an international working group convened under the Research Data Alliance. From an analysis of 28 case studies, we derive a conceptual model that distinguishes between entity mappings and proposition mappings, and propose a metadata model for describing mappings, aligned with the FAIR Guiding Principles. We argue that mappings should be curated, published, and cited as first-class research outputs, turning today's largely hidden curation work into citable contributions.",
+    "published_date": "2026-12-01T12:28:41Z",
+    "updated_date": "2026-12-01T12:28:41Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.01680v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.01680v1",
+    "source": "arxiv",
+    "score": 0.12861983478069305,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Every data practitioner who has integrated datasets across repositories, mapped local schemas to community standards, or reconciled conflicting vocabularies knows that mappings are the invisible glue holding a fragmented data landscape together. As data integration is increasingly automated, transpa...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.05157",
+    "title": "How soon AI crawlers fetch new pages: a paired comparison with Googlebot",
+    "authors": [
+      "Jens E. d'Hondt",
+      "Joe Walsh"
+    ],
+    "abstract": "A new page on a website, such as a product or an article, can enter an AI system's own index or training corpus only after the system's crawler has fetched it. How AI crawlers find and choose pages is undocumented, and the only published measurement of how soon they fetch new pages covers a single website. In this work, we measure whether and when eight AI crawlers and two search crawlers fetch a site's new pages, using a Kaplan-Meier analysis of the time to first fetch, paired with smartphone Googlebot on the same pages, on 2,677 Prerender customer accounts from February 2025 to September 2026. Within 30 days, the AI search crawlers reach 28 to 47% of the new pages on the median site and the training crawlers 31 to 65%, against 80 to 97% for Googlebot on the same pages, and the user-triggered fetcher ChatGPT-User reaches 22%. Most of what a crawler reaches, it reaches on the first day; by day 180 it adds 12 to 17 points, but the gap to Googlebot remains. The gap is not specific to new pages: each crawler reaches a site's established pages about as often as its new ones, it favors the pages Googlebot fetches most, and its reach does not grow on the same sites over 20 months. A bootstrap and a sign test over accounts find every gap significant. We conclude that AI crawlers fetch a smaller share of each site, chosen by importance, rather than reaching new pages late. Therefore, a page that is not among a site's most-fetched pages may stay out of an AI system's own index for months, while Google has it within days.",
+    "published_date": "2026-12-03T07:33:55Z",
+    "updated_date": "2026-12-03T07:33:55Z",
+    "categories": [
+      "cs.DB",
+      "cs.IR",
+      "cs.NI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.05157v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.05157v1",
+    "source": "arxiv",
+    "score": 0.1285795122385025,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：A new page on a website, such as a product or an article, can enter an AI system's own index or training corpus only after the system's crawler has fetched it. How AI crawlers find and choose pages is undocumented, and the only published measurement of how soon they fetch new pages covers a single w...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
