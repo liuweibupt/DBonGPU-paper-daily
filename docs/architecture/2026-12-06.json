@@ -18,14 +18,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.05126v1",
     "arxiv_url": "https://arxiv.org/abs/2612.05126v1",
     "source": "arxiv",
-    "abstract_cn": "在现代数字时代,安全数字图像的传输和存储对于数字通信网络、云计算、保健信息系统和Tthings互联网至关重要(IoT)。 基于软件的加密方法安全地保护了具有高计算效率和灵活性的图像. 尽管如此,由于操作系统超高,消耗更多的电力,以及提供有限的实时性能,它仍然可能缓慢. 用软件开发的算法执行硬件提供FPGA加速,以实现更高的吞吐量,更低的耐用性,提高电力消耗,面积利用率和处理速度的资源效率,并配有AI-ML集成安全,以更好地保护图像,包括自动化的适应加密,智能认证,以及异常检测. 本文广泛概述了形象安全方面的最新发展。 调查突出了FPGA加速与软件智能和AI-driven安全机制的趋同,为下一代图像保护应用提供了有希望的方向.",
-    "takeaway": "用软件开发的算法执行硬件提供FPGA加速,以实现更高的吞吐量,更低的耐用性,提高电力消耗,面积利用率和处理速度的资源效率,并配有AI-ML集成安全,以更好地保护图像,包括自动化的适应加密,智能认证,以及异常检测.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Hardware implementation with a software-developed algorithm provides FPGA acceleration to achieve higher throughput, lower latency, and improved resource efficiency in power consumption, area utilization, and processing speed, with AI-ML integrated security to better protect images, including automated Adaptive Encryption, smart authentication, and anomaly detection."
-    ],
-    "innovation_source": []
+    "abstract_cn": "在当今数字时代，安全地传输和存储数字图像对数字通信网络、云计算、医疗信息系统和物联网（IoT）至关重要。基于软件的加密方法能够保护图像，具有较高的计算效率和灵活性，但也可能因操作系统开销而运行缓慢，消耗更多功率，且实时性能有限。将以软件开发的算法部署到 FPGA 上进行硬件加速，可以提高吞吐量、降低延迟，并改善功耗、面积利用率和处理速度。集成人工智能与机器学习（AI/ML）安全机制可以进一步保护图像，具体包括自动自适应加密、智能身份认证和异常检测。本文全面综述了图像安全领域的近期进展。综述指出，将 FPGA 加速与软件智能及 AI 驱动的安全机制相结合，是下一代图像保护应用的一个有前景的方向。",
+    "takeaway": "综述认为，将软件开发的图像安全算法部署到 FPGA 上，有望提高吞吐量、降低延迟并改善资源效率。自动自适应加密、智能身份认证和异常检测等 AI/ML 机制可以进一步增强图像保护。",
+    "innovation": "摘要明确描述的贡献是全面综述图像安全领域的近期进展，重点讨论 FPGA 加速与软件智能及 AI 驱动的安全机制的融合。摘要未明确提出新的算法或硬件实现。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.04439",
@@ -46,18 +42,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.04439v1",
     "arxiv_url": "https://arxiv.org/abs/2612.04439v1",
     "source": "arxiv",
-    "abstract_cn": "随着AI工作负载中的线性计算越来越有效率,激活,正常化,Softmax等非线性操作正在成为资源约束边缘系统的关键瓶颈. 然而,现有办法面临着效率-方案制定方面的权衡。 我们提出EMLUT,一个可编程加速器,在共享硬件资源上执行多种非线性功能. EMLUT将简化的Exponential-Minus-Log(EML)图表降低为微操作,使用基-2对数数系统(LNS)算术. LOG和EXP共用一个系数查询表(LUT)和内插符,使用无搜索反向地址和剩余校正,而硬件感知的静态调度则在编译时决定运行时间和数据映射. 【该句原文】In an FPGA prototype of an EMLUT-integrated processor, EMLUT achieves 27.1-94.6x speedup over software execution on the RISC-V core across six nonlinear kernels. 在INT8GEMM配置不变的情况下,非线性卸载到EMLUT输出6.80-8.54x端对端速度为DeiT-Tiny推理. 在共同的14nm,100MHz流量下,EMLUT相对于每个被评价的内核的低能可编程对等器,将每输出的能量减少90.5-93.3%. 在Quen2.5-3B和GPT-2上,EMLUT比FP32增加最多0.678%的WikiText-2迷惑度.",
-    "takeaway": "在共同的14nm,100MHz流量下,EMLUT相对于每个被评价的内核的低能可编程对等器,将每输出的能量减少90.5-93.3%. 在Quen2.5-3B和GPT-2上,EMLUT比FP32增加最多0.678%的WikiText-2迷惑度.",
-    "innovation": "1. 我们提出EMLUT,一个可编程加速器,在共享硬件资源上执行多种非线性功能.；2. EMLUT将简化的Exponential-Minus-Log(EML)图表降低为微操作,使用基-2对数数系统(LNS)算术.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Under a common 14 nm, 100 MHz flow, EMLUT reduces energy per output by 90.5-93.3% relative to the lower-energy programmable peer for each evaluated kernel.",
-      "On Qwen2.5-3B and GPT-2, EMLUT increases WikiText-2 perplexity by at most 0.678% over FP32."
-    ],
-    "innovation_source": [
-      "We present EMLUT, a programmable accelerator that executes diverse nonlinear functions on shared hardware resources.",
-      "EMLUT lowers simplified Exponential-Minus-Log (EML) graphs into micro-operations using base-2 logarithmic number system (LNS) arithmetic."
-    ]
+    "abstract_cn": "随着 AI 工作负载中的线性计算日益高效，激活、归一化和 Softmax 等非线性运算正成为资源受限边缘系统的关键瓶颈。现有方法需要在效率与可编程性之间权衡。本文提出 EMLUT，一种在共享硬件资源上执行多种非线性函数的可编程加速器。EMLUT 将简化的指数减对数（Exponential-Minus-Log，EML）计算图转换为采用以 2 为底的对数数制（LNS）算术的微操作。LOG 和 EXP 通过免搜索反向寻址和残差校正共享一张系数查找表（LUT）和一个插值器。硬件感知的静态调度在编译时确定操作时序和数据映射。在集成 EMLUT 的处理器 FPGA 原型上，与在 RISC-V 核上以软件执行相比，EMLUT 在 6 个非线性内核上实现了 27.1–94.6 倍加速。保持 INT8 通用矩阵乘法（GEMM）配置不变时，将非线性运算卸载到 EMLUT 可使 DeiT-Tiny 推理获得 6.80–8.54 倍的端到端加速。在统一的 14 nm、100 MHz 实现流程下，对每个受评估的内核，以能耗较低的同类可编程方案为基线，EMLUT 将单位输出能耗降低了 90.5–93.3%。在 Qwen2.5-3B 和 GPT-2 上，相比 FP32，使用 EMLUT 时，WikiText-2 上的困惑度最多增加 0.678%。",
+    "takeaway": "在处理器 FPGA 原型上，EMLUT 相比 RISC-V 核上的软件执行将 6 个非线性内核加速 27.1–94.6 倍，并在保持 INT8 GEMM 配置不变时将 DeiT-Tiny 推理端到端加速 6.80–8.54 倍。在统一的 14 nm、100 MHz 实现流程下，相比各受评估内核中能耗较低的同类可编程方案，单位输出能耗降低 90.5–93.3%，且 Qwen2.5-3B 和 GPT-2 在 WikiText-2 上的困惑度相比 FP32 最多增加 0.678%。",
+    "innovation": "1. 提出在共享硬件上执行多种非线性函数的可编程加速器 EMLUT，将简化的 EML 计算图转换为基于以 2 为底的 LNS 算术的微操作；2. 通过免搜索反向寻址和残差校正，使 LOG 和 EXP 共享系数查找表与插值器；3. 采用硬件感知的静态调度，在编译时确定操作时序和数据映射。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03431",
@@ -79,14 +67,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03431v2",
     "arxiv_url": "https://arxiv.org/abs/2612.03431v2",
     "source": "arxiv",
-    "abstract_cn": "【该句原文】VLSI frontend flows parse the same chip five times across SystemVerilog, UPF, SDC, SystemRDL/IP-XACT, and SystemC. 断开连接的工具保持单独的配制图,缓存stale状态,并暴露不稳定的C++ ABIs或文本堆放,在IDEs和AI代理机在全芯片重构和兆字节JSON有效载荷上拖曳时,强制使用脆胶脚本. 我们呈现的是svlang-sdk,一个73,892行的零依赖性C++23(-fno-例外-fno-rtti)硬件编译器脊椎和冷冻的C11 SDK(libsvlang_sdk_c). 【该句原文】Five acyclic layers separate: (0) a Salsa-style incremental query host (AnalysisHost/AnalysisSnapshot) with durability tiers, early cutoff, cooperative cancellation, and epoch-scoped arenas; (1) five pluggable frontends (SV, UPF 3.1, SystemC 3.0, SDC, RDL/IP-XACT) bound onto one dense EntityId graph with OpenUSD-style overlays and ExplainValueSource provenance; (2) a word-level SSA RTL netlist, immutable .svdb snapshots, Hydra-style merging views, and macro-aware AtomicChange refactoring; (3) a dual-plane ABI pairing 39 C11 symbols (zero leaked C++ _Z* symbols) with the header-only Apache Arrow C Data Interface and C++23, Python, Rust, and TypeScript bindings; and (4) LSP 3.17, MCP 2026-07-28, DAP v1.71, and Surfer WCP servers. 链接svlang-sdk从我们88,254线的sv++模拟器中删除了16,351条重复的前端线,在svlang-lint中驱动了436 lint规则,并在我们159,225线的Rust正式验证器中隔离了42,472-线的整合接合InFormal. 在arm64 macOS上,所有14个C++23测试套件在Debug,ASan+UBSan,TSan下通过,并发布;注释编辑在10个我们以平面RSS在1000个历程中提前切入;箭以0.9ms(37.3x比JSON快)输出53,005个实体;以及四个多块块小工具的证明每个都符合150行.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们呈现的是svlang-sdk,一个73,892行的零依赖性C++23(-fno-例外-fno-rtti)硬件编译器脊椎和冷冻的C11 SDK(libsvlang_sdk_c).",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present svlang-sdk, a 73,892-line zero-dependency C++23 (-fno-exceptions -fno-rtti) hardware compiler spine and frozen C11 SDK (libsvlang_sdk_c)."
-    ]
+    "abstract_cn": "VLSI 前端流程分别面向 SystemVerilog、UPF、SDC、SystemRDL/IP-XACT 和 SystemC，将同一芯片解析 5 次。彼此独立的工具各自维护设计展开图，缓存过时状态，并对外暴露不稳定的 C++ ABI 或仅提供文本转储，迫使开发者编写脆弱的胶水脚本。集成开发环境（IDE）和 AI 智能体也因全芯片重新展开和兆字节级 JSON 数据而陷入等待。\n\n我们提出 svlang-sdk，这是一个由 73,892 行零依赖 C++23 代码构成的硬件编译器主干（使用 -fno-exceptions 和 -fno-rtti），并提供接口冻结的 C11 SDK（libsvlang_sdk_c）。系统分为 5 个依赖无环的层次。（0）采用 Salsa 风格的增量查询宿主（AnalysisHost/AnalysisSnapshot），支持持久性分级、提前截断、协作式取消和按纪元划分生命周期的内存分配区。（1）将 5 个可插拔前端（SV、UPF 3.1、SystemC 3.0、SDC、RDL/IP-XACT）接入同一张稠密 EntityId 图，并支持 OpenUSD 风格的叠加层和 ExplainValueSource 来源追溯。（2）提供字级静态单赋值（SSA）RTL 网表、不可变的 .svdb 快照、Hydra 风格的合并视图，以及能够处理宏的 AtomicChange 重构。（3）采用双平面 ABI，将 39 个 C11 符号（无任何 C++ _Z* 符号泄露）与仅需头文件的 Apache Arrow C 数据接口相结合，并提供 C++23、Python、Rust 和 TypeScript 绑定。（4）提供 LSP 3.17、MCP 2026-07-28、DAP v1.71 和 Surfer WCP 服务器。\n\n链接 svlang-sdk 后，我们从原有 88,254 行的 sv++ 仿真器中删除了 16,351 行重复的前端代码，为 svlang-lint 的 436 条静态检查规则提供支持，并在原有 159,225 行的 Rust 形式验证器 InFormal 中划定了 42,472 行可整合的代码。在 arm64 macOS 上，全部 14 套 C++23 测试在 Debug、ASan+UBSan、TSan 和 Release 配置下均通过。编辑注释时，增量查询在 10 μs 内触发提前截断，常驻内存大小（RSS）在 1,000 个纪元中保持稳定。Arrow 导出 53,005 个实体耗时 0.9 ms，速度为 JSON 的 37.3 倍。4 个使用不同语言编写的小工具概念验证各自均少于 150 行。",
+    "takeaway": "接入共享编译器前端后，sv++ 从原有 88,254 行代码中移除了 16,351 行重复的前端代码。在 arm64 macOS 上，注释编辑在 10 μs 内触发增量查询的提前截断，Arrow 导出 53,005 个实体耗时 0.9 ms，速度为 JSON 的 37.3 倍。",
+    "innovation": "（1）以零依赖 C++23 构建硬件编译器主干，采用 Salsa 风格的增量查询宿主，支持持久性分级、提前截断、协作式取消和按纪元管理内存；（2）将 5 个可插拔前端统一到稠密 EntityId 图，支持叠加层和来源追溯；（3）提供字级 SSA RTL 网表、不可变快照、合并视图和支持宏的原子重构；（4）以双平面 ABI 结合接口冻结的 C11 SDK 与 Apache Arrow C 数据接口，并提供多语言绑定；（5）提供 LSP、MCP、DAP 和 Surfer WCP 服务器。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03410",
@@ -106,16 +90,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03410v1",
     "arxiv_url": "https://arxiv.org/abs/2612.03410v1",
     "source": "arxiv",
-    "abstract_cn": "功能覆盖率 注册-转移级(RTL)核查中的关闭往往被难以击中的交叉覆盖目标的长尾巴所瓶颈. 实现这些目标需要组合状态、顺序先决条件和周期精确事件,以便在一个抽样活动中排队。 模拟和模糊很少使这种受严格限制的组合对齐,而有界限的模型检查(BMC)则在深度连续边界处受到状态-空间爆炸的影响。 我们提出Gradus,一个半正式的大型语言模型(LLM)代理框架,通过合同制导的路标关闭难以击中功能覆盖率的目标. 从静态切片RTL上下文中,Gradus制定轻量级智能体式合同,以检测和解决路标命令与RTL卫士发生冲突,通过模拟实现各段,同时用本地化BMC解决紧凑的过渡. Gradus通过提取经核实的过渡,通过反示例制导的改进,进入持久的内核内存,使有效刺激碎片跨越组合目标再利用,并摊还核查努力。 Gradus平均关闭了94.4%的RISC-V处理器目标,92.1%的IP目标,同时相对于最先进的智能体式基线,将象征性使用量和运行时间减少48.5%和40.9%.",
-    "takeaway": "Gradus平均关闭了94.4%的RISC-V处理器目标,92.1%的IP目标,同时相对于最先进的智能体式基线,将象征性使用量和运行时间减少48.5%和40.9%.",
-    "innovation": "1. 我们提出Gradus,一个半正式的大型语言模型(LLM)代理框架,通过合同制导的路标关闭难以击中功能覆盖率的目标.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Gradus closes an average of 94.4% of RISC-V processor targets and 92.1% of IP targets while reducing token usage and runtime by up to 48.5% and 40.9% relative to state-of-the-art agentic baselines."
-    ],
-    "innovation_source": [
-      "We present Gradus, a semi-formal large language model (LLM) agent framework that closes hard-to-hit functional coverage targets via contract-guided waypoints."
-    ]
+    "abstract_cn": "寄存器传输级（RTL）验证中的功能覆盖率收敛，常受一长串难以命中的交叉覆盖目标制约。命中这些目标要求相互耦合的配置状态、时序前置条件和精确到时钟周期的事件在同一次采样时满足约束。仿真和模糊测试很少能使约束如此严格的条件组合同时成立，而有界模型检验（BMC）在时序边界较深时会面临状态空间爆炸。我们提出 Gradus，一个半形式化的大语言模型（LLM）智能体框架，通过契约引导的中间目标实现难命中功能覆盖目标的收敛。Gradus 从静态切片所得的 RTL 上下文中构造供智能体使用的轻量级契约，以识别并解决中间目标的达成顺序与 RTL 守卫条件之间的冲突。它通过仿真实现各个片段，并通过局部 BMC 求解约束紧密的状态转移。Gradus 将已验证的状态转移提取到持久化的 Kernel Memory 中，并利用反例引导细化，从而在相互耦合的覆盖目标间复用有效的激励片段，分摊验证开销。Gradus 平均完成了 94.4% 的 RISC-V 处理器覆盖目标和 92.1% 的 IP 覆盖目标。与最先进的智能体基线相比，token 用量和运行时间分别最多降低 48.5% 和 40.9%。",
+    "takeaway": "Gradus 平均完成 94.4% 的 RISC-V 处理器覆盖目标和 92.1% 的 IP 覆盖目标。与最先进的智能体基线相比，token 用量和运行时间分别最多降低 48.5% 和 40.9%。",
+    "innovation": "（1）从静态切片所得的 RTL 上下文构造轻量级契约，识别并解决中间目标顺序与 RTL 守卫条件的冲突；（2）用仿真实现各片段，并用局部有界模型检验求解约束紧密的状态转移；（3）将已验证的状态转移存入持久化的 Kernel Memory，利用反例引导细化，在耦合目标间复用有效激励片段。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03273",
@@ -143,18 +121,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03273v1",
     "arxiv_url": "https://arxiv.org/abs/2612.03273v1",
     "source": "arxiv",
-    "abstract_cn": "跨越的芯片分割组模块死亡,并影响制造成本和系统性能. 联合优化两者都需要建立RTL-to-architecture通信。 然而,RTL模块无法直接映射到建筑模拟模型,使得系统层面的性能反馈难以用于分区. 因此,现有方法依赖于诸如剪切大小或接口宽度等静态度量,无法捕捉分割对应用性能的影响. 相反,有效的分割需要将运行时间的交叉流量争用和物理死亡几何特征暴露在搜索中,同时找到高质量的芯片计数和模块分组,很少进行昂贵的评价. 我们提议SynerPart,一个2.5D集成的闭合-LoopSoC分区框架,将物理规划和建筑模拟纳入分区优化,共同确定芯片计数和模块分配. 通过自动化的RTL-to-gem5映射,我们识别跨芯通信,并配置从宏-芯片共置到相应连贯链接的死对死(D2D)延迟. 建筑模拟随后评价每个分区及其物理实现如何影响工作负载执行时间来指导分区,关闭物理设计和系统性能之间的循环. 为了在昂贵的评价下有效搜索,我们开发了CO-SIGNBO,一种基于标签不变量的共分配矩阵的巴耶斯优化方法,在对计数行为进行建模的同时,对芯片计数的评价进行再利用。 【该句原文】Experiments show that the generated gem5 models match RTL cycle counts with a 0.979 correlation, and that on four multi-chiplet benchmarks, SynerPart achieves geometric-mean reductions of 65.5-77.1% in D2D-induced cycle overhead and 7.5-11.7% in estimated production cost compared to prior chiplet frameworks.",
-    "takeaway": "【该句原文】Experiments show that the generated gem5 models match RTL cycle counts with a 0.979 correlation, and that on four multi-chiplet benchmarks, SynerPart achieves geometric-mean reductions of 65.5-77.1% in D2D-induced cycle overhead and 7.5-11.7% in estimated production cost compared to prior chiplet frameworks.",
-    "innovation": "1. 我们提议SynerPart,一个2.5D集成的闭合-LoopSoC分区框架,将物理规划和建筑模拟纳入分区优化,共同确定芯片计数和模块分配.；2. 通过自动化的RTL-to-gem5映射,我们识别跨芯通信,并配置从宏-芯片共置到相应连贯链接的死对死(D2D)延迟.；3. 为了在昂贵的评价下有效搜索,我们开发了CO-SIGNBO,一种基于标签不变量的共分配矩阵的巴耶斯优化方法,在对计数行为进行建模的同时,对芯片计数的评价进行再利用。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Experiments show that the generated gem5 models match RTL cycle counts with a 0.979 correlation, and that on four multi-chiplet benchmarks, SynerPart achieves geometric-mean reductions of 65.5-77.1% in D2D-induced cycle overhead and 7.5-11.7% in estimated production cost compared to prior chiplet frameworks."
-    ],
-    "innovation_source": [
-      "We propose SynerPart, a closed-loop SoC partitioning framework for 2.5D integration that incorporates physical planning and architectural simulation into partitioning optimization to jointly determine chiplet count and module assignment.",
-      "Through automated RTL-to-gem5 mapping, we identify cross-chiplet communications and configure die-to-die (D2D) delays from macro-chiplet co-placement onto the corresponding coherent links.",
-      "To search efficiently under expensive evaluations, we develop CO-SIGNBO, a Bayesian optimization method built on label-invariant co-assignment matrices that reuses evaluations across chiplet counts while modeling count-specific behavior."
-    ]
+    "abstract_cn": "芯粒划分决定如何将模块分组并分配到不同裸片上，进而影响制造成本和系统性能。联合优化这两项目标需要建立寄存器传输级（RTL）与体系结构之间的对应关系。然而，RTL 模块难以直接映射到体系结构仿真模型，导致系统级性能反馈难以用于划分。因此，现有方法依赖割边数、接口宽度等静态指标，这些指标无法反映划分对应用性能的影响。有效的划分需要让搜索过程考虑运行时跨裸片流量竞争和裸片的物理几何形状，并以少量高成本评估找到合适的芯粒数量和高质量的模块分组。本文提出 SynerPart，这是一种面向 2.5D 集成的闭环片上系统（SoC）划分框架，将物理规划和体系结构仿真纳入划分优化，联合确定芯粒数量和模块分配。通过自动化的 RTL 到 gem5 映射，框架识别跨芯粒通信，并将宏单元与芯粒联合布局得到的裸片间（D2D）延迟配置到对应的一致性互连链路上。随后，体系结构仿真评估各划分方案及其物理实现对工作负载执行时间的影响，并将结果反馈给划分过程，在物理设计与系统性能之间形成闭环。为在评估成本高昂的情况下高效搜索，本文开发了 CO-SIGNBO。这是一种基于标签不变的共同分配矩阵的贝叶斯优化方法，能够在不同芯粒数量的方案之间复用评估结果，同时对各芯粒数量特有的行为进行建模。实验表明，生成的 gem5 模型所得周期数与 RTL 周期数的相关系数为 0.979。在 4 个多芯粒基准上，与既有芯粒划分框架相比，SynerPart 使 D2D 引起的周期数开销降低 65.5–77.1%，估算生产成本降低 7.5–11.7%，这两组降幅均按几何平均统计。",
+    "takeaway": "SynerPart 将物理规划和体系结构仿真纳入芯粒划分，生成的 gem5 模型所得周期数与 RTL 周期数的相关系数为 0.979。在 4 个多芯粒基准上，相比既有芯粒划分框架，D2D 引起的周期数开销与估算生产成本的几何平均降幅分别为 65.5–77.1% 和 7.5–11.7%。",
+    "innovation": "1. 提出面向 2.5D 集成的闭环 SoC 划分框架 SynerPart，将物理规划和体系结构仿真纳入优化，联合确定芯粒数量和模块分配；2. 自动将 RTL 映射至 gem5 以识别跨芯粒通信，将联合布局得到的 D2D 延迟配置到对应的一致性互连链路，并以仿真所得的执行时间反馈指导划分；3. 提出基于标签不变的共同分配矩阵的贝叶斯优化方法 CO-SIGNBO，在不同芯粒数量之间复用评估结果，同时建模各芯粒数量特有的行为。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03244",
@@ -178,19 +148,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03244v1",
     "arxiv_url": "https://arxiv.org/abs/2612.03244v1",
     "source": "arxiv",
-    "abstract_cn": "下一代的在线语音智能需要在受资源限制的设备上实现高效率的个性化. 然而,基于神经网络的模型在计算上在边缘设备上运行费用昂贵,而专门化的ASICs则为在设备上个人化提供了有限的灵活性. 在本文中,我们提出了一个基于近传感器超维计算(HDC)的高效,个性化的语音智能框架. HDC是一个脑启发式的计算范式,使用高维度,低精度的矢量进行学习和推理. 我们的框架使用一个固定的,无训练的编码器来编码Mel的特性,并通过无梯度的课超编程器更新来支持个性化. 我们进一步发展了基于ASIC和存内计算(PIM)的两座近传感器建筑. 在Raspberry Pi 4B的三个语音基准上,我们的方法将轻量级HDC基线的精度提高了11.4%,运行速度超过CNN-basedHDC基线的2.5x。 【该句原文】With only eight labeled samples, personalization improves speaker-specific accuracy from 89.7% to 95.7%, with an overhead of only 8 ms beyond inference. 与Raspberry Pi相比,近传感器ASIC和PIM的设计在端到端的处理中实现了5.3-59.0x的速度. 我们的分析还进一步揭示,HDC编码在ASIC上主导了恒定性,而梅尔特征预处理则成为PIM上的主要瓶颈,凸显了未来算法-architecture Co-design的必要性.",
-    "takeaway": "【该句原文】With only eight labeled samples, personalization improves speaker-specific accuracy from 89.7% to 95.7%, with an overhead of only 8 ms beyond inference. 与Raspberry Pi相比,近传感器ASIC和PIM的设计在端到端的处理中实现了5.3-59.0x的速度.",
-    "innovation": "1. 在本文中,我们提出了一个基于近传感器超维计算(HDC)的高效,个性化的语音智能框架.；2. 我们进一步发展了基于ASIC和存内计算(PIM)的两座近传感器建筑.；3. 我们的分析还进一步揭示,HDC编码在ASIC上主导了恒定性,而梅尔特征预处理则成为PIM上的主要瓶颈,凸显了未来算法-architecture Co-design的必要性.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "With only eight labeled samples, personalization improves speaker-specific accuracy from 89.7% to 95.7%, with an overhead of only 8 ms beyond inference.",
-      "The near-sensor ASIC and PIM designs achieve 5.3-59.0x speedups in end-to-end processing compared with the Raspberry Pi."
-    ],
-    "innovation_source": [
-      "In this paper, we propose an efficient, personalized speech intelligence framework based on near-sensor hyperdimensional computing (HDC).",
-      "We further develop two near-sensor architectures based on ASIC and processing-in-memory (PIM).",
-      "Our analysis further reveals that HDC encoding dominates latency on the ASIC, whereas Mel feature preprocessing becomes the main bottleneck on PIM, highlighting the need for future algorithm-architecture co-design."
-    ]
+    "abstract_cn": "下一代端侧语音智能需要在资源受限的设备上高效实现个性化。然而，基于神经网络的模型在边缘设备上运行时计算开销较高，而专用 ASIC 对端侧个性化的支持灵活性有限。本文提出一种基于近传感器超维计算（HDC）的高效个性化语音智能框架。HDC 是一种类脑计算范式，采用高维、低精度向量进行学习和推理。该框架使用固定且无需训练的编码器对梅尔（Mel）特征进行编码，并通过无需梯度的类别超向量更新实现个性化。本文进一步开发了两种近传感器架构，分别基于专用集成电路（ASIC）和存内计算（PIM）。在 Raspberry Pi 4B 上的 3 个语音基准测试中，该方法较轻量级 HDC 基线的准确率最高提升 11.4%，较基于卷积神经网络（CNN）的 HDC 基线最高加速 2.5 倍。仅用 8 个带标签样本进行个性化，就将针对特定说话人的准确率从 89.7% 提升至 95.7%，在推理之外仅增加 8 ms 开销。与 Raspberry Pi 相比，近传感器 ASIC 和 PIM 设计实现了 5.3–59.0 倍的端到端处理加速。分析进一步表明，HDC 编码是 ASIC 上的主要延迟来源，而梅尔特征预处理是 PIM 上的主要瓶颈，凸显了未来开展算法与体系结构协同设计的必要性。",
+    "takeaway": "在 Raspberry Pi 4B 的 3 个语音基准上，该方法相较轻量级 HDC 基线的准确率最高提升 11.4%，相较基于 CNN 的 HDC 基线最高加速 2.5 倍。仅用 8 个带标签样本，个性化便将特定说话人的准确率从 89.7% 提升至 95.7%，推理之外仅增加 8 ms 开销，且近传感器 ASIC 和 PIM 设计相较 Raspberry Pi 实现了 5.3–59.0 倍的端到端处理加速。",
+    "innovation": "1. 提出基于近传感器 HDC 的个性化语音智能框架，使用固定且无需训练的编码器处理梅尔特征，通过无需梯度的类别超向量更新实现端侧个性化；2. 开发分别基于 ASIC 和 PIM 的两种近传感器架构。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03086",
@@ -209,18 +170,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03086v1",
     "arxiv_url": "https://arxiv.org/abs/2612.03086v1",
     "source": "arxiv",
-    "abstract_cn": "本研究介绍了对一个CPU-Grounded线性阵列(CGLA)进行分批机器人碰撞检查的第一次实施和评价。 我们用一个FPGA原型IMAX3,一个CGLA-based加速器来进行这个处理. 该原型实现了比FCL更低的潜伏度,一个CPU-based碰撞检查库,以及使用Cortex-A72上的NEON执行自定义CPUSIMD的1.08×加速. 我们还将IMAX3的28纳米ASIC投影与使用Jetson AGX Orin上的CUDA执行的习惯GPUSIMT进行对比;CUDA的执行实现了较低的延迟和估计的能源消耗。 在FPGA原型上对优化进行控制性比较,在数量上表明局部-元数据再利用、转移和计算重叠以及算术平行对加速对CGLA的碰撞检查的贡献。",
-    "takeaway": "该原型实现了比FCL更低的潜伏度,一个CPU-based碰撞检查库,以及使用Cortex-A72上的NEON执行自定义CPUSIMD的1.08×加速. 我们还将IMAX3的28纳米ASIC投影与使用Jetson AGX Orin上的CUDA执行的习惯GPUSIMT进行对比;CUDA的执行实现了较低的延迟和估计的能源消耗。",
-    "innovation": "1. 本研究介绍了对一个CPU-Grounded线性阵列(CGLA)进行分批机器人碰撞检查的第一次实施和评价。；2. 我们用一个FPGA原型IMAX3,一个CGLA-based加速器来进行这个处理.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "The prototype achieves lower latency than FCL, a CPU-based collision-checking library, and a 1.08× speedup over a custom CPU SIMD implementation using NEON on the Cortex-A72.",
-      "We also compare a 28 nm ASIC projection of IMAX3 with a custom GPU SIMT implementation using CUDA on the Jetson AGX Orin; the CUDA implementation achieves lower latency and estimated energy consumption."
-    ],
-    "innovation_source": [
-      "This study presents the first implementation and evaluation of batched robot collision checking on a CPU-Grounded Linear Array (CGLA).",
-      "We implement this processing on an FPGA prototype of IMAX3, a CGLA-based accelerator."
-    ]
+    "abstract_cn": "本研究首次在以 CPU 为基础的线性阵列（CPU-Grounded Linear Array，CGLA）上实现并评估批量机器人碰撞检测。我们在基于 CGLA 的 IMAX3 加速器 FPGA 原型上实现了该处理流程。该原型的延迟低于基于 CPU 的碰撞检测库 FCL，相比在 Cortex-A72 上使用 NEON 的定制 CPU SIMD 实现，获得了 1.08 倍加速。我们还将 IMAX3 的 28 nm ASIC 预估方案与 Jetson AGX Orin 上使用 CUDA 的定制 GPU SIMT 实现进行了比较，CUDA 实现的延迟和估算能耗均更低。在 FPGA 原型上进行的优化对照实验量化验证了局部存储器数据复用、数据传输与计算重叠以及算术运算并行对加速 CGLA 碰撞检测的贡献。",
+    "takeaway": "IMAX3 的 FPGA 原型在批量机器人碰撞检测中的延迟低于 CPU 碰撞检测库 FCL，相比 Cortex-A72 上使用 NEON 的定制 CPU SIMD 实现获得 1.08 倍加速。与 IMAX3 的 28 nm ASIC 预估方案相比，Jetson AGX Orin 上的定制 CUDA SIMT 实现具有更低的延迟和估算能耗。",
+    "innovation": "1. 首次在 CGLA 上实现并评估批量机器人碰撞检测，具体实现基于 IMAX3 的 FPGA 原型；2. 在 FPGA 原型上通过对照实验量化局部存储器数据复用、传输与计算重叠以及算术运算并行各自对碰撞检测加速的贡献。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.03056",
@@ -238,12 +191,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.03056v1",
     "arxiv_url": "https://arxiv.org/abs/2612.03056v1",
     "source": "arxiv",
-    "abstract_cn": "Foundry PDKs是保密的,因此LLM-driven模拟布局必须在本地的开放量级模型上运行;然而一个27B开放的模型脚本生面具多边形通过0的20SKY130电路. 在TSUMIKI中,LLM从不绘制多边形:它写了一个布局意图的Python简短程序,一个确定性编译器和路由器发出GDS,以及一个独立的验证器等级,只写有GDS(DRC,LVS,模拟约束,放电后模拟). 【该句原文】Fine-tuned on 3,428 verified SKY130 layouts and repairs, a 27B model on two consumer GPUs solves 155 of 164 held-out leaf blocks within four verifier-guided runs (66-76% in one run), statistically indistinguishable from two frontier closed models (157, 154) and far ahead of non-LLM placers (54-55). 在58-110分系统上,每个型号的平面合成都失败(16个型号中的大部分为4个),编组经过验证的子电路在当地回收了16个型号中的12个(闭塞型号:15和10个),在未见阻力下回收了6个型号中的6个. 在铸造防火墙后,只交换编译器后端将一个SKY130-trained检查点,零再培训到机密的商业65-nm planar CMOS (18/32 [56%] Calibre DRC+LVS+密度通过;28/32 LVS)和16-nm FinFET(11/32 [34%]通过,并用0.35x编译器的投球调整),在商业节点上显示端到端的模拟布局生成完全在-premise上. 代码,195任务SKY130评价基准,以及开放重量的9B/27BLoRA型号可在https://keio-csg.github.io/tsumiki/上公开查阅.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": []
+    "abstract_cn": "晶圆代工厂的工艺设计套件（PDK）属于保密资料，因此，由大语言模型（LLM）驱动的模拟版图生成必须在本地使用开放权重模型运行。然而，一个拥有 270 亿参数的开放模型在编写脚本直接生成掩模多边形时，未能使 20 个 SKY130 电路中的任何一个通过验证。在 TSUMIKI 中，LLM 只编写一段表达版图设计意图的简短 Python 程序。确定性编译器和布线器据此生成 GDS，独立验证器仅对生成的 GDS 进行评估，检查设计规则（DRC）、版图与原理图一致性（LVS）及模拟设计约束，并执行版图后仿真。使用 3,428 个经过验证的 SKY130 版图及修复样例微调后，270 亿参数模型在两块消费级 GPU 上运行，在验证器引导下最多尝试 4 次，即可解决 164 个留出测试叶级模块中的 155 个（单次运行的成功率为 66%–76%）。这一结果与两个前沿闭源模型（分别解决 157 个和 154 个）的差异无统计显著性，并远超不使用 LLM 的布局工具（解决 54–55 个）。对于含 58–110 个器件的子系统，所有模型采用扁平综合时成功率都很低，在 16 个子系统中最多仅解决 4 个。通过组合已验证的子电路，本地模型解决了 16 个中的 12 个（两个闭源模型分别解决 15 个和 10 个），并成功解决此前未见过的全部 6 个留出测试子系统。在晶圆代工厂防火墙内，仅更换编译器后端，即可将基于 SKY130 训练的模型检查点迁移到保密的商用 65 nm 平面 CMOS 和 16 nm FinFET 工艺，无需重新训练。在 65 nm 工艺上，32 个任务中有 18 个（56%）同时通过 Calibre 的 DRC、LVS 和密度检查，28 个通过 LVS。在 16 nm 工艺上，将编译器中的节距缩放至原来的 0.35 倍后，32 个任务中有 11 个（34%）通过检查。这表明，跨商用工艺节点的端到端模拟版图生成可完全在本地完成。代码、包含 195 项任务的 SKY130 评测基准，以及 90 亿和 270 亿参数的开放权重 LoRA 模型均已公开，网址为 https://keio-csg.github.io/tsumiki/。",
+    "takeaway": "经 SKY130 数据微调的本地 270 亿参数模型在两块消费级 GPU 上经最多 4 次验证器引导的尝试，解决了 164 个留出叶级模块中的 155 个，与两个前沿闭源模型（157 个和 154 个）无显著统计差异，且远超非 LLM 布局工具（54–55 个）。仅更换编译器后端且无需重新训练，模型迁移至保密的商用 65 nm 平面 CMOS 后有 18/32 个任务通过 Calibre 的 DRC、LVS 和密度检查，迁移至 16 nm FinFET 后在节距缩放至 0.35 倍的条件下有 11/32 个任务通过检查。",
+    "innovation": "1. 让 LLM 以简短的 Python 程序表达版图设计意图，由确定性编译器和布线器生成 GDS，再由独立验证器仅评估 GDS，并以验证结果引导后续尝试；2. 使用经过验证的 SKY130 版图及修复样例微调本地开放权重模型；3. 组合已验证的子电路以生成器件数量更多的子系统版图；4. 通过更换编译器后端，将同一模型检查点迁移到不同商用工艺节点，无需重新训练。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.02987",
@@ -267,15 +218,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.02987v1",
     "arxiv_url": "https://arxiv.org/abs/2612.02987v1",
     "source": "arxiv",
-    "abstract_cn": "边疆混合型专家(MoE)大语言模型(LLMs)的权重超过了现代加速器的装包内存能力. 高带宽闪存(HBF)通过堆叠NAND闪存在高带宽内存(HBM)的形式因子中死亡来弥补这一容量差距. 然而,MoE模型的稀少和动态的专家选择限制了需求驱动的HBF控制器的性能. 一种可能的解决办法是,如MoE卸载系统那样,提前向预取专家提供服务。 我们的目标是在HBF-equipped推理加速器上通过高效预选专家从HBF到HBM来增加MoELLM推理的解码吞吐量. 为此,我们提出PACER(在Read扰动下对专家进行推介和缓存). PACER的关键思想是使专家预知资源,这样一个预取只使用推理加速器留下的闲置的HBM带宽,KV缓存不占用的HBM容量,闪存读取存储在HBM保存的专家. PACER在软件和硬件中利用这个关键想法. 在软件中,PACER运行时管理着一个带有提示保护的替换策略的HBM专家缓存,这保护了预选专家不被驱逐,直到其层的专家内核完成. 在硬件中,PACER控制器包括(一)一个保存副本的读取单元,它服务于预选专家读取的需求,而不是从HBF读取这些专家,(二)一个HBM写出节奏引擎,它将HBM写出预选专家,(三)终生控制引擎,它将无用的预选内容的闪存读数限制在存储专家在HBM保存的闪存读数.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 为此,我们提出PACER(在Read扰动下对专家进行推介和缓存).；2. PACER的关键思想是使专家预知资源,这样一个预取只使用推理加速器留下的闲置的HBM带宽,KV缓存不占用的HBM容量,闪存读取存储在HBM保存的专家.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "To this end, we propose PACER (Prefetching And Caching of Experts under Read disturb).",
-      "The key idea of PACER is to make expert prefetching resource-aware, so that a prefetch uses only the HBM bandwidth that the inference accelerator leaves idle, the HBM capacity that the KV cache does not occupy, and the flash reads that storing experts in HBM saves."
-    ]
+    "abstract_cn": "前沿混合专家（MoE）大语言模型（LLM）的权重超出了现代加速器的封装内存储容量。高带宽闪存（HBF）以高带宽内存（HBM）的封装形态堆叠 NAND 闪存裸片，以弥补这一容量缺口。然而，MoE 模型稀疏且动态的专家选择限制了按需取数的 HBF 控制器的性能。一种可能的解决方案是借鉴 MoE 卸载系统，提前预取专家。\n\n我们的目标是高效地将专家从 HBF 预取到 HBM，以提高配备 HBF 的推理加速器上 MoE 大语言模型推理的解码吞吐量。为此，我们提出 PACER（Prefetching And Caching of Experts under Read disturb，即读干扰约束下的专家预取与缓存）。PACER 的核心思路是让专家预取感知资源约束，使预取仅使用推理加速器空闲的 HBM 带宽和 KV 缓存未占用的 HBM 容量，并将预取的闪存读取开销约束在把专家保存在 HBM 中所节省的闪存读取次数以内。PACER 在软件和硬件中都采用了这一思路。软件方面，PACER 运行时管理位于 HBM 中的专家缓存，并采用基于提示的保护式替换策略，确保预取的专家在其所属层的专家计算内核执行完毕前不会被驱逐。硬件方面，PACER 控制器包含 3 个组件。（1）保留副本的读取单元，利用已预取的专家副本响应按需读取，从而省去对 HBF 中相应专家的读取。（2）HBM 写入限流引擎，对将预取专家写入 HBM 的操作进行限流。（3）寿命控制引擎，使无效预取造成的闪存读取次数不超过将专家保存在 HBM 中所节省的闪存读取次数。",
+    "takeaway": "PACER 面向配备 HBF 的加速器，将专家预取到 HBM，以提高 MoE 大语言模型的解码吞吐量。它利用空闲 HBM 带宽和 KV 缓存未占用的容量，并以专家缓存节省的闪存读取次数为上限，约束无效预取引起的额外读取。",
+    "innovation": "1. 提出资源感知的专家预取，以空闲 HBM 带宽、KV 缓存未占用的 HBM 容量及专家缓存节省的闪存读取次数约束预取；2. 在运行时采用基于提示的缓存替换策略，将预取专家保护至其所属层的专家计算内核执行完毕；3. 在控制器中加入保留副本的读取单元，以已预取的专家响应按需读取；4. 加入 HBM 写入限流引擎，约束预取专家写入 HBM 的速率；5. 加入寿命控制引擎，将无效预取引起的闪存读取次数限制在专家缓存所节省的读取次数内。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.02939",
@@ -298,13 +244,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.02939v1",
     "arxiv_url": "https://arxiv.org/abs/2612.02939v1",
     "source": "arxiv",
-    "abstract_cn": "布尔满足性(SAT)解决器支持核查、时间安排和安全,困难问题可能需要多年CPU时间。 【该句原文】Yet solvers improve by only 4.6% per year on average, and their core algorithm, Conflict-Driven Clause Learning (CDCL), has remained unchanged for three decades, which makes it an ideal target for hardware specialization. 尽管如此,CDCL在实际操作中仅运行在单线上CPUs:其精细的纹理数据依赖性排除了有效的平行,工业问题需要离芯存储器,之前没有完整的CDCL加速器支持. 我们的洞察力是,这些依赖性是结构性的,因此定制硬件可以安全地与轻量级同步化CDCL并列,而直接控制内存布局和预设则隐藏了CDCL指针追逐的离芯片空隙. 由此产生的并行性进一步解锁了对顺序处理器没有回报的算法改进. 我们提出Sattva,这是第一个硬件-算法共同设计的CDCL加速器,具有非芯片的可伸缩性,也是第一个在硬件中运行Kissat大部分的搜索heuristics. 它在核心和线程上平行地传播文字,每回合学习几个冲突,通过SAT-tailored优先排队来决定,并选择MiniSat的或大部分Kissat的搜索heuristics. 建于一个FPGA上,测量为206 MHz,Sattva,在加速器自己的基准上比之前的每个SAT加速器快5-793x,在它们上比CPU解器快3-454x. 每个周期,它做6-8x的搜索工作与一个CPU核心一样多. 预计为3 GHz,它解决了100个随机抽样的SAT竞争2026个案例中的49个,其中MiniSat解决22和Kissat 36,并且比它们快41x和4x. 在三星8nm中,Sattva提供13x Kissat每mm^2的性能CPU.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出Sattva,这是第一个硬件-算法共同设计的CDCL加速器,具有非芯片的可伸缩性,也是第一个在硬件中运行Kissat大部分的搜索heuristics.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present Sattva, the first hardware-algorithm co-designed CDCL accelerator with off-chip scalability, and the first to run most of Kissat's search heuristics in hardware."
-    ]
+    "abstract_cn": "布尔可满足性（SAT）求解器是验证、调度和安全等应用的基础，困难问题可能消耗数年 CPU 时间。然而，求解器性能平均每年仅提高 4.6%，其核心算法冲突驱动子句学习（CDCL）已沿用 30 年，这使其成为理想的专用硬件加速对象。实践中，CDCL 仍只以单线程方式在 CPU 上运行。细粒度的数据依赖使其难以有效并行化，而工业问题需要使用片外存储，此前的完整 CDCL 加速器均不支持这一需求。我们的观察是，这些依赖由算法结构决定，因此专用硬件可以借助轻量级同步安全地并行执行 CDCL，同时直接控制存储布局与预取，掩蔽 CDCL 沿指针逐级访问时产生的片外访问延迟。这种并行性还使得一些在顺序处理器上无法带来收益的算法改进能够发挥作用。我们提出 Sattva，这是首个支持片外扩展的硬件与算法协同设计 CDCL 加速器，也是首个在硬件中运行 Kissat 大部分搜索启发式策略的加速器。它跨核心和线程并行传播文字，每轮从多个冲突中学习，使用针对 SAT 定制的优先队列进行分支决策，并支持选用 MiniSat 的搜索启发式策略或 Kissat 的大部分搜索启发式策略。Sattva 在 FPGA 上以 206 MHz 实测，在各既有 SAT 加速器各自的基准上，速度分别达到对应加速器的 5–793 倍，并在这些基准上达到 CPU 求解器的 3–454 倍。其每周期完成的搜索工作量是单个 CPU 核心的 6–8 倍。按 3 GHz 频率推算，Sattva 可解决从 SAT Competition 2026 中随机抽取的 100 个实例中的 49 个，MiniSat 和 Kissat 分别解决 22 个和 36 个，Sattva 的速度分别是两者的 41 倍和 4 倍。采用三星 8 nm 工艺时，Sattva 每平方毫米的性能是 Kissat 在 CPU 上每平方毫米性能的 13 倍。",
+    "takeaway": "Sattva 通过硬件与算法协同设计实现了支持片外存储扩展的并行 CDCL，在 206 MHz FPGA 实测中，于各既有 SAT 加速器各自的基准上达到对应加速器速度的 5–793 倍、CPU 求解器速度的 3–454 倍。按 3 GHz 推算，它解决了从 SAT Competition 2026 随机抽取的 100 个实例中的 49 个，MiniSat 和 Kissat 分别解决 22 个和 36 个，Sattva 的速度分别是两者的 41 倍和 4 倍。",
+    "innovation": "1. 利用 CDCL 数据依赖的结构特性，通过轻量级同步实现跨核心和线程的安全并行文字传播；2. 直接控制存储布局与预取，掩蔽沿指针逐级访问的片外存储延迟，支持片外扩展；3. 每轮从多个冲突中学习，利用并行性提高搜索效率；4. 使用针对 SAT 定制的优先队列进行分支决策；5. 在硬件中支持选用 MiniSat 的搜索启发式策略或 Kissat 的大部分搜索启发式策略。",
+    "enrichment_method": "codex"
   }
 ]

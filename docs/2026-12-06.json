@@ -20,9 +20,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：Longitudinal laboratory and diabetes-clinic records from Iran are not available for independent research. We describe a synthetic cohort generated from the records of a clinical laboratory and a diabetes clinic covering 2012 to 2025。",
-    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "伊朗的纵向医学检验和糖尿病门诊记录无法用于独立研究。我们介绍了一个基于某医学检验实验室和某糖尿病门诊 2012 至 2025 年记录生成的合成队列。第 1 版包含 194,745 份合成患者纵向记录，其中 12,456 份附有结构化的糖尿病门诊档案，包括用药、生命体征、就诊问询项目和临床风险评分。医学检验记录由序列条件树模型生成，门诊文档由独立的生成层生成。仅使用该版本训练的模型在留作测试的真实患者数据上，对后续出现糖化血红蛋白偏高、空腹血糖偏高和低密度脂蛋白胆固醇（LDL-C）偏高的预测，其 ROC 曲线下面积分别为 0.729、0.850 和 0.710。研究通过比较记录被用于生成队列的患者与记录未被使用的患者，实证评估了隐私性。判断患者记录是否被使用的表现与随机猜测无异，且前一组患者的任何敏感字段都没有更容易被推断。合成的门诊记录仍可与真实记录区分，多项门诊数据保真度检查未通过，隐私规则是在获知早期结果后修订的，且该版本没有形式化的隐私保证。该版本仅授权指定接收方使用，另有评估样本公开提供。",
+    "takeaway": "仅用第 1 版合成队列训练的模型在留出的真实患者数据上预测后续糖化血红蛋白、空腹血糖和 LDL-C 偏高，ROC 曲线下面积分别为 0.729、0.850 和 0.710。实证测试中的成员身份推断表现与随机猜测无异，但多项门诊保真度检查未通过，且该版本没有形式化隐私保证。",
+    "innovation": "1. 采用序列条件树模型生成纵向医学检验记录，并以独立的生成层构建结构化糖尿病门诊文档；2. 仅用合成队列训练模型，并在留出的真实患者数据上评估预测效用；3. 比较记录被使用和未被使用的患者，实证评估成员身份和敏感字段的可推断性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.04670",
@@ -48,9 +49,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Large language models (LLMs) can translate SAP Adaptive Server Enterprise (ASE) Transact-SQL to Microsoft SQL Server, but a translation that compiles may still behave differently. We present VeriMig, a framework that checks each translation with four gates: deployment, a lint for remaining ASE const...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "大语言模型（LLM）可以将 SAP Adaptive Server Enterprise（ASE）的 Transact-SQL 转换为 Microsoft SQL Server 可用的代码，但即使转换结果能够编译，其行为仍可能发生变化。我们提出 VeriMig 框架，对每份转换结果执行 4 道验证：部署、静态检查是否残留 ASE 语法构造、与经审查的参考译本进行差分执行，以及数据核对。只有前两道验证向模型的修复循环提供反馈，因此参考译本不会影响由其评判的转换结果。我们给出了涵盖 15 类方言差异的分类体系，构建了包含 46 个开发用例和 6 个留出存储过程的语料库，并评估了 5 个本地托管的代码模型。由于没有 ASE 服务器，预期行为以参考译本为依据，其中 14 个参考译本依据 ASE 文档所描述的语义，未经 ASE 实际执行验证。对于表现最好的本地模型，使用普通提示时，与参考译本的一致率为 53.0%，加入已知方言差异清单后升至 81.1%，加入修复循环后达到 87.9%。清单提升了全部 5 个本地模型的表现，修复带来的进一步提升未达到统计显著性。使用普通提示生成的转换结果中，40.2% 能够编译并通过静态检查，但行为仍与参考译本不一致。在留出的存储过程上，普通提示和修复循环的一致率分别为 33.3% 和 66.7%。一个托管的参照模型在使用普通提示时达到 97.0%，加入清单后达到 100.0%，表明此类失败主要出现在规模较小的本地模型中。故障注入研究表明，在受测方法中，只有对无歧义编码后的数据行逐行计算哈希，才能检测出所有受测数据故障。所有研究产物均已公开。",
+    "takeaway": "对于表现最好的本地模型，方言差异清单将基于参考译本衡量的一致率从普通提示的 53.0% 提升至 81.1%，加入修复循环后达到 87.9%，但修复带来的进一步提升未达统计显著性。普通提示生成的结果中，40.2% 虽能编译并通过静态检查，行为仍与参考译本不一致。",
+    "innovation": "1. 提出 VeriMig，以部署、残留 ASE 构造静态检查、差分执行和数据核对验证转换结果，并仅将前两道验证的结果反馈给修复循环；2. 建立包含 15 类方言差异的分类体系，并将已知差异整理为提示清单；3. 构建包含 46 个开发用例和 6 个留出存储过程的评估语料库",
+    "enrichment_method": "codex"
   },
   {
     "id": "2611.41203",
@@ -76,8 +78,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Paper-reviewer assignment is a cornerstone of peer review, yet achieving high assignment quality at modern conference scale, where leading venues now receive tens of thousands of submissions, remains challenging on two fronts. First, existing affinity-estimation methods operate in flat lexical or em...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "将论文分配给审稿人是同行评审的基础。如今，顶级会议的投稿量已达数万篇，要在这一规模下保证分配质量，仍面临两方面的挑战。首先，现有的匹配度估计方法在扁平的词汇空间或嵌入空间中运行，缺少对主题间层级关系的建模，因此难以区分细粒度的专业匹配与宽泛的主题重合。其次，现有平台将审稿人池视为固定且仅限本次会议的资源，出现专业领域覆盖缺口时，程序委员会主席必须手动招募更多审稿人。我们提出学术数据管理系统 TaxoReview，使用相互协调的分类体系表示专业知识和主题，以解决这两项局限。TaxoReview 整合了 3 个组件。局部分类体系构建器（Local Taxonomy Builder）为特定会议自动构建加权分类体系，并根据叶节点分布之间的树 Wasserstein 距离计算匹配度。全局分类体系索引（Global Taxonomy Index）以大规模专家数据湖中的规范化专业知识单元为基础，维护一个可持久化、增量更新的有向无环分类体系。全局与局部分类体系对齐器（Global-Local Taxonomy Aligner）借助经过校准的树结构代理度量连接两套分类体系，实现可扩展的专家检索。在多个基准上的实验表明，相比先进基线，TaxoReview 的匹配度估计表现最多提升 14.6%。校准后的代理评分与精确的树 Wasserstein 评分之间的 Spearman 相关系数为 0.91。在包含 24 万名专家的数据湖中，TaxoReview 能够扩充审稿人池，成本与扁平索引基线相当。",
+    "takeaway": "在多个基准上，TaxoReview 的匹配度估计表现较先进基线最多提升 14.6%，校准后的代理评分与精确树 Wasserstein 评分的 Spearman 相关系数为 0.91。系统可从包含 24 万名专家的数据湖中扩充审稿人池，成本与扁平索引基线相当。",
+    "innovation": "1. 构建会议专属的加权局部分类体系，利用叶节点分布之间的树 Wasserstein 距离计算论文与审稿人的匹配度；2. 以规范化专业知识单元为基础，为专家数据湖建立可持久化、增量更新的有向无环全局分类索引；3. 通过经过校准的树结构代理度量对齐全局与局部分类体系，实现可扩展的专家检索",
+    "enrichment_method": "codex"
   }
 ]
