@@ -24,9 +24,10 @@
       "直接涉及 GPU 加速数据库操作",
       "与 GPU 数据库主题中等相关"
     ],
-    "abstract_cn": "本文研究GPU SQL 处理、GPU 内存管理相关技术。\n\n核心内容：Vectors are becoming a standard data type in databases. While database engines typically serve vector search as a lookup of one query vector or a small batch, a growing class of workloads require joining two columns of vectors within a query, such as semantic deduplication, entity resolution, and of...。",
-    "takeaway": "本文聚焦GPU SQL 处理、GPU 内存管理，与 GPU 数据库主题中等相关，可能提供间接参考价值。",
-    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 优化查询处理流程；3. 改进内存管理策略"
+    "abstract_cn": "向量正在成为数据库中的标准数据类型。数据库引擎通常针对单个查询向量或一小批查询向量提供向量检索，但越来越多的工作负载需要在一条查询中连接两列向量，例如语义去重、实体解析和离线推荐。我们将这一操作称为向量连接。它类似于关系连接，但每对向量需要执行数百到数千次乘加运算，因此计算量大得多。这种计算模式更适合在 GPU 上执行。我们提出一种针对 GPU 优化的向量连接算子，提供精确和近似两种变体，并将其集成到原生 GPU 分析引擎 Sirius 中。向量连接可以用 SQL 表达，并与常规 SQL 算子共同纳入查询计划。我们使用一种新的抽象来构建向量连接，即 GPU 内向量连接内核，它可以连接两批均可容纳在 GPU 显存中的向量。该内核基于 NVIDIA cuVS 的暴力搜索实现，并采用两项额外优化：（1）融合逐行阈值过滤，（2）在保持精确性的前提下对向量进行量化。这两项优化合计使连接内核加速 7.2–9.7 倍。基于该内核，Sirius 精确连接相对于在 CPU 上运行的 Faiss 和 DuckDB 分别实现 10–91 倍和 400–7,400 倍加速。计入索引构建时间后，Sirius 基于分区的近似连接相对于使用 GPU 向量索引（IVF-SQ）的索引连接加速 3.0–18 倍，相对于 DuckDB 在 CPU 上执行的 HNSW 索引连接加速 102–178 倍。在包含向量连接的复杂 SQL 查询上，Sirius 相对于 DuckDB 加速 48–2,600 倍，相对于 MaxVec 加速 4.2–87 倍。",
+    "takeaway": "Sirius 可在复杂 SQL 查询中执行 GPU 向量连接，端到端相对于 DuckDB 和 MaxVec 分别加速 48–2,600 倍和 4.2–87 倍。计入索引构建时间后，其基于分区的近似连接相对于使用 GPU 向量索引（IVF-SQ）的索引连接加速 3.0–18 倍。",
+    "innovation": "（1）提出 GPU 优化的精确和近似向量连接算子，并将其集成到 Sirius，使其可与常规 SQL 算子共同执行；（2）提出 GPU 内向量连接内核这一抽象，连接可容纳在 GPU 显存中的两批向量；（3）在基于 NVIDIA cuVS 暴力搜索的内核中融合逐行阈值过滤；（4）在保持连接精确性的前提下对向量进行量化；（5）在该内核之上实现基于分区的近似向量连接。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07423",
@@ -51,9 +52,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究向量数据库、扫描相关技术。\n\n核心内容：Retrieval-augmented generation is moving onto phones and other edge devices, where the retrieval layer must fit in a small binary, run without a server, and perform well on mobile processors. We present EdgeVDB, an open-source embedded vector database written in C++17 with a single C interface used ...。",
-    "takeaway": "本文聚焦向量数据库、扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "检索增强生成（RAG）正逐步部署到手机及其他边缘设备上。这要求检索层能够封装在体积较小的二进制文件中，无需服务器即可运行，并在移动处理器上达到良好性能。我们提出 EdgeVDB，一款以 C++17 编写的开源嵌入式向量数据库，Kotlin、Swift 和 Python 绑定共用同一个 C 接口。EdgeVDB 以 HNSW 索引为核心，将词法（BM25）和结构化排序信号、基于规则的实体图、对象与关系存储以及设备间复制封装在一个 324 KB 的库中。我们使用真实的句子嵌入在 4 台 Android 设备上评估该索引。这些设备采用来自 2 家厂商的处理器，涵盖 1 款旗舰芯片（Snapdragon 8 Gen 3）和 3 款中端芯片。在全部 4 台设备上，EdgeVDB 在高召回率下都是所测引擎中最快的。在包含 57,638 个向量的数据集上，当 recall@10 达到 0.994 时，旗舰设备的单查询延迟中位数为 0.48 ms，中端设备为 0.61–0.72 ms。相同召回率下，EdgeVDB 相比 hnswlib 和 zvec 加速 1.7–2.3 倍，相比穷举扫描加速 6–12 倍，相比 sqlite-vec 快约 2 个数量级。这一结果得益于两项工作。第一，我们记录并量化了 HNSW 构建中一个成熟库会规避却容易引入的问题：如果裁剪超出容量的邻居列表时仅依据距离，基于多样性选择所保留的长程连边就会丢失。在簇内数据分布紧密的情况下，无论投入多少搜索开销，召回率都会停滞在一定水平。第二，我们描述了一种低内存开销的增量式方法来保持邻居列表的多样性，每个节点仅需额外 1 字节，并使构建时间恢复到仅按距离裁剪时的水平。最后，我们总结了面向移动处理器的设计经验，包括为何基于量化（int8）的图遍历目前在这些处理器上还无法带来净收益。",
+    "takeaway": "EdgeVDB 将端侧检索功能封装在 324 KB 的库中。在对 57,638 个句向量检索并达到 0.994 recall@10 时，其单查询延迟中位数在旗舰 Android 设备上为 0.48 ms，在 3 台中端设备上为 0.61–0.72 ms，同召回率下较 hnswlib 和 zvec 加速 1.7–2.3 倍。",
+    "innovation": "（1）以 HNSW 为核心，在 324 KB 的嵌入式库中集成词法和结构化排序信号、规则实体图、对象与关系存储及设备间复制，并提供供多语言绑定共用的 C 接口；（2）识别并量化 HNSW 仅按距离裁剪邻居时因丢失长程连边而导致的召回率瓶颈；（3）提出每节点仅增加 1 字节的增量式邻居多样性维护方法，使构建时间恢复到仅按距离裁剪的水平。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07772",
@@ -85,9 +87,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究向量数据库、异构计算相关技术。\n\n核心内容：Long-running AI agents continuously generate observations, tool results, state updates, artifacts, memories, and inter-agent messages. Reusing these records requires semantic retrieval together with object identity, causal provenance, temporal validity, and access scope。",
-    "takeaway": "本文聚焦向量数据库、异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 异构 CPU-GPU 协同执行策略"
+    "abstract_cn": "长期运行的 AI 智能体会不断生成观察记录、工具返回结果、状态更新、制品、记忆以及智能体间消息。复用这些记录既需要语义检索，也需要考虑对象标识、因果溯源、时间有效性和访问范围。现有系统往往将这些职责分散到关系数据库、向量数据库和混合存储系统中，由应用负责协调状态演化、跨对象关系和证据重建。\n\n我们提出 Plasmod，一款面向智能体的原生数据库，将不断演化的执行上下文作为持久化数据库状态来管理。Plasmod 将运行时活动记录为具有因果联系的事件，并将其物化为带类型的规范对象，包括记忆、智能体状态和制品，同时显式记录对象间的关系及其版本。检索索引作为权威规范状态的派生投影进行维护。4 条协同的执行链分别支持数据摄取、记忆演化、查询与证据构建以及多智能体协作。查询从规范对象中补全检索候选项，并返回附带版本、关系、来源和策略上下文的证据。这些机制支持可追溯、受治理的访问，并减少应用层的协调工作。\n\n我们评估了 Plasmod 的检索性能、异构对象摄取、混合写入工作负载下的数据新鲜度、可见性模式、动态状态维护和事件日志重建。结果表明，Plasmod 的检索性能具有竞争力，数据摄取高效，并且能够准确访问动态状态。消融实验展示了事件日志重放、按类型物化、证据构建、访问治理和分层存储各自的贡献。源代码见 https://github.com/CodeSoul-co/Plasmod。",
+    "takeaway": "Plasmod 将智能体活动物化为保留版本、关系和来源的持久化对象，使语义查询能够返回附带策略上下文的可追溯证据。摘要报告其检索性能具有竞争力，异构对象摄取高效，且能够准确访问动态状态。",
+    "innovation": "（1）用具有因果联系的事件记录运行时活动，并将其物化为具有显式关系和版本的带类型规范对象；（2）将检索索引维护为权威规范状态的派生投影；（3）通过 4 条协同执行链支持数据摄取、记忆演化、查询与证据构建以及多智能体协作；（4）在查询时从规范对象补全候选项，并返回带有版本、关系、来源和策略上下文的证据；（5）采用事件日志重放、访问治理和分层存储，摘要未进一步说明其实现。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07643",
@@ -110,9 +113,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：This paper presents PredLock, a static analysis framework that detects potential database deadlocks in applications built on Object-Relational Mapping (ORM) frameworks. In such applications, deadlocks arise from the interaction between the transaction logic of the application, the SQL that the ORM g...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "本文提出 PredLock，一种用于检测基于对象关系映射（ORM）框架构建的应用中潜在数据库死锁的静态分析框架。在这类应用中，死锁源于应用事务逻辑、ORM 生成的 SQL 与数据库获取的锁之间的相互作用，通常要等到运行时形成循环等待之后才能检测到。现有方法要么在部署后响应死锁，要么依赖单元测试的覆盖范围，因而未测试的路径得不到分析。一般而言，精确判定应用是否可能发生死锁是不可判定的，因此 PredLock 以尽量避免漏报为目标，报告潜在死锁。它直接依据源代码、ORM 映射和数据库模式元数据推理应用事务语义，分析范围超出应用发出的 SQL，无需运行时跟踪记录或工作负载重放。一个包含 5 个步骤的静态提取器重建事务边界和每次数据访问调用背后的 SQL。死锁分析器构建语句冲突（Statement-Conflict，SC）图，并使用可满足性模理论（SMT）求解器检查候选环路。整套流程采用容器化部署，在 CI/CD 工作流中运行。我们在 3 个开源项目和 1 个闭源工业单体应用上评估了 PredLock。在开源项目上，PredLock 报告潜在死锁的查准率为 84.4%。在 MariaDB 上对其中 1 个项目的报告进行重放时，86.1% 的报告可复现为实际死锁。每个开源项目的分析耗时 46–101 秒，说明静态死锁预测可作为 CI/CD 中实用的合并前检查。PredLock 的源代码已公开。",
+    "takeaway": "PredLock 在 3 个开源 ORM 项目上检测潜在数据库死锁的查准率为 84.4%，每个项目耗时 46–101 秒，可用于 CI/CD 合并前检查。在 MariaDB 上重放其中 1 个项目的报告时，86.1% 的报告复现为实际死锁。",
+    "innovation": "（1）直接从源代码、ORM 映射和模式元数据分析应用事务语义，无需运行时跟踪或工作负载重放；（2）用 5 步静态提取流程重建事务边界和数据访问调用对应的 SQL；（3）构建语句冲突图，并通过 SMT 求解器检查候选环路；（4）将检测流程容器化并接入 CI/CD。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07061",
@@ -135,9 +139,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究OLTP、延迟优化相关技术。\n\n核心内容：Database engines and enterprise knowledge graphs frequently evaluate decisions over dynamic candidate sets---selecting physical query plans under stale statistics, routing multi-dialect tools, or triaging subgraphs when valid options vary per request. Classical fixed-head classifiers require retrain...。",
-    "takeaway": "本文聚焦OLTP、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "数据库引擎和企业知识图谱经常需要在动态候选集合上做决策，例如在统计信息过时的情况下选择物理查询计划、为多方言工具进行路由，或在有效选项随请求变化时对候选子图进行筛选和优先级排序。传统的固定输出头分类器每当候选选项变化时都需要重新训练，而直接用多选题提示语言模型会面临位置偏差、校准不良，以及对亚毫秒级 OLTP 路径而言难以接受的延迟。我们研究了与 samyama-graph 协同设计的紧凑型开放权重动态决策模型 Shoonya-Decision，两个版本分别具有 312.1 百万和 1,065.1 百万参数。研究涵盖 4 项预注册假设（H1–H4）和 4 项阴性对照（NC1–NC4）。在 Samyama-KG-Decision-Bench-120 上，我们证伪了字母词元绑定方案（[A]–[F]）。受小模型的符号绑定瓶颈所限，其准确率停留在 40.83%，选项顺序翻转率为 60.00%。批量选项验证边际评分（logit('Yes') − logit('No')）、概率分布蒸馏（AdvKD）及温度缩放将翻转率降至 0.00%，并达到 67.50% 的准确率（LoRA 热切换耗时 3.33 μs）。模型独立运行时的准确率为 66.67%，预期校准误差（ECE）为 0.0823，[ABSTAIN] 召回率为 100.0%。在未见过的选项上，该方法的准确率比 13 类神经网络基线高 22.92 个百分点（41.67% 对 18.75%）。在 Samyama-DBPlan-Bench-100 的实际执行中，无门控推理使原本耗时 0.077 ms 的 OLTP 读操作耗时增至 338 倍（NC3）。采用代价门控（阈值 τ_gate = 5.0 ms）后，查询计划选择准确率达到 87.0%–89.0%，错误结果泄漏为 0 次（NC4），在线加速比为 9.65 倍，固定模板时加速比为 97.18 倍（由 24.05 s 降至 0.25 s）。",
+    "takeaway": "在 Samyama-KG-Decision-Bench-120 上，批量选项验证评分结合蒸馏与校准将选项顺序翻转率从字母词元绑定方案的 60.00% 降至 0.00%，对未见选项的准确率比 13 类神经网络基线高 22.92 个百分点。在 Samyama-DBPlan-Bench-100 实测中，采用 5.0 ms 代价门控阈值后，计划选择准确率为 87.0%–89.0%，错误结果泄漏为 0 次，在线加速比为 9.65 倍。",
+    "innovation": "（1）将紧凑型开放权重动态决策模型 Shoonya-Decision 与 samyama-graph 协同设计，以处理候选集合随请求变化的决策；（2）通过批量选项验证计算各选项的 Yes 与 No 对数几率分数之差；（3）结合 AdvKD 概率分布蒸馏与温度缩放训练和校准动态决策模型；（4）在物理查询计划决策中引入代价门控，按阈值决定是否调用模型推理。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07381",
@@ -163,9 +168,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Consider the classic problem of answering conjunctive queries with output variables over databases with functional dependencies (FDs). We study the problem of answering such queries with constant delay after linear-time preprocessing。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "考虑在带有函数依赖（FD）的数据库上求解含输出变量的合取查询这一经典问题。我们研究如何在线性时间预处理后以常数延迟枚举这类查询的结果。我们证明了一个完备的二分定理，解决了 Carmeli 和 Kröll（2020）提出的一个开放问题。在标准的细粒度复杂性猜想成立的前提下，带函数依赖的查询能由组合算法在线性时间预处理后以常数延迟枚举结果，当且仅当该查询是 FD-free-connex 的。（对于全查询，这一二分定理对任意算法均成立。）我们的方法也适用于带有划分约束（PC）的关系上的查询，并在这一情形下同样得到完备的线性时间二分定理。我们的所有结果均可推广到任意交换半环上的和积查询，从而涵盖查询求解的计数与优化变体。我们的主要技术贡献是将团嵌入技术扩展为满足函数依赖的超团嵌入。该技术能够处理带有函数依赖的数据库，并能分析以往技术无法处理的查询，由此得出上述精确的二分定理。",
+    "takeaway": "在标准细粒度复杂性猜想下，组合算法能够在线性时间预处理后以常数延迟枚举带函数依赖的合取查询结果，当且仅当查询满足 FD-free-connex 条件。对全查询，该结论适用于任意算法。论文还为带划分约束的查询建立了完备的线性时间二分定理，且所有结果均可推广至任意交换半环上的和积查询。",
+    "innovation": "1. 将团嵌入扩展为满足函数依赖的超团嵌入，以处理带函数依赖的数据库并分析以往技术无法处理的查询。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.06806",
@@ -190,8 +196,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究聚合相关技术。\n\n核心内容：Entity resolution (ER) partitions noisy records into clusters of distinct real-world objects. Standard pipelines first group candidates into blocks and then run a matcher inside each block。",
-    "takeaway": "本文聚焦聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 智能缓存与数据放置优化"
+    "abstract_cn": "实体消解（ER）将含噪声的记录划分为多个簇，每个簇对应一个不同的现实世界实体。标准流程先将候选记录分块，再在各块内运行匹配器。由于候选记录对的数量随块大小呈二次增长，匹配阶段调用预训练语言模型（PLM）或大语言模型（LLM）占据了运行时间和 API 成本的大部分，而现有批处理方法仍会将分块后的每条记录送入模型。基于向量的分块方法已经为每条记录生成并缓存嵌入向量，再利用向量间的余弦相似度构建加权块内图。在图中，同一实体的重复记录形成稠密子图，与其他实体的连接较弱。CohesER 增加了一个通用的预匹配（Pre-Matching）层，在调用模型前，将明显由重复记录构成的子图各收缩为一条以中心记录（medoid）为代表、词元数固定的超记录。由于收缩不可逆，我们证明精确凝聚分解问题是 NP 完全的，并提出 α-核-团（α-Core-Clique，ACC）方法。该方法采用自顶向下分解，并为每个块使用基于中位数绝对偏差（MAD）的自适应下限。随后，CohesER 使用问题选择策略（QSS）求解收缩所得的商图，以贪心方式将相互连通、尚未判定是否匹配的记录对组成批次。在 9 个基准上，预匹配使 4 个基于 PLM 或 LLM 的匹配器获得 4.9 至 6.6 倍加速。与领先的上下文内聚类方法相比，CohesER 的平均聚类准确率最高，API 成本为对照方法的 1/1.6 至 1/16.1，运行速度为其 2.8 至 24.4 倍。",
+    "takeaway": "在 9 个基准上，预匹配使 4 个基于 PLM 或 LLM 的匹配器获得 4.9 至 6.6 倍加速。与领先的上下文内聚类方法相比，CohesER 的平均聚类准确率最高，API 成本为对照方法的 1/1.6 至 1/16.1，运行速度为其 2.8 至 24.4 倍。",
+    "innovation": "1. 引入通用预匹配层，在调用模型前将明显的重复记录子图收缩为以中心记录为代表、词元数固定的超记录；2. 提出 α-核-团（ACC）方法，使用基于每个块的中位数绝对偏差设定的自适应下限进行自顶向下分解；3. 提出问题选择策略（QSS），在商图上以贪心方式对相互连通且匹配状态未定的记录对进行批处理。",
+    "enrichment_method": "codex"
   }
 ]

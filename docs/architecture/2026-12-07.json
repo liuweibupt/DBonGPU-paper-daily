@@ -17,15 +17,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.07388v1",
     "arxiv_url": "https://arxiv.org/abs/2612.07388v1",
     "source": "arxiv",
-    "abstract_cn": "大语言模型(LLM)推理服务于更长的语境. 在解码中,每个新令牌都会读取所有加权数以及所有早期令牌的密钥和值,即KV缓存. 随着KV缓存的增多,HBM堆栈首先耗尽了更多的请求容量(容量墙),而适合的请求读得不够快(带宽墙). 在两面墙之间,吞吐量几乎没有上升,所以增加的容量也必须计算. 现有的设计只跨过一面墙,替换GPU或DRAM单元格,或者在GPU旁边添加一个设备. 我们观察到,每HBM个死字的后端(BEOL)只持有线条,而RRAM跨栏是BEOL-compatible. 因此,我们提议RIHA,一种RRAM-in-HBM架构,将RRAM单一地结合在基座上死,在DRAM上死,而不改变GPU或堆高. RRAM存储KV缓存并计算注意力到位. 一组数组共享数组下的乘积单位,所以一个读为一组的所有查询头服务,数组只读. 【该句原文】The GPU drives the RRAM with six commands, and the runtime fills it with the data used least per read, including the routed experts of MoE models. 【该句原文】On an NVIDIA B200 GPU with eight HBM3E stacks and a logic-process Base die as in AttAcc and Duplex, RIHA raises the capacity per stack from 24 GiB to 50 GiB and the decoding throughput of GPT-3 175B, Llama-3-70B and Qwen3-235B to 4.1-5.3× that of the B200 at 21%-42% of the energy per token, 2.7-3.5× that of Duplex. 【该句原文】With the parameters of fabricated crosspoint memories it reaches 2.7-4.2×, and on a Rubin GPU with HBM4 2.3-4.2×, while added capacity alone gives only 1.1-1.3×. 【该句原文】On public request traces, a cell needs at most 1.1×10^{7} writes in five years.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 因此,我们提议RIHA,一种RRAM-in-HBM架构,将RRAM单一地结合在基座上死,在DRAM上死,而不改变GPU或堆高.；2. RRAM存储KV缓存并计算注意力到位.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We therefore propose RIHA, an RRAM-in-HBM architecture that integrates RRAM monolithically on the Base die and on the DRAM dies, without changing the GPU or the stack height.",
-      "The RRAM stores the KV cache and computes attention in place."
-    ]
+    "abstract_cn": "大语言模型（LLM）推理需要处理越来越长的上下文。在解码阶段，每生成 1 个词元，都要读取全部模型权重，以及此前所有词元的键和值，即 KV 缓存。随着 KV 缓存增大，HBM 堆栈首先因容量不足而无法容纳更多请求（容量墙），而已能容纳的请求又受限于数据读取速度（带宽墙）。在这两道瓶颈之间，吞吐量提升有限，因此新增容量还必须承担计算。现有设计要么只能突破其中一道瓶颈，要么需要更换 GPU 或 DRAM 存储单元，或在 GPU 旁增设器件。我们注意到，每片 HBM 裸片的后道互连层（BEOL）仅包含布线，而阻变存储器（RRAM）交叉阵列与 BEOL 工艺兼容。为此，我们提出 RIHA，一种将 RRAM 单片集成在 HBM 基础裸片（Base die）和 DRAM 裸片上的架构，无需改动 GPU 或改变堆栈高度。RRAM 存储 KV 缓存，并在原位执行注意力计算。每个阵列簇共享位于阵列下方的乘累加单元，使一次读取即可服务同组的所有查询头，且阵列在计算中只需执行读取操作。GPU 通过 6 条命令控制 RRAM，运行时系统将每次读取时利用程度最低的数据置入 RRAM，其中包括混合专家（MoE）模型中经路由选中的专家。在配备 8 个 HBM3E 堆栈的 NVIDIA B200 GPU 上，基础裸片采用与 AttAcc 和 Duplex 相同类型的逻辑工艺，RIHA 将每堆栈容量由 24 GiB 提升至 50 GiB，并使 GPT-3 175B、Llama-3-70B 和 Qwen3-235B 的解码吞吐量达到 B200 基线的 4.1–5.3 倍、Duplex 的 2.7–3.5 倍，每词元能耗为 B200 基线的 21%–42%。采用已制造的交叉点存储器的参数时，RIHA 的解码吞吐量达到基线的 2.7–4.2 倍，在配备 HBM4 的 Rubin GPU 上达到基线的 2.3–4.2 倍，而仅增加容量时只能达到基线的 1.1–1.3 倍。根据公开请求轨迹，5 年内单个存储单元最多需要写入 1.1 × 10⁷ 次。",
+    "takeaway": "在配备 8 个 HBM3E 堆栈的 NVIDIA B200 上，RIHA 将每堆栈容量从 24 GiB 提升至 50 GiB，3 个模型的解码吞吐量达到 B200 基线的 4.1–5.3 倍、Duplex 的 2.7–3.5 倍，每词元能耗为 B200 基线的 21%–42%。仅增加容量时，吞吐量只能达到基线的 1.1–1.3 倍。",
+    "innovation": "（1）将兼容 BEOL 工艺的 RRAM 单片集成在 HBM 基础裸片和 DRAM 裸片上，用于存储 KV 缓存并原位计算注意力；（2）在每个阵列簇下方设置共享乘累加单元，使一次阵列读取服务同组的所有查询头；（3）设计由 6 条命令组成的 GPU 控制接口，并由运行时将每次读取时利用程度最低的数据置入 RRAM，包括经路由选中的 MoE 专家",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07261",
@@ -46,17 +41,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.07261v1",
     "arxiv_url": "https://arxiv.org/abs/2612.07261v1",
     "source": "arxiv",
-    "abstract_cn": "大型语言模型(LLM)代理现在为芯片设计流程的许多步骤写代码,但任何到达硅的都一定要正确,无论模型报告自己的工作. 我们研究这个紧张的任务,到目前为止,它需要专家的布局设计师:绘制新的标准细胞. 【该句原文】We present AION (AI-Optimized Netlist-to-Layout), a fully open-source RTL-to-GDS flow in which an LLM agent extends the standard-cell library of the open IHP SG13G2 130nm PDK with cells derived from the target design. AION 将现有工具已经很好地解决的每个步骤都保持确定性,并且只在搜索不限时才使用模型:绘制布局. 布局被设置为编码任务:代理在正确逐构造原始的顶部写一个Python生成器,而不是原始的GDS. 代理永远不会被信任:它可能编辑一个单一文件,只有主机运行的DRC,LVS和可调节性检查接受一个布局,一个单元格只有在击败它替换的PDK单元格时才会进入库. 随着克劳德·奥普斯5.5的出现,我们记录的每个细胞在第一个循环转弯时都会通过验证,每个细胞的中位数为5.7分钟和32k输出令牌(约US1.31),而我们尝试的开放式模型则没有产生干净的细胞. 【该句原文】On a dual-precision posit ALU taped out in a Tiny Tapeout tile in September 2026, the extended library reduces standard-cell area by 8.37% and routed wirelength by 11.50% versus a PDK-only baseline, with clean signoff; on a RISC-V core and a SHA-256 core, it reduces area by 4.64% and 4.68% and wirelength by 5.25% and 9.93%. 【该句原文】We distill the lessons into takeaways for applying LLM agents to physical design.",
-    "takeaway": "【该句原文】On a dual-precision posit ALU taped out in a Tiny Tapeout tile in September 2026, the extended library reduces standard-cell area by 8.37% and routed wirelength by 11.50% versus a PDK-only baseline, with clean signoff; on a RISC-V core and a SHA-256 core, it reduces area by 4.64% and 4.68% and wirelength by 5.25% and 9.93%.",
-    "innovation": "1. 【该句原文】We present AION (AI-Optimized Netlist-to-Layout), a fully open-source RTL-to-GDS flow in which an LLM agent extends the standard-cell library of the open IHP SG13G2 130nm PDK with cells derived from the target design.；2. AION 将现有工具已经很好地解决的每个步骤都保持确定性,并且只在搜索不限时才使用模型:绘制布局.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On a dual-precision posit ALU taped out in a Tiny Tapeout tile in September 2026, the extended library reduces standard-cell area by 8.37% and routed wirelength by 11.50% versus a PDK-only baseline, with clean signoff; on a RISC-V core and a SHA-256 core, it reduces area by 4.64% and 4.68% and wirelength by 5.25% and 9.93%."
-    ],
-    "innovation_source": [
-      "We present AION (AI-Optimized Netlist-to-Layout), a fully open-source RTL-to-GDS flow in which an LLM agent extends the standard-cell library of the open IHP SG13G2 130nm PDK with cells derived from the target design.",
-      "AION keeps deterministic every step that existing tools already solve well and uses the model only where the search is open-ended: drawing the layout."
-    ]
+    "abstract_cn": "大语言模型（LLM）智能体如今能够为芯片设计流程中的许多环节编写代码，但无论模型如何评价自己的工作，最终落实到硅片上的设计都必须正确。我们选取一项迄今需要专业版图设计人员完成的任务来研究这一矛盾，即绘制新的标准单元。我们提出 AION（AI-Optimized Netlist-to-Layout），一套完全开源的 RTL 到 GDS 流程，其中 LLM 智能体从目标设计中提取新单元，用于扩展开源 IHP SG13G2 130 nm 工艺设计套件（PDK）的标准单元库。AION 在现有工具已经能够妥善解决的所有步骤中采用确定性流程，只在需要开放式搜索的版图绘制环节使用模型。AION 将版图绘制转化为编程任务，由智能体基于按构造即可保证正确性的原语编写 Python 生成器，免去直接编写原始 GDS 数据。智能体只允许修改 1 个文件，版图须经宿主环境运行的设计规则检查（DRC）、版图与原理图一致性检查（LVS）和可布线性检查验收。只有优于所替代的 PDK 单元，新单元才能纳入单元库。使用 Claude Opus 5.5 时，所有有日志记录的运行中，每个单元均在首轮迭代通过验证，每个单元的耗时和输出词元数的中位数分别为 5.7 分钟和 3.2 万个，成本约为 1.31 美元。试用的开放权重模型均未生成通过检查的单元。对于一款于 2026 年 9 月在 Tiny Tapeout 瓦片中流片的双精度 posit 算术逻辑单元（ALU），与仅使用 PDK 原有单元的基线相比，扩展后的单元库将标准单元面积减少 8.37%，将布线完成后的线长减少 11.50%，并顺利通过签核。在 RISC-V 核和 SHA-256 核上，面积分别减少 4.64% 和 4.68%，线长分别减少 5.25% 和 9.93%。我们据此总结了将 LLM 智能体用于物理设计的经验。",
+    "takeaway": "相较于仅使用 PDK 原有单元的基线，AION 在已流片的双精度 posit ALU 上将标准单元面积和布线后线长分别减少 8.37% 和 11.50%，并通过签核。使用 Claude Opus 5.5 时，有日志记录的单元均在首轮通过验证，试用的开放权重模型均未生成通过检查的单元。",
+    "innovation": "（1）构建完全开源的 RTL 到 GDS 流程 AION，从目标设计中提取新单元以扩展 IHP SG13G2 标准单元库，仅在版图绘制环节使用 LLM；（2）将版图绘制转化为基于按构造保证正确性的原语编写 Python 生成器的任务；（3）将智能体的编辑范围限制在 1 个文件内，由宿主环境执行 DRC、LVS 和可布线性检查，并仅纳入优于所替代 PDK 单元的新单元",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07217",
@@ -79,18 +67,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.07217v1",
     "arxiv_url": "https://arxiv.org/abs/2612.07217v1",
     "source": "arxiv",
-    "abstract_cn": "人类感知等雷达应用的数据驱动方法需要跨越不同目标和环境的数据,收集这些数据的成本激发了对原始复杂雷达数据生成的研究. 现有方法主要分为两类:直接生成原始复杂的雷达数据和生成中间表示. 直接生成涉及在复杂的雷达数据中学习目标条件与高维度物理信息之间的关系. 但是,中间代表可能省略重建原始数据所需的信息。 挑战在于降低学习任务的复杂性,同时尽量保留原始数据中的物理信息. 为了应对这一挑战,我们提议RaDiGen,一个基于多渠道有条件扩散的雷达数据生成框架。 框架使用域转换来方便学习. 它还调查原始信号域中恢复数据的条件. 它包括三个模块:预处理,有条件生成,以及复杂的雷达数据重建. 首先,预处理将短时间的Fourier变换(STFT)沿每个射程框的慢时间分开应用,以保存中间代表中的射程信息. 然后,一个带有U-Net denoiser的多通道有条件扩散模型在共享条件标签下共同生成所有射程通道的数据. 最后,重建模块使用反向变换来估计复杂的雷达数据,并检查恢复所需的信息. 在人类运动数据上,生成的中间代表实现平均结构相似指数(SSIM)0.8149. 这项工作为雷达数据的生成提供了一种新的方法,有可能补充针对代表性不足的目标条件的测量数据。",
-    "takeaway": "在人类运动数据上,生成的中间代表实现平均结构相似指数(SSIM)0.8149.",
-    "innovation": "1. 为了应对这一挑战,我们提议RaDiGen,一个基于多渠道有条件扩散的雷达数据生成框架。；2. 首先,预处理将短时间的Fourier变换(STFT)沿每个射程框的慢时间分开应用,以保存中间代表中的射程信息.；3. 最后,重建模块使用反向变换来估计复杂的雷达数据,并检查恢复所需的信息.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On human motion data, the generated intermediate representations achieve a mean structural similarity index (SSIM) of 0.8149."
-    ],
-    "innovation_source": [
-      "To address this challenge, we propose RaDiGen, a radar data generation framework based on multi-channel conditional diffusion.",
-      "First, preprocessing applies the short-time Fourier transform (STFT) along slow time separately in each range bin to preserve range information in the intermediate representation.",
-      "Finally, the reconstruction module uses inverse transforms to estimate complex radar data and examines the information needed for recovery."
-    ]
+    "abstract_cn": "人体感知等雷达应用中的数据驱动方法需要覆盖多种目标和环境的数据，而采集这些数据的成本推动了对原始复数雷达数据生成的研究。现有方法主要分为两类，一类直接生成原始复数雷达数据，另一类生成中间表示。直接生成需要学习目标条件与复数雷达数据中高维物理信息之间的关系。中间表示则可能遗漏重建原始数据所需的信息。挑战在于降低学习任务的复杂度，同时尽可能保留原始数据中的物理信息。为此，我们提出 RaDiGen，一种基于多通道条件扩散的雷达数据生成框架。该框架通过域变换降低学习难度，并研究在原始信号域中恢复数据所需的条件。框架包括预处理、条件生成和复数雷达数据重建 3 个模块。首先，预处理模块在每个距离单元内分别沿慢时间维执行短时傅里叶变换（STFT），以在中间表示中保留距离信息。随后，采用 U-Net 去噪器的多通道条件扩散模型在共享条件标签下联合生成所有距离通道的数据。最后，重建模块通过逆变换估计复数雷达数据，并考察恢复所需的信息。在人体运动数据上，生成的中间表示取得了 0.8149 的平均结构相似性指数（SSIM）。该工作提供了一种生成雷达数据的新方法，有望为实测数据中覆盖不足的目标条件补充样本。",
+    "takeaway": "RaDiGen 在人体运动数据上生成的中间表示达到 0.8149 的平均 SSIM，并通过逆变换估计原始信号域中的复数雷达数据，有望补充覆盖不足的目标条件下的实测样本。",
+    "innovation": "（1）在各距离单元内分别沿慢时间维执行 STFT，使中间表示保留距离信息；（2）采用带 U-Net 去噪器的多通道条件扩散模型，在共享条件标签下联合生成所有距离通道的数据；（3）利用逆变换估计复数雷达数据，并考察恢复原始信号所需的信息",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.07103",
@@ -115,19 +95,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.07103v1",
     "arxiv_url": "https://arxiv.org/abs/2612.07103v1",
     "source": "arxiv",
-    "abstract_cn": "Reed-Solomon (RS)代码在通信和存储系统中被广泛用于错误和擦除校正. Lin-Chung-Han快速傅里叶变换(LCH-FFT)通过快速的多诺评价和内插来减少RS编码和解码的复杂性. 但是,各种套装的蝴蝶系数LCH-FFT各不相同,需要成本高昂的通用有限场乘数,或者在平行执行中重复的恒倍率网络。 这种间接费用限制了LCH-FFT低计算复杂性带来的资源节约. 为了解决这个问题,我们得出一个矩阵因子化,将系数翻译从固定的FFT和IFFT内核中分离出来. 我们开发一种经过修改的递归乘法变换(MRMT),再利用中间结果来降低翻译的算术成本. 拟议的架构通过共享一个MRMT单元跨平行内核来消除通用乘数并减少常倍增硬件. 我们开发了系统编码、综合计算和Chien搜索的平行结构。 我们提出现场可编程门阵列(FPGA)和应用程序专用集成电路(ASIC)的实现(256,240)RS 编码器在\\mathb{F ?? 2^8}上与32-和64-符号并行. 【该句原文】Compared with FFT-based encoders and encoders based on matrix decomposition at equal parallelism, the proposed FPGA encoders use 15.21%-40.41% fewer lookup tables (LUTs) after routing. 64-符号-并行ASIC编码器相对于这些基线将路由后细胞面积减少43.46%-60.14%,估计功率减少47.02%-55.43%.",
-    "takeaway": "拟议的架构通过共享一个MRMT单元跨平行内核来消除通用乘数并减少常倍增硬件. 64-符号-并行ASIC编码器相对于这些基线将路由后细胞面积减少43.46%-60.14%,估计功率减少47.02%-55.43%.",
-    "innovation": "1. 我们开发一种经过修改的递归乘法变换(MRMT),再利用中间结果来降低翻译的算术成本.；2. 我们开发了系统编码、综合计算和Chien搜索的平行结构。；3. 我们提出现场可编程门阵列(FPGA)和应用程序专用集成电路(ASIC)的实现(256,240)RS 编码器在\\mathb{F ?? 2^8}上与32-和64-符号并行.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "The proposed architectures eliminate general-purpose multipliers and reduce constant-multiplication hardware by sharing one MRMT unit across parallel kernels.",
-      "The 64-symbol-parallel ASIC encoder reduces post-route cell area by 43.46%-60.14% and estimated power by 47.02%-55.43% relative to these baselines."
-    ],
-    "innovation_source": [
-      "We develop a modified recursive multiplication transform (MRMT) that reuses intermediate results to reduce the arithmetic cost of translation.",
-      "We develop parallel architectures for systematic encoding, syndrome computation, and Chien search.",
-      "We present field-programmable gate array (FPGA) and application-specific integrated circuit (ASIC) implementations of (256,240) RS encoders over \\mathbb{F}_{2^8} with 32- and 64-symbol parallelism."
-    ]
+    "abstract_cn": "里德–所罗门（RS）码广泛用于通信和存储系统中的纠错与纠删。Lin–Chung–Han 快速傅里叶变换（LCH-FFT）通过快速多项式求值与插值降低 RS 编解码复杂度。然而，LCH-FFT 的蝶形运算系数随陪集变化，并行实现因此需要代价较高的通用有限域乘法器，或需要复制常数乘法网络。这些开销限制了 LCH-FFT 的低计算复杂度所能带来的资源节省。为解决这一问题，我们推导了一种矩阵分解，将系数平移与固定的 FFT 和 IFFT 核分离。我们开发了改进的递归乘法变换（MRMT），通过复用中间结果降低系数平移的算术开销。所提出的架构在多个并行核之间共享 1 个 MRMT 单元，消除了通用乘法器，并减少了常数乘法硬件。我们为系统式编码、伴随式计算和 Chien 搜索设计了并行架构，并给出了有限域 𝔽₂₅₆（即 𝔽_{2⁸}）上的 (256, 240) RS 编码器的现场可编程门阵列（FPGA）和专用集成电路（ASIC）实现，分别支持 32 符号和 64 符号并行。与相同并行度下基于 FFT 和基于矩阵分解的编码器相比，所提出的 FPGA 编码器在布线后使用的查找表（LUT）减少 15.21%–40.41%。相较于这些基线，64 符号并行的 ASIC 编码器在布线后的单元面积减少 43.46%–60.14%，估计功耗降低 47.02%–55.43%。",
+    "takeaway": "在相同并行度下，与基于 FFT 和基于矩阵分解的编码器相比，所提出的 FPGA 编码器在布线后减少 15.21%–40.41% 的 LUT 用量。64 符号并行的 ASIC 编码器相较于这些基线将布线后单元面积减少 43.46%–60.14%，将估计功耗降低 47.02%–55.43%。",
+    "innovation": "（1）推导将系数平移与固定 FFT 和 IFFT 核分离的矩阵分解；（2）提出复用中间结果的改进递归乘法变换（MRMT），降低系数平移的算术开销；（3）让并行核共享 1 个 MRMT 单元以消除通用乘法器并减少常数乘法硬件，并设计用于系统式编码、伴随式计算和 Chien 搜索的并行架构",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.06791",
@@ -152,17 +123,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.06791v1",
     "arxiv_url": "https://arxiv.org/abs/2612.06791v1",
     "source": "arxiv",
-    "abstract_cn": "Gated DeltaNet (GDN)为长文本模型提供了线性计算复杂性的注意,但其块形平行计算限制硬件效率的依赖性. 我们提出DeltaFlow,一个加速器,将一般矩阵乘法(GEMM)的音节结构延伸至GDN. DeltaFlow将依赖操作的硬件支持和状态及中间体的局部再利用与调度相结合,该调度将状态独立的下冲计算与当前下冲执行相衔接,减少重复的数据访问和执行泡沫. 【该句原文】Register-transfer-level (RTL) simulation yields 38.4% average end-to-end effective compute utilization for GDN, corresponding to 2.80x and 10.38x the utilization of optimized NVIDIA A100 and TPU v6e baselines, respectively. 同一架构的计算利用率最高达89.0%GEMM. https://github.com/PercyHayes/DeltaFlow上的RTL、软件堆栈和合成流作为开放源码。",
-    "takeaway": "DeltaFlow将依赖操作的硬件支持和状态及中间体的局部再利用与调度相结合,该调度将状态独立的下冲计算与当前下冲执行相衔接,减少重复的数据访问和执行泡沫. 同一架构的计算利用率最高达89.0%GEMM.",
-    "innovation": "1. 我们提出DeltaFlow,一个加速器,将一般矩阵乘法(GEMM)的音节结构延伸至GDN.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "DeltaFlow combines hardware support for dependent operations and local reuse of state and intermediates with scheduling that interleaves state-independent next-chunk computations with current-chunk execution, reducing repeated data accesses and execution bubbles.",
-      "The same architecture achieves up to 89.0% compute utilization for GEMM."
-    ],
-    "innovation_source": [
-      "We present DeltaFlow, an accelerator that extends a systolic architecture for general matrix multiplication (GEMM) to GDN."
-    ]
+    "abstract_cn": "Gated DeltaNet（GDN）为长上下文模型提供线性计算复杂度的注意力机制，但其分块并行计算中的依赖关系限制了硬件效率。我们提出 DeltaFlow，一种将通用矩阵乘法（GEMM）的脉动阵列架构扩展至 GDN 的加速器。DeltaFlow 在硬件上支持存在依赖关系的操作，并在本地复用状态和中间结果，同时通过调度将下一块中不依赖状态的计算与当前块的执行交错安排，从而减少重复数据访问和执行空泡。寄存器传输级（RTL）仿真显示，GDN 的平均端到端有效计算利用率为 38.4%，分别是经优化的 NVIDIA A100 和 TPU v6e 基线的 2.80 倍和 10.38 倍。同一架构执行 GEMM 时，计算利用率最高可达 89.0%。RTL、软件栈和综合流程已开源，地址为 https://github.com/PercyHayes/DeltaFlow。",
+    "takeaway": "RTL 仿真中，DeltaFlow 执行 GDN 时的平均端到端有效计算利用率为 38.4%，分别达到经优化的 NVIDIA A100 和 TPU v6e 基线的 2.80 倍和 10.38 倍。同一架构执行 GEMM 时，计算利用率最高达 89.0%。",
+    "innovation": "（1）将面向 GEMM 的脉动阵列架构扩展至 GDN，在硬件上支持存在依赖关系的操作，并在本地复用状态和中间结果；（2）采用交错调度，将下一块中不依赖状态的计算与当前块的执行重叠，以减少重复数据访问和执行空泡",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.06739",
@@ -185,17 +149,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.06739v1",
     "arxiv_url": "https://arxiv.org/abs/2612.06739v1",
     "source": "arxiv",
-    "abstract_cn": "我们提出一个线性计算框架,以便在混合信号硬件中有效地实施非线性神经元激活,使用一个抽样的双极状态,将神经元的预激活比作一个吵闹的阈值。 在预期中,此状态实现的激活中的非线性与基础噪声分布的累积密度函数(CDF)趋同. 利用指数家族分布的积分特征,我们显示,计算这些两极状态连续样本之间的XOR,作为累积概率及其补充的产物,可以产生激活的确切衍生物。 因此,这些样品可以结合推理在前进方向和向后传播方向的梯度估计。 我们在具有密集线性重量的多层网络上演示这个Samples-All-the-WaY(SAWY)框架,通过模拟横列阵列以及各种有效的非线性,包括(clipped)ReLU,sigmoids和softmax变量,所有这些框架都是通过适当塑造一个简单的比较器的输入型噪声分布来执行的. 这些进步加在一起,通过减少所有层间处理和通信,以可重构的二进制操作,在模拟阈值变量的吵闹样本上发挥作用,有利于在边缘实现一般AI的模拟计算系统。 因此,利用内在热噪声作为 ?? 源,可以提供一条途径,使热力学计算达到接近噪声-能源效率基本极限的混合信号。",
-    "takeaway": "我们在具有密集线性重量的多层网络上演示这个Samples-All-the-WaY(SAWY)框架,通过模拟横列阵列以及各种有效的非线性,包括(clipped)ReLU,sigmoids和softmax变量,所有这些框架都是通过适当塑造一个简单的比较器的输入型噪声分布来执行的. 这些进步加在一起,通过减少所有层间处理和通信,以可重构的二进制操作,在模拟阈值变量的吵闹样本上发挥作用,有利于在边缘实现一般AI的模拟计算系统。",
-    "innovation": "1. 我们提出一个线性计算框架,以便在混合信号硬件中有效地实施非线性神经元激活,使用一个抽样的双极状态,将神经元的预激活比作一个吵闹的阈值。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We demonstrate this Samples-All-the-WaY (SAWY) framework on multi-layer networks with dense linear weights, as can be implemented by analog crossbar arrays, and various effective nonlinearities including (clipped) ReLU, sigmoids and softmax-variants, all implemented by appropriately shaping the input-referred noise distribution of a simple comparator.",
-      "Together, these advances facilitate robust low-complexity realization of in-memory computing systems for general AI at the edge by reducing all inter-layer processing and communication to reconfigurable binary operations that act on noisy samples of analog threshold variables."
-    ],
-    "innovation_source": [
-      "We present a stochastic computing framework to efficiently implement nonlinear neuron activations in mixed-signal hardware using a sampled bipolar state drawn by comparing neuron preactivations to a noisy threshold."
-    ]
+    "abstract_cn": "我们提出一种随机计算框架，通过将神经元的预激活值与含噪阈值比较来抽取双极性状态样本，从而在混合信号硬件中高效实现非线性神经元激活。在期望意义下，这种状态所实现的激活非线性收敛到其底层噪声分布的累积分布函数（CDF）。利用指数族分布的累积量恒等式，我们证明，对这些双极性状态的相邻样本做异或，其期望恰好等于激活函数的导数，即累积概率与其补概率的乘积。因此，这些样本既可组合用于前向推理，也可用于反向传播中的梯度估计。我们在采用稠密线性权重的多层网络上演示了这一 Samples-All-the-WaY（SAWY）框架。这类权重可由模拟交叉阵列实现。演示涵盖多种等效非线性，包括（截断）ReLU、S 形函数及 softmax 变体，它们均通过适当塑造一个简单比较器的输入等效噪声分布来实现。这些进展将所有层间处理和通信归结为作用于含噪模拟阈值变量样本的可重构二值运算，有助于以低复杂度、稳健地实现面向边缘通用 AI 的存内计算系统。因此，以器件固有的热噪声作为熵源，有望为热力学计算提供一条混合信号实现路径，使其接近噪声能效的基本极限。",
+    "takeaway": "SAWY 通过含噪阈值比较生成双极性样本，用于前向推理，并利用相邻样本异或的期望得到精确的激活函数导数。作者在采用稠密线性权重的多层网络上演示了该框架，涵盖（截断）ReLU、S 形函数和 softmax 变体。",
+    "innovation": "1. 通过比较预激活值与含噪阈值抽取双极性样本，并通过塑造比较器的输入等效噪声分布实现不同的激活非线性；2. 利用指数族分布的累积量恒等式建立相邻样本异或期望与激活函数精确导数的关系，使同类样本可用于前向推理和反向梯度估计；3. 将多层网络的层间处理和通信归结为作用于含噪模拟阈值样本的可重构二值运算。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.06598",
@@ -216,15 +173,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.06598v1",
     "arxiv_url": "https://arxiv.org/abs/2612.06598v1",
     "source": "arxiv",
-    "abstract_cn": "多租户FPGA虚拟化提高FPGA利用率,降低云FPGA-service供应商成本. 然而,即使租户在逻辑上与世隔绝,这种虚拟化也构成安全威胁。 这是因为共同居住的租户内在分享FPGA的基本电力分配网络(PDN),从而使逻辑上孤立的租户之间能够进行意外的物理互动,从而建立数据传输的秘密渠道。 在本文中,我们提议并探索一种非常规的办法,建立这种秘密渠道,利用一个租户部署的良性软核CPU作为发射机和一个良性Time-to-Digital转换器(TDC)基压传感器,部署在另一个租户,作为接收器。 我们在真实的FPGA平台上执行我们提议的隐蔽通道,从传输比特率和强健度的角度评价该通道在FPGA织物上发射机和接收机之间不同距离上的性能,织物中不同噪音水平,以及传输消息的不同长度.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 在本文中,我们提议并探索一种非常规的办法,建立这种秘密渠道,利用一个租户部署的良性软核CPU作为发射机和一个良性Time-to-Digital转换器(TDC)基压传感器,部署在另一个租户,作为接收器。；2. 我们在真实的FPGA平台上执行我们提议的隐蔽通道,从传输比特率和强健度的角度评价该通道在FPGA织物上发射机和接收机之间不同距离上的性能,织物中不同噪音水平,以及传输消息的不同长度.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "In this paper, we propose and explore an unconventional approach to establish such covert channels that uses a benign soft-core CPU, deployed in one tenant, as a transmitter and a benign Time-to-Digital Converter (TDC)-based voltage sensor, deployed in another tenant, as a receiver.",
-      "We implement our proposed covert channel on a real FPGA platform and evaluate the performance of the channel in terms of transmission bit rate and robustness across different distances between the transmitter and receiver on the FPGA fabric, different noise levels in the fabric, and different lengths of the transmitted messages."
-    ]
+    "abstract_cn": "多租户 FPGA 虚拟化可提高 FPGA 利用率，并降低云 FPGA 服务提供商的成本。即使租户在逻辑上彼此隔离，这种虚拟化仍会带来安全威胁。共驻同一 FPGA 的租户天然共享底层电源分配网络（PDN），使逻辑隔离的租户之间产生非预期的物理交互。这些交互可被用于建立传输数据的隐蔽信道。本文提出并研究了一种建立此类隐蔽信道的新方法，采用部署在一个租户中的无害软核 CPU 作为发送端，并采用部署在另一个租户中的、基于时间数字转换器（TDC）的无害电压传感器作为接收端。我们在实际 FPGA 平台上实现了所提出的隐蔽信道，并在 FPGA 可编程逻辑中改变收发端间距、噪声水平和所传消息的长度，评估信道的传输比特率和鲁棒性。",
+    "takeaway": "研究在实际 FPGA 上表明，逻辑隔离的共驻租户可通过共享的电源分配网络建立隐蔽信道。作者在不同收发端间距、噪声水平和消息长度下评估了传输比特率及鲁棒性。",
+    "innovation": "1. 提出并在实际 FPGA 上实现一种利用共享电源分配网络的跨租户隐蔽信道，以软核 CPU 为发送端、基于 TDC 的电压传感器为接收端。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.06529",
@@ -253,19 +205,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.06529v1",
     "arxiv_url": "https://arxiv.org/abs/2612.06529v1",
     "source": "arxiv",
-    "abstract_cn": "异构 与AI引擎(AIEs)重构的平台,如AMDVersal ACAP,越来越多地被采用为深神经网络(DNN)推理. 然而,由于芯片上的通信效率低下,层间间隔较大,因此将芯片应用于微秒(μs)级推理仍然具有挑战性. 为了解决这些问题,我们提出\"μ-TUNA\",一个在AIEs上的超低纬度模型推理的框架. μ-TUNA使DNN阵列上使用高带宽级联连接的AIE层之间能够直接进行层间通信. μ-TUNA还提供了精确的超高知性能模型,进行设计空间探索,以优化端到端的纬度. 目前,支持MLP和DeepSets模型,包括非矩阵-倍增内核. 我们在LHC的粒子探测器基于硬件的触发系统中将这个框架用于快速喷射标记的问题。 使用μ-TUNA,我们演示了一个算法-硬件共设计程序,其中数据类型,输入大小,网络架构和培训策略与硬件映射共同优化,共同构成广泛的潜伏性能权衡探索. 结果是在AIE阵列上首次端到端部署喷气式标记器. 实验结果显示,μ-TUNA与最先进的ACAP框架相比,平均延迟减少>1.8×。 最终共同设计的模型,一个在AMDVersal ACAPVEK280平台上执行的5层DeepSets,实现了840ns的耐久性,比未变分类性能的未优化基线低约15×. 其50%信号效率的背景拒绝率在4-6的系数范围内,而离线变压器型号大得多,没有耐久性限制。",
-    "takeaway": "实验结果显示,μ-TUNA与最先进的ACAP框架相比,平均延迟减少>1.8×。 最终共同设计的模型,一个在AMDVersal ACAPVEK280平台上执行的5层DeepSets,实现了840ns的耐久性,比未变分类性能的未优化基线低约15×.",
-    "innovation": "1. 为了解决这些问题,我们提出\"μ-TUNA\",一个在AIEs上的超低纬度模型推理的框架. μ-TUNA使DNN阵列上使用高带宽级联连接的AIE层之间能够直接进行层间通信. μ-TUNA还提供了精确的超高知性能模型,进行设计空间探索,以优化端到端的纬度.；2. 使用μ-TUNA,我们演示了一个算法-硬件共设计程序,其中数据类型,输入大小,网络架构和培训策略与硬件映射共同优化,共同构成广泛的潜伏性能权衡探索.；3. 结果是在AIE阵列上首次端到端部署喷气式标记器.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Experimental results show that μ-TUNA achieves an average latency reduction of >1.8× compared with state-of-the-art ACAP frameworks.",
-      "The final co-designed model, a 5-layer DeepSets implemented on the AMD Versal ACAP VEK280 platform, achieves a latency of 840 ns, about 15× lower than the unoptimized baseline at unchanged classification performance."
-    ],
-    "innovation_source": [
-      "To address these problems, we propose \"μ-TUNA\", a framework for ultra-low-latency model inference on AIEs. μ-TUNA enables direct inter-layer communication between DNN layers on the AIE array using high bandwidth cascade connections. μ-TUNA also provides an accurate overhead-aware performance model that conducts the design space exploration to optimize end-to-end latency.",
-      "Using μ-TUNA, we demonstrate an algorithm-hardware co-design procedure in which data type, input size, network architecture and training strategy are optimized jointly with the hardware mapping, together constituting an extensive latency-performance tradeoff exploration.",
-      "The result is the first end-to-end deployment of a jet tagger on an AIE array."
-    ]
+    "abstract_cn": "配备 AI 引擎（AIE）的异构可重构平台，如 AMD Versal ACAP，越来越多地用于深度神经网络（DNN）推理。然而，片上通信效率低、层间延迟大，仍使微秒（μs）级推理难以实现。为解决这些问题，我们提出 μ-TUNA，一个面向 AIE 的超低延迟模型推理框架。μ-TUNA 利用高带宽级联连接，实现 AIE 阵列上 DNN 各层之间的直接通信。μ-TUNA 还提供了一个精确且计入开销的性能模型，用于开展设计空间探索并优化端到端延迟。目前，框架支持 MLP 和 DeepSets 模型，也支持其中的非矩阵乘法计算内核。\n\n我们将该框架用于 LHC 粒子探测器硬件触发系统中的快速喷注标记。借助 μ-TUNA，我们展示了一套算法与硬件协同设计流程，将数据类型、输入大小、网络架构和训练策略与硬件映射联合优化，广泛探索延迟与分类性能之间的权衡。由此首次实现了喷注标记器在 AIE 阵列上的端到端部署。\n\n实验结果表明，与最先进的 ACAP 框架相比，μ-TUNA 的平均延迟缩短倍数超过 1.8 倍。最终协同设计得到的模型是部署在 AMD Versal ACAP VEK280 平台上的 5 层 DeepSets，延迟为 840 ns，约为未优化基线的 1/15，分类性能保持不变。在信号效率为 50% 时，其本底抑制能力与规模大得多、且不受延迟约束的离线 Transformer 模型相差 4–6 倍以内。",
+    "takeaway": "相比最先进的 ACAP 框架，μ-TUNA 的平均延迟缩短倍数超过 1.8 倍。在 AMD Versal ACAP VEK280 上，协同设计的 5 层 DeepSets 将延迟降至 840 ns，约为未优化基线的 1/15，分类性能保持不变。在信号效率为 50% 时，其本底抑制能力与更大且不受延迟约束的离线 Transformer 相差 4–6 倍以内。",
+    "innovation": "1. 利用 AIE 阵列的高带宽级联连接实现 DNN 层间直接通信；2. 构建计入开销的性能模型，通过设计空间探索优化端到端延迟，支持 MLP、DeepSets 及其非矩阵乘法内核；3. 联合优化数据类型、输入大小、网络架构、训练策略和硬件映射，首次在 AIE 阵列上端到端部署喷注标记器。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.02622",
@@ -291,17 +234,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.02622v1",
     "arxiv_url": "https://arxiv.org/abs/2612.02622v1",
     "source": "arxiv",
-    "abstract_cn": "磁共振指纹(MRF)从复杂值信号中估算出多种组织参数,并越来越多地被探索用于肿瘤学和放射治疗中的定量成像. 复杂价值的神经网络(CVNNs)处理这些信号以预测组织参数,同时保持其真实部分和想象部分的耦合,但其预测是决定性的,不能标出不可靠的输出. 贝叶斯复合值神经网络(BayesCVNN)提供不确定性估计值,其代价是重复的stochastic推理. 这部作品提出了一种算法-硬件共设计框架,它利用了这类模型中的两种类型的垃圾邮件:贝叶斯层垃圾邮件(Bayesian-layer sparsity),从只制造一层贝叶斯层的子集到激活垃圾邮件(Bayesian),从退出操作中获取. 一个Sparsity-aware 探索框架联合搜索贝叶斯层的配置以及真实和想象部分的辍学率. 定制的FPGA加速器采用柱形稀疏的矩阵-载体乘法,将探索的孢子转化为耐久性减少,并采用可运行时间适应的排程,以适应杂交层类型. 在AMD VCK190上进行的实验表明,与GeForceRTX3090 Ti GPU基线相比,设计实现了1.09x至3.25x的加速速度和9.7x至28.8x的能量成本较低,而消耗量仅为GPU功率的11.3%。",
-    "takeaway": "在AMD VCK190上进行的实验表明,与GeForceRTX3090 Ti GPU基线相比,设计实现了1.09x至3.25x的加速速度和9.7x至28.8x的能量成本较低,而消耗量仅为GPU功率的11.3%。",
-    "innovation": "1. 这部作品提出了一种算法-硬件共设计框架,它利用了这类模型中的两种类型的垃圾邮件:贝叶斯层垃圾邮件(Bayesian-layer sparsity),从只制造一层贝叶斯层的子集到激活垃圾邮件(Bayesian),从退出操作中获取.；2. 定制的FPGA加速器采用柱形稀疏的矩阵-载体乘法,将探索的孢子转化为耐久性减少,并采用可运行时间适应的排程,以适应杂交层类型.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Experiments conducted on the AMD VCK190 demonstrate the design achieves 1.09x to 3.25x speedup and 9.7x to 28.8x lower energy costs compared with GeForce RTX 3090 Ti GPU baselines, while consuming only 11.3% of the GPU's power."
-    ],
-    "innovation_source": [
-      "This work presents an algorithm-hardware co-design framework that exploits two types of sparsity in such models: Bayesian-layer sparsity, from making only a subset of layers Bayesian, and activation sparsity, from the dropout operations.",
-      "A customized FPGA accelerator employs column-wise sparse matrix-vector multiplication to turn the explored sparsity into latency reduction, with runtime-adaptable scheduling to accommodate hybrid layer types."
-    ]
+    "abstract_cn": "磁共振指纹成像（MRF）从复值信号中估计多种组织参数，在肿瘤学和放射治疗的定量成像中受到越来越多关注。复值神经网络（CVNN）可处理这类信号，在保留实部与虚部之间耦合关系的同时预测组织参数，但其预测是确定性的，无法标记不可靠的输出。贝叶斯复值神经网络（BayesCVNN）能够估计不确定性，代价是需要重复执行随机推理。本文提出一种算法与硬件协同设计框架，利用这类模型中的两种稀疏性。一是仅将部分层设为贝叶斯层所形成的贝叶斯层稀疏性，二是 dropout 操作产生的激活稀疏性。稀疏性感知的探索框架联合搜索贝叶斯层配置以及实部和虚部的 dropout 比率。定制 FPGA 加速器采用按列执行的稀疏矩阵向量乘法，将探索所得的稀疏性转化为延迟降低，并通过运行时可调整的调度适应混合层类型。在 AMD VCK190 上开展的实验表明，相比 GeForce RTX 3090 Ti GPU 基线，该设计获得 1.09–3.25 倍加速，能耗为基线的 1/28.8 至 1/9.7，功耗仅为 GPU 的 11.3%。",
+    "takeaway": "该方案利用贝叶斯层稀疏性和 dropout 产生的激活稀疏性加速复值不确定性估计。在 AMD VCK190 上，相比 GeForce RTX 3090 Ti GPU 基线，该设计获得 1.09–3.25 倍加速，能耗为基线的 1/28.8 至 1/9.7，功耗为 GPU 的 11.3%。",
+    "innovation": "1. 利用部分层贝叶斯化形成的贝叶斯层稀疏性和 dropout 形成的激活稀疏性，并联合搜索贝叶斯层配置及实部、虚部的 dropout 比率；2. 设计采用按列稀疏矩阵向量乘法的 FPGA 加速器，以降低推理延迟，并通过运行时可调整的调度支持混合层类型。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.02616",
@@ -322,16 +258,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.02616v1",
     "arxiv_url": "https://arxiv.org/abs/2612.02616v1",
     "source": "arxiv",
-    "abstract_cn": "先进的数字信号处理(DSP)硬件通常围绕固定点算术进行优化. 然而,在深层学习加速器中降低精度浮点算术的成功促使人们调查是否可以为DSP实现类似的效益. 数字格式不能仅从算术单元来评估,因为其影响取决于架构和应用程序级的容错度. 因此,这项工作为DSP内核提出了一种设计空间探索方法,联合评价数字格式、算术单位执行情况、结构以及应用级别的衡量标准。 作为案例研究,我们专注于128Gbit/s光学正弦频率-分裂多极收发器(OFDM)的快速傅里叶变换(FFT)核心. 我们用部分和完全平行的架构来评价自定义的11位和12位浮点格式,将排出后区域,功率,和吞吐量结果与OFDM位误差率(BER)曲线结合在一个范围Eb/N0. 在12 nm FinFET中,浮点核按照各自的最大时钟频率,以更大的电池面积为代价,比具有可比BER的固定点核的功率低43.4%. 完全平行的架构满足128Gbit/sOFDM的吞吐量要求,在可比的BER下,其功率可减少14.4%. 在匹配的流电FFTs中,定制运营商将每个变换的能量比最先进的运营商减少高达91%. OFDM模拟还显示GPU-native8位格式可以支持低调令,例如16-QAM.",
-    "takeaway": "在匹配的流电FFTs中,定制运营商将每个变换的能量比最先进的运营商减少高达91%.",
-    "innovation": "1. 因此,这项工作为DSP内核提出了一种设计空间探索方法,联合评价数字格式、算术单位执行情况、结构以及应用级别的衡量标准。；2. 作为案例研究,我们专注于128Gbit/s光学正弦频率-分裂多极收发器(OFDM)的快速傅里叶变换(FFT)核心.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "In matched streaming FFTs, custom operators reduce energy per transform by up to 91% relative to state-of-the-art operators."
-    ],
-    "innovation_source": [
-      "Therefore, this work presents a design space exploration methodology for DSP kernels that jointly evaluates number format, arithmetic-unit implementation, architecture, and application-level metrics.",
-      "As a case study, we focus on fast Fourier transform (FFT) cores for a 128 Gbit/s optical orthogonal frequency-division multiplexing (OFDM) transceiver."
-    ]
+    "abstract_cn": "当前最先进的数字信号处理（DSP）硬件通常围绕定点算术进行优化。低精度浮点算术在深度学习加速器中的成功，促使我们研究 DSP 能否获得类似收益。数值格式的影响取决于体系结构和应用层对误差的容忍度，仅考察算术单元不足以评估其影响。因此，本文提出一种面向 DSP 计算内核的设计空间探索方法，联合评估数值格式、算术单元实现、体系结构和应用层指标。作为案例，我们研究用于 128 Gbit/s 光正交频分复用（OFDM）收发器的快速傅里叶变换（FFT）核。我们在部分并行和全并行架构中评估定制的 11 位和 12 位浮点格式，将版图后面积、功耗和吞吐量结果与一系列 Eb/N0 取值下的 OFDM 误比特率（BER）曲线结合起来分析。在 12 nm FinFET 工艺下，浮点核和定点核各自运行于其最高时钟频率时，在 BER 相当的条件下，浮点核的功耗最多降低 43.4%，代价是单元面积增大。全并行架构满足 128 Gbit/s 的 OFDM 吞吐量要求，并在 BER 相当的条件下最多降低 14.4% 的功耗。在配置匹配的流式 FFT 中，相比最先进的算术运算器，定制运算器可将每次变换的能耗最多降低 91%。OFDM 仿真还表明，GPU 原生 8 位格式可支持 16-QAM 等低阶调制。",
+    "takeaway": "在 12 nm FinFET 工艺下，浮点 FFT 核与定点核各自在最高时钟频率运行且 BER 相当时，浮点核的功耗最多降低 43.4%，代价是单元面积增大。全并行架构满足 128 Gbit/s 的 OFDM 吞吐量要求，在相当 BER 下功耗最多降低 14.4%，而配置匹配的流式 FFT 采用定制运算器后，每次变换的能耗较最先进的运算器最多降低 91%。",
+    "innovation": "1. 提出面向 DSP 计算内核的设计空间探索方法，联合评估数值格式、算术单元实现、体系结构和应用层指标；2. 在光 OFDM 收发器的部分并行和全并行 FFT 架构中评估定制 11 位和 12 位浮点格式，将版图后面积、功耗及吞吐量与不同 Eb/N0 下的误比特率联合分析；3. 在配置匹配的流式 FFT 中采用定制算术运算器，以降低每次变换的能耗。",
+    "enrichment_method": "codex"
   }
 ]
