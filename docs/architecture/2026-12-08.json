@@ -1,0 +1,323 @@
+[
+  {
+    "id": "2612.11503",
+    "title": "End-to-End Hardware Acceleration of GKR-Based Zero-Knowledge Proofs for Verifiable Inference",
+    "authors": [
+      "Jianqiao Mo",
+      "Alhad Daftardar",
+      "Gaurav Kuwar",
+      "Benedikt Bünz",
+      "Brandon Reagen"
+    ],
+    "abstract": "Zero-knowledge proofs (ZKPs) enable verifiable inference without revealing private model weights, but generating proofs remains orders of magnitude slower than inference. Provers built on the GKR protocol and SumCheck are widely used for large, layered computations. Existing SumCheck accelerators take input tables that are fixed before proving begins. In GKR-based proving, however, key multilinear-extension (MLE) tables combine circuit data with fresh verifier challenges and must be built during proving. Even with accelerated SumCheck, leaving this construction on the CPU limits the proof-system speedup to 2-3x in our evaluated workloads.\n  We present zkInf, a hardware-software co-design for end-to-end GKR-based proving of model inference. zkInf builds the MLE tables on chip for any GKR circuit and integrates all subprotocols required by the inference-proving pipeline on one unified architecture. Because 256-bit challenges expand low-precision model data into wide field elements, building these tables is bound by off-chip traffic. Although the table values depend on runtime challenges, their access patterns are fixed by the circuit. zkInf's compiler exploits this structure: for each part of each layer, it decides whether a challenge-dependent table value is generated on chip, kept on chip for reuse, or streamed from memory. It cuts these off-chip reads by over 80% and nearly halves the GKR table-construction time. In cycle-accurate simulation, a 199 mm$^2$ zkInf proves inference of models from CNNs to 13B-parameter transformers over 1,000x faster end to end than a CPU prover, for example in about one second instead of over 20 minutes for the largest model workload.",
+    "published_date": "2026-12-07T17:06:52Z",
+    "updated_date": "2026-12-07T17:06:52Z",
+    "categories": [
+      "cs.AR",
+      "cs.CR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.11503v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.11503v1",
+    "source": "arxiv",
+    "abstract_cn": "零知识证明(ZKPs)可以进行可核查的推理,而不透露私人模型重量,但生成的证明仍然比推理慢数量级. 建立在GKR协议和SumCheck协议上的Provers被广泛用于大,分层的计算. 现有的SumCheck加速器在证明开始前会使用固定的输入表. 然而,在GKR-based中,关键多线延伸(MLE)表格将电路数据与新的验证挑战结合起来,必须在证明过程中构建. 即使加速了SumCheck,将这种构造留在CPU上,在我们评价的工作负载中,证明系统的速度限制在2-3x. 我们提出zkInf,一种用于端到端GKR-based验证型 推理的硬件软件共设计. zkInf为任何GKR电路在芯片上构建MLE表,并整合一个统一架构上的推论-推导管道所需的所有子标. 由于256位挑战将低精度模型数据扩展为宽的场域元素,因此这些表格的构建受到离芯片流量的约束. 虽然表格值取决于运行时间的挑战,但其访问模式由电路固定. zkInf的编译器利用了这个结构:对于每层的每个部分,它决定一个挑战依赖的表格值是生成在芯片上,保存在芯片上以供再利用,还是流出内存. 它将这些芯片的读数减少了80%以上,几乎将GKR的桌子建造时间减少了一半. 【该句原文】In cycle-accurate simulation, a 199 mm^2 zkInf proves inference of models from CNNs to 13B-parameter transformers over 1,000x faster end to end than a CPU prover, for example in about one second instead of over 20 minutes for the largest model workload.",
+    "takeaway": "它将这些芯片的读数减少了80%以上,几乎将GKR的桌子建造时间减少了一半.",
+    "innovation": "1. 我们提出zkInf,一种用于端到端GKR-based验证型 推理的硬件软件共设计. zkInf为任何GKR电路在芯片上构建MLE表,并整合一个统一架构上的推论-推导管道所需的所有子标.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "It cuts these off-chip reads by over 80% and nearly halves the GKR table-construction time."
+    ],
+    "innovation_source": [
+      "We present zkInf, a hardware-software co-design for end-to-end GKR-based proving of model inference. zkInf builds the MLE tables on chip for any GKR circuit and integrates all subprotocols required by the inference-proving pipeline on one unified architecture."
+    ]
+  },
+  {
+    "id": "2612.11467",
+    "title": "Can Area and Delay Feedback Improve Four-Run Logic Synthesis?",
+    "authors": [
+      "Zixin Jia",
+      "Chengzhu Zhang"
+    ],
+    "abstract": "A designer with four synthesis attempts can commit to four recipes in advance or use the first two outcomes to choose the last two. We tested both strategies on mapped area-delay product (ADP). We fitted the policies on 19 OpenABC-D circuits and evaluated them on 23 circuits from 12 held-out groups. Relative to a fixed portfolio, the mean ADP gain from using separate area and delay changes was -6.77% (97.5% paired interval [-18.47,+4.94]%). Relative to a policy using only the change in ADP, the gain was -0.81% ([-2.40,+0.78]%). Both intervals were inconclusive under the prespecified $\\pm 1\\%$ decision rule. For the second comparison, the upper bound excludes a 1% mean benefit under the group-level assumptions, while the lower bound permits a practical loss. The extra coordinate changed the final recipe pair on eight circuits and improved the winner on one of them. The fixed portfolio had the smallest observed mean gap to the best of 1,500 archived recipes (45.60%). On four external circuits, all 100 attempts passed equivalence checking. Both adaptive policies retained a winner from their first pair on every circuit. Each live timing describes one invocation per setting on a shared WSL2 host.",
+    "published_date": "2026-12-07T16:52:41Z",
+    "updated_date": "2026-12-07T16:52:41Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.11467v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.11467v1",
+    "source": "arxiv",
+    "abstract_cn": "具有四种综合尝试的设计师可以事先承诺四种食谱,或者使用前两种结果选择后两种. 我们在测绘地区延迟产品(ADP)上测试了这两种战略。 我们把政策安装在19 OpenABC-D 电路上,并在12个被搁置组的23个电路上加以评价。 相对于固定投资组合,使用单独的面积和延迟变化的平均值ADP为-6.77%(97.5%对间隔[18.47,+4.94]%)。 相对于仅使用ADP变化的政策,收益为 -0.81%([2.40,+0.78]%)。 根据预定义的\\pm 1%决定规则,两次间隔都没有定论 。 【该句原文】For the second comparison, the upper bound excludes a 1% mean benefit under the group-level assumptions, while the lower bound permits a practical loss. 【该句原文】The extra coordinate changed the final recipe pair on eight circuits and improved the winner on one of them. 固定投资组合的平均差距最小,最多为1,500份存档食谱(45.60%)。 在四个外部线路上,所有100次尝试都通过了等效检查. 两项适应政策都保留了每条线路上第一对的赢家. 每个直播时间描述一个共享的WSL2主机上每个设置一次引用.",
+    "takeaway": "【该句原文】The extra coordinate changed the final recipe pair on eight circuits and improved the winner on one of them.",
+    "innovation": "1. 相对于仅使用ADP变化的政策,收益为 -0.81%([2.40,+0.78]%)。；2. 两项适应政策都保留了每条线路上第一对的赢家.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "The extra coordinate changed the final recipe pair on eight circuits and improved the winner on one of them."
+    ],
+    "innovation_source": [
+      "Relative to a policy using only the change in ADP, the gain was -0.81% ([-2.40,+0.78]%).",
+      "Both adaptive policies retained a winner from their first pair on every circuit."
+    ]
+  },
+  {
+    "id": "2612.10988",
+    "title": "Repurposing Microcontroller Graphics Engines for Deep Learning Inference",
+    "authors": [
+      "Savitha Viswanadh Kandala",
+      "Rajashekar Reddy Chinthalapani",
+      "Supun Kuruppu",
+      "Aditya Anirudh Jonnalagadda",
+      "Ambuj Varshney"
+    ],
+    "abstract": "Modern wearable devices and home appliances increasingly incorporate display screens to visualize information. These displays are driven by a graphics engine on the device's microcontroller (MCU), which primarily render the visual outputs. However, this hardware sits idle whenever the screen is off or static, which accounts for most of the device's runtime. We argue that this hardware can be repurposed to serve as an accelerator for processing tasks such as deep learning (DL) inference. Although desktop and mobile GPUs are widely used for computations, repurposing MCU graphics engines (GEs) for such workloads is, to our knowledge, unexplored.\n  To address this, we characterise five GEs on four commodity MCUs and demonstrate how their drawing operations can support core DL layers, including convolutions, activations, and pooling. Following this characterisation, we develop a compiler that maps DL model operations across the CPU and GEs to optimise for latency, energy, or CPU busy time within a specified accuracy limit. Across eight sensing models spanning audio, vision, and motion, the resulting executions run 1.16x to 1.47x faster, consume 1.17x to 1.30x less energy, and reduce CPU busy time by 1.28x to 1.80x on average, depending on the board, compared with SIMD-optimised CPU-only execution. Furthermore, a camera-and-display prototype confirms that offloading inference to the GE does not contend with the display operations. In a smart-glasses use case, the GE also complements an on-chip NPU by preparing camera frames, increasing the frame rate by 5.2x while leaving the CPU free 96% of the time. The compiler is open source at https://github.com/VIS-WA/gfxc",
+    "published_date": "2026-12-07T12:47:48Z",
+    "updated_date": "2026-12-07T12:47:48Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10988v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10988v1",
+    "source": "arxiv",
+    "abstract_cn": "现代的可穿戴装置和家用电器越来越多地加入显示屏,以可视化信息。 这些显示器是由设备的微控制器(MCU)上的图形引擎驱动的,它主要使视觉输出. 然而,这种硬件在屏幕关闭或静态时闲置,这占了设备运行时间的大部分. 我们主张,这种硬件可以重新用于作为处理深层学习(DL)推理等任务的加速器. 【该句原文】Although desktop and mobile GPUs are widely used for computations, repurposing MCU graphics engines (GEs) for such workloads is, to our knowledge, unexplored. 为了解决这一问题,我们把五个GEs定性为四个商品MCUs,并展示其绘图操作如何支持核心DL层,包括演化、激活和集合。 在此字符化之后,我们开发了一个编译器,将DL模型操作分布在CPU和GEs之间,以便在指定的精度限度内优化耐久性,能量,或CPU繁忙时间. 【该句原文】Across eight sensing models spanning audio, vision, and motion, the resulting executions run 1.16x to 1.47x faster, consume 1.17x to 1.30x less energy, and reduce CPU busy time by 1.28x to 1.80x on average, depending on the board, compared with SIMD-optimised CPU-only execution. 此外,一个照相机和播放原型证实,将推理卸载到GE并不与显示操作发生抵触。 在智能眼镜使用的情况下,GE也通过制备相机帧来补充一个芯片NPU,将帧速率提高5.2x,同时让CPU自由时间达到96%. 编译器开源于https://github.com/VIS-WA/gfxc",
+    "takeaway": "【该句原文】Across eight sensing models spanning audio, vision, and motion, the resulting executions run 1.16x to 1.47x faster, consume 1.17x to 1.30x less energy, and reduce CPU busy time by 1.28x to 1.80x on average, depending on the board, compared with SIMD-optimised CPU-only execution. 在智能眼镜使用的情况下,GE也通过制备相机帧来补充一个芯片NPU,将帧速率提高5.2x,同时让CPU自由时间达到96%.",
+    "innovation": "1. 在此字符化之后,我们开发了一个编译器,将DL模型操作分布在CPU和GEs之间,以便在指定的精度限度内优化耐久性,能量,或CPU繁忙时间.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across eight sensing models spanning audio, vision, and motion, the resulting executions run 1.16x to 1.47x faster, consume 1.17x to 1.30x less energy, and reduce CPU busy time by 1.28x to 1.80x on average, depending on the board, compared with SIMD-optimised CPU-only execution.",
+      "In a smart-glasses use case, the GE also complements an on-chip NPU by preparing camera frames, increasing the frame rate by 5.2x while leaving the CPU free 96% of the time."
+    ],
+    "innovation_source": [
+      "Following this characterisation, we develop a compiler that maps DL model operations across the CPU and GEs to optimise for latency, energy, or CPU busy time within a specified accuracy limit."
+    ]
+  },
+  {
+    "id": "2612.10971",
+    "title": "EvoSVA: Evolutionary SVA Generation via Skill Learning from Verification Trajectories",
+    "authors": [
+      "Wenbin Che",
+      "Hongce Zhang"
+    ],
+    "abstract": "Assertion-based verification (ABV) is widely used to verify the intended behavior of hardware designs. However, writing high-quality SystemVerilog Assertions (SVAs) remains labor-intensive and requires expertise in RTL semantics, temporal reasoning, and formal verification. Existing LLM-based methods typically rely on one-shot generation or local repair, often producing assertions that are syntactically valid and formally provable but remain vacuous, exhibit weak connections to the design, or contribute little to coverage improvement. We present EvoSVA, a skill-learning multi-agent framework for evolutionary SVA generation. EvoSVA decomposes RTL specifications into verification obligations, generates diverse candidate assertion sets, evaluates them using syntax checking, formal verification, and coverage feedback, and promotes the most effective candidate across evolutionary rounds. It further distills promoted, failed, and non-promoted trajectories into reusable skills that guide subsequent generation. Experiments on multiple real-world designs demonstrate that EvoSVA achieves high syntactic validity and proof success rates while attaining extensive verification coverage. Code is available at https://github.com/WBChe/EvoSVA.",
+    "published_date": "2026-12-07T12:39:07Z",
+    "updated_date": "2026-12-07T12:39:07Z",
+    "categories": [
+      "cs.AI",
+      "cs.AR"
+    ],
+    "primary_category": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2612.10971v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10971v1",
+    "source": "arxiv",
+    "abstract_cn": "基于Assertion的验证(ABV)被广泛用于验证硬件设计的预期行为. 然而,写作高质量的SystemVerilog Asservation(SVAs)仍然是劳动密集型的,需要具备RTL语义,时间推理,和形式验证方面的专门知识. 现有的LLM-based方法一般依靠一弹一代或局部修复,往往产生在战术上有效和正式可以证明但依然空洞,与设计关系薄弱,或者对覆盖范围改进贡献不大的断言. 我们提出EvoSVA,这是进化SVA一代的技艺学习多剂框架. EvoSVA 将RTL规格分解为核查义务,生成不同的候选断言集,使用语法检查,形式验证,以及覆盖反馈来评价它们,并在整个进化周期促进最有效的候选者. 它进一步提炼出促进、失败和不促进的轨迹,成为可重复使用的技能,指导下一代。 对多个现实世界设计的实验表明,EvoSVA在达到广泛的核查范围的同时,实现了较高的合成有效性和验证成功率. 代码见https://github.com/WBChe/EvoSVA.",
+    "takeaway": "对多个现实世界设计的实验表明,EvoSVA在达到广泛的核查范围的同时,实现了较高的合成有效性和验证成功率.",
+    "innovation": "1. 我们提出EvoSVA,这是进化SVA一代的技艺学习多剂框架.；2. EvoSVA 将RTL规格分解为核查义务,生成不同的候选断言集,使用语法检查,形式验证,以及覆盖反馈来评价它们,并在整个进化周期促进最有效的候选者.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Experiments on multiple real-world designs demonstrate that EvoSVA achieves high syntactic validity and proof success rates while attaining extensive verification coverage."
+    ],
+    "innovation_source": [
+      "We present EvoSVA, a skill-learning multi-agent framework for evolutionary SVA generation.",
+      "EvoSVA decomposes RTL specifications into verification obligations, generates diverse candidate assertion sets, evaluates them using syntax checking, formal verification, and coverage feedback, and promotes the most effective candidate across evolutionary rounds."
+    ]
+  },
+  {
+    "id": "2612.10603",
+    "title": "Compression of Constant Matrix Multiplication with Column-Paired Common Subexpression-based Quantization",
+    "authors": [
+      "Emre Bilgili",
+      "Arda Yurdakul"
+    ],
+    "abstract": "Post-Training Quantization (PTQ) is widely used to reduce the memory and latency cost of Artificial Intelligence (AI) applications. A common approach is to define a target datatype and quantize the parameters to the target value range. The compression ratio of the model is determined by the selected datatype and cannot be tuned. In this study, a Common Subexpression Elimination (CSE)-based codebook-style quantization method is proposed for the matrix multiplication layers of a model. The constant matrices are quantized to increase the number of common subexpressions, thereby improving the compression ratio. Codebook style allows tuning the compression ratio via two parameters. It offers flexible datatype selection, from unconventional to conventional, for the quantized form. The proposed method achieves similar accuracy compared to Int8 and one of the state-of-the-art data types, NF4, in classification models. But it yields a Mean-Squared Error (MSE) that is 3x lower and a Peak Signal to-Noise Ratio (PSNR) that is 4x higher compared to NF4 for time prediction and image restoration models at similar compression ratios. It also achieves a 77%-87% compression ratio for a 32-bit trained baseline model with less than 1% accuracy loss in the same experiments.",
+    "published_date": "2026-12-07T08:32:53Z",
+    "updated_date": "2026-12-07T08:32:53Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10603v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10603v1",
+    "source": "arxiv",
+    "abstract_cn": "Post-Training 量化(PTQ)被广泛用于降低人工智能(AI)应用的内存和耐久成本. 一个常见的方法是定义目标数据类型,并将参数量化到目标值范围. 模型的压缩比由选定的数据类型决定,无法调谐. 在本研究中,为模型的矩阵乘法层提出了一种基于代码簿的通用子表达消除(CSE)式的量化方法. 常量矩阵被量化以增加常见子表达数,从而改进压缩比. 代码本风格允许通过两个参数调试压缩比. 它为量化形式提供从非常规到常规的灵活数据类型选择。 与Int8和最先进的数据类型之一NF4相比,拟议方法在分类模型中实现了相似的精确度. 但是它产生的Mean-Squared错误(MSE)低3x,峰信号对噪比(PSNR)比NF4高4x,用于时间预测和图像恢复模型,其压缩率相似. 它还为32位训练的基线模型实现了77%-87%的压缩比,在同一实验中精度损失不到1%.",
+    "takeaway": "与Int8和最先进的数据类型之一NF4相比,拟议方法在分类模型中实现了相似的精确度. 它还为32位训练的基线模型实现了77%-87%的压缩比,在同一实验中精度损失不到1%.",
+    "innovation": "摘要未明确列出可提取的方法贡献。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "The proposed method achieves similar accuracy compared to Int8 and one of the state-of-the-art data types, NF4, in classification models.",
+      "It also achieves a 77%-87% compression ratio for a 32-bit trained baseline model with less than 1% accuracy loss in the same experiments."
+    ],
+    "innovation_source": []
+  },
+  {
+    "id": "2612.10432",
+    "title": "All Roads Lead to Radix: Boosting Address Translation Locality with Accordion Page Tables",
+    "authors": [
+      "Nevena Stojkovic",
+      "Kaiyang Zhao",
+      "Eliot Solomon",
+      "Patrick Coppock",
+      "Dimitrios Skarlatos"
+    ],
+    "abstract": "The rapid growth of datacenter memory capacity and the rise of memory-intensive workloads have amplified the cost of virtual memory translation. The need for fast address translation has pushed the research community to redesign the virtual memory subsystem across OS and hardware. Yet, the disruptive nature of these proposals has hindered their adoption in real processors. Additionally, a common idea in many optimizations is to exploit physical contiguity, through huge pages for data or through contiguous page table structures like hashed page tables. Unfortunately, large contiguous regions are scarce in production servers. On the other hand, small pockets of contiguity, a few 10s KB, are reliably abundant. We propose Accordion, a novel page table architecture that surgically enhances radix-based address translation by harnessing these small, contiguous regions at page table allocation time. Accordion allocates variable-sized page tables that dynamically leverage available contiguity. It allows each page table level to cover significantly more entries of the lower levels, particularly at leaves, expanding their effective coverage and boosting locality. To translate the gains of page table organization into performance, Accordion introduces a novel page walk cache (PWC). It leverages the expanded coverage to shrink the number of required cache entries and reduce translation overhead. We prototype the OS support for Accordion in Linux and evaluate it via full-system hardware simulation. Across a range of workloads, Accordion reduces address translation overhead by 41%, yielding an average 1.13x speedup over radix page tables.",
+    "published_date": "2026-12-07T06:37:45Z",
+    "updated_date": "2026-12-07T06:37:45Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10432v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10432v1",
+    "source": "arxiv",
+    "abstract_cn": "数据中心内存容量的快速增长和内存密集度的上升工作负载使得虚拟内存翻译的成本增大. 快速地址翻译的需求促使研究界重新设计跨OS和硬件的虚拟内存子系统. 然而,这些提案的破坏性阻碍了在真正处理者中获得通过。 此外,在许多优化中,一个共同的想法是利用物理上的毗连性,通过巨大的网页数据或通过像散页表格这样的毗连的页面表格结构。 不幸的是,大型毗连区在生产服务器中稀缺。 另一方面,几个10sKB的小块毗连物则可靠地丰富. 我们提议Accordion,一种新型的页表架构,通过在页表分配时间利用这些小的,毗连的区域,手术性地增强基于radex的地址翻译. Accordion 分配可变大小的页面表格,以动态地利用现有的连续性。 它使每一页表层能够涵盖更多较低层次的条目,特别是叶片,扩大其有效覆盖范围并提升地方性。 为了将页面表排列的增益转化为绩效,Accordion引入了新颖的页面行走缓存(PWC). 它利用扩大的覆盖范围缩小所需的缓存条目数量并减少翻译间接费用。 【该句原文】We prototype the OS support for Accordion in Linux and evaluate it via full-system hardware simulation. 从工作负载到Accordion,地址翻译费减少41%,平均比radix页表快1.13x。",
+    "takeaway": "它利用扩大的覆盖范围缩小所需的缓存条目数量并减少翻译间接费用。 从工作负载到Accordion,地址翻译费减少41%,平均比radix页表快1.13x。",
+    "innovation": "1. 快速地址翻译的需求促使研究界重新设计跨OS和硬件的虚拟内存子系统.；2. 我们提议Accordion,一种新型的页表架构,通过在页表分配时间利用这些小的,毗连的区域,手术性地增强基于radex的地址翻译.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "It leverages the expanded coverage to shrink the number of required cache entries and reduce translation overhead.",
+      "Across a range of workloads, Accordion reduces address translation overhead by 41%, yielding an average 1.13x speedup over radix page tables."
+    ],
+    "innovation_source": [
+      "The need for fast address translation has pushed the research community to redesign the virtual memory subsystem across OS and hardware.",
+      "We propose Accordion, a novel page table architecture that surgically enhances radix-based address translation by harnessing these small, contiguous regions at page table allocation time."
+    ]
+  },
+  {
+    "id": "2612.10378",
+    "title": "SHARE: A Stage-Aware Hybrid CAM Accelerator with Redundancy Exploitation for Hyperdimensional Computing",
+    "authors": [
+      "Tingting Gao",
+      "Yuhan He",
+      "Hao Ding",
+      "Qifei Liu",
+      "Jiye Li",
+      "Rui Qiao",
+      "Siheng Lei",
+      "Xiantong Qiu",
+      "Li-Rong Zheng",
+      "Zhuo Zou"
+    ],
+    "abstract": "Existing hyperdimensional computing (HDC) accelerators do not fully exploit the redundancy inherent in HDC operations. To address this limitation, we present SHARE, a stage-aware hybrid content-addressable memory (CAM) accelerator for HDC. SHARE combines six-transistor (6T) CAM for flexible processing with indium-zinc-oxide (IZO) thin-film-transistor (TFT)-based four-transistor zero-capacitor (4T0C) CAM for compact, high-density storage. We propose two strategies that exploit redundancy in HDC encoding and querying to reduce computational overhead. Flip-bit-based binding pruning (FBP) tracks transitions across level hypervectors (HVs) with a flip HV and precomputes each basis HV fused with a reference level HV. It then derives encoded HVs by inverting only the changed bits, avoiding redundant encoding operations. Majority-bit pruning (MBP) derives a shared majority reference HV and evaluates only class-specific deviations, reusing common Hamming distance (HD) contributions to reduce operations. Both methods are lossless and preserve exact results. Evaluation using 22-nm CMOS logic and hybrid CAM macros shows that FBP reduces the average encoding binding operation count by 38.7% and the average encoding-stage energy by 38.7%, while MBP reduces the average querying operation count and energy by 35.9% and 35.5%, respectively, compared with prior work. In end-to-end comparisons with CAMPRO, SHARE achieves up to 91.7% lower inference energy and an 8.2x inference speedup across the evaluated tasks.",
+    "published_date": "2026-12-07T05:41:30Z",
+    "updated_date": "2026-12-07T05:41:30Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10378v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10378v1",
+    "source": "arxiv",
+    "abstract_cn": "现有的超维计算(HDC)加速器没有充分利用HDC操作中固有的冗余. 为解决这一局限性,我们提出了SHARE,一个用于HDC的具有阶段意识的混合内容可处理内存(CAM)加速器. SHARE结合了六晶体(6T)CAM,用于弹性加工,与 ?? - ?? -氧化(IZO)薄膜-晶体(TFT)基于四晶体的零电容器(4T0C)CAM,用于紧凑,高密度的存储. 我们提出两项战略,利用HDC编码和查询中的冗余,以减少计算间接费用。 翻转基于比特的绑定普鲁恩(FBP) 轨迹跨级超速器(HVs)的过渡,带有翻转HV,并预算每个基础HV与参考级HV结合. 然后它通过只反转已改变的比特来获得编码HVs,避免了冗余的编码操作. 多数位的比值(MBP)获得一个共享的多数引用HV,并且只评价特定类的偏差,重用常见的汉明距离(HD)贡献来减少操作. 这两种方法都是毫无损失的,并保留了准确的结果。 使用22-nmCMOS逻辑和混合CAM宏进行的评价显示,FBP将平均编码绑定操作计数减少38.7%,平均编码阶段能量减少38.7%,而MBP将平均查询操作计数和能量分别比之前的工作减少35.9%和35.5%。 在与CAMPRO的端对端比较中,SHARE实现了最高低91.7%的推理能量,以及8.2x推理跨评估任务的速度.",
+    "takeaway": "使用22-nmCMOS逻辑和混合CAM宏进行的评价显示,FBP将平均编码绑定操作计数减少38.7%,平均编码阶段能量减少38.7%,而MBP将平均查询操作计数和能量分别比之前的工作减少35.9%和35.5%。 在与CAMPRO的端对端比较中,SHARE实现了最高低91.7%的推理能量,以及8.2x推理跨评估任务的速度.",
+    "innovation": "1. 为解决这一局限性,我们提出了SHARE,一个用于HDC的具有阶段意识的混合内容可处理内存(CAM)加速器.；2. 我们提出两项战略,利用HDC编码和查询中的冗余,以减少计算间接费用。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Evaluation using 22-nm CMOS logic and hybrid CAM macros shows that FBP reduces the average encoding binding operation count by 38.7% and the average encoding-stage energy by 38.7%, while MBP reduces the average querying operation count and energy by 35.9% and 35.5%, respectively, compared with prior work.",
+      "In end-to-end comparisons with CAMPRO, SHARE achieves up to 91.7% lower inference energy and an 8.2x inference speedup across the evaluated tasks."
+    ],
+    "innovation_source": [
+      "To address this limitation, we present SHARE, a stage-aware hybrid content-addressable memory (CAM) accelerator for HDC.",
+      "We propose two strategies that exploit redundancy in HDC encoding and querying to reduce computational overhead."
+    ]
+  },
+  {
+    "id": "2612.10324",
+    "title": "Prism: Agent-Collaborative Hybrid Cost Model Design for AI Accelerators",
+    "authors": [
+      "Boyu Li",
+      "Qianyue Cao",
+      "Yulong Zu",
+      "Jiawei Geng",
+      "Zongwei Zhu",
+      "Xi Li"
+    ],
+    "abstract": "Design space exploration (DSE) for AI accelerators requires cost models that are both accurate and fast to query. White-box methods build analytical formulas from hardware mechanisms and extrapolate reliably across scales, yet often miss complex contention or load imbalance. Black-box methods train machine learning models from simulation samples to capture complex behaviors, yet depend heavily on input feature choice and sample coverage. Hybrid modeling combines both strengths, but existing work typically fixes one formula, feature set, and regression model by hand for a single target architecture, which often breaks down when hardware bottlenecks change. We present \\textbf{Prism}, an agent-collaborative framework that automates hybrid cost model design. Prism organizes basic analytical formulas, multi-level feature sets, and white-box, hybrid, and black-box predictors into a unified \\textbf{feature-model graph}. Numerical tools first rule out overly simplified features that erase real latency differences and select the fastest model that meets target accuracy. Only when prediction error remains high for unresolved reasons does Prism invoke large language model (LLM) agents on demand to analyze the bottleneck and guide the next batch of simulations. Across six tasks spanning dense arrays, on-chip interconnects, and sparse accelerators, Prism achieves $0.86\\%$ to $7.14\\%$ mean absolute percentage error with $220\\times$ to $6{,}683\\times$ query speedups over cycle-accurate simulation, reducing overall mean error by $51.2\\%$ over pure black-box models and $45.1\\%$ over predefined fixed hybrids while cutting LLM calls by $66.7\\%$ and token usage by $67.7\\%$ compared with fixed dual-agent polling.",
+    "published_date": "2026-12-07T04:38:03Z",
+    "updated_date": "2026-12-07T04:38:03Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10324v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10324v1",
+    "source": "arxiv",
+    "abstract_cn": "设计空间探索 (DSE)用于AI加速器需要成本模型,既准确又快速的查询. 白盒方法从硬件机制中构建分析公式,并可靠地跨尺度推导,然而往往错过了复杂的争用或负载不平衡. 黑盒方法从模拟样本中训练机器学习模型以捕捉复杂的行为,然而却严重依赖于输入特征选择和样本覆盖. 混合建模结合了两个优点,但现有的工作通常会用手固定一个公式,特征设定,以及一个单一目标架构的回归模型,当硬件瓶颈发生变化时,这些模型往往会破解. 我们呈现\\textbf{Prism},一种将混合成本模型设计自动化的代理-协作框架. Prism组织基本分析公式,多层次特性集,以及白盒,混合,黑盒预测器,形成一个统一的\\textbf{feature-model图}. 数字工具首先排除了过度简化的特性,这些特性消除了真实的暂时性差异,并选择了符合目标精确度的最快模型. 只有当预测错误因未解决的原因仍然很高时,Prism才根据要求引用大型语言模型(LLM)代理来分析瓶颈并指导下一批模拟. 【该句原文】Across six tasks spanning dense arrays, on-chip interconnects, and sparse accelerators, Prism achieves 0.86% to 7.14% mean absolute percentage error with 220× to 6{,}683× query speedups over cycle-accurate simulation, reducing overall mean error by 51.2% over pure black-box models and 45.1% over predefined fixed hybrids while cutting LLM calls by 66.7% and token usage by 67.7% compared with fixed dual-agent polling.",
+    "takeaway": "【该句原文】Across six tasks spanning dense arrays, on-chip interconnects, and sparse accelerators, Prism achieves 0.86% to 7.14% mean absolute percentage error with 220× to 6{,}683× query speedups over cycle-accurate simulation, reducing overall mean error by 51.2% over pure black-box models and 45.1% over predefined fixed hybrids while cutting LLM calls by 66.7% and token usage by 67.7% compared with fixed dual-agent polling.",
+    "innovation": "1. 我们呈现\\textbf{Prism},一种将混合成本模型设计自动化的代理-协作框架.；2. Prism组织基本分析公式,多层次特性集,以及白盒,混合,黑盒预测器,形成一个统一的\\textbf{feature-model图}.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across six tasks spanning dense arrays, on-chip interconnects, and sparse accelerators, Prism achieves 0.86% to 7.14% mean absolute percentage error with 220× to 6{,}683× query speedups over cycle-accurate simulation, reducing overall mean error by 51.2% over pure black-box models and 45.1% over predefined fixed hybrids while cutting LLM calls by 66.7% and token usage by 67.7% compared with fixed dual-agent polling."
+    ],
+    "innovation_source": [
+      "We present \\textbf{Prism}, an agent-collaborative framework that automates hybrid cost model design.",
+      "Prism organizes basic analytical formulas, multi-level feature sets, and white-box, hybrid, and black-box predictors into a unified \\textbf{feature-model graph}."
+    ]
+  },
+  {
+    "id": "2612.10291",
+    "title": "AI Token Economics: A Cross-Layer Cost Model for LLM Inference on GPU, Optical, and CXL Memory Infrastructure",
+    "authors": [
+      "Guang",
+      "Yuan",
+      "Qisheng",
+      "Yang"
+    ],
+    "abstract": "Investment in AI serving infrastructure is justified by two outcomes: the productivity generative AI adds to the economy and the return the infrastructure earns. Both depend on the token price, which over time must at least cover the cost of producing a token. We model that cost for large language model inference.\n  Our cross-layer analytical model expresses the architecture, system, and hardware layers in one set of step-time, throughput, and cost equations, and derives cost per token from annuitized capital, operating expense, and utilization. Built from DeepSeek's published data, it reproduces the throughput per GPU and cost per token of the DeepSeek-V3/R1 production deployment within about 7%. Against fourteen results from ten other papers, it closely reproduces the KV-quantization, MLA throughput, and CXL latency results and deviates more where a gain depends on the paper's own baseline. On this GPU baseline, we add an optical processing unit (OPU), a Compute Express Link (CXL) memory pool, and processing-near-memory (PNM), and sweep their design parameters and the cost inputs.\n  Three findings emerge. First, cost per token is capital-intensive and falls mainly through fuller use of installed capacity: utilization, GPU price, and service life matter as much as most hardware levers, and the largest savings come from concurrency, prefix caching, and sizing prefill to demand. Second, each extension is cost-effective only where it relieves the binding term, which the workload's context length and concurrency determine: the OPU on prefill compute, the CXL memory pool on prefix-cache capacity, and PNM on decode bandwidth when decode reads selected KV pages from the pool. Third, each saving holds only up to a device threshold: the OPU's circuit efficiency, the pool's memory price, and the memory bandwidth available to the PNM processor.",
+    "published_date": "2026-12-07T04:01:27Z",
+    "updated_date": "2026-12-07T04:01:27Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10291v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10291v1",
+    "source": "arxiv",
+    "abstract_cn": "投资于AI服务基础设施有两种结果:生产率的分族性AI增加了经济,基础设施获得了回报。 两者都取决于象征性价格,随着时间的推移,这种价格必须至少能够支付制作一种象征性价格的费用。 我们模拟大语言模型的成本推理. 我们的跨层分析模型以一套步骤时间、吞吐量和成本方程来表达结构、系统和硬件层,并从自建资本、运营费用以及利用中获取每个象征性的成本。 根据DeepSeek公布的数据,它复制了GPU的每批吞吐量和DeepSeek-V3/R1生产部署的每批信使的成本,约为7%。 【该句原文】Against fourteen results from ten other papers, it closely reproduces the KV-quantization, MLA throughput, and CXL latency results and deviates more where a gain depends on the paper's own baseline. 在这个GPU基线上,我们增加一个光学处理单元(OPU),一个计算快件链接(CXL)内存池,和处理-近模(PNM),并扫射他们的设计参数和成本输入. 出现了三个调查结果。 首先,每件硬币的成本是资本密集型的,主要通过更充分地使用装机容量而下降:利用、GPU价格和服务寿命与大多数硬件杠杆一样重要,最大的节余来自货币、前缀钉,以及将预填量与需求相称。 其次,每个扩展只有在解除绑定词时才具有成本效益,工作负载的上下文长度和货币决定:在预填计算时的OPU,在前缀-cache容量时的CXL内存池,在解码读取从池中选择的KV页时的PNM解码带宽. 第三,每次保存只维持一个设备阈值:OPU的电路效率,池内的内存价格,以及PNM处理器可用的内存带宽.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 首先,每件硬币的成本是资本密集型的,主要通过更充分地使用装机容量而下降:利用、GPU价格和服务寿命与大多数硬件杠杆一样重要,最大的节余来自货币、前缀钉,以及将预填量与需求相称。；2. 其次,每个扩展只有在解除绑定词时才具有成本效益,工作负载的上下文长度和货币决定:在预填计算时的OPU,在前缀-cache容量时的CXL内存池,在解码读取从池中选择的KV页时的PNM解码带宽.；3. 第三,每次保存只维持一个设备阈值:OPU的电路效率,池内的内存价格,以及PNM处理器可用的内存带宽.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "First, cost per token is capital-intensive and falls mainly through fuller use of installed capacity: utilization, GPU price, and service life matter as much as most hardware levers, and the largest savings come from concurrency, prefix caching, and sizing prefill to demand.",
+      "Second, each extension is cost-effective only where it relieves the binding term, which the workload's context length and concurrency determine: the OPU on prefill compute, the CXL memory pool on prefix-cache capacity, and PNM on decode bandwidth when decode reads selected KV pages from the pool.",
+      "Third, each saving holds only up to a device threshold: the OPU's circuit efficiency, the pool's memory price, and the memory bandwidth available to the PNM processor."
+    ]
+  },
+  {
+    "id": "2612.10283",
+    "title": "MFL-HLS: Multi-Fidelity Learning for GNN-Based Quality-of-Result Prediction and Design Space Exploration in High-Level Synthesis",
+    "authors": [
+      "Pouya Taghipour",
+      "Mahdi Alehdaghi",
+      "Nairouz Mrabah",
+      "Eric Granger",
+      "Yves Blaquiere"
+    ],
+    "abstract": "Graph neural networks (GNNs) have been widely used for high-level synthesis (HLS) quality-of-results (QoR) prediction and design space exploration (DSE). Despite their effectiveness, GNNs alone are limited by message-passing issues like over-smoothing coupled with complexity of HLS graphs. This motivates more expressive learning frameworks that exploit HLS-specific characteristics and complementary information sources. Most state-of-the-art (SOTA) frameworks directly map graph representations to post\\nobreakdash-implementation (PIMP) QoR, overlooking valuable cross-stage relationships with lower-fidelity estimates available at the HLS and post-synthesis stages. This paper introduces MFL-HLS\\footnote{The code and dataset are available at: https://github.com/pouya-taghipour/MFL-HLS, a novel GNN\\nobreakdash-based multi\\nobreakdash-fidelity learning (MFL) framework that learns cross-stage and cross-metric relationships to improve PIMP QoR prediction and DSE quality. An open-source HLS graph dataset is also introduced, comprising $\\sim$29K configurations across 15 HLS designs, with two distinct graph representations and comprehensive QoR annotations across all fidelity stages. Experimental results demonstrate that our best-performing model reduces MAPE on transformed QoR targets by 38.25\\%, 26.98\\%, and 17.03\\% compared with the baseline (without MFL), the best-performing established GNN architecture, and the SOTA GNN\\nobreakdash-based HLS framework, respectively, averaged across four resource and three performance metrics. Compared with the HLS tool and the best-performing competing GNN\\nobreakdash-based methods, it improves Pareto-optimal configuration recall by 54.0\\% and 11.89\\%, precision by 8.78\\% and 21.60\\%, and reduces first-rank Pareto front approximation error by 98.63\\% and 57.60\\%, respectively.",
+    "published_date": "2026-12-07T03:57:48Z",
+    "updated_date": "2026-12-07T03:57:48Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.10283v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10283v1",
+    "source": "arxiv",
+    "abstract_cn": "图神经网络(GNNs)被广泛用于高水平的合成(HLS)结果质量(QoR)预测和设计空间探索(DSE). 尽管它们很有效,但仅GNNs就受到信息传递问题的限制,如过度流畅,加上HLS图的复杂性。 这激发了利用HLS-specific特征和补充信息来源的更具表现力的学习框架。 大多数最先进的(SOTA)框架直接将图示映射到\\notbreakdash-experiment(PIMP)QoR后,俯瞰在HLS和合成后阶段可以获得的与低可靠性估计值的有价值的跨阶段关系. 本文介绍 MFL-HLS\\脚注{ 代码和数据集可查阅: https://github.com/pouya-taghipour/MFL-HLS,一个小说GNN\\nobreakdash-breakdash-blackdash-fility learning (MFL) 框架,学习跨阶段和交叉测量关系,以提高PIMPQoR预测和DSE的质量. 还引入了开源HLS图数据集,由介于15个HLS设计上的\\sim29K配置组成,并有两种不同的图示和所有忠贞阶段的综合QoR说明. 【该句原文】Experimental results demonstrate that our best-performing model reduces MAPE on transformed QoR targets by 38.25%, 26.98%, and 17.03% compared with the baseline (without MFL), the best-performing established GNN architecture, and the SOTA GNN\\nobreakdash-based HLS framework, respectively, averaged across four resource and three performance metrics. 与HLS工具和最佳的竞技GNN\\nobreakdash-方法相比,它提高了Pareto-优化配置的54.0%和11.89%,精确度8.78%和21.60%,并分别降低了98.63%和57.60%的Pareto前置近似误差.",
+    "takeaway": "【该句原文】Experimental results demonstrate that our best-performing model reduces MAPE on transformed QoR targets by 38.25%, 26.98%, and 17.03% compared with the baseline (without MFL), the best-performing established GNN architecture, and the SOTA GNN\\nobreakdash-based HLS framework, respectively, averaged across four resource and three performance metrics. 与HLS工具和最佳的竞技GNN\\nobreakdash-方法相比,它提高了Pareto-优化配置的54.0%和11.89%,精确度8.78%和21.60%,并分别降低了98.63%和57.60%的Pareto前置近似误差.",
+    "innovation": "1. 本文介绍 MFL-HLS\\脚注{ 代码和数据集可查阅: https://github.com/pouya-taghipour/MFL-HLS,一个小说GNN\\nobreakdash-breakdash-blackdash-fility learning (MFL) 框架,学习跨阶段和交叉测量关系,以提高PIMPQoR预测和DSE的质量.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Experimental results demonstrate that our best-performing model reduces MAPE on transformed QoR targets by 38.25%, 26.98%, and 17.03% compared with the baseline (without MFL), the best-performing established GNN architecture, and the SOTA GNN\\nobreakdash-based HLS framework, respectively, averaged across four resource and three performance metrics.",
+      "Compared with the HLS tool and the best-performing competing GNN\\nobreakdash-based methods, it improves Pareto-optimal configuration recall by 54.0% and 11.89%, precision by 8.78% and 21.60%, and reduces first-rank Pareto front approximation error by 98.63% and 57.60%, respectively."
+    ],
+    "innovation_source": [
+      "This paper introduces MFL-HLS\\footnote{The code and dataset are available at: https://github.com/pouya-taghipour/MFL-HLS, a novel GNN\\nobreakdash-based multi\\nobreakdash-fidelity learning (MFL) framework that learns cross-stage and cross-metric relationships to improve PIMP QoR prediction and DSE quality."
+    ]
+  }
+]
