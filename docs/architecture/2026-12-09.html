@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-09</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-09</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-09" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 16 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-09.html" aria-current="page">2026-12-09</a></li>
+<li><a href="2026-12-08.html">2026-12-08</a></li>
+<li><a href="2026-12-07.html">2026-12-07</a></li>
+<li><a href="2026-12-06.html">2026-12-06</a></li>
+<li><a href="2026-12-05.html">2026-12-05</a></li>
+<li><a href="2026-12-04.html">2026-12-04</a></li>
+<li><a href="2026-12-03.html">2026-12-03</a></li>
+<li><a href="2026-12-02.html">2026-12-02</a></li>
+<li><a href="2026-11-30.html">2026-11-30</a></li>
+<li><a href="2026-11-29.html">2026-11-29</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.13627v1" target="_blank" rel="noopener">Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span> <span class="tag">cs.PL</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Manjeet Singh</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>机器学习操作员是简单的数学循环,然而快速执行取决于硬件特有的内存分级,矩阵指示,和线程同步. 现有的内核语言将这些硬件细节直接混合到操作员源代码中: 改变一个瓦片大小的力量协调编辑跨越指针数学,共享-相模相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相 我们提出 Blaze,一种被打入的循环语言(.blz),声明表语言(Lum,.lum),以及 MLIR针对六个本土后端的编译器: NVIDIA CUDA/ PTX, AMD ROCm/ HSACO, Apple Metal, Arm SME, x86-64/ NEON CPUs,以及苹果神经引擎 (ANE). 【该句原文】Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (--autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. 【该句原文】Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via --verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay. 横跨 NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, 和 x86-64 CPUs, 链接到零供应商数学库, Blaze 匹配或超过专业 推理 引擎, 火炬. compile (TorchInductor), 以及在线培训框架,同时允许现场C++17 在线投机草案培训和紧凑,安全地搜索编码代理商.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes unverified and locked to a single vendor.
+  We present Blaze, a typed loop language (.blz), declarative schedule language (Lum, .lum), and MLIR compiler targeting six native backends: NVIDIA CUDA/PTX, AMD ROCm/HSACO, Apple Metal, Arm SME, x86-64/NEON CPUs, and the Apple Neural Engine (ANE). Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (--autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via --verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay.
+  Across NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, and x86-64 CPUs with zero vendor math libraries linked, Blaze matches or outperforms specialized inference engines, torch.compile (TorchInductor), and on-device training frameworks, while enabling live C++17 online speculative draft training and compact, safe schedule search for coding agents.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>横跨 NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, 和 x86-64 CPUs, 链接到零供应商数学库, Blaze 匹配或超过专业 推理 引擎, 火炬. compile (TorchInductor), 以及在线培训框架,同时允许现场C++17 在线投机草案培训和紧凑,安全地搜索编码代理商.</dd></div><div><dt>创新点</dt><dd>1. 我们提出 Blaze,一种被打入的循环语言(.blz),声明表语言(Lum,.lum),以及 MLIR针对六个本土后端的编译器: NVIDIA CUDA/ PTX, AMD ROCm/ HSACO, Apple Metal, Arm SME, x86-64/ NEON CPUs,以及苹果神经引擎 (ANE).；2. 【该句原文】Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (--autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.13627v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.13627v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.13618v1" target="_blank" rel="noopener">HyperWeave: A Python-to-FPGA Framework for Composing Hyperdimensional Computing Applications</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Jebacyril Arockiaraj, Haoyang Fan, Bhavesh Phundkar, Dhruv Parikh 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>超维计算(HDC)是一种由大脑启发的计算范式,在高维向量上执行元素智能操作,常使用低精度算术. 这使得它非常适合FPGA加速. 现有的HDC-FPGA框架要么缺乏应用程序级可共生性,要么缺乏自动硬件优化. 有了可调和性,用户可以使用可再用 HDC 操作来编织(构建)应用程序,而随着自动优化,则无需人工干预就可以优化FPGA 执行. 我们提出HyperWeave,一个Python-to-FPGA框架,用户在其中从PythonAPIs来构成HDC应用程序. 每个 Python API 映射到一个参数化的 HLS 库函数,而设计-空间探索(DSE)则在资源限制下自动优化所生成的 FPGA 执行. 我们进一步发展了FPGA-optimized架构,用于飞行上超载体生成,基于重现的空间编码,以及包装的相流相似性搜索. 在整个四个应用中,HyperWeave分别比优化后的CPU和GPU基线达到最高27.47x和15.39x的加速,表现出了强大的性能. HyperWeave通过减少编程和FPGA设计-空间探索努力来进一步提高用户生产率. 它还使可移植性得以实现,重新瞄准同一用户应用程序和DSE跨数据中心及边缘的流量FPGAs. HyperWeave代码将开源.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Hyperdimensional computing (HDC) is a brain-inspired computing paradigm that performs element-wise operations over high-dimensional vectors, often using low-precision arithmetic. This makes it well-suited for FPGA acceleration. Existing HDC-FPGA frameworks lack either application-level composability or automatic hardware optimization. With composability, users can weave (construct) applications using reusable HDC operations, whereas with automatic optimization, the FPGA implementation is optimized without manual intervention. We present HyperWeave, a Python-to-FPGA framework in which users compose HDC applications from Python APIs. Each Python API maps to a parameterized HLS library function, while design-space exploration (DSE) automatically optimizes the resulting FPGA implementation under resource constraints. We further develop FPGA-optimized architectures for on-the-fly hypervector generation, recurrence-based spatial encoding, and packed streaming similarity search. Across four applications, HyperWeave achieves up to 27.47x and 15.39x speedup over optimized CPU and GPU baselines, respectively, demonstrating strong performance. HyperWeave further improves user productivity via reduced programming and FPGA design-space exploration effort. It also enables portability, retargeting the same user application and DSE flow across datacenter and edge FPGAs. HyperWeave code will be open-sourced.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在整个四个应用中,HyperWeave分别比优化后的CPU和GPU基线达到最高27.47x和15.39x的加速,表现出了强大的性能. HyperWeave通过减少编程和FPGA设计-空间探索努力来进一步提高用户生产率.</dd></div><div><dt>创新点</dt><dd>1. 我们提出HyperWeave,一个Python-to-FPGA框架,用户在其中从PythonAPIs来构成HDC应用程序.；2. 我们进一步发展了FPGA-optimized架构,用于飞行上超载体生成,基于重现的空间编码,以及包装的相流相似性搜索.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.13618v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.13618v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.13547v1" target="_blank" rel="noopener">NeuralSkeleton: Generative Skeleton Prediction for Heuristic Rectilinear Steiner Minimum Arborescence Construction</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Zhiping Jin, Biao Liu, Qi Xu, Xingquan Li 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>建造Rectilinear Steiner 最小Arborescence(RSMA)在现代芯片设计流中至关重要. 精确 RSMA 方法受到令人望而却步的运行时间的影响,而Heuristic RSMA 方法容易落入本地的opitima. 本文提出NeuralSkeleton,一种以学习为主的RSMA建设方法. 具体来说,RSMA骨架是作为连接热图来表示的,并且训练出一种基因模型来预测给定的热图作为输入. 然后用一个路由骨架解码算法从预想的热图中取出游走锚,最后,RSMA是通过高压的改进过程来构建出. 广泛的实验表明,NeuralSkeleton在总线长方面大大地超过了著名的heuristic算法,从最优的溶液中只实现了0.35%的平均相差. 此外,NeuralSkeleton显示出对大规模针网和现实世界基准的强烈概括。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>The construction of Rectilinear Steiner Minimum Arborescence (RSMA) is critical in modern chip design flow. Exact RSMA methods suffer from prohibitive runtime, while heuristic RSMA methods are prone to falling into local optima. This paper proposes NeuralSkeleton, a learning-based RSMA construction method. Specifically, the RSMA skeleton is represented as a connection heatmap, and a generative model is trained to predict the heatmap given pin nets as inputs. Routing anchors are then extracted from the predicted heatmap using a routing skeleton decoding algorithm, and finally, the RSMA is constructed through a heuristic refinement process. Extensive experiments demonstrate that NeuralSkeleton significantly outperforms the well-known heuristic algorithm in terms of total wirelength, achieving an average gap of only 0.35% from the optimal solutions. Additionally, NeuralSkeleton exhibits strong generalization to both large-scale pin nets and real-world benchmarks.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>广泛的实验表明,NeuralSkeleton在总线长方面大大地超过了著名的heuristic算法,从最优的溶液中只实现了0.35%的平均相差.</dd></div><div><dt>创新点</dt><dd>1. 本文提出NeuralSkeleton,一种以学习为主的RSMA建设方法.；2. 然后用一个路由骨架解码算法从预想的热图中取出游走锚,最后,RSMA是通过高压的改进过程来构建出.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.13547v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.13547v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.13422v1" target="_blank" rel="noopener">From Unstructured Sparsity to Structured Execution for Sparse-Dense Matrix Multiplication on CPUs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Habib Aouinti, Nesrine Sfar, L{é}o Pradels, Olivier Sentieys</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>通用 Sparse-dense 矩阵相乘法,或 SpMM,是科学计算和深层学习中的一个基本内核. 我们提议BRIK,对SpMM和CPUs采用无调谐方法。 BRIK 使用分级比特玛普索引平面,或HiBIT,格式来暴露出局部的平面结构并将不规则的稀有数据转换为结构化的SIMD执行. 它将稀有的矩阵重组为两个辅助执行视图,有利于输出再利用或密集输入再利用。 与其同时执行内核和选择最快的内核,BRIK从矩阵结构、数据移动估计和硬件特性中分析估计哪些再利用战略可望更好地发挥作用。 它只保留所选执行视图 。 BRIK通过选择可用的SIMD执行和有效线程计数而无需自动调整或搜索-空间探索,进一步调整了执行. 我们评估BRIK,包括不同的稀有工作负载和多CPUs。 HiBIT实现所有被评价格式间最大压缩,而BRIK实现比被评价基线快1.45至5.53倍. 其分析选择者在85.52%的案件中选择了更快的执行视图. 这些结果显示,BRIK将不规则的痉挛转化为高效的结构化的CPU执行而无需以试调为主.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>General-purpose Sparse-dense Matrix Multiplication, or SpMM, is a fundamental kernel in scientific computing and deep learning. We propose BRIK, a tuning-free approach for SpMM on CPUs. BRIK uses the Hierarchical Bitmap Indexed Tiles, or HiBIT, format to expose local sparsity structure and transform irregular sparse data into structured SIMD execution. It reorganizes the sparse matrix into two complementary execution views that favor either output reuse or dense-input reuse. Rather than executing both kernels and selecting the fastest, BRIK analytically estimates which reuse strategy is expected to perform better from the matrix structure, data-movement estimates, and hardware characteristics. It retains only the selected execution view. BRIK further adapts execution by selecting the available SIMD implementation and effective thread count without autotuning or search-space exploration. We evaluate BRIK across diverse sparse workloads and multiple CPUs. HiBIT achieves the highest compression among all evaluated formats across the sparsity range, while BRIK achieves speedups of 1.45 to 5.53 times over the evaluated baselines. Its analytical selector chooses the faster execution view in 85.52 percent of cases. These results show that BRIK converts irregular sparsity into efficient structured CPU execution without trial-based tuning.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>HiBIT实现所有被评价格式间最大压缩,而BRIK实现比被评价基线快1.45至5.53倍. 这些结果显示,BRIK将不规则的痉挛转化为高效的结构化的CPU执行而无需以试调为主.</dd></div><div><dt>创新点</dt><dd>1. 我们提议BRIK,对SpMM和CPUs采用无调谐方法。；2. BRIK 使用分级比特玛普索引平面,或HiBIT,格式来暴露出局部的平面结构并将不规则的稀有数据转换为结构化的SIMD执行.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.13422v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.13422v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.13340v1" target="_blank" rel="noopener">FPGAI: Executable Tensor Contracts for Architecture-Aware FPGA Compilation, Separating Source Conformance from Hardware Realization</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Umut Can Altin, Marcel van Gerven</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>将神经网络映射到可实地编程的门阵列(FPGAs)不仅会改变计算执行的地方,而且会改变中间值何时可用以及必须存储多长时间. 这在有不同硬件映射的操作员共享一个变压器时最为重要. 我们介绍FPGAI,一个具有建筑意识的编译器,该编译器将可执行的拉伸生产合同,消费者访问和源记忆寿命附在每个操作员的空间和时间映射上. 建筑选择被精炼成生成的 C++有可观察到的内存操作,而功能运算符图则被保存. 我们评估与独立的有限事件解释器的合同,准确的存储分配参考,以及注入生成程序的错误。 源码检查检测出所有216个注入内存和算术断层,保留合同再利用将54个已执行扇形配置的刮痕分配中位数减少了50%. 【该句原文】High-level synthesis reveals a less direct relation: 47 of 57 eligible one-factor memory contrasts left the estimated block memory unchanged, and in two timing-eligible network pairs, independently selected operator mappings increased estimated worst-case cycles by factors of 1.46 and 2.30. 一个政策独立的界面验证了架构的保守编辑方式,但认证完整的候选目录比需求驱动的缓存成本要高. 这些结果分别了架构意图,源兼容性,和硬件实现性.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Mapping neural networks to field-programmable gate arrays (FPGAs) changes not only where computations execute, but also when intermediate values become available and how long they must be stored. This matters most when a tensor is shared by operators with different hardware mappings. We present FPGAI, an architecture-aware compiler that attaches executable contracts for tensor production, consumer access, and source memory lifetime to each operator&#x27;s spatial and temporal mapping. Architectural choices are refined into generated C++ with observable memory operations, while the functional operator graph is preserved. We evaluate the contracts with an independent finite event interpreter, exact storage allocation references, and faults injected into generated programs. The source checks detected all 216 injected memory and arithmetic faults, and contract-preserving reuse reduced scratch allocation by a median of 50\% across 54 executed fanout configurations. High-level synthesis reveals a less direct relation: 47 of 57 eligible one-factor memory contrasts left the estimated block memory unchanged, and in two timing-eligible network pairs, independently selected operator mappings increased estimated worst-case cycles by factors of 1.46 and 2.30. A policy-independent interface certifies architecture edits conservatively, but certifying complete candidate catalogs cost more than demand-driven caching. These results separate architecture intent, source conformance, and hardware realization.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>源码检查检测出所有216个注入内存和算术断层,保留合同再利用将54个已执行扇形配置的刮痕分配中位数减少了50%. 一个政策独立的界面验证了架构的保守编辑方式,但认证完整的候选目录比需求驱动的缓存成本要高.</dd></div><div><dt>创新点</dt><dd>1. 我们介绍FPGAI,一个具有建筑意识的编译器,该编译器将可执行的拉伸生产合同,消费者访问和源记忆寿命附在每个操作员的空间和时间映射上.；2. 【该句原文】High-level synthesis reveals a less direct relation: 47 of 57 eligible one-factor memory contrasts left the estimated block memory unchanged, and in two timing-eligible network pairs, independently selected operator mappings increased estimated worst-case cycles by factors of 1.46 and 2.30.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.13340v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.13340v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.13219v1" target="_blank" rel="noopener">EnMem: Experience as Intuitive Encoder Memory</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Tianyi Li, Wenxuan Dong, Nan Wang, Donger Luo 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>LLM代理可以检索规则或查询基因记忆模型,然而仍然缺乏快速,内化的直觉来进行实时动作. 当规则有条件地转变时,仅仅将训练经验变成权重就失败了:旧习惯很难被抹去,而不断更新则会变得自信或不稳定。 为了将规则编辑与快执行区分开来,我们引入了EnMem(经验作为直观编码器内存). EnMem在可审计的明通银行中标记无效的不活动记录,并定期将活性经验汇编成有Brier训练的435M跨编码器,冲出瞬间补丁. 【该句原文】In 20-39 ms with zero output tokens, one encoder supports local tool gating with any System 2 LLM and closed-loop candidate ranking. 在有条件的政策转变下,五起事故中,EnMem的准确度(89.5%)和选择性覆盖率(91.8%)参差不齐,保留率高于天真的微调(92.6%对90.5%),抑制了差异,港口跨越了五起LLMs。 在15,274个立体实验中,它击败了神经和树代孕(82.4%对73.0%/78.4%Top-1),并加速了闭环卡利布雷最优化10发并减少了40%的故障,匹配了78个地貌 GBDT 不对称.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>LLM agents can retrieve rules or query generative memory models, yet still lack fast, internalized intuition for real-time action. Simply training experience into weights fails when rules shift conditionally: old habits are hard to erase, and continual updates turn overconfident or unstable. To separate rule editing from fast execution, we introduce EnMem (Experience as Intuitive Encoder Memory). EnMem marks invalid records inactive in an auditable Explicit Bank and periodically compiles active experience into a 435M cross-encoder with Brier training, flushing transient patches. In 20-39 ms with zero output tokens, one encoder supports local tool gating with any System 2 LLM and closed-loop candidate ranking. Across five runs under conditional policy shifts, EnMem leads mixed accuracy (89.5%) and selective coverage (91.8%), improves retention over naive fine-tuning (92.6% vs. 90.5%), curbs variance, and ports across five LLMs. On 15,274 lithography trials, it beats neural and tree surrogates (82.4% vs. 73.0%/78.4% Top-1) and accelerates closed-loop Calibre optimization by 10 rounds with 40% fewer failures, matching a 78-feature GBDT asymptotically.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在有条件的政策转变下,五起事故中,EnMem的准确度(89.5%)和选择性覆盖率(91.8%)参差不齐,保留率高于天真的微调(92.6%对90.5%),抑制了差异,港口跨越了五起LLMs。</dd></div><div><dt>创新点</dt><dd>1. 为了将规则编辑与快执行区分开来,我们引入了EnMem(经验作为直观编码器内存).</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.13219v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.13219v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.12989v1" target="_blank" rel="noopener">PolyPUM: High Performance Processing-Using-DRAM via Dynamic Number Representation Selection</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Konstantinos Sgouras, İsmail Emir Yüksel, Harsh Songara, F. Nisa Bostancı 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Processing-using-DRAM (PUD) 使用模拟DRAM操作进行大规模平行的逻辑操作,其吞吐量高,能效低而面积成本低. 许多 PUD 架构使用一个单一的,静态的数字表示式,比特序列二进制,其算法发生高耐用性: 携带传播序列化的添加到所有比特,而乘法由许多添加组成. 我们的主要观察是,没有一个数字代表在所有PUD-offloadable循环中表现最好,因此支持多种代表大大地降低了算术后期性. 为每回循环选择一个表示,提出了三个挑战:(1)循环在操作和迭代计数上有所不同,通常只在运行时才知道;(2)表示交换所支持的操作,平行主义,和耐久性;(3)表示之间的转换会增加耐久性. 我们提议PolyPUM,一个硬件/软件框架,在编译时间和运行时间为每个循环选择一个表示,使用三个组件. 首先,PolyPUM编译器使用整数线性编程(ILP)解析器,共同优化一个可执行文件的所有循环的选择,包括转换. 第二,代表选择引擎从编译器生成的规则和运行时间值(如循环迭代)中选择运行时的表示. 三,轻量级硬件转换装置减少转换间接费用. 【该句原文】We study eight number representations, two of which we are the first to map onto and evaluate for PUD systems. 我们评价PolyPUM以45 工作负载为终点的循环精确模拟器,对照四个最先进的PUD设计,一个高端CPU,以及一个GPU. PolyPUM改进了1.62x的性能,并比Proteus减少了1.34x的能耗,这是最好的前作PUD设计. PolyPUM提供每个区域1.15x的性能,1.25x的性能分别是CPU和GPU的2.46x和1.60x.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Processing-using-DRAM (PUD) uses analog DRAM operation to perform massively parallel logic operations with high throughput and energy efficiency at low area cost. Many PUD architectures use a single, static number representation, bit-serial binary, whose arithmetic incurs high latency: carry propagation serializes addition across all bits, and multiplication consists of many additions. Our key observation is that no single number representation performs best across all PUD-offloadable loops, so supporting multiple representations greatly reduces arithmetic latency. Selecting a representation for each loop poses three challenges: (1) loops differ in operations and iteration counts, which are often known only at runtime, (2) representations trade off supported operations, parallelism, and latency, and (3) conversions between representations add latency. We propose PolyPUM, a hardware/software framework that selects a representation for each loop at compile time and runtime, using three components. First, the PolyPUM Compiler uses an integer linear programming (ILP) solver to jointly optimize the selection across all loops of an executable, including conversions. Second, the Representation Selection Engine selects the representation at runtime from compiler-generated rules and runtime values (e.g., loop iterations). Third, lightweight hardware conversion units reduce conversion overhead. We study eight number representations, two of which we are the first to map onto and evaluate for PUD systems. We evaluate PolyPUM end to end on 45 workloads in a cycle-accurate simulator against four state-of-the-art PUD designs, a high-end CPU, and a GPU. PolyPUM improves performance by 1.62x and reduces energy by 1.34x over Proteus, the best prior PUD design. PolyPUM provides 1.15x the performance per area and 1.25x the performance per Watt of the CPU, and 2.46x and 1.60x those of the GPU, respectively.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>PolyPUM改进了1.62x的性能,并比Proteus减少了1.34x的能耗,这是最好的前作PUD设计.</dd></div><div><dt>创新点</dt><dd>1. 我们提议PolyPUM,一个硬件/软件框架,在编译时间和运行时间为每个循环选择一个表示,使用三个组件.；2. 首先,PolyPUM编译器使用整数线性编程(ILP)解析器,共同优化一个可执行文件的所有循环的选择,包括转换.；3. 第二,代表选择引擎从编译器生成的规则和运行时间值(如循环迭代)中选择运行时的表示.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.12989v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.12989v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.12960v1" target="_blank" rel="noopener">Architecture-aware Kimi Delta Attention Inference on AMX CPUs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Yukun Zhou, Yiming Qiao, Guangxin He</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>当代 CPUs 装备了Intel Advanced Matrix扩展(AMX),将实质性矩阵计算为 LLM 推理,而Kimi Delta Content(KDA),一种三角规则线性注意机制,正在生产模型中迅速被采用. 然而已存在的KDA推理内核目标GPUs,直接将GPU内核设计移植到AMXCPUs上,在预填和解码两方面都遭受了严重的耐久性超高. 通过分析模型和剖面分析,我们找出了这一差距背后的三个GPU-to-CPU建筑倒置:明确矩阵倒置的预填计算税,离芯片间堆积的预填内存税,以及从头部内切片中解码障碍税. 因此,我们重新设计 KDA推理 内核,用于AMXCPUs 围绕每个核心的私人 L2 缓存中的全头位置,将头自有的块-序列重现和同步无值-分数并行性结合起来,用于预填,并配有引信相继执行的整头来解码. 在Kimi Linear 48B-A3B横跨64Xeon AMX 核上,我们的内核实现2.66\text{-} 3.21× 预填内核和 1.17\text{-} 1.59× 解码内核速度超过 GPU-flowCPU 基线.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Contemporary CPUs equipped with Intel Advanced Matrix Extensions (AMX) bring substantial matrix compute to LLM inference, while Kimi Delta Attention (KDA), a delta-rule linear-attention mechanism, is rapidly gaining adoption in production models. Yet existing KDA inference kernels target GPUs exclusively, and directly porting GPU kernel designs onto AMX CPUs suffers severe latency overhead across both prefill and decode. Through analytical modeling and profiling, we identify three GPU-to-CPU architectural inversions behind this gap: a prefill compute tax from explicit matrix inversion, a prefill memory tax from off-chip inter-chunk staging, and a decode barrier tax from intra-head slicing. Therefore, we redesign KDA inference kernels for AMX CPUs around whole-head locality in each core&#x27;s private L2 cache, combining head-owned chunk-serial recurrence and sync-free value-dimension parallelism for prefill with fused sequential whole-head execution for decode. On Kimi Linear 48B-A3B across 64 Xeon AMX cores, our kernels achieve $2.66\text{--}3.21\times$ prefill-kernel and $1.17\text{--}1.59\times$ decode-kernel speedups over GPU-flow CPU baselines.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在Kimi Linear 48B-A3B横跨64Xeon AMX 核上,我们的内核实现2.66\text{-} 3.21× 预填内核和 1.17\text{-} 1.59× 解码内核速度超过 GPU-flowCPU 基线.</dd></div><div><dt>创新点</dt><dd>1. 通过分析模型和剖面分析,我们找出了这一差距背后的三个GPU-to-CPU建筑倒置:明确矩阵倒置的预填计算税,离芯片间堆积的预填内存税,以及从头部内切片中解码障碍税.；2. 因此,我们重新设计 KDA推理 内核,用于AMXCPUs 围绕每个核心的私人 L2 缓存中的全头位置,将头自有的块-序列重现和同步无值-分数并行性结合起来,用于预填,并配有引信相继执行的整头来解码.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.12960v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.12960v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.12814v1" target="_blank" rel="noopener">AssertLLM-Agent: From LLM-based Assertion Generation to Agentic Verification Improvement</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Wenji Fang, Yuchao Wu, Zhiyuan Yan, Mengming Li 等 10 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>最近大语言模型(LLMs)的进步使得SystemVerilog Assertions(SVAs)能够从设计规格中自动生成. 然而,实际的形式验证关闭需要反复提高核查质量,而不是仅仅产生断言,从而促使从LLM-based正确的断言生成转向智能体式核查质量的改进。 在这项工作中,我们提出了AssertLLM-Agent,一个自我改进的智能体式正式财产核查框架。 该框架将智能体式核查工作流程与以轨迹为基础的技能学习相结合:工作流程迭代地进行测试计划生成,SVA综合,以及评价驱动的改进,利用正式的财产核实,覆盖度分析和突变测试作为反馈,而技能学习模块将成功的轨迹提炼成可再用测试计划和SVA技能. 这些组成部分共同将断言生成转化为持续核查改进进程,不断提高核查质量并积累核查专门知识。 我们评价AssertLLM-Agent 20种规格,设计类型和尺度各不相同。 对于pre-RTL断言生成,框架实现了84%FPV的通过率和88%COI的覆盖率. 就post-RTL核查改进而言,平均通过率达到100%FPV、95%COI、76%的证明覆盖率、73%的正式覆盖率和92%的突变致死率。 这些结果表明,正规工具反馈、结构化核查规划和可重复使用的核查知识对于改进智能体式核查是有效的。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Recent advances in large language models (LLMs) have enabled automatic generation of SystemVerilog Assertions (SVAs) from design specifications. However, practical formal verification closure requires iterative improvement of verification quality rather than assertion generation alone, motivating a shift from LLM-based correct assertion generation to agentic verification-quality improvement. In this work, we present AssertLLM-Agent, a self-improving agentic framework for formal property verification. The framework combines an agentic verification workflow with trajectory-based skill learning: the workflow iteratively performs testplan generation, SVA synthesis, and evaluation-driven refinement using formal property verification, coverage analysis, and mutation testing as feedback, while the skill-learning module distills successful trajectories into reusable testplan and SVA skills. Together, these components transform assertion generation into a continual verification improvement process that improves verification quality and accumulates verification expertise over time. We evaluate AssertLLM-Agent on 20 specifications with diverse design types and scales. For pre-RTL assertion generation, the framework achieves 84% FPV pass rate and 88% COI coverage. For post-RTL verification improvement, it achieves 100% FPV pass rate, 95% COI coverage, 76% proof coverage, 73% formal coverage, and 92% mutation kill rate on average. These results demonstrate the effectiveness of formaltool feedback, structured verification planning, and reusable verification knowledge for agentic verification improvement.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对于pre-RTL断言生成,框架实现了84%FPV的通过率和88%COI的覆盖率. 就post-RTL核查改进而言,平均通过率达到100%FPV、95%COI、76%的证明覆盖率、73%的正式覆盖率和92%的突变致死率。</dd></div><div><dt>创新点</dt><dd>1. 在这项工作中,我们提出了AssertLLM-Agent,一个自我改进的智能体式正式财产核查框架。；2. 该框架将智能体式核查工作流程与以轨迹为基础的技能学习相结合:工作流程迭代地进行测试计划生成,SVA综合,以及评价驱动的改进,利用正式的财产核实,覆盖度分析和突变测试作为反馈,而技能学习模块将成功的轨迹提炼成可再用测试计划和SVA技能.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.12814v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.12814v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.12769v1" target="_blank" rel="noopener">AUTOPERF: Automated Construction of Attributable Cycle-Level CPU Performance Models from RTL</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-08</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Ya Wang, Zeyu Han, Jiang Xu, Wei Zhang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>循环级性能模型必须与RTL保持一致,以指导迭代处理器设计. 最近LLM-based通过由聚合周期错误所选择的模拟器编辑实现这种对齐的自动化,在执行前没有步骤将编辑锁定到RTL,之后的低误差无法识别剩余差异背后的机制. 我们介绍AutoPerf,其中代理写入RTL-linked Arch Event Graph (AEG),这是建筑、检查和校正共用的可执行文件。 AEG明确了教学进度、资源限制和时间安排所有权,并按类型为国有供应商订立合同。 特工从RTL证据中构建出模型,确定性检查规范录取,并有宝石5运行时间执行. 跟踪制导校正指向 AEG 构造和提供者的修改. 在内序 CVA6和 乱序 RSD 核心上,AutoPerf在19个被搁置的Embench-IoT方案中达到5.64%和3.87%的周期MAPE(在28个校正内核上达到0.99%和3.89%),比等圆预算下的基线低1.7x至8.2x. 反比较评估机制-事件协议,并基于追踪的案例研究确定仍然存在的时间错配。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Cycle-level performance models must remain aligned with RTL to guide iterative processor design. Recent LLM-based approaches automate this alignment through simulator edits selected by aggregate cycle error, where no step anchors an edit to RTL before execution, and a low error afterwards does not identify the mechanisms behind residual discrepancies. We present AutoPerf, in which the agent writes instead into an RTL-linked Arch Event Graph (AEG), a closed executable representation shared by construction, checking, and calibration. The AEG makes instruction progress, resource constraints, and timing ownership explicit, with typed contracts for stateful providers. An agent constructs the model from RTL evidence, deterministic checks govern admission, and a gem5 runtime executes it. Trace-guided calibration directs revisions to AEG constructs and providers. On the in-order CVA6 and out-of-order RSD cores, AutoPerf reaches 5.64% and 3.87% cycle MAPE on 19 held-out Embench-IoT programs (0.99% and 3.89% on 28 calibration kernels), 1.7x to 8.2x lower than baseline under equal round budgets. Counter comparisons assess mechanism-event agreement, and trace-based case studies localise the timing mismatches that remain.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们介绍AutoPerf,其中代理写入RTL-linked Arch Event Graph (AEG),这是建筑、检查和校正共用的可执行文件。；2. 特工从RTL证据中构建出模型,确定性检查规范录取,并有宝石5运行时间执行.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.12769v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.12769v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-09T20:08+08:00">2026-12-09 20:08</time>（北京时间）</span>
+    </footer>
+</body>
+</html>

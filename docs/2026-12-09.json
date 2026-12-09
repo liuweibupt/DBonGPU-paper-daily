@@ -1,0 +1,285 @@
+[
+  {
+    "id": "2612.12994",
+    "title": "PDG: A Power-Decoupled Graph Index for High-Dimensional Reverse k-Nearest Neighbor Search",
+    "authors": [
+      "Siyuan Liang",
+      "Rong-Hua Li",
+      "Qiangqiang Dai",
+      "Hongchao Qin",
+      "Guoren Wang"
+    ],
+    "abstract": "Reverse $k$-nearest neighbor (R$k$NN) search retrieves all database objects for which a query $q$ lies among their $k$ nearest neighbors. Existing high-dimensional hybrid indexes rely on indirect original-space navigation and materialized reverse-neighbor lists, incurring substantial persistent memory and maintenance costs. In this paper, we investigate metric-topology decoupling for varying-$k$ R$k$NN search. We establish a shared order-statistic structure of power-distance fields induced by exact $k$-NN radii and derive a conditional $k$-invariant navigation residual bound, motivating the reuse of a single original-space proximity graph across different neighborhood sizes. Guided by this analysis, we present PDG, a compact single-graph index that combines direct full-dimensional L2 power-distance traversal with zero-fallback Bounded Monotonic Radius Compression (BMRC). PDG further supports sequential approximate interleaved insertions and logical deletions without maintaining reverse-neighbor lists. Experiments on million-scale benchmarks show that default PDG (BMRC-8bit) requires 4.2-5.2x less persistent auxiliary index space than tuned HRNN, achieves up to 2.09x its throughput on SIFT1M across varying-$k$ workloads (1.93x at $k=10$), and offers competitive space-throughput trade-offs across the remaining evaluated datasets. After 20,000 sequential interleaved updates, sampled affected-set audits yield over 99.6% mean recall, while Macro Recall remains within 0.03 percentage points of a fresh rebuild on the same post-update active set.",
+    "published_date": "2026-12-08T11:42:08Z",
+    "updated_date": "2026-12-08T11:42:08Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.12994v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.12994v1",
+    "source": "arxiv",
+    "score": 0.3223275983333588,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、吞吐量相关技术。\n\n核心内容：Reverse $k$-nearest neighbor (R$k$NN) search retrieves all database objects for which a query $q$ lies among their $k$ nearest neighbors. Existing high-dimensional hybrid indexes rely on indirect original-space navigation and materialized reverse-neighbor lists, incurring substantial persistent memo...。",
+    "takeaway": "本文聚焦近邻搜索、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.12223",
+    "title": "Introducing Branched-Database TDD: Copy-on-Write Branching as the Missing Economics of Test-Driven Development on Real Data",
+    "authors": [
+      "Kevin Hartman",
+      "Pramod Sadalage",
+      "Surya Sai Turaga"
+    ],
+    "abstract": "For more than two decades, test-driven development has kept the real database out of its fast feedback loop: the red/green/refactor cycle runs against mocks, in-memory fakes, or synthetic seed data, trading data fidelity for speed and treating that tradeoff as unavoidable. Copy-on-write (CoW) database branching removes the constraint, making an isolated, disposable branch of a real, production-shaped database available for every cycle at near-zero cost, independent of data size. We introduce Branched-Database TDD (BDTDD): running the entire cycle against such a branch, shifting data-dependent testing left into the fast inner loop. We characterize it by four defining elements, distinguish it from two decades of prior art (none of which unifies all four), and support the claim of improvement with two lines of evidence: a benchmark of per-cycle setup cost, and a taxonomy of data-dependent defects that mocks and synthetic seeds cannot catch. Developer productivity we leave to a pre-registered experiment. The scope is the operational (online transaction processing, OLTP) database of a transactional application.",
+    "published_date": "2026-12-07T23:52:51Z",
+    "updated_date": "2026-12-07T23:52:51Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.12223v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.12223v1",
+    "source": "arxiv",
+    "score": 0.29742222905159,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究内存数据库、OLTP相关技术。\n\n核心内容：For more than two decades, test-driven development has kept the real database out of its fast feedback loop: the red/green/refactor cycle runs against mocks, in-memory fakes, or synthetic seed data, trading data fidelity for speed and treating that tradeoff as unavoidable. Copy-on-write (CoW) databa...。",
+    "takeaway": "本文聚焦内存数据库、OLTP，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.09968",
+    "title": "Coffer: Per-Tenant Key Control for Retained AI Data in Shared Lakehouse Tables",
+    "authors": [
+      "Weihan Jiang",
+      "Ye Guo",
+      "Christopher M. de Vries"
+    ],
+    "abstract": "Services built on large language models retain prompts, chats and model outputs so customers can view and continue past sessions. Services also use these records for quality control and, with approval, model improvement. Enterprises require the records to be secure and private. Encrypting each tenant's data under its own key permits independent cryptographic control. Shared lakehouse tables suit large datasets read by many jobs. Customer-managed keys in lakehouses and data services generally cover a table or a larger unit such as a cluster. Tenants sharing a table then share its key. We present Coffer, a lakehouse that gives each tenant independent key control in a single shared table. Tenants share the table, but each file holds one tenant's data, encrypted under that tenant's key. The default mode uses customer-managed encryption keys (CMEK) in the cloud's key service and supports the most features. Customers can also use keys in their own Vault. The key dependency model is central to Coffer. Table metadata records each file's tenant and exact key version. These records identify the files a key-state change affects. A protocol defines how each path that touches the data, such as writes, reads, and external SQL queries, responds when it observes the change. Coffer's tables are append-only during ingestion and designed for retained sensitive data. Coffer uses Apache Beam for data processing. A pipeline written once runs on supported engines. Coffer's engine-agnostic canonical data layer uses open-format Parquet files. We therefore expect to support other engines. Like other lakehouses, Coffer implements core table facilities in its own metadata format. These include schema evolution, atomic commits of table metadata, catalogs, retention and maintenance. We evaluated Coffer on Google Cloud. All experiments used synthetic data.",
+    "published_date": "2026-12-06T19:35:42Z",
+    "updated_date": "2026-12-06T19:35:42Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.09968v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.09968v1",
+    "source": "arxiv",
+    "score": 0.27931825757026674,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究数据处理相关技术。\n\n核心内容：Services built on large language models retain prompts, chats and model outputs so customers can view and continue past sessions. Services also use these records for quality control and, with approval, model improvement。",
+    "takeaway": "本文聚焦数据处理，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.09285",
+    "title": "Post-Quantum Encrypted Databases: The Case for Horizon-Partitioned Secure Data Management",
+    "authors": [
+      "Shufan Zhang",
+      "Vishal Chakraborty",
+      "Xi He",
+      "Ashish Kundu",
+      "Ramana Kompella",
+      "Sharad Mehrotra",
+      "Nalini Venkatasubramanian"
+    ],
+    "abstract": "Quantum computers threaten encrypted databases long before they exist. Ciphertexts, transcripts, and backups harvested today become readable once factoring and discrete logarithms fall, and databases keep them for decades. Attacking a deployed private join-and-aggregate protocol designed to reveal one number, with the quantum steps simulated, we recover every record one hospital contributed. Measuring what post-quantum protection costs, we find that symmetric systems change little, that systems in which one party holds every key can compute faster but move more bytes, and that per-item public-key operations cost far more, while Diffie-Hellman private joins must be redesigned. Databases will therefore run mixed deployments for years, in which classically protected data reveals, across attributes and versions, what post-quantum schemes protect. We argue that databases must start migrating now. Owners declare how long each item must stay secret, and the system carries that horizon through derived data and versions and migrates protection at least cost. We formulate this as horizon-partitioned secure data management, define horizon security and cross-version security, and lay out the open questions of migration.",
+    "published_date": "2026-12-06T01:01:01Z",
+    "updated_date": "2026-12-06T01:01:01Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.09285v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.09285v1",
+    "source": "arxiv",
+    "score": 0.26860703468322755,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Quantum computers threaten encrypted databases long before they exist. Ciphertexts, transcripts, and backups harvested today become readable once factoring and discrete logarithms fall, and databases keep them for decades。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.09179",
+    "title": "SLIM: Synthesizing Bespoke Streaming Jobs under Guarded Invariants",
+    "authors": [
+      "Yotam Perlitz"
+    ],
+    "abstract": "Continuous queries run for months, yet stream processors plan each one once, before any data arrive. The plan must therefore retain state for any possible input, in a generic keyed state backend behind generic operators. A job specialized to one query and the invariants of its data, such as unique keys or bounded out-of-order arrival, could keep far less state and run faster operators written for it. Yet such jobs have been too costly to build, one query at a time. We present SLIM, a synthesis pipeline in which an LLM agent writes such specialized jobs, which use an order of magnitude less CPU than the original plans. Its key idea is to ground the agent in lower bounds on the state an exact job must keep under the data's invariants: each of five stages produces one object of this analysis, and an orchestrator outside the agent's control checks every one. Each invariant is a contract, like the watermark delay that already lets stream processors free window state. The job checks it on every record and sets aside and reports any record that breaks it, so its answer is exact on the input it admits. It was on every fault-injected stream, each breaking an invariant of the data, with no false alarm. SLIM synthesizes a job for a median $3.01 of LLM cost; the job is an ordinary program on an unmodified stream processor and keeps its exactly-once checkpointing and rescaling. On the 15 stateful Nexmark queries, SLIM's jobs use 25x less CPU than stock Apache Flink in geometric mean, from state reduction and operator specialization together, and 7.8x less on the seven stateless ones; on a real NYC taxi trace, they use 56-59x less CPU on join queries. Code, prompts, generated jobs, agent transcripts and all measurements will be released upon acceptance.",
+    "published_date": "2026-12-05T21:11:57Z",
+    "updated_date": "2026-12-05T21:11:57Z",
+    "categories": [
+      "cs.DB",
+      "cs.DC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.09179v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.09179v1",
+    "source": "arxiv",
+    "score": 0.2538931965827942,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Continuous queries run for months, yet stream processors plan each one once, before any data arrive. The plan must therefore retain state for any possible input, in a generic keyed state backend behind generic operators。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.09217",
+    "title": "Instance-Sensitive Query Evaluation Algorithms",
+    "authors": [
+      "Mahmoud Abo Khamis",
+      "Xiao Hu",
+      "Hung Q. Ngo",
+      "Dan Suciu"
+    ],
+    "abstract": "Two pillars of the theory of conjunctive query evaluation are worst-case optimality and instance optimality. The worst-case optimal theory, culminating in the PANDA framework, answers a query with the smallest possible intermediate results in the worst case, subject to given degree constraints, but a worst-case guarantee may not reflect the best runtime for the instance at hand. Instance optimality, represented by the Yannakakis algorithm, only applies to free-connex acyclic queries. Output-sensitive algorithms bridge the two worlds by taking into account the output size, but remain limited to this single parameter and to acyclic queries.\n  This paper takes a much further step towards instance-sensitive query evaluation. We develop a theory and algorithms that retain the generality of PANDA, yet adapt to far more of the input instance than its output size. Besides degree constraints, our framework exploits cardinality constraints that are not guarded by any input relation, namely the sizes of the projections of the join onto arbitrary sets of variables. Our algorithm computes these cardinalities on the fly. The resulting complexity measure, the instance-sensitive submodular width, is never larger than the submodular width, and recovers the output-sensitive bounds for acyclic queries without knowing the output size.\n  We introduce monotonic-head queries, which generalize conjunctive queries and disjunctive datalog rules by allowing the head to be an arbitrary monotone Boolean formula over IDB atoms. We show that an unguarded cardinality constraint implies entropy constraints, called separator constraints, that a query plan can exploit. Our Tornado query plan is a program of monotonic-head queries that subsumes the query plans of PANDA. Its cost is the instance-sensitive submodular width, and it can be evaluated within this cost by using PANDAExpress as a black-box logical join operator.",
+    "published_date": "2026-12-05T22:22:06Z",
+    "updated_date": "2026-12-05T22:22:06Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.09217v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.09217v1",
+    "source": "arxiv",
+    "score": 0.22957560420036316,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Two pillars of the theory of conjunctive query evaluation are worst-case optimality and instance optimality. The worst-case optimal theory, culminating in the PANDA framework, answers a query with the smallest possible intermediate results in the worst case, subject to given degree constraints, but ...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.08964",
+    "title": "TIGER: Traversal-Informed Graph Enhancement with Query-Adaptive Search for OOD Vector Queries",
+    "authors": [
+      "Junyao Wang",
+      "Xirui Liu",
+      "Chen Feng",
+      "Panagiotis Karras",
+      "Jieming Shi"
+    ],
+    "abstract": "Graph-based approximate nearest-neighbor search (ANNS) suffers substantial performance degradation when query vectors are out-of-distribution (OOD) - from a distribution different from that of the base vectors - as commonly occurs in cross-modal retrieval. Existing methods use historical queries to enhance graph indexes but rely primarily on structural criteria, overlooking actual graph traversal behavior and opportunities to optimize online search. We propose TIGER, a traversal-informed approach that exploits historical queries for both graph indexing and online search. We observe that, even for OOD queries, some nearest neighbors are readily reachable, while finding others accounts for much of the search cost. Thus, we develop a traversal-guided connectivity enhancement technique that identifies and bridges easily reachable and difficult-to-reach nearest neighbors by replaying the search processes. We further develop a utility-based edge selection technique that retains high-utility edges based on their observed contribution to search. For online search, we introduce query-adaptive search-state initialization using the nearest neighbors of similar historical queries, together with a distance cutoff and a progress-based stopping rule to reduce unnecessary graph exploration. Extensive experiments on large-scale real-world datasets demonstrate that TIGER significantly improves the efficiency and accuracy. At Recall@100 of 0.95, TIGER achieves up to 2.3$\\times$ the query throughput of state-of-the-art OOD methods and 5.7$\\times$ that of HNSW, while maintaining comparable index size and comparable or lower indexing time.",
+    "published_date": "2026-12-05T15:17:53Z",
+    "updated_date": "2026-12-05T15:17:53Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.08964v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.08964v1",
+    "source": "arxiv",
+    "score": 0.21023118495941162,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、吞吐量相关技术。\n\n核心内容：Graph-based approximate nearest-neighbor search (ANNS) suffers substantial performance degradation when query vectors are out-of-distribution (OOD) - from a distribution different from that of the base vectors - as commonly occurs in cross-modal retrieval. Existing methods use historical queries to ...。",
+    "takeaway": "本文聚焦近邻搜索、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.10222",
+    "title": "Building a Contract-Guided Agent for Big Data at ByteDance: Evidence, Plans, and Verified Outcomes",
+    "authors": [
+      "Bin Liu",
+      "Yilei Wang",
+      "Yifeng Lu",
+      "Yingchao Li",
+      "Xiaoyu Li",
+      "Yuanpu Ding",
+      "Jun Guo"
+    ],
+    "abstract": "Big-data agents must distinguish a plausible diagnosis from a supported cause, and a successful tool call from a completed task. We present a domain-specialized agent deployed at ByteDance that makes these distinctions through evidence, plan, and outcome contracts instantiated from versioned domain knowledge. To ground these checks, engine-aware adapters retain bounded observations and access to their sources. Condition-linked feedback routes missing evidence to acquisition and defective claims or plans to bounded revision. Scoped human decisions authorize effects or adjudicate policy-eligible unresolved checks, while outcome predicates alone determine closure. Within the same lifecycle, the agent expresses plans generated by a large language model in Pacta, a domain-specific language whose compiler deterministically lowers them to SQL under typed schemas and trusted metric, dimension, and grain declarations. Bounded catalog views constrain generation, while compiler-side dependency closure preserves the declarations needed for lowering.\n  Production evaluation connects evidence-grounded diagnosis to verified recovery: in a random 500-case cohort, post-hoc context supplementation raises diagnosis acceptance from 84.6% to 98.4%, and follow-up confirms recovery in 462 of 492 outcome-evaluable runs. Controlled replays show fewer false completions with localized feedback and outcome checks, while engine-aware reduction and source retrieval improve cause-and-action judgments. On 2,147 Spider questions, Pacta achieves 88.03% execution accuracy without task-specific training, exceeding the evaluated text-to-SQL baselines. Compiler probes connect declaration violations to concrete result failures. Complete-agent comparisons further show higher operational outcome-pass rates and simulated data-task accuracy than a general-purpose agent on shared suites.",
+    "published_date": "2026-12-07T02:40:32Z",
+    "updated_date": "2026-12-07T02:40:32Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.SE"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.10222v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10222v1",
+    "source": "arxiv",
+    "score": 0.2002403438091278,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Big-data agents must distinguish a plausible diagnosis from a supported cause, and a successful tool call from a completed task. We present a domain-specialized agent deployed at ByteDance that makes these distinctions through evidence, plan, and outcome contracts instantiated from versioned domain ...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.10929",
+    "title": "Can Bag Semantics Be Declarative?",
+    "authors": [
+      "Leonid Libkin"
+    ],
+    "abstract": "While first-order logic has a well-established declarative semantics that aligns with relational algebra under set interpretation, semantics under the common bag-based model of database relations is usually given via algebraic operations. We ask whether it is possible to extend declarative semantics of first-order formulas to the bag setting. Our results indicate that this is impossible. We show that no Tarskian-style declarative bag semantics can be consistent with basic Boolean operations, nor can it reconcile bag-join with bag-intersection. We look at alternative semantics of first-order and show that they do not help either. Bag semantics therefore exists only in the realm of procedural languages, making it a fundamental mismatch for declarative querying.",
+    "published_date": "2026-12-07T12:19:24Z",
+    "updated_date": "2026-12-07T12:19:24Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.10929v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.10929v1",
+    "source": "arxiv",
+    "score": 0.17240126371383668,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：While first-order logic has a well-established declarative semantics that aligns with relational algebra under set interpretation, semantics under the common bag-based model of database relations is usually given via algebraic operations. We ask whether it is possible to extend declarative semantics...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.13274",
+    "title": "Agentic Parsing: Reading CSV Files the Way Humans Do",
+    "authors": [
+      "Luisa Neubauer",
+      "Robin Sternberg",
+      "Jan Kossmann",
+      "Mihail Stoian",
+      "Andreas Zimmerer",
+      "Dominik Horn",
+      "Pascal Pfeil",
+      "Varun Pandey",
+      "Johannes Thürauf",
+      "Alexander van Renen",
+      "Andreas Kipf"
+    ],
+    "abstract": "CSV parsing typically works as follows: infer a dialect, identify a header, and decode records. However, real-world CSV files routinely violate the structural assumptions underlying this abstraction. Metadata blocks, hierarchical headers, schema drift, footnotes, and combinations of these errors break the CSV structure and lead to semantically incorrect tables. We therefore re-envision CSV parsing as a semantic reconstruction task: recovering the relational table implied by the evidence contained within a file. To this end, we introduce CSVStorm, a benchmark comprising 68 CSV files with realistic errors and one unpolluted control file. Unlike existing benchmarks that emphasize parser survival or partial cell overlap, CSVStorm measures exact, whole-table reconstruction against human-verified ground truths. We further explore agentic parsing with three architectures: full LLM reconstruction, file-specific parser generation, and a hybrid system that combines dialect inference and deterministic parsing with targeted LLM inspection and validation. On CSVStorm, the best hybrid parser reconstructs 84.1% of benchmark files perfectly, compared with 55.1% for the strongest conventional baseline (CleverCSV). In contrast, end-to-end generation remains prone to truncation, hallucination, and unintended modification.",
+    "published_date": "2026-12-08T14:31:10Z",
+    "updated_date": "2026-12-08T14:31:10Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.13274v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.13274v1",
+    "source": "arxiv",
+    "score": 0.1381501406431198,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：CSV parsing typically works as follows: infer a dialect, identify a header, and decode records. However, real-world CSV files routinely violate the structural assumptions underlying this abstraction。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
