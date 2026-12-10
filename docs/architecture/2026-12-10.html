@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-10</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-10</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-10" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 17 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-10.html" aria-current="page">2026-12-10</a></li>
+<li><a href="2026-12-09.html">2026-12-09</a></li>
+<li><a href="2026-12-08.html">2026-12-08</a></li>
+<li><a href="2026-12-07.html">2026-12-07</a></li>
+<li><a href="2026-12-06.html">2026-12-06</a></li>
+<li><a href="2026-12-05.html">2026-12-05</a></li>
+<li><a href="2026-12-04.html">2026-12-04</a></li>
+<li><a href="2026-12-03.html">2026-12-03</a></li>
+<li><a href="2026-12-02.html">2026-12-02</a></li>
+<li><a href="2026-11-30.html">2026-11-30</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.15449v1" target="_blank" rel="noopener">Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Md Mizanur Rahaman Nayan, Azad J Naeemi</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>相似性搜索包括双智距离计算,然后是顶级候选人选择,在跨越古典机器学习高级大语言模型的任何分类任务中都是至关重要的. 在这项工作中,我们提出了一个节能、快速和可扩展的时间领域相似性搜索引擎,有三项贡献。 首先,一个可重构的块互联支持具有多个连接配置的可变矢量维度,相对16个CAM块,每行4个最大连接,将传输门数减少79.2%. 其次,一个顶-1选择电路直接在时间域距离上运行,使用触发的关卡敏感拉链,比边缘触发拉链需要更少的晶体管,并提供金枪鱼式拉链窗口. 【该句原文】Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate. 【该句原文】Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Similarity search includes pairwise distance computation followed by top candidate selection, is critical in any classification tasks spanning classical machine learning to advanced large language model. In this work, we present an energy efficient, fast and scalable time-domain similarity search engine with three contributions. First, a reconfigurable chunk interconnect supports variable vector dimensions with multiple connection configurations, reducing transmission-gate count by 79.2% versus all-to-all connection for 16 CAM chunks with 4 max connection per row. Second, a top-1 selection circuit operates directly on time-domain distances, using triggered level-sensitive latches that require fewer transistors than edge-triggered latches and provide a tunable latching window. Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate. Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>首先,一个可重构的块互联支持具有多个连接配置的可变矢量维度,相对16个CAM块,每行4个最大连接,将传输门数减少79.2%. 【该句原文】Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10.</dd></div><div><dt>创新点</dt><dd>1. 在这项工作中,我们提出了一个节能、快速和可扩展的时间领域相似性搜索引擎,有三项贡献。；2. 其次,一个顶-1选择电路直接在时间域距离上运行,使用触发的关卡敏感拉链,比边缘触发拉链需要更少的晶体管,并提供金枪鱼式拉链窗口.；3. 【该句原文】Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.15449v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.15449v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.15379v1" target="_blank" rel="noopener">FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Swastik Bhattacharya, Dipali Jain, Amisha Srivastava, Shamik Kundu 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>在安全关键应用中快速部署大语言模型(LLMs),对内存效率,能耗,可靠性提出了严格的要求. 低精度量化,特别是4位浮点(FP4)格式,已经成为一种有效的方法,在降低内存和计算成本的同时保持高模型精度. 然而,FP4-quantizedLLMs的故障应变能力基本上仍未得到探讨。 现有的缓解技术,如Error-Correcting编码(ECCs),引起大量的储存和能源间接费用,从而减少了FP4量化的好处。 在这项工作中,我们利用不同的FP4量化方案,对定量模型进行系统性的比特-flip断层注射实验,以描述其断层灵敏度. 以这些结论为指导,我们提议FR-FP4,一种容错的FP4量化格式,平衡模型的准确性,数值的忠实性,以及故障的适应性。 我们的结果显示,FR-FP4在不损害低精度量化效率收益的情况下,有效地减轻了硬件断层的影响. 【该句原文】Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a 1.39× lower R_{ppl} than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. 【该句原文】When faults affect 3% of the weights, FR-FP4 achieves a 3.96× lower R_{ppl} than NVFP4 on LLaMA-3.1-8B.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>The rapid deployment of Large Language Models (LLMs) in safety-critical applications places stringent demands on memory efficiency, energy consumption, and reliability. Low-precision quantization, particularly 4-bit floating-point (FP4) formats, has emerged as an effective approach for reducing memory and computational costs while maintaining high model accuracy. However, the fault resilience of FP4-quantized LLMs remains largely unexplored. Existing mitigation techniques, such as Error-Correcting Codes (ECCs), incur substantial storage and energy overheads that diminish the benefits of FP4 quantization. In this work, we perform systematic bit-flip fault injection experiments on models quantized using different FP4 quantization schemes to characterize their fault sensitivity. Guided by these findings, we propose FR-FP4, a fault-tolerant FP4 quantization format that balances model accuracy, numerical fidelity, and fault resilience. Our results demonstrate that FR-FP4 effectively mitigates the impact of hardware faults without compromising the efficiency gains of low-precision quantization. Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a $1.39\times$ lower $R_{ppl}$ than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. When faults affect 3% of the weights, FR-FP4 achieves a $3.96\times$ lower $R_{ppl}$ than NVFP4 on LLaMA-3.1-8B.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a 1.39× lower R_{ppl} than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. 【该句原文】When faults affect 3% of the weights, FR-FP4 achieves a 3.96× lower R_{ppl} than NVFP4 on LLaMA-3.1-8B.</dd></div><div><dt>创新点</dt><dd>1. 以这些结论为指导,我们提议FR-FP4,一种容错的FP4量化格式,平衡模型的准确性,数值的忠实性,以及故障的适应性。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.15379v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.15379v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.15178v1" target="_blank" rel="noopener">SHARP: Sparse Hardware for Accurate Recurrent Processing</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.NE</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Riccardo Revalor, Adam H. Ross, Jalees Rehman, Debjit Pal</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>螺旋神经网络(SNNs)承诺节能推理,因为无声神经元不会触发突触计算. 然而,在图-ics处理单元(GPUs)中,每个SNN中的神经元在每一个步骤上都得到更新。 大部分SNNs使用点神经元,这些神经元将所有输入合为一个膜潜力. 登革热神经元用自己的时间常数在分支间分化输入. 它们提高了时间任务上的准确性,但在每一个中微子-ron上都添加了状态,而据我们所知,没有FPGA加速器在重复SNNs中支持它们. 我们提出Sharp,一个事件驱动的FPGAac-节拍器,用于重复的SNNs,带有凹陷神经元. 在Sharp中,任何数量的分支每神经元都要一个倍积。 其正式核实的原始物使其与FP32参考物的比特精确. 在AMD Alveo U55C上,它的吞吐量最高达19x,能量比第1批编译的GPU少45x,第64批则高达1.9x和4.3x. Dendrites平均增加15.1个精度点,较宽的点模型无法达到.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Spiking neural networks (SNNs) promise energy-efficient inference, since silent neurons trigger no synaptic computation. On Graph- ics Processing Units (GPUs), however, every neuron in an SNN is updated at every step. Most SNNs use point neurons, which sum all inputs into one membrane potential. Dendritic neurons split their inputs among branches with their own time constants. They improve accuracy on temporal tasks but add state to every neu- ron, and, to our knowledge, no FPGA accelerator supports them in recurrent SNNs. We present Sharp, an event-driven FPGA ac- celerator for recurrent SNNs with dendritic neurons. In Sharp, a spike costs one multiply-accumulate per neuron for any number of branches. Its formally verified primitives make it bit-exact with an FP32 reference. On an AMD Alveo U55C, it has up to 19x higher throughput and 45x less energy than a compiled GPU at batch 1, and up to 1.9x and 4.3x at batch 64. Dendrites add 15.1 accuracy points on average, which wider point models do not reach.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在AMD Alveo U55C上,它的吞吐量最高达19x,能量比第1批编译的GPU少45x,第64批则高达1.9x和4.3x.</dd></div><div><dt>创新点</dt><dd>1. 我们提出Sharp,一个事件驱动的FPGAac-节拍器,用于重复的SNNs,带有凹陷神经元.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.15178v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.15178v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.15081v1" target="_blank" rel="noopener">Software Techniques to Accelerate Sparse Layers in Very Large Embedding Models</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Ji Kim, Anlun Xu, Peitian Pan, Amanda Liu 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>大型嵌入模型(LEMs)对于工业规模的推荐和个人化系统至关重要. 这些模型用于嵌入表,其大小可达若干千兆字节. 虽然高级硬件不可知缩放技术,如强化硬化,缓冲,提高代表能力等技术在一定程度上是有效的,但它们未能解决产生的内在低级计算,内存和通信瓶颈. 为了加速这些工作负载,使用了特定域的硬件,例如GoogleTPU,其中包括一个以sparsity为重点的机器学习核心(SparseCore). 然而,生产LEMs的不规则、动态的准入模式仍然经常超过严格、成本最佳的硅制约,并需要硬件意识软件优化技术。 我们提供一种生产规模的探索,探索稀缺LEM 工作负载 的新兴瓶颈,并实用地综合了我们实施的基础编译器优化,适合GoogleTPUSparseCore的架构. 这些优化包括:(a) 动态窗口管道和矢量分割,以优化抓板和高带宽内存利用率;(b) mod-sharding and new LEM-aware 调度,以避免单芯片上&quot;热&quot;矢量集群,以及(c) 瓦片共享工作队列,以避免尾端延迟. 通过将这些技术应用到谷歌规模的多种生产LEM工作负载中,我们展示了在步骤时间里2.3x性能的改进. 我们的工作提供了对现实世界、生产规模稀疏工作负载的见解,并详细介绍了我们实施的SparseCore架构-意识编译器优化,显示出显著的性能改进。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Large Embedding Models (LEMs) are critical for industrial-scale recommendation and personalization systems. These models work on embedding tables that can reach several terabytes in size. While high-level hardware-agnostic scaling techniques such as enhanced sharding, caching, and improving representational capacity are effective to a degree, they fail to address the intrinsic low-level compute, memory, and communication bottlenecks that arise. To accelerate these workloads, domain-specific hardware are used such as the Google TPU which includes a sparsity-focused machine learning core (SparseCore). However, the irregular, dynamic access patterns of production LEMs still frequently overwhelm strict, cost-optimized silicon constraints and necessitate hardware-aware software optimization techniques. We provide a production-scale exploration of the emergent bottlenecks of sparse LEM workloads and a pragmatic synthesis of foundational compiler optimizations we implemented, tailored to the architecture of the Google TPU SparseCore. These optimizations include (a) dynamic window pipelining and vector splitting to optimize scratchpad and high bandwidth memory utilization, (b) mod-sharding and novel LEM-aware scheduling to avoid &quot;hot&quot; vector clustering on single chips, and (c) tile-shared work queues to avoid tail latencies. By deploying these techniques across a diverse set of Google-scale production LEM workloads, we demonstrate a 2.3x performance improvement in step time. Our work provides insight into real-world, production-scale sparse workloads and details the SparseCore architecture-aware compiler optimizations we implemented, demonstrating substantial performance improvements.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>通过将这些技术应用到谷歌规模的多种生产LEM工作负载中,我们展示了在步骤时间里2.3x性能的改进.</dd></div><div><dt>创新点</dt><dd>1. 我们提供一种生产规模的探索,探索稀缺LEM 工作负载 的新兴瓶颈,并实用地综合了我们实施的基础编译器优化,适合GoogleTPUSparseCore的架构.；2. 我们的工作提供了对现实世界、生产规模稀疏工作负载的见解,并详细介绍了我们实施的SparseCore架构-意识编译器优化,显示出显著的性能改进。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.15081v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.15081v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.15051v1" target="_blank" rel="noopener">GENIE: Letting Coding Agents Out of the Bottle for Hardware Design</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Maximilian Jakob Heer, Andrei Girjoaba, Yongjun He, Luhao Liu 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>FPGAs用于数据中心,放大机,作为Smart-NICs和加速器,并用于硬件设计原型. 然而,尽管它们被广泛使用,但它们的编程需要很深的硬件专门知识,并且仍然是一项艰巨的任务。 虽然LLM-based编码代理正在日益使系统软件的开发自动化,但硬件呈现出一个更大的设计空间,受严格的多目标限制制约,需要同时吞吐量,定时关闭,资源适合,以及主机兼容性. 我们假设贝壳和代理是互补的:贝壳将设计空间限制在一小组预先定义的界面上,代理构建了针对它们的应用逻辑. 为了测试这个想法,我们提出了GENIE,一个智能体式系统,将抽象程度从标准化硬件接口提升到纯英语应用意图,将行为描述转化为可部署加速器. 建于开源的Coyote v2 shell上,GENIE对交互规格解析与沙盒设计环,该设计环使用贝壳精确模拟和数据丰富的性能反馈,向正确,快速,与现有软件堆装兼容的箱外设计. 我们评价GENIE四个典型的数据中心任务,即开放式和封闭式模型、供应商本地化和开源物剂利用,以及RTL和HLS作为执行语言。 在与Claude模型的75次设计会中,91%提供了一个对FPGA进行正确工作的加速器,72%在吞吐量指标的10%以内,每期最多只有数十美元。 因此,GENIE使得硬件专业化成为例行的设计决定,而不是多年的工程努力.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>FPGAs are used in datacenters, scale-up machines, as Smart-NICs and accelerators, and to prototype hardware designs. Yet, in spite of their widespread use, programming them requires deep hardware expertise and remains a difficult task. While LLM-based coding agents are increasingly automating the development of system software, hardware presents a far larger design space governed by strict multi-objective constraints requiring throughput, timing closure, resource fit, and host compatibility simultaneously. We hypothesize that shells and agents are complementary: the shell confines the design space to a small set of predefined interfaces, and the agent builds the application logic against them. To test this idea, we present GENIE, an agentic system that raises the level of abstraction from standardized hardware interfaces to plain-English application intent, turning behavioral descriptions into deployable accelerators. Built on the open-source Coyote v2 shell, GENIE pairs interactive specification disambiguation with a sandboxed design loop that uses shell-accurate simulation and data-rich performance feedback to iterate toward designs that are correct, fast, and compatible out of the box with existing software stacks. We evaluate GENIE on four typical datacenter tasks with open- and closed-weight models, vendor-native and open-source agent harnesses, and both RTL and HLS as implementation languages. Across 75 design sessions with Claude models, 91% delivered an accelerator that works correctly on the FPGA and 72% came within 10% of the throughput target, for at most a few tens of dollars per session. GENIE thus makes hardware specialization a routine design decision rather than a multi-year engineering effort.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 为了测试这个想法,我们提出了GENIE,一个智能体式系统,将抽象程度从标准化硬件接口提升到纯英语应用意图,将行为描述转化为可部署加速器.；2. 建于开源的Coyote v2 shell上,GENIE对交互规格解析与沙盒设计环,该设计环使用贝壳精确模拟和数据丰富的性能反馈,向正确,快速,与现有软件堆装兼容的箱外设计.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.15051v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.15051v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.15049v1" target="_blank" rel="noopener">KFC: A Language and Compiler for Overlapping Compute and I/O on Hybrid HBM-HBF GPUs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.PL</span></div>
+            <p class="paper-authors">Zhuoran Li, Wei Kong, Xuxiao Yang, Zhuohang Bian 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>【该句原文】High Bandwidth Flash (HBF) adds terabyte-scale 3D NAND to the GPU package at HBM-class peak read bandwidth, letting LLM serving keep weights and spilled KV caches on package beyond HBM capacity. 当两者共享相同的闪存时,一个KV写入可以拖住一个毫秒的全重扫描. 服务运行时间知道哪家银行会锁字,而只有内核知道它还需要哪块瓷砖,并且可以更早地读到. 同时,GPU编译器保留HBF在HBM-tuned管道中读取,其中深层预排排气管GPU错失跟踪,独立消费者重排同一页. 我们提出 KFC,一个编译器和调度器,它从 GPU 缓冲器和闪存银行位置中解开一个操作员逻辑的 I/O 调度 。 运营商一次在Python-embed DSL 中申报瓦片转移及其消费者. 编译器将这个调度降低到共享内存或 HBM 中,由 GPU SMs 或 base-die DMA 填充,并保留每个瓦片直到其最后的消费者完成. 在启动时,调度器使用运行时间的页面对银行映射来交互各银行的共通读取,一旦其目标银行需要的最后一块瓷砖到达中转时,就会释放每个书写,所以写下其余的扫描内容重叠,而无需额外的基底刻 SRAM 或 FTL 修改. 【该句原文】Using physical A100 measurements with calibrated HBF and serving simulation, KFC retains 98.3% of write-free read throughput under erases, and in six-stack H100 serving of the 229 GB MiniMax-M2.5 it cuts p99 TPOT by up to 2.69× over sequential execution and p99 TTFT by up to 2.84× over SlipStream.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>High Bandwidth Flash (HBF) adds terabyte-scale 3D NAND to the GPU package at HBM-class peak read bandwidth, letting LLM serving keep weights and spilled KV caches on package beyond HBM capacity. When both share the same flash banks, one KV write can stall an entire weight scan for milliseconds. The serving runtime knows which bank a write will lock, while only the kernel knows which tiles it still needs from that bank and which it can read earlier. Meanwhile, GPU compilers keep HBF reads in HBM-tuned pipelines, where deep prefetching exhausts GPU miss tracking and independent consumers re-fetch the same page. We present KFC, a compiler and scheduler that decouples an operator&#x27;s logical I/O schedule from GPU buffers and flash bank placement. Operators declare tile transfers and their consumers once in a Python-embedded DSL. The compiler lowers this schedule to bounded rings in shared memory or HBM, filled by GPU SMs or base-die DMA, and retains each tile until its last consumer finishes. At launch, the scheduler uses the runtime&#x27;s page-to-bank map to interleave commutative reads across banks and releases each write once the last tile needed from its target banks reaches staging, so writes overlap the rest of the scan without extra base-die SRAM or FTL changes. Using physical A100 measurements with calibrated HBF and serving simulation, KFC retains 98.3% of write-free read throughput under erases, and in six-stack H100 serving of the 229 GB MiniMax-M2.5 it cuts p99 TPOT by up to $2.69\times$ over sequential execution and p99 TTFT by up to $2.84\times$ over SlipStream.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Using physical A100 measurements with calibrated HBF and serving simulation, KFC retains 98.3% of write-free read throughput under erases, and in six-stack H100 serving of the 229 GB MiniMax-M2.5 it cuts p99 TPOT by up to 2.69× over sequential execution and p99 TTFT by up to 2.84× over SlipStream.</dd></div><div><dt>创新点</dt><dd>1. 我们提出 KFC,一个编译器和调度器,它从 GPU 缓冲器和闪存银行位置中解开一个操作员逻辑的 I/O 调度 。；2. 编译器将这个调度降低到共享内存或 HBM 中,由 GPU SMs 或 base-die DMA 填充,并保留每个瓦片直到其最后的消费者完成.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.15049v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.15049v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.14951v1" target="_blank" rel="noopener">SmartNIC-Accelerated Object Access for Distributed NVMe Storage</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Nehal Baganal Krishna, Kenny Albes, Daniel Lohmann, Amr Rizk</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>分布式应用程序越来越依赖NVMeSSDs存储大量收集对象,使得存储和网络之间的高效数据移动对应用程序的性能至关重要. 诸如量子视频流和Mixture-of-Experts(MoE)推理等应用显示出这种访问模式,需要高效地将网络级对象请求翻译为SSD操作. 常规存储架构依赖于主机侧软件来进行这种翻译和管弦乐NVMe访问. 甚至像DPDK/SPDK这样的内核旁通框架,仍然涉及到请求处理和存储管理中的CPU,限制了精细纹理的远程对象访问的效率. 我们呈现CONVA,一个SmartNIC-based系统,它通过直接的,对对象的认知SSD访问,使可连结的NVMe存储成为可能. CONVA将网络级对象处理与设备级NVMe操作分离,并在SmartNIC上同时执行,将收到的对象请求直接翻译为SSD操作. 通过移动对象管理,请求调度,以及NVMe命令执行进入SmartNIC,CONVA使远程请求能够直接触发SSD操作,而无需主机CPU干预数据路径. 此外,CONVA支持将多个SSD-backed工人组成一个分布式存储系统,允许在本地发送请求或将请求重定向到适当的存储节点. 我们原型CONVA在一个FPGA-basedSmartNIC上,并使用两个具有代表性的应用程序来评价它:音量活流和MoE推理. 对于体积流,CONVA实现最高\sim4×更高的吞吐量,与DPDK/SPDK相比,将访问延迟减少75%. 【该句原文】For MoE inference, CONVA reduces overall inference time by up to 26%.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Distributed applications increasingly rely on NVMe SSDs to store large collections of objects, making efficient data movement between storage and the network critical to application performance. Applications such as volumetric video streaming and Mixture-of-Experts (MoE) inference exhibit this access pattern, requiring efficient translation of network-level object requests into SSD operations. Conventional storage architectures rely on host-side software to perform this translation and orchestrate NVMe access. Even kernel-bypass frameworks such as DPDK/SPDK still involve the CPU in request processing and storage management, limiting the efficiency of fine-grained remote object access.
+  We present CONVA, a SmartNIC-based system that enables composable networked NVMe storage through direct, object-aware SSD access. CONVA separates network-level object processing from device-level NVMe operations and implements both on the SmartNIC to translate incoming object requests directly into SSD operations. By moving object management, request scheduling, and NVMe command execution into the SmartNIC, CONVA enables remote requests to directly trigger SSD operations without host CPU intervention in the data path. Furthermore, CONVA supports the composition of multiple SSD-backed workers into a distributed storage system, allowing requests to be served locally or redirected to the appropriate storage node.
+  We prototype CONVA on an FPGA-based SmartNIC and evaluate it using two representative applications: volumetric live streaming and MoE inference. For volumetric streaming, CONVA achieves up to $\sim4\times$ higher throughput and reduces access latency by up to $75\%$ compared to DPDK/SPDK. For MoE inference, CONVA reduces overall inference time by up to $26\%$.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对于体积流,CONVA实现最高\sim4×更高的吞吐量,与DPDK/SPDK相比,将访问延迟减少75%. 【该句原文】For MoE inference, CONVA reduces overall inference time by up to 26%.</dd></div><div><dt>创新点</dt><dd>1. 我们呈现CONVA,一个SmartNIC-based系统,它通过直接的,对对象的认知SSD访问,使可连结的NVMe存储成为可能.；2. 我们原型CONVA在一个FPGA-basedSmartNIC上,并使用两个具有代表性的应用程序来评价它:音量活流和MoE推理.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.14951v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.14951v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.14652v1" target="_blank" rel="noopener">TRIM: Targeted Refinement of In-Service Mappings for Neuromorphic Processors</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Xinyi Wang, Kaiyuan Yang, Sichen Liu, Haotian Liu 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>神经形态处理器在许多核心上运行着尖顶神经网络(SNNs),其中神经元对核心的映射决定了高峰高峰处理负载和连接流量,限制了每步执行时间. 这些瓶颈随输入活动而异,但高质量的静态再映射在运行时成本高昂. 我们建议TRIM通过选择性的相邻核心神经元迁移,利用精确的递增评价与目的地核心再利用,完善每个观测窗口之后的部署绘图。 【该句原文】Across four SNNs with 6.5k--240k neurons, medium-strength TRIM-C and TRIM-L reduce peak core and link loads by 30.4% and 14.8% on average, respectively, versus fixed mappings, moving 0.7--2.6% of neurons. 在30分区动态视觉传感器(DVS)上,Gesture replay,TRIM-C将模拟执行时间减少35.4%,TRIM-L将网络排水周期减少11.3%,包括解析时间和假定零硬件迁移延迟.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Neuromorphic processors run spiking neural networks (SNNs) on many cores, where neuron-to-core mapping determines peak spike-processing loads and link traffic, constraining per-step execution time. These bottlenecks vary with input activity, but high-quality static remapping is costly at runtime. We propose TRIM to refine deployed mappings after each observation window through selective adjacent-core neuron migration, using exact incremental evaluation with destination-core reuse. Across four SNNs with 6.5k--240k neurons, medium-strength TRIM-C and TRIM-L reduce peak core and link loads by 30.4% and 14.8% on average, respectively, versus fixed mappings, moving 0.7--2.6% of neurons. On a 30-segment dynamic vision sensor (DVS) Gesture replay, TRIM-C reduces simulated execution time by 35.4% and TRIM-L reduces network drain cycles by 11.3%, including solve time and assuming zero hardware migration latency.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Across four SNNs with 6.5k--240k neurons, medium-strength TRIM-C and TRIM-L reduce peak core and link loads by 30.4% and 14.8% on average, respectively, versus fixed mappings, moving 0.7--2.6% of neurons. 在30分区动态视觉传感器(DVS)上,Gesture replay,TRIM-C将模拟执行时间减少35.4%,TRIM-L将网络排水周期减少11.3%,包括解析时间和假定零硬件迁移延迟.</dd></div><div><dt>创新点</dt><dd>1. 我们建议TRIM通过选择性的相邻核心神经元迁移,利用精确的递增评价与目的地核心再利用,完善每个观测窗口之后的部署绘图。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.14652v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.14652v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.14543v1" target="_blank" rel="noopener">Jumpin&#x27; Jack Flash: Enabling Long-context Decoding at Scale with ASU</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Chenxuan Yao, Longfei Luo, Erci Xu, Yuchong Hu 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>长文本LLM服务需要巨大的KV-cache容量,使SSDs成为超出HBM和DRAM的有吸引力的存储层. sparse关注通过在每个步骤只访问一个小子集的历史 KV 条目,从而减少解码时间KV-read 带宽需求,使SSD卸载成为可行,同时存储全部注意力 KV 缓存. 然而,由于SSDIOPS不足,高尾延迟,以及推广效率有限,现有工作在数据中心规模上还不足。 在本文中,我们介绍ASU(AI存储单元)及其配套的运行时间,共同设计用于数据中心尺度的稀疏KV服务. 在硬件方面,我们建造一个存储单元,将一个高通量控制器和一个闪存后端结合起来,使用设备内部复制和有争议感的路由来维持multi-million-IOPSKV访问,同时减轻尾延迟. 在软件方面,ASU runtime包括一个直接向设备提交分批KV请求的连接器和一个使用双微批管线线来重叠KV检索与解码时间计算的调度器. 我们把ASU建设成自定义的存储设备,并将其运行时间与vLLM整合. 微基准显示ASU维持最高为8~MIOPS,同时将P99.99读数维持在289 ?? s以下. 在端到端评价中,ASU的吞吐量最高可达6.25×高于HBM-only在长文下服务的工作负载.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Long-context LLM serving requires substantial KV-cache capacity, making SSDs an attractive storage tier beyond HBM and DRAM. Sparse attention reduces decode-time KV-read bandwidth demand by accessing only a small subset of historical KV entries at each step, making SSD offloading feasible while storing the full attention KV cache. However, existing work falls short at datacenter scale because of insufficient SSD IOPS, high tail latency, and limited scale-out efficiency.
+  In this paper, we present ASU (AI Storage Unit) and its companion runtime, co-designed for datacenter-scale sparse KV serving. On the hardware side, we build a storage unit that combines a high-throughput controller with a flash backend that uses intra-device replication and contention-aware routing to sustain multi-million-IOPS KV accesses while mitigating tail latency. On the software side, ASU Runtime includes a connector that directly submits batched KV requests to the device and a scheduler that uses dual micro-batch pipelining to overlap KV retrieval with decode-time computation. We build ASU as a custom storage device and integrate its runtime with vLLM. Microbenchmarks show that ASU sustains up to 8~MIOPS while keeping P99.99 read latency below 289~$μ$s. On end-to-end evaluation, ASU achieves up to $6.25\times$ higher throughput than HBM-only serving under long-context workloads</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在端到端评价中,ASU的吞吐量最高可达6.25×高于HBM-only在长文下服务的工作负载.</dd></div><div><dt>创新点</dt><dd>1. 在本文中,我们介绍ASU(AI存储单元)及其配套的运行时间,共同设计用于数据中心尺度的稀疏KV服务.；2. 在硬件方面,我们建造一个存储单元,将一个高通量控制器和一个闪存后端结合起来,使用设备内部复制和有争议感的路由来维持multi-million-IOPSKV访问,同时减轻尾延迟.；3. 我们把ASU建设成自定义的存储设备,并将其运行时间与vLLM整合.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.14543v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.14543v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.14425v1" target="_blank" rel="noopener">SEAL: A Single-Event Architecture for In-Sensor Visual Localization</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-09</span> <span class="tag">cs.AR</span> <span class="tag">cs.CV</span> <span class="tag">cs.RO</span></div>
+            <p class="paper-authors">Ryan Hou, Thomas Twomey, Vasileios Milionis, Evangelos Dikopoulos 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>图像传感器成本低,应用范围广,但是它们产生的大数据量可以在数据传输、存储和处理过程中产生大量的能量和耐用性。 本文探讨了从传统的二进制编码向早期基于延迟的编码的转变如何能解决这些低效问题,从而能够在数字像素传感器内进行关键点检测和跟踪. 结果为SEAL,一个Single-Event架构,用于In-Sensor本地化. SEAL优化了像素阵列和传感器-处理器接口之间的整个管道,采用了一个时间处理器,与模拟到时间转换器共同设计,然后是自定义重量化的前端处理器. 其实施是完全数字化的,依靠现成的CMOS电池和EDA工具,并坚持种族逻辑的单线变异和单事件变异政策,尽可能最大限度地提高能源和面积效率. 我们的评价 -- -- 结合模拟和数字模拟,FPGA原型,以及包含一个主机处理器的端到端系统分析,用于视觉惯性odometry(VIO)后端任务 -- -- 显示,与主机处理器上运行的软件基线相比,16-61x的键点检测和跟踪的耐用性降低,与没有处理能力的标准数字像素传感器相比,能量消耗降低7x. 【该句原文】Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Image sensors have low costs and broad applications, but the large data volume they generate can result in significant energy and latency overheads during data transfer, storage, and processing. This paper explores how shifting from traditional binary encoding to delay-based codes early on can address these inefficiencies, enabling keypoint detection and tracking within digital pixel sensors. The result is SEAL, a Single-Event Architecture for In-Sensor Localization. SEAL optimizes the entire pipeline between the pixel array and the sensor-processor interface by introducing a temporal processor co-designed with analog-to-time converters, followed by a custom heavily quantized frontend processor. Its implementation is fully digital, relying on off-the-shelf CMOS cells and EDA tools, and adheres to race logic&#x27;s single-wire-per-variable and single-event-per-wire policies to maximize energy and area efficiency wherever possible. Our evaluation -- combining analog and digital simulations, FPGA prototyping, and an end-to-end system analysis incorporating a host processor for visual inertial odometry (VIO) backend tasks -- demonstrates a 16-61x reduction in the latency of keypoint detection and tracking compared to software baselines running on the host processor, and a 7x reduction in energy consumption compared to a standard digital pixel sensor without processing capabilities. Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>我们的评价 -- -- 结合模拟和数字模拟,FPGA原型,以及包含一个主机处理器的端到端系统分析,用于视觉惯性odometry(VIO)后端任务 -- -- 显示,与主机处理器上运行的软件基线相比,16-61x的键点检测和跟踪的耐用性降低,与没有处理能力的标准数字像素传感器相比,能量消耗降低7x. 【该句原文】Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations.</dd></div><div><dt>创新点</dt><dd>1. 本文探讨了从传统的二进制编码向早期基于延迟的编码的转变如何能解决这些低效问题,从而能够在数字像素传感器内进行关键点检测和跟踪.；2. SEAL优化了像素阵列和传感器-处理器接口之间的整个管道,采用了一个时间处理器,与模拟到时间转换器共同设计,然后是自定义重量化的前端处理器.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.14425v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.14425v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-10T22:55+08:00">2026-12-10 22:55</time>（北京时间）</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "2612.14916",
+    "title": "GEM: Revisiting GPU-Accelerated Edge-Centric Subgraph Matching on Large Graphs",
+    "authors": [
+      "Chengxiu Zheng",
+      "Yu Gu",
+      "Zhigang Wang",
+      "Jianpeng Wei",
+      "Ge Yu"
+    ],
+    "abstract": "Subgraph matching is a fundamental graph analytic operation with numerous applications. GPUs offer massive parallelism to accelerate this NP-hard problem. Recent efforts adopt DFS-based implementations to mitigate memory bottlenecks, but at the cost of underutilizing GPU resources. Our investigation reveals that real-world query graphs typically contain only a few vertices and edges, mbaking memory constraints less critical. This observation motivates a revisit of BFS-based matching, which naturally fits GPU hardware features yet still suffers from redundant memory accesses. Following the BFS paradigm, this paper proposes GEM, an efficient GPU-based edge-centric subgraph matching framework. GEM introduces a mask-based output materialization policy that uses bitmaps to record probing results in a single pass and leverages prefix scans instead of atomic operations for position computation. It further employs label-aware injectivity check, allowing partial candidates to skip explicit checks and enabling batched mapping writes. To improve scalability on large data graphs, GEM derives a pruning-prioritized matching order to reduce peak memory consumption and replaces the original data graph with compact edge indices for additional memory reduction. Experiments in both in-memory and out-of-core settings show that GEM outperforms state-of-the-art GPU baselines, achieving speedups up to 16.9x and 29.11x, respectively.",
+    "published_date": "2026-12-09T12:53:12Z",
+    "updated_date": "2026-12-09T12:53:12Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.14916v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.14916v1",
+    "source": "arxiv",
+    "score": 0.6046238851547241,
+    "reasons": [
+      "直接涉及 GPU 加速数据库操作",
+      "与 GPU 数据库主题中等相关"
+    ],
+    "abstract_cn": "本文研究GPU 加速、内存数据库、扫描相关技术。\n\n核心内容：Subgraph matching is a fundamental graph analytic operation with numerous applications. GPUs offer massive parallelism to accelerate this NP-hard problem。",
+    "takeaway": "本文聚焦GPU 加速、内存数据库、扫描，与 GPU 数据库主题中等相关，可能提供间接参考价值。",
+    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 优化查询处理流程；3. 改进内存管理策略"
+  },
+  {
+    "id": "2612.14076",
+    "title": "Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries",
+    "authors": [
+      "Marko Sladojevic",
+      "Marko Arsenović"
+    ],
+    "abstract": "Approximate nearest-neighbour indexes are usually compared at a recall target, although applications see the retrieval quality of the final ranking; on code search, recall misjudged that quality in both directions (exploratory). We therefore hold each system to its fastest configuration that keeps 99% of exact-search MRR@10 or nDCG@10 on development queries by a bootstrap lower bound, frozen before any held-out query runs; this selects configurations and guarantees nothing for new queries. Our system, sweet-ANN from the open-source sweet-search engine, finds candidates with binary codes (an exact scan up to 150k vectors, an HNSW walk above) and rescores them. It is compared with six libraries (FAISS, USearch, hnswlib, ScaNN, DiskANN and Intel SVS) on five x86 and ARM CPUs, one query at a time on one core. In a pre-registered replication on two fresh sets of 0.5M and 1M vectors, with one embedding model and three cloud CPUs, it was faster than the dev-fastest library in all six latency tests under the declared page-fault rule (1.45-2.83x), also with the index preloaded (post hoc). Faster and non-inferior together held in three of six tests, all on MS MARCO; on CQADupStack neither our system nor the selected libraries kept 99% by the held-out bound. The harness, frozen configurations and records are released.",
+    "published_date": "2026-12-08T23:10:27Z",
+    "updated_date": "2026-12-08T23:10:27Z",
+    "categories": [
+      "cs.IR",
+      "cs.DB",
+      "cs.PF"
+    ],
+    "primary_category": "cs.IR",
+    "pdf_url": "https://arxiv.org/pdf/2612.14076v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.14076v1",
+    "source": "arxiv",
+    "score": 0.33439064025878906,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究扫描、延迟优化相关技术。\n\n核心内容：Approximate nearest-neighbour indexes are usually compared at a recall target, although applications see the retrieval quality of the final ranking; on code search, recall misjudged that quality in both directions (exploratory). We therefore hold each system to its fastest configuration that keeps 9...。",
+    "takeaway": "本文聚焦扫描、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.09501",
+    "title": "MESSY DATETIMES: A Benchmark for Real-World Datetime Normalization",
+    "authors": [
+      "Edward Gaere",
+      "Florian von Wangenheim"
+    ],
+    "abstract": "We introduce MESSY DATETIMES, a benchmark for evaluating datetime normalization on real-world datetimes in the context of ETL. Unlike datasets that present datetimes in a few standard forms, rewrite dates into other forms, or generate datetimes synthetically, MESSY DATETIMES comprises verbatim values as published on the web, in over 13k distinct patterns, with month and weekday names in many languages and scripts, day-first and month-first orders, 12-hour clocks, time zones, and values that do not hold a complete date. The benchmark is derived from the 136.8 billion records of the 2024-12 Web Data Commons corpus and contains 2.5 million distinct non-canonical datetime values in three quality tiers. In an ETL pipeline, a record whose datetime is not parsed correctly either fails to load with an exception, requiring manual intervention, or, worse, loads silently with a NULL or with a wrong datetime. The benchmark has two tasks: parsing, converting a value that holds a complete date to ISO 8601, and abstention, declining a value that is not a complete date. The evaluation covers 171 configurations of rule-based parsers and language models. No rule-based configuration achieves more than 91.4% accuracy over both tasks. The best language model, a proprietary one, reaches 99.3%, but requires external API calls and incurs latency and cost; the best local model reaches 97.9%. Silent errors are common: 16 of the 27 rule-based configurations return a wrong or made-up datetime for more than 5% of the records. The results show three options for practitioners: enable the strict setting of a rule-based parser, which removes most of its silent errors; place a strict rule-based parser in front of a language model; and, for single-format columns, use a parser written by a language model per column. The second and third recover most of the accuracy gap at a fraction of the latency.",
+    "published_date": "2026-12-06T08:17:46Z",
+    "updated_date": "2026-12-06T08:17:46Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.09501v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.09501v1",
+    "source": "arxiv",
+    "score": 0.12306660413742065,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：We introduce MESSY DATETIMES, a benchmark for evaluating datetime normalization on real-world datetimes in the context of ETL. Unlike datasets that present datetimes in a few standard forms, rewrite dates into other forms, or generate datetimes synthetically, MESSY DATETIMES comprises verbatim value...。",
+    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
