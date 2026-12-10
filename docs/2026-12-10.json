@@ -24,9 +24,10 @@
       "直接涉及 GPU 加速数据库操作",
       "与 GPU 数据库主题中等相关"
     ],
-    "abstract_cn": "本文研究GPU 加速、内存数据库、扫描相关技术。\n\n核心内容：Subgraph matching is a fundamental graph analytic operation with numerous applications. GPUs offer massive parallelism to accelerate this NP-hard problem。",
-    "takeaway": "本文聚焦GPU 加速、内存数据库、扫描，与 GPU 数据库主题中等相关，可能提供间接参考价值。",
-    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 优化查询处理流程；3. 改进内存管理策略"
+    "abstract_cn": "子图匹配是一项基础图分析操作，应用广泛。GPU 可利用大规模并行能力加速这一 NP 难问题。近期研究采用基于深度优先搜索（DFS）的实现来缓解内存瓶颈，但代价是 GPU 资源利用不足。我们的考察发现，真实场景中的查询图通常仅包含少量顶点和边，因此内存约束相对次要。这一观察促使我们重新审视基于广度优先搜索（BFS）的匹配方法。该方法天然契合 GPU 的硬件特性，但仍存在冗余内存访问。本文沿用 BFS 范式，提出 GEM，一个高效的、以边为中心的 GPU 子图匹配框架。GEM 引入基于掩码的输出物化策略，在一趟扫描中用位图记录探测结果，并用前缀扫描计算输出位置，以替代原子操作。GEM 还采用标签感知的单射性检查，使部分候选能够跳过显式检查，并支持批量写入映射。为提高在大型数据图上的可扩展性，GEM 推导出优先考虑剪枝的匹配顺序，以降低峰值内存占用，并用紧凑的边索引替代原始数据图，进一步减少内存占用。内存内和外存场景下的实验表明，GEM 优于当前最先进的 GPU 基线，最高加速比分别为 16.9 倍和 29.11 倍。",
+    "takeaway": "真实查询图通常较小，内存约束相对次要，为重新采用更契合 GPU 并行特性的 BFS 提供了依据。GEM 相较于当前最先进的 GPU 基线，在内存内和外存场景下的最高加速比分别为 16.9 倍和 29.11 倍。",
+    "innovation": "（1）提出以边为中心的 GPU BFS 子图匹配框架 GEM；（2）用位图在一趟扫描中记录探测结果，并以前缀扫描替代原子操作来计算输出位置；（3）采用标签感知的单射性检查，使部分候选跳过显式检查，并批量写入映射；（4）推导优先考虑剪枝的匹配顺序以降低峰值内存占用；（5）用紧凑的边索引替代原始数据图以进一步减少内存占用。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.14076",
@@ -51,9 +52,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究扫描、延迟优化相关技术。\n\n核心内容：Approximate nearest-neighbour indexes are usually compared at a recall target, although applications see the retrieval quality of the final ranking; on code search, recall misjudged that quality in both directions (exploratory). We therefore hold each system to its fastest configuration that keeps 9...。",
-    "takeaway": "本文聚焦扫描、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "近似最近邻（ANN）索引通常在给定召回率目标下比较，而应用实际关心的是最终排序的检索质量。在代码搜索的探索性分析中，召回率既可能高估这一质量，也可能低估它。因此，我们对每个系统选择满足质量门槛的最快配置，要求按自助法（bootstrap）估计的下界，在开发集查询上至少达到精确搜索 MRR@10 或 nDCG@10 的 99%。配置在运行任何留出集查询之前冻结，这项准则用于选择配置，对新查询的表现不作保证。我们的系统 sweet-ANN 来自开源引擎 sweet-search，先用二进制编码查找候选，再对候选重新评分。向量数不超过 15 万时采用精确扫描，超过时采用 HNSW 图遍历。我们在 5 款涵盖 x86 和 ARM 的 CPU 上将其与 6 个库（FAISS、USearch、hnswlib、ScaNN、DiskANN 和 Intel SVS）比较，每次在单个核心上执行一条查询。在一项预注册的复现实验中，我们使用两个新数据集（分别包含 50 万和 100 万个向量）、1 个嵌入模型和 3 款云端 CPU。按照预先声明的缺页处理规则，sweet-ANN 在全部 6 项延迟测试中均快于开发集上最快的库，加速比为 1.45 至 2.83 倍。事后分析显示，预加载索引时 sweet-ANN 也更快。6 项测试中，有 3 项同时满足速度更快和检索质量非劣效，且都在 MS MARCO 上。在 CQADupStack 上，按留出集上的估计下界判断，sweet-ANN 和选中的对比库均未达到精确搜索相应指标的 99%。评测工具、冻结的配置及实验记录均已公开。",
+    "takeaway": "在预注册的单核复现实验中，按预先声明的缺页处理规则，sweet-ANN 在 6 项延迟测试中均快于开发集上最快的库，加速比为 1.45 至 2.83 倍。速度更快且检索质量非劣效的结果仅见于 MS MARCO 上的 3 项测试，在 CQADupStack 上，sweet-ANN 与选中的库按留出集下界均未达到精确搜索相应指标的 99%。",
+    "innovation": "（1）以开发集上精确搜索的 MRR@10 或 nDCG@10 为参照，按自助法下界选取达到 99% 门槛的最快配置，并在评测留出集前冻结配置；（2）实现 sweet-ANN，使用二进制编码检索候选并重新评分，向量数不超过 15 万时精确扫描，超过时遍历 HNSW 图；（3）构建覆盖 x86 与 ARM 的单核逐查询评测，并公开评测工具、冻结的配置及实验记录。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.09501",
@@ -76,8 +78,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：We introduce MESSY DATETIMES, a benchmark for evaluating datetime normalization on real-world datetimes in the context of ETL. Unlike datasets that present datetimes in a few standard forms, rewrite dates into other forms, or generate datetimes synthetically, MESSY DATETIMES comprises verbatim value...。",
-    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "我们推出 MESSY DATETIMES，这是一个用于在抽取、转换和加载（ETL）场景下评估真实日期时间值规范化的基准。现有数据集往往仅以少数标准格式呈现日期时间值、将日期改写为其他格式，或使用合成日期时间值。MESSY DATETIMES 则保留网页发布时的原始值，涵盖超过 1.3 万种不同模式，包括用多种语言和文字书写的月份名与星期名、日优先和月优先的顺序、12 小时制、时区，以及缺少完整日期的值。该基准源自 2024 年 12 月版 Web Data Commons 语料库的 1368 亿条记录，包含 250 万个不同的非规范日期时间值，分为 3 个质量等级。在 ETL 流水线中，日期时间值解析出错时，记录可能因抛出异常而加载失败，需要人工干预。更糟的是，记录也可能在没有报错的情况下以 NULL 或错误的日期时间值加载。该基准包含两项任务。解析任务将含有完整日期的值转换为 ISO 8601 格式，拒答任务则要求拒绝处理缺少完整日期的值。评估覆盖基于规则的解析器和语言模型的 171 种配置。基于规则的配置在两项任务合计的准确率均未超过 91.4%。表现最好的语言模型是专有模型，准确率达 99.3%，但需要调用外部 API，并产生延迟和费用。表现最好的本地模型达到 97.9%。静默错误较为常见，27 种基于规则的配置中，有 16 种对超过 5% 的记录返回错误或凭空生成的日期时间值。结果为实践者提供了 3 种方案。启用基于规则的解析器的严格模式，可消除该解析器的大部分静默错误。在语言模型前部署严格的规则解析器，或对采用单一格式的列使用由语言模型逐列编写的解析器，均能以一小部分延迟弥补大部分准确率差距。",
+    "takeaway": "在真实网页日期时间值的解析与拒答评测中，规则配置的综合准确率最高为 91.4%，最佳专有语言模型达到 99.3% 但需要外部 API，最佳本地模型达到 97.9%。在语言模型前部署严格规则解析器，或让语言模型为单一格式的列逐列编写解析器，可用一小部分延迟弥补大部分准确率差距。",
+    "innovation": "（1）从 Web Data Commons 提取并保留真实网页中的原始日期时间值，构建包含 250 万个非规范值、覆盖超 1.3 万种模式和 3 个质量等级的基准；（2）同时评估完整日期值的 ISO 8601 转换和不完整日期值的拒答，覆盖规则解析器与语言模型的 171 种配置；（3）评估三种 ETL 方案，包括启用规则解析器的严格模式、在语言模型前部署严格规则解析器，以及让语言模型为采用单一格式的列逐列编写解析器。",
+    "enrichment_method": "codex"
   }
 ]

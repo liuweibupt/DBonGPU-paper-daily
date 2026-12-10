@@ -17,19 +17,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.15449v1",
     "arxiv_url": "https://arxiv.org/abs/2612.15449v1",
     "source": "arxiv",
-    "abstract_cn": "相似性搜索包括双智距离计算,然后是顶级候选人选择,在跨越古典机器学习高级大语言模型的任何分类任务中都是至关重要的. 在这项工作中,我们提出了一个节能、快速和可扩展的时间领域相似性搜索引擎,有三项贡献。 首先,一个可重构的块互联支持具有多个连接配置的可变矢量维度,相对16个CAM块,每行4个最大连接,将传输门数减少79.2%. 其次,一个顶-1选择电路直接在时间域距离上运行,使用触发的关卡敏感拉链,比边缘触发拉链需要更少的晶体管,并提供金枪鱼式拉链窗口. 【该句原文】Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate. 【该句原文】Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10.",
-    "takeaway": "首先,一个可重构的块互联支持具有多个连接配置的可变矢量维度,相对16个CAM块,每行4个最大连接,将传输门数减少79.2%. 【该句原文】Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10.",
-    "innovation": "1. 在这项工作中,我们提出了一个节能、快速和可扩展的时间领域相似性搜索引擎,有三项贡献。；2. 其次,一个顶-1选择电路直接在时间域距离上运行,使用触发的关卡敏感拉链,比边缘触发拉链需要更少的晶体管,并提供金枪鱼式拉链窗口.；3. 【该句原文】Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "First, a reconfigurable chunk interconnect supports variable vector dimensions with multiple connection configurations, reducing transmission-gate count by 79.2% versus all-to-all connection for 16 CAM chunks with 4 max connection per row.",
-      "Implemented in TSMC 28nm, we achieves 2.1 ns latency and 0.51 pJ/search, with 7.4x lower energy and 17.4x smaller area than Winner-Takes-All (WTA) tree baseline at matched accuracy of 92% on CIFAR-10."
-    ],
-    "innovation_source": [
-      "In this work, we present an energy efficient, fast and scalable time-domain similarity search engine with three contributions.",
-      "Second, a top-1 selection circuit operates directly on time-domain distances, using triggered level-sensitive latches that require fewer transistors than edge-triggered latches and provide a tunable latching window.",
-      "Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a programmable time-distance of the top-1 candidate."
-    ]
+    "abstract_cn": "相似性搜索先计算向量之间的成对距离，再选出最相似的候选项。它对从传统机器学习到先进大语言模型的各类分类任务至关重要。本文提出一种高能效、低延迟且可扩展的时域相似性搜索引擎，包含 3 项贡献。第一，可重构的分块互连通过多种连接配置支持不同维数的向量。在 16 个内容寻址存储器（CAM）分块、每行最多 4 条连接的条件下，传输门数量比全互连方案减少 79.2%。第二，Top-1 选择电路直接处理时域距离，采用受触发的电平敏感锁存器。这种锁存器所需的晶体管比边沿触发锁存器少，并提供可调的锁存窗口。第三，由计数器控制的锁存窗口支持固定半径搜索，可检索出与 Top-1 候选项的时域距离处于可编程范围内的所有近邻。该引擎采用台积电 28 nm 工艺实现，搜索延迟为 2.1 ns，每次搜索能耗为 0.51 pJ。在 CIFAR-10 上达到同样的 92% 准确率时，其能耗和面积分别为赢家通吃（WTA）树基线的 1/7.4 和 1/17.4。",
+    "takeaway": "采用台积电 28 nm 工艺实现的时域搜索引擎延迟为 2.1 ns，每次搜索能耗为 0.51 pJ。在 CIFAR-10 准确率同为 92% 时，其能耗和面积分别为 WTA 树基线的 1/7.4 和 1/17.4。",
+    "innovation": "1. 设计支持多种连接配置的可重构 CAM 分块互连，以适配不同维数的向量；2. 采用锁存窗口可调的受触发电平敏感锁存器，在时域中直接完成 Top-1 选择；3. 通过计数器控制锁存窗口，实现搜索半径可编程的固定半径近邻检索。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.15379",
@@ -56,17 +47,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.15379v1",
     "arxiv_url": "https://arxiv.org/abs/2612.15379v1",
     "source": "arxiv",
-    "abstract_cn": "在安全关键应用中快速部署大语言模型(LLMs),对内存效率,能耗,可靠性提出了严格的要求. 低精度量化,特别是4位浮点(FP4)格式,已经成为一种有效的方法,在降低内存和计算成本的同时保持高模型精度. 然而,FP4-quantizedLLMs的故障应变能力基本上仍未得到探讨。 现有的缓解技术,如Error-Correcting编码(ECCs),引起大量的储存和能源间接费用,从而减少了FP4量化的好处。 在这项工作中,我们利用不同的FP4量化方案,对定量模型进行系统性的比特-flip断层注射实验,以描述其断层灵敏度. 以这些结论为指导,我们提议FR-FP4,一种容错的FP4量化格式,平衡模型的准确性,数值的忠实性,以及故障的适应性。 我们的结果显示,FR-FP4在不损害低精度量化效率收益的情况下,有效地减轻了硬件断层的影响. 【该句原文】Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a 1.39× lower R_{ppl} than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. 【该句原文】When faults affect 3% of the weights, FR-FP4 achieves a 3.96× lower R_{ppl} than NVFP4 on LLaMA-3.1-8B.",
-    "takeaway": "【该句原文】Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a 1.39× lower R_{ppl} than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. 【该句原文】When faults affect 3% of the weights, FR-FP4 achieves a 3.96× lower R_{ppl} than NVFP4 on LLaMA-3.1-8B.",
-    "innovation": "1. 以这些结论为指导,我们提议FR-FP4,一种容错的FP4量化格式,平衡模型的准确性,数值的忠实性,以及故障的适应性。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a 1.39× lower R_{ppl} than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B.",
-      "When faults affect 3% of the weights, FR-FP4 achieves a 3.96× lower R_{ppl} than NVFP4 on LLaMA-3.1-8B."
-    ],
-    "innovation_source": [
-      "Guided by these findings, we propose FR-FP4, a fault-tolerant FP4 quantization format that balances model accuracy, numerical fidelity, and fault resilience."
-    ]
+    "abstract_cn": "大语言模型（LLM）在安全关键型应用中的快速部署，对内存使用效率、能耗和可靠性提出了严格要求。低精度量化，尤其是 4 位浮点（FP4）格式，已成为在保持较高模型准确率的同时降低内存和计算开销的有效方法。然而，FP4 量化大语言模型的抗故障能力仍鲜有研究。纠错码（ECC）等现有缓解技术会带来较大的存储和能耗开销，削弱 FP4 量化的收益。本文对采用不同 FP4 方案量化的模型开展了系统的位翻转故障注入实验，以表征其故障敏感性。基于实验发现，本文提出容错 FP4 量化格式 FR-FP4，在模型准确率、数值保真度和抗故障能力之间取得平衡。实验结果表明，FR-FP4 能有效减轻硬件故障的影响，同时保留低精度量化带来的效率收益。在 LLaMA-3.1-8B 上，当故障影响 3% 的缩放因子时，FR-FP4 量化模型的 Rₚₚₗ 最低可降至仅使用 E4M3 缩放因子的 FP4 量化模型的 1/1.39。当故障影响 3% 的权重时，同一模型采用 FR-FP4 得到的 Rₚₚₗ 为采用 NVFP4 时的 1/3.96。",
+    "takeaway": "FR-FP4 在保留低精度量化效率收益的同时减轻了硬件故障的影响。在 LLaMA-3.1-8B 上，当 3% 的缩放因子受故障影响时，Rₚₚₗ 最低可降至仅使用 E4M3 缩放因子的 FP4 基线的 1/1.39。当 3% 的权重受故障影响时，Rₚₚₗ 为 NVFP4 基线的 1/3.96。",
+    "innovation": "1. 对不同 FP4 量化方案开展系统的位翻转故障注入实验，表征量化模型的故障敏感性；2. 基于实验发现设计 FR-FP4 容错量化格式，兼顾模型准确率、数值保真度和抗故障能力。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.15178",
@@ -91,16 +75,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.15178v1",
     "arxiv_url": "https://arxiv.org/abs/2612.15178v1",
     "source": "arxiv",
-    "abstract_cn": "螺旋神经网络(SNNs)承诺节能推理,因为无声神经元不会触发突触计算. 然而,在图-ics处理单元(GPUs)中,每个SNN中的神经元在每一个步骤上都得到更新。 大部分SNNs使用点神经元,这些神经元将所有输入合为一个膜潜力. 登革热神经元用自己的时间常数在分支间分化输入. 它们提高了时间任务上的准确性,但在每一个中微子-ron上都添加了状态,而据我们所知,没有FPGA加速器在重复SNNs中支持它们. 我们提出Sharp,一个事件驱动的FPGAac-节拍器,用于重复的SNNs,带有凹陷神经元. 在Sharp中,任何数量的分支每神经元都要一个倍积。 其正式核实的原始物使其与FP32参考物的比特精确. 在AMD Alveo U55C上,它的吞吐量最高达19x,能量比第1批编译的GPU少45x,第64批则高达1.9x和4.3x. Dendrites平均增加15.1个精度点,较宽的点模型无法达到.",
-    "takeaway": "在AMD Alveo U55C上,它的吞吐量最高达19x,能量比第1批编译的GPU少45x,第64批则高达1.9x和4.3x.",
-    "innovation": "1. 我们提出Sharp,一个事件驱动的FPGAac-节拍器,用于重复的SNNs,带有凹陷神经元.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On an AMD Alveo U55C, it has up to 19x higher throughput and 45x less energy than a compiled GPU at batch 1, and up to 1.9x and 4.3x at batch 64."
-    ],
-    "innovation_source": [
-      "We present Sharp, an event-driven FPGA ac- celerator for recurrent SNNs with dendritic neurons."
-    ]
+    "abstract_cn": "脉冲神经网络（SNN）有望实现高能效推理，因为静默神经元不会触发突触计算。然而，在图形处理器（GPU）上，SNN 中的每个神经元在每个时间步都会更新。大多数 SNN 使用点神经元，将所有输入累加到同一个膜电位。树突神经元将输入分配到具有各自时间常数的分支上。树突神经元可提高时序任务的准确率，但也会增加每个神经元的状态量。据作者所知，目前尚无 FPGA 加速器支持循环 SNN 中的树突神经元。本文提出 SHARP，一种面向含树突神经元的循环 SNN 的事件驱动 FPGA 加速器。在 SHARP 中，无论分支数量多少，处理一个脉冲事件时，每个神经元只需进行 1 次乘加运算。SHARP 采用经过形式化验证的计算原语，使计算结果与 FP32 参考实现逐位一致。在 AMD Alveo U55C 上，相比经编译的 GPU 实现，批大小为 1 时，SHARP 的吞吐量最高可达基线的 19 倍，能耗最低可降至基线的 1/45。批大小为 64 时，吞吐量最高可达基线的 1.9 倍，能耗最低可降至基线的 1/4.3。引入树突后，准确率平均提高 15.1 个百分点，加宽点神经元模型仍未达到这一准确率水平。",
+    "takeaway": "SHARP 在 AMD Alveo U55C 上加速含树突神经元的循环 SNN，结果与 FP32 参考实现逐位一致。相比经编译的 GPU 实现，批大小为 1 和 64 时，吞吐量最高分别达基线的 19 倍和 1.9 倍，能耗最低分别降至基线的 1/45 和 1/4.3。",
+    "innovation": "1. 提出支持树突神经元的事件驱动循环 SNN FPGA 加速器，使每个脉冲事件对每个神经元只需 1 次乘加运算，且计算量与分支数量无关；2. 使用经过形式化验证的计算原语，使结果与 FP32 参考实现逐位一致。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.15081",
@@ -124,17 +102,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.15081v1",
     "arxiv_url": "https://arxiv.org/abs/2612.15081v1",
     "source": "arxiv",
-    "abstract_cn": "大型嵌入模型(LEMs)对于工业规模的推荐和个人化系统至关重要. 这些模型用于嵌入表,其大小可达若干千兆字节. 虽然高级硬件不可知缩放技术,如强化硬化,缓冲,提高代表能力等技术在一定程度上是有效的,但它们未能解决产生的内在低级计算,内存和通信瓶颈. 为了加速这些工作负载,使用了特定域的硬件,例如GoogleTPU,其中包括一个以sparsity为重点的机器学习核心(SparseCore). 然而,生产LEMs的不规则、动态的准入模式仍然经常超过严格、成本最佳的硅制约,并需要硬件意识软件优化技术。 我们提供一种生产规模的探索,探索稀缺LEM 工作负载 的新兴瓶颈,并实用地综合了我们实施的基础编译器优化,适合GoogleTPUSparseCore的架构. 这些优化包括:(a) 动态窗口管道和矢量分割,以优化抓板和高带宽内存利用率;(b) mod-sharding and new LEM-aware 调度,以避免单芯片上\"热\"矢量集群,以及(c) 瓦片共享工作队列,以避免尾端延迟. 通过将这些技术应用到谷歌规模的多种生产LEM工作负载中,我们展示了在步骤时间里2.3x性能的改进. 我们的工作提供了对现实世界、生产规模稀疏工作负载的见解,并详细介绍了我们实施的SparseCore架构-意识编译器优化,显示出显著的性能改进。",
-    "takeaway": "通过将这些技术应用到谷歌规模的多种生产LEM工作负载中,我们展示了在步骤时间里2.3x性能的改进.",
-    "innovation": "1. 我们提供一种生产规模的探索,探索稀缺LEM 工作负载 的新兴瓶颈,并实用地综合了我们实施的基础编译器优化,适合GoogleTPUSparseCore的架构.；2. 我们的工作提供了对现实世界、生产规模稀疏工作负载的见解,并详细介绍了我们实施的SparseCore架构-意识编译器优化,显示出显著的性能改进。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "By deploying these techniques across a diverse set of Google-scale production LEM workloads, we demonstrate a 2.3x performance improvement in step time."
-    ],
-    "innovation_source": [
-      "We provide a production-scale exploration of the emergent bottlenecks of sparse LEM workloads and a pragmatic synthesis of foundational compiler optimizations we implemented, tailored to the architecture of the Google TPU SparseCore.",
-      "Our work provides insight into real-world, production-scale sparse workloads and details the SparseCore architecture-aware compiler optimizations we implemented, demonstrating substantial performance improvements."
-    ]
+    "abstract_cn": "大型嵌入模型（LEM）是工业规模推荐和个性化系统的关键组件，其使用的嵌入表可达数 TB。增强分片、缓存和提高表征能力等与硬件无关的高层扩展技术在一定程度上有效，但仍存在底层计算、存储器和通信方面的固有瓶颈。为加速此类工作负载，业界使用专用硬件，例如配备专门处理稀疏机器学习计算的 SparseCore 的 Google TPU。然而，生产环境中 LEM 的不规则、动态访问模式仍常常超出按成本优化的芯片所能支持的资源范围，因此需要结合硬件特性进行软件优化。本文在生产规模下分析稀疏 LEM 工作负载中出现的瓶颈，并归纳面向 Google TPU SparseCore 架构实现的一组基础编译器优化。优化包括（a）利用动态窗口流水线和向量拆分提高暂存存储器与高带宽内存的利用率，（b）采用取模分片和面向 LEM 的新调度方法，避免热点向量集中在单颗芯片上，以及（c）采用多个 tile 共享的工作队列来避免尾部延迟。本文将这些技术部署到多种 Google 生产规模的 LEM 工作负载上，取得了以单步耗时衡量的 2.3 倍加速。本文揭示了实际生产规模下稀疏工作负载的特性，详述了针对 SparseCore 架构实现的编译器优化，并展示了显著的性能提升。",
+    "takeaway": "面向 Google TPU SparseCore 的编译器优化在多种 Google 生产规模的 LEM 工作负载上实现了以单步耗时衡量的 2.3 倍加速。",
+    "innovation": "1. 采用动态窗口流水线和向量拆分，提高暂存存储器和高带宽内存的利用率；2. 结合取模分片和面向 LEM 的新调度方法，避免热点向量集中在单颗芯片上；3. 采用多个 tile 共享的工作队列，避免尾部延迟。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.15051",
@@ -159,15 +130,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.15051v1",
     "arxiv_url": "https://arxiv.org/abs/2612.15051v1",
     "source": "arxiv",
-    "abstract_cn": "FPGAs用于数据中心,放大机,作为Smart-NICs和加速器,并用于硬件设计原型. 然而,尽管它们被广泛使用,但它们的编程需要很深的硬件专门知识,并且仍然是一项艰巨的任务。 虽然LLM-based编码代理正在日益使系统软件的开发自动化,但硬件呈现出一个更大的设计空间,受严格的多目标限制制约,需要同时吞吐量,定时关闭,资源适合,以及主机兼容性. 我们假设贝壳和代理是互补的:贝壳将设计空间限制在一小组预先定义的界面上,代理构建了针对它们的应用逻辑. 为了测试这个想法,我们提出了GENIE,一个智能体式系统,将抽象程度从标准化硬件接口提升到纯英语应用意图,将行为描述转化为可部署加速器. 建于开源的Coyote v2 shell上,GENIE对交互规格解析与沙盒设计环,该设计环使用贝壳精确模拟和数据丰富的性能反馈,向正确,快速,与现有软件堆装兼容的箱外设计. 我们评价GENIE四个典型的数据中心任务,即开放式和封闭式模型、供应商本地化和开源物剂利用,以及RTL和HLS作为执行语言。 在与Claude模型的75次设计会中,91%提供了一个对FPGA进行正确工作的加速器,72%在吞吐量指标的10%以内,每期最多只有数十美元。 因此,GENIE使得硬件专业化成为例行的设计决定,而不是多年的工程努力.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 为了测试这个想法,我们提出了GENIE,一个智能体式系统,将抽象程度从标准化硬件接口提升到纯英语应用意图,将行为描述转化为可部署加速器.；2. 建于开源的Coyote v2 shell上,GENIE对交互规格解析与沙盒设计环,该设计环使用贝壳精确模拟和数据丰富的性能反馈,向正确,快速,与现有软件堆装兼容的箱外设计.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "To test this idea, we present GENIE, an agentic system that raises the level of abstraction from standardized hardware interfaces to plain-English application intent, turning behavioral descriptions into deployable accelerators.",
-      "Built on the open-source Coyote v2 shell, GENIE pairs interactive specification disambiguation with a sandboxed design loop that uses shell-accurate simulation and data-rich performance feedback to iterate toward designs that are correct, fast, and compatible out of the box with existing software stacks."
-    ]
+    "abstract_cn": "FPGA 广泛用于数据中心和纵向扩展型系统，可用作智能网卡和加速器，也可用于硬件设计原型验证。尽管应用广泛，FPGA 编程仍然困难，需要深厚的硬件专业知识。基于大语言模型的编码智能体正逐步将系统软件开发自动化，而硬件的设计空间大得多，并受到严格的多目标约束，必须同时满足吞吐量、时序收敛、资源容量和主机兼容性要求。本文提出假设，硬件壳层（shell）和智能体可以互补。壳层将设计空间约束在少量预定义接口内，智能体则基于这些接口构建应用逻辑。为验证这一设想，本文提出智能体系统 GENIE，将抽象层级从标准化硬件接口提升到用日常英语表达的应用意图，并将行为描述转化为可部署的加速器。GENIE 基于开源的 Coyote v2 壳层，将交互式规格澄清与沙箱内的设计迭代相结合。设计循环利用准确模拟壳层行为的仿真和详尽的性能反馈，逐步生成运行正确、性能良好且可直接兼容现有软件栈的设计。本文在 4 项典型数据中心任务上评估 GENIE，涵盖开放权重和闭源权重模型、厂商原生和开源的智能体运行框架，以及寄存器传输级（RTL）和高层次综合（HLS）两种实现方式。在采用 Claude 模型的 75 次设计会话中，91% 交付了能在 FPGA 上正确运行的加速器，72% 的实际吞吐量与目标值相差不超过 10%，每次会话的成本至多为几十美元。GENIE 由此将过去可能耗费数年的硬件专用化工程转化为一项常规设计决策。",
+    "takeaway": "在 4 项典型数据中心任务的评估中，采用 Claude 模型的 75 次设计会话有 91% 交付了能在 FPGA 上正确运行的加速器，72% 的吞吐量与目标值相差不超过 10%。单次会话成本至多为几十美元。",
+    "innovation": "1. 基于 Coyote v2 壳层构建 GENIE，由预定义硬件接口约束设计空间，并由智能体将自然语言行为描述转化为可部署的 FPGA 加速器；2. 交互式澄清应用规格中的歧义；3. 在沙箱中利用准确模拟壳层行为的仿真与详尽的性能反馈迭代设计，兼顾正确性、性能和现有软件栈兼容性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.15049",
@@ -194,17 +160,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.15049v1",
     "arxiv_url": "https://arxiv.org/abs/2612.15049v1",
     "source": "arxiv",
-    "abstract_cn": "【该句原文】High Bandwidth Flash (HBF) adds terabyte-scale 3D NAND to the GPU package at HBM-class peak read bandwidth, letting LLM serving keep weights and spilled KV caches on package beyond HBM capacity. 当两者共享相同的闪存时,一个KV写入可以拖住一个毫秒的全重扫描. 服务运行时间知道哪家银行会锁字,而只有内核知道它还需要哪块瓷砖,并且可以更早地读到. 同时,GPU编译器保留HBF在HBM-tuned管道中读取,其中深层预排排气管GPU错失跟踪,独立消费者重排同一页. 我们提出 KFC,一个编译器和调度器,它从 GPU 缓冲器和闪存银行位置中解开一个操作员逻辑的 I/O 调度 。 运营商一次在Python-embed DSL 中申报瓦片转移及其消费者. 编译器将这个调度降低到共享内存或 HBM 中,由 GPU SMs 或 base-die DMA 填充,并保留每个瓦片直到其最后的消费者完成. 在启动时,调度器使用运行时间的页面对银行映射来交互各银行的共通读取,一旦其目标银行需要的最后一块瓷砖到达中转时,就会释放每个书写,所以写下其余的扫描内容重叠,而无需额外的基底刻 SRAM 或 FTL 修改. 【该句原文】Using physical A100 measurements with calibrated HBF and serving simulation, KFC retains 98.3% of write-free read throughput under erases, and in six-stack H100 serving of the 229 GB MiniMax-M2.5 it cuts p99 TPOT by up to 2.69× over sequential execution and p99 TTFT by up to 2.84× over SlipStream.",
-    "takeaway": "【该句原文】Using physical A100 measurements with calibrated HBF and serving simulation, KFC retains 98.3% of write-free read throughput under erases, and in six-stack H100 serving of the 229 GB MiniMax-M2.5 it cuts p99 TPOT by up to 2.69× over sequential execution and p99 TTFT by up to 2.84× over SlipStream.",
-    "innovation": "1. 我们提出 KFC,一个编译器和调度器,它从 GPU 缓冲器和闪存银行位置中解开一个操作员逻辑的 I/O 调度 。；2. 编译器将这个调度降低到共享内存或 HBM 中,由 GPU SMs 或 base-die DMA 填充,并保留每个瓦片直到其最后的消费者完成.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Using physical A100 measurements with calibrated HBF and serving simulation, KFC retains 98.3% of write-free read throughput under erases, and in six-stack H100 serving of the 229 GB MiniMax-M2.5 it cuts p99 TPOT by up to 2.69× over sequential execution and p99 TTFT by up to 2.84× over SlipStream."
-    ],
-    "innovation_source": [
-      "We present KFC, a compiler and scheduler that decouples an operator's logical I/O schedule from GPU buffers and flash bank placement.",
-      "The compiler lowers this schedule to bounded rings in shared memory or HBM, filled by GPU SMs or base-die DMA, and retains each tile until its last consumer finishes."
-    ]
+    "abstract_cn": "高带宽闪存（HBF）在 GPU 封装内集成 TB 级 3D NAND，峰值读取带宽与高带宽内存（HBM）相当，使大语言模型（LLM）服务能够将超出 HBM 容量的模型权重和溢出的 KV 缓存留在封装内。当两者共享同一组闪存存储体（bank）时，一次 KV 写入就可能让整次权重扫描停顿数毫秒。服务运行时知道一次写入会锁定哪个存储体，而只有内核知道还需要从该存储体读取哪些数据块（tile），以及哪些块可以提前读取。与此同时，GPU 编译器仍将 HBF 读取放在针对 HBM 调优的流水线中，过深的预取会耗尽 GPU 跟踪未命中请求的资源，各个独立的消费者还会重复读取同一页。我们提出 KFC，一套编译器与调度器，将算子的逻辑 I/O 调度与 GPU 缓冲区及闪存存储体中的数据放置解耦。算子只需在嵌入 Python 的领域专用语言（DSL）中声明一次数据块传输及其消费者。编译器将该调度转换为位于共享内存或 HBM 中的有界环形缓冲区，由 GPU 流式多处理器（SM）或基底裸片上的直接内存访问（DMA）引擎填充。每个数据块保留到最后一个消费者完成对它的使用。内核启动时，调度器利用运行时提供的页到存储体映射，将可交换顺序的读取操作交错安排到不同存储体。每笔写入所涉及的存储体中，最后一个待取数据块一到达暂存区，调度器就放行该写入。这样，写入可以与后续扫描重叠，无需增加基底裸片上的 SRAM，也无需修改闪存转换层（FTL）。基于 A100 实机测量、经校准的 HBF 模型及服务仿真，KFC 在存在擦除操作时仍能维持无写入情况下 98.3% 的读取吞吐量。在配有 6 个 HBF 堆栈的 H100 上评估 229 GB 的 MiniMax-M2.5 服务时，相比顺序执行，KFC 最多将 p99 每输出词元耗时（TPOT）降至其 1/2.69。相比 SlipStream，KFC 最多将 p99 首词元延迟（TTFT）降至其 1/2.84。",
+    "takeaway": "存在擦除操作时，KFC 仍能维持无写入情况下 98.3% 的读取吞吐量。在配有 6 个 HBF 堆栈的 H100 上评估 229 GB 的 MiniMax-M2.5 服务时，p99 TPOT 最多降至顺序执行的 1/2.69，p99 TTFT 最多降至 SlipStream 的 1/2.84。",
+    "innovation": "1. 用嵌入 Python 的 DSL 声明数据块传输及其消费者，将算子的逻辑 I/O 调度与 GPU 缓冲区和闪存存储体中的数据放置解耦；2. 将逻辑调度编译为共享内存或 HBM 中的有界环形缓冲区，由 GPU SM 或基底裸片 DMA 填充，并将数据块保留到最后一个消费者用完；3. 在内核启动时按页到存储体映射交错安排可重排的读取，在目标存储体所需的最后一个块到达暂存区后放行写入，使写入与余下扫描重叠。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.14951",
@@ -226,18 +185,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.14951v1",
     "arxiv_url": "https://arxiv.org/abs/2612.14951v1",
     "source": "arxiv",
-    "abstract_cn": "分布式应用程序越来越依赖NVMeSSDs存储大量收集对象,使得存储和网络之间的高效数据移动对应用程序的性能至关重要. 诸如量子视频流和Mixture-of-Experts(MoE)推理等应用显示出这种访问模式,需要高效地将网络级对象请求翻译为SSD操作. 常规存储架构依赖于主机侧软件来进行这种翻译和管弦乐NVMe访问. 甚至像DPDK/SPDK这样的内核旁通框架,仍然涉及到请求处理和存储管理中的CPU,限制了精细纹理的远程对象访问的效率. 我们呈现CONVA,一个SmartNIC-based系统,它通过直接的,对对象的认知SSD访问,使可连结的NVMe存储成为可能. CONVA将网络级对象处理与设备级NVMe操作分离,并在SmartNIC上同时执行,将收到的对象请求直接翻译为SSD操作. 通过移动对象管理,请求调度,以及NVMe命令执行进入SmartNIC,CONVA使远程请求能够直接触发SSD操作,而无需主机CPU干预数据路径. 此外,CONVA支持将多个SSD-backed工人组成一个分布式存储系统,允许在本地发送请求或将请求重定向到适当的存储节点. 我们原型CONVA在一个FPGA-basedSmartNIC上,并使用两个具有代表性的应用程序来评价它:音量活流和MoE推理. 对于体积流,CONVA实现最高\\sim4×更高的吞吐量,与DPDK/SPDK相比,将访问延迟减少75%. 【该句原文】For MoE inference, CONVA reduces overall inference time by up to 26%.",
-    "takeaway": "对于体积流,CONVA实现最高\\sim4×更高的吞吐量,与DPDK/SPDK相比,将访问延迟减少75%. 【该句原文】For MoE inference, CONVA reduces overall inference time by up to 26%.",
-    "innovation": "1. 我们呈现CONVA,一个SmartNIC-based系统,它通过直接的,对对象的认知SSD访问,使可连结的NVMe存储成为可能.；2. 我们原型CONVA在一个FPGA-basedSmartNIC上,并使用两个具有代表性的应用程序来评价它:音量活流和MoE推理.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "For volumetric streaming, CONVA achieves up to \\sim4× higher throughput and reduces access latency by up to 75% compared to DPDK/SPDK.",
-      "For MoE inference, CONVA reduces overall inference time by up to 26%."
-    ],
-    "innovation_source": [
-      "We present CONVA, a SmartNIC-based system that enables composable networked NVMe storage through direct, object-aware SSD access.",
-      "We prototype CONVA on an FPGA-based SmartNIC and evaluate it using two representative applications: volumetric live streaming and MoE inference."
-    ]
+    "abstract_cn": "分布式应用越来越多地依赖 NVMe SSD 存储大量对象，因此，存储设备与网络之间的数据传输效率对应用性能至关重要。体积视频流传输和混合专家模型（MoE）推理等应用都具有这种访问模式，需要高效地将网络层的对象请求转换为 SSD 操作。传统存储架构依赖主机端软件执行这种转换并协调 NVMe 访问。即便采用 DPDK/SPDK 等内核旁路框架，CPU 仍要参与请求处理和存储管理，限制了细粒度远程对象访问的效率。\n\n我们提出 CONVA，一种基于智能网卡（SmartNIC）的系统，通过支持直接面向对象访问的 SSD 数据路径，实现可组合的网络化 NVMe 存储。CONVA 将网络层的对象处理与设备层的 NVMe 操作分开，并在智能网卡上实现两者，将传入的对象请求直接转换为 SSD 操作。通过把对象管理、请求调度和 NVMe 命令执行移到智能网卡，CONVA 使远程请求能够直接触发 SSD 操作，数据路径无需主机 CPU 介入。此外，CONVA 支持将多个由 SSD 提供存储的工作节点组合为分布式存储系统，使请求可在本地处理，也可重定向到适当的存储节点。\n\n我们在基于 FPGA 的智能网卡上实现了 CONVA 原型，并使用体积视频直播和 MoE 推理这两种代表性应用进行评估。对于体积视频流传输，与 DPDK/SPDK 相比，CONVA 的吞吐量最高约为其 4 倍，访问延迟最多降低 75%。对于 MoE 推理，CONVA 将总体推理时间最多缩短 26%。",
+    "takeaway": "在基于 FPGA 的智能网卡原型上，CONVA 用于体积视频流传输时，吞吐量最高约为 DPDK/SPDK 的 4 倍，访问延迟最多降低 75%。用于 MoE 推理时，总体推理时间最多缩短 26%。",
+    "innovation": "1. 在智能网卡上分别实现网络层对象处理和设备层 NVMe 操作，将对象管理、请求调度和命令执行卸载到网卡，使远程对象请求直接触发 SSD 操作；2. 将多个由 SSD 提供存储的工作节点组合为分布式存储系统，支持在本地处理请求或将请求重定向到适当的存储节点。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.14652",
@@ -262,17 +213,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.14652v1",
     "arxiv_url": "https://arxiv.org/abs/2612.14652v1",
     "source": "arxiv",
-    "abstract_cn": "神经形态处理器在许多核心上运行着尖顶神经网络(SNNs),其中神经元对核心的映射决定了高峰高峰处理负载和连接流量,限制了每步执行时间. 这些瓶颈随输入活动而异,但高质量的静态再映射在运行时成本高昂. 我们建议TRIM通过选择性的相邻核心神经元迁移,利用精确的递增评价与目的地核心再利用,完善每个观测窗口之后的部署绘图。 【该句原文】Across four SNNs with 6.5k--240k neurons, medium-strength TRIM-C and TRIM-L reduce peak core and link loads by 30.4% and 14.8% on average, respectively, versus fixed mappings, moving 0.7--2.6% of neurons. 在30分区动态视觉传感器(DVS)上,Gesture replay,TRIM-C将模拟执行时间减少35.4%,TRIM-L将网络排水周期减少11.3%,包括解析时间和假定零硬件迁移延迟.",
-    "takeaway": "【该句原文】Across four SNNs with 6.5k--240k neurons, medium-strength TRIM-C and TRIM-L reduce peak core and link loads by 30.4% and 14.8% on average, respectively, versus fixed mappings, moving 0.7--2.6% of neurons. 在30分区动态视觉传感器(DVS)上,Gesture replay,TRIM-C将模拟执行时间减少35.4%,TRIM-L将网络排水周期减少11.3%,包括解析时间和假定零硬件迁移延迟.",
-    "innovation": "1. 我们建议TRIM通过选择性的相邻核心神经元迁移,利用精确的递增评价与目的地核心再利用,完善每个观测窗口之后的部署绘图。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across four SNNs with 6.5k--240k neurons, medium-strength TRIM-C and TRIM-L reduce peak core and link loads by 30.4% and 14.8% on average, respectively, versus fixed mappings, moving 0.7--2.6% of neurons.",
-      "On a 30-segment dynamic vision sensor (DVS) Gesture replay, TRIM-C reduces simulated execution time by 35.4% and TRIM-L reduces network drain cycles by 11.3%, including solve time and assuming zero hardware migration latency."
-    ],
-    "innovation_source": [
-      "We propose TRIM to refine deployed mappings after each observation window through selective adjacent-core neuron migration, using exact incremental evaluation with destination-core reuse."
-    ]
+    "abstract_cn": "神经形态处理器在多个核心上运行脉冲神经网络（SNN）。神经元到核心的映射决定了峰值脉冲处理负载和链路流量，从而制约每个时间步的执行时间。这些瓶颈随输入活动变化，但在运行时进行高质量的静态重映射代价很高。我们提出 TRIM，在每个观测窗口后，通过选择性地在相邻核心之间迁移神经元来优化已部署的映射。TRIM 采用精确的增量评估，并对相同目标核心复用评估计算。在 4 个规模为 6500–240000 个神经元的 SNN 上，相比固定映射，中等优化强度的 TRIM-C 和 TRIM-L 分别将峰值核心负载和峰值链路负载平均降低 30.4% 和 14.8%，迁移的神经元占比为 0.7%–2.6%。在包含 30 个片段的动态视觉传感器（DVS）手势数据回放中，计入求解时间并假设硬件迁移延迟为 0 时，TRIM-C 将仿真执行时间缩短 35.4%，TRIM-L 将网络排空所需的周期数减少 11.3%。",
+    "takeaway": "在 4 个含 6500–240000 个神经元的 SNN 上，相比固定映射，中等强度的 TRIM-C 和 TRIM-L 仅迁移 0.7%–2.6% 的神经元，就分别将峰值核心负载和峰值链路负载平均降低 30.4% 和 14.8%。在 30 个片段的 DVS 手势回放中，计入求解时间且假设硬件迁移延迟为 0 时，TRIM-C 将仿真执行时间缩短 35.4%，TRIM-L 将网络排空周期数减少 11.3%。",
+    "innovation": "1. 在每个观测窗口后选择性地在相邻核心之间迁移神经元，优化已部署的映射；2. 采用精确的增量评估，并对相同目标核心复用评估计算。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.14543",
@@ -298,18 +242,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.14543v1",
     "arxiv_url": "https://arxiv.org/abs/2612.14543v1",
     "source": "arxiv",
-    "abstract_cn": "长文本LLM服务需要巨大的KV-cache容量,使SSDs成为超出HBM和DRAM的有吸引力的存储层. sparse关注通过在每个步骤只访问一个小子集的历史 KV 条目,从而减少解码时间KV-read 带宽需求,使SSD卸载成为可行,同时存储全部注意力 KV 缓存. 然而,由于SSDIOPS不足,高尾延迟,以及推广效率有限,现有工作在数据中心规模上还不足。 在本文中,我们介绍ASU(AI存储单元)及其配套的运行时间,共同设计用于数据中心尺度的稀疏KV服务. 在硬件方面,我们建造一个存储单元,将一个高通量控制器和一个闪存后端结合起来,使用设备内部复制和有争议感的路由来维持multi-million-IOPSKV访问,同时减轻尾延迟. 在软件方面,ASU runtime包括一个直接向设备提交分批KV请求的连接器和一个使用双微批管线线来重叠KV检索与解码时间计算的调度器. 我们把ASU建设成自定义的存储设备,并将其运行时间与vLLM整合. 微基准显示ASU维持最高为8~MIOPS,同时将P99.99读数维持在289 ?? s以下. 在端到端评价中,ASU的吞吐量最高可达6.25×高于HBM-only在长文下服务的工作负载.",
-    "takeaway": "在端到端评价中,ASU的吞吐量最高可达6.25×高于HBM-only在长文下服务的工作负载.",
-    "innovation": "1. 在本文中,我们介绍ASU(AI存储单元)及其配套的运行时间,共同设计用于数据中心尺度的稀疏KV服务.；2. 在硬件方面,我们建造一个存储单元,将一个高通量控制器和一个闪存后端结合起来,使用设备内部复制和有争议感的路由来维持multi-million-IOPSKV访问,同时减轻尾延迟.；3. 我们把ASU建设成自定义的存储设备,并将其运行时间与vLLM整合.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On end-to-end evaluation, ASU achieves up to 6.25× higher throughput than HBM-only serving under long-context workloads"
-    ],
-    "innovation_source": [
-      "In this paper, we present ASU (AI Storage Unit) and its companion runtime, co-designed for datacenter-scale sparse KV serving.",
-      "On the hardware side, we build a storage unit that combines a high-throughput controller with a flash backend that uses intra-device replication and contention-aware routing to sustain multi-million-IOPS KV accesses while mitigating tail latency.",
-      "We build ASU as a custom storage device and integrate its runtime with vLLM."
-    ]
+    "abstract_cn": "长上下文大语言模型（LLM）服务需要大量 KV 缓存容量，因此 SSD 可作为 HBM 和 DRAM 之外的一层存储。稀疏注意力在每个解码步骤只访问历史 KV 条目中的一小部分，从而降低解码阶段对 KV 读取带宽的需求，使完整的注意力 KV 缓存可以卸载到 SSD 上。受限于 SSD 每秒输入/输出操作数（IOPS）不足、尾延迟高和横向扩展效率有限，现有工作仍难以满足数据中心规模的需求。\n\n本文提出 AI 存储单元（ASU）及其配套运行时，软硬件协同设计，面向数据中心规模的稀疏 KV 服务。在硬件方面，我们构建了由高吞吐量控制器和闪存后端组成的存储单元。闪存后端使用设备内复制和争用感知路由，在缓解尾延迟的同时维持每秒数百万次 KV 访问。在软件方面，ASU Runtime 包含一个直接向设备批量提交 KV 请求的连接器，以及一个通过双微批次流水线使 KV 读取与解码计算重叠的调度器。我们将 ASU 实现为定制存储设备，并将其运行时集成到 vLLM 中。微基准测试表明，ASU 可持续达到最高 800 万 IOPS，同时将 P99.99 读取延迟保持在 289 μs 以下。端到端评估中，在长上下文工作负载下，ASU 的吞吐量最高达到仅使用 HBM 的服务方案的 6.25 倍。",
+    "takeaway": "微基准测试中，ASU 可持续达到最高 800 万 IOPS，P99.99 读取延迟低于 289 μs。在长上下文工作负载的端到端评估中，ASU 的吞吐量最高达到仅使用 HBM 的服务方案的 6.25 倍。",
+    "innovation": "1. 将高吞吐量控制器与闪存后端集成到定制存储设备中，通过设备内复制和争用感知路由维持高 IOPS 并缓解尾延迟；2. 在 ASU Runtime 中通过连接器直接向设备批量提交 KV 请求，并用双微批次流水线使 KV 读取与解码计算重叠。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.14425",
@@ -335,17 +271,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.14425v1",
     "arxiv_url": "https://arxiv.org/abs/2612.14425v1",
     "source": "arxiv",
-    "abstract_cn": "图像传感器成本低,应用范围广,但是它们产生的大数据量可以在数据传输、存储和处理过程中产生大量的能量和耐用性。 本文探讨了从传统的二进制编码向早期基于延迟的编码的转变如何能解决这些低效问题,从而能够在数字像素传感器内进行关键点检测和跟踪. 结果为SEAL,一个Single-Event架构,用于In-Sensor本地化. SEAL优化了像素阵列和传感器-处理器接口之间的整个管道,采用了一个时间处理器,与模拟到时间转换器共同设计,然后是自定义重量化的前端处理器. 其实施是完全数字化的,依靠现成的CMOS电池和EDA工具,并坚持种族逻辑的单线变异和单事件变异政策,尽可能最大限度地提高能源和面积效率. 我们的评价 -- -- 结合模拟和数字模拟,FPGA原型,以及包含一个主机处理器的端到端系统分析,用于视觉惯性odometry(VIO)后端任务 -- -- 显示,与主机处理器上运行的软件基线相比,16-61x的键点检测和跟踪的耐用性降低,与没有处理能力的标准数字像素传感器相比,能量消耗降低7x. 【该句原文】Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations.",
-    "takeaway": "我们的评价 -- -- 结合模拟和数字模拟,FPGA原型,以及包含一个主机处理器的端到端系统分析,用于视觉惯性odometry(VIO)后端任务 -- -- 显示,与主机处理器上运行的软件基线相比,16-61x的键点检测和跟踪的耐用性降低,与没有处理能力的标准数字像素传感器相比,能量消耗降低7x. 【该句原文】Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations.",
-    "innovation": "1. 本文探讨了从传统的二进制编码向早期基于延迟的编码的转变如何能解决这些低效问题,从而能够在数字像素传感器内进行关键点检测和跟踪.；2. SEAL优化了像素阵列和传感器-处理器接口之间的整个管道,采用了一个时间处理器,与模拟到时间转换器共同设计,然后是自定义重量化的前端处理器.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Our evaluation -- combining analog and digital simulations, FPGA prototyping, and an end-to-end system analysis incorporating a host processor for visual inertial odometry (VIO) backend tasks -- demonstrates a 16-61x reduction in the latency of keypoint detection and tracking compared to software baselines running on the host processor, and a 7x reduction in energy consumption compared to a standard digital pixel sensor without processing capabilities.",
-      "Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations."
-    ],
-    "innovation_source": [
-      "This paper explores how shifting from traditional binary encoding to delay-based codes early on can address these inefficiencies, enabling keypoint detection and tracking within digital pixel sensors.",
-      "SEAL optimizes the entire pipeline between the pixel array and the sensor-processor interface by introducing a temporal processor co-designed with analog-to-time converters, followed by a custom heavily quantized frontend processor."
-    ]
+    "abstract_cn": "图像传感器成本低、应用广泛，但其产生的大量数据可能在传输、存储和处理时造成显著的能耗与延迟开销。本文探索如何在数据路径的早期阶段从传统二进制编码切换到基于延迟的编码，以降低这些开销，并在数字像素传感器内部实现关键点检测与跟踪。由此提出 SEAL，一种面向传感器内定位的单事件架构。SEAL 优化了从像素阵列到传感器与处理器接口的整条流水线，引入与模拟时间转换器（将模拟量转换为时间量）协同设计的时序处理器，其后接定制的高强度量化前端处理器。SEAL 采用全数字实现，使用现成的 CMOS 单元和 EDA 工具，遵循竞速逻辑（race logic）中每个变量使用一根线、每根线只传递一个事件的规则，从而尽可能提高能效和面积效率。我们的评估结合了模拟电路与数字电路仿真、FPGA 原型验证和端到端系统分析。端到端分析包含一台负责视觉惯性里程计（VIO）后端任务的主机处理器。结果表明，相比在主机处理器上运行的软件基线，SEAL 将关键点检测和跟踪的延迟降至基线的 1/16 至 1/61。相比无处理能力的标准数字像素传感器，SEAL 的能耗降至其 1/7。同时，SEAL 保持了稳定的跟踪精度。在 EuRoC 数据集上，与各自的原始实现相比，HybVIO 的平均绝对轨迹误差均方根降低 1.0 cm，VINS-Mono 的这一指标仅增加 0.3 cm。",
+    "takeaway": "相比主机软件基线，SEAL 的关键点检测与跟踪延迟降至其 1/16 至 1/61。SEAL 的能耗为无处理能力的标准数字像素传感器的 1/7，在 EuRoC 上，HybVIO 和 VINS-Mono 的平均绝对轨迹误差均方根较各自原实现分别降低 1.0 cm 和增加 0.3 cm。",
+    "innovation": "1. 在传感器数据路径的早期阶段采用基于延迟的编码，以在数字像素传感器内完成关键点检测与跟踪；2. 将模拟量到时间量的转换器与时序处理器协同设计，并接入定制的高强度量化前端，优化从像素阵列到传感器与处理器接口的整条流水线；3. 使用现成的 CMOS 单元和 EDA 工具进行全数字实现，遵循竞速逻辑的每变量一根线、每根线一个事件规则。",
+    "enrichment_method": "codex"
   }
 ]
