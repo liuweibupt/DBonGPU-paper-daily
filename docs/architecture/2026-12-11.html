@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-11</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-11</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-11" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 18 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-11.html" aria-current="page">2026-12-11</a></li>
+<li><a href="2026-12-10.html">2026-12-10</a></li>
+<li><a href="2026-12-09.html">2026-12-09</a></li>
+<li><a href="2026-12-08.html">2026-12-08</a></li>
+<li><a href="2026-12-07.html">2026-12-07</a></li>
+<li><a href="2026-12-06.html">2026-12-06</a></li>
+<li><a href="2026-12-05.html">2026-12-05</a></li>
+<li><a href="2026-12-04.html">2026-12-04</a></li>
+<li><a href="2026-12-03.html">2026-12-03</a></li>
+<li><a href="2026-12-02.html">2026-12-02</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.17179v1" target="_blank" rel="noopener">From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Cristian Gutierrez-Gomez, Arnau Ayguade, Bernat Homs, Emanuele Parisi 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>设计核查是硬件开发的核心,在硬件开发中,创建足够的测试和关闭设计覆盖仍然是关键的挑战. 用于LLM-based设计验证的现有培训后方法主要将测试台生成作为优化覆盖范围的刺激生成任务,使功能检查基本上没有得到探讨。 虽然刺激生成可以使用金色的设计和覆盖来监督,但功能检查还需要不同的错误设计变体群来区分正确和不正确的行为. 这就产生了一个规模化挑战,因为每个测试台必须对照多种变体进行评价,以便进行丰富的监督。 为了解决这个问题,我们从方案上产生了网名单一级变异的隐性种群。 在此基础上,我们引入了CheckmateRTL,用于SystemVerilog测试箱刺激生成和功能检查的端到端培训后配方. 我们的方法将教师的提炼与强化学习结合起来,从可核查的奖励(RLVR)中学习跨语法、刺激和通过六种可核查的奖励来检查目标。 【该句原文】Applied to 9B and 27B models on CVDP non-agentic tasks, our 27B model surpasses frontier models GLM-5.2-FP8 (753B) and Kimi-K2.5 (1T). 尽管进行了非特技训练,它也转会至CVDP重型智能体式. 最大的收益是在功能检查中,我们的27B模型在非代理性CVDP cid013上达到36.2%通过@1,比边界和RTL-specialized基线提前12.8%. 我们的管道完全使用开源工具。 我们还从商业EDA工具中移植现有的设计核查基准,以开放源码替代品,并公开发布基准端口、数据集和训练有素的模型。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored. While stimulus generation can be supervised using a golden design and coverage, functional checking also requires a diverse population of faulty design variants to distinguish correct from incorrect behavior. This creates a scaling challenge, as each testbench must be evaluated against multiple variants for rich supervision. To address this, we programmatically generate hidden populations of netlist-level mutations. Building on this, we introduce CheckmateRTL, an end-to-end post-training recipe for SystemVerilog testbench stimulus-generation and functional checking. Our approach combines teacher distillation with reinforcement learning from verifiable rewards (RLVR) across syntax, stimulus, and checking objectives via six verifiable rewards. Applied to 9B and 27B models on CVDP non-agentic tasks, our 27B model surpasses frontier models GLM-5.2-FP8 (753B) and Kimi-K2.5 (1T). Despite non-agentic training, it also transfers to CVDP Heavy Agentic. The largest gain is in functional checking, where our 27B model reaches 36.2% pass@1 on non-agentic CVDP cid013, 12.8% points ahead of frontier and RTL-specialized baselines. Our pipeline uses exclusively open-source tooling. We also port existing design verification benchmarks from commercial EDA tools to open-source alternatives and openly release the benchmark ports, datasets, and trained models.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 在此基础上,我们引入了CheckmateRTL,用于SystemVerilog测试箱刺激生成和功能检查的端到端培训后配方.；2. 我们的方法将教师的提炼与强化学习结合起来,从可核查的奖励(RLVR)中学习跨语法、刺激和通过六种可核查的奖励来检查目标。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.17179v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.17179v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.17157v1" target="_blank" rel="noopener">Do LLMs &#x27;Speak&#x27; RTL? A Report on RTL Interpretation and Logic Synthesis Reasoning</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Samuel Pagliarini, Mayler Martins</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>大型语言模型(LLMs)现在产生了令人印象深刻的寄存器传输级(RTL)设计,它们正被采纳为芯片设计中几乎所有任务的助手,从前端的RTL/testbench生成到后端的DRC清理. 然而,写作RTL并不等于理解RTL代表什么,在逻辑综合之后会变成什么. 本报告讨论了对LLMs对RTL的构造理由缺乏了解的问题。 我们要求四个具有不同能力的前沿模型解释在十个目标反实例和八个解剖密码芯片上常见的RTL(flip-flop 推理,时钟标注,切换传播,以及重置样式)的四个合成相关特性。 然后我们把每一个答案 都和凯登斯·格努斯的 地面真相结果进行比较 我们的中心发现是,LLMs不讲RTL 本地语:在直截了当的代码上,模型与Genus非常一致;在它的意义取决于合成语义的代码上,大多数没有. 【该句原文】GPT-5.6 Sol matches Genus exactly on six of the ten counterexamples, while the other three models match only the baseline, and on a 2048-bit RSA core three of the four models overestimate the flip-flop count by more than 11x. 所有提示,反例,解析设计,结果都是开源的.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Large language models (LLMs) now produce impressive register-transfer level (RTL) designs, and they are being adopted as assistants for nearly every task in chip design, from RTL/testbench generation at the front-end to DRC cleanup at the back-end. Writing RTL, however, is not the same as understanding what that RTL represents and what it becomes after logic synthesis. This report addresses the lack of understanding of how LLMs reason about RTL constructs. We ask four frontier models with different capabilities to reason about four synthesis-relevant properties of common RTL idioms (flip-flop inference, clock gating, toggle propagation, and reset style) on ten targeted counterexamples and eight curated cryptographic cores. We then compare every answer with ground truth results from Cadence Genus. Our central finding is that LLMs do not speak RTL natively: On straightforward code, the models agree closely with Genus; on code whose meaning depends on synthesis semantics, most of them do not. GPT-5.6 Sol matches Genus exactly on six of the ten counterexamples, while the other three models match only the baseline, and on a 2048-bit RSA core three of the four models overestimate the flip-flop count by more than 11x. All prompts, counterexamples, curated designs, and results are open sourced.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 本报告讨论了对LLMs对RTL的构造理由缺乏了解的问题。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.17157v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.17157v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.17137v1" target="_blank" rel="noopener">Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Hakam Atassi, Noa Zilberman, Amro Awad</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>大语言模型(LLMs)已经超越了服务于它们的GPUs的内存,最近的Mixture-of-Experts(MoE)模型需要高达5.8x的内存容量为最先进的GPUs. 虽然High-Bandwidth Flash(HBF)通过High-Bandwidth内存(HBM)的密度16x来关闭这个缺口,但它在100-1000x更高读空闲和较低的带宽时就这样做了. 之前的工作通过预牵引隐藏了这种延时性,但GPU的核仍然暴露在HBF上,因此被其减少的带宽所束缚. 为此,我们提议HBFetch,一种异构内存架构,在HBF中存储MoE模型的专家,在HBM中保存重写数据(如键值缓存),并在使用前不久将每层选定的专家迁移到HBM. 因此,GPU的核完全从HBM读取,提供HBF在HBM的带宽和耐久性上的能力. HBFetch依赖于一个洞见,即MoE解码层留下足够的HBM带宽闲置,可以在当前层执行时迁移下层的专家. 为了利用这种闲置的带宽,HBFetch引入了两种关键机制:复制列表,允许数据依赖的迁移由GPU(即不涉及主机)在保持HBF的全部带宽的同时触发,干扰-意识内存调度,将迁移的干扰与GPU核心的内存请求最小化. 因此,HBFetch使单 GPU 能够以每秒15至52个令牌的5.8x的更大型号服务,以1.21x的几何平均值在后端预排上改进解码吞吐量,1.17x在天真复制引擎上改进,7.96x在专家卸载上改进PCIe.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Large Language Models (LLMs) have outgrown the memory of the GPUs that serve them, with recent Mixture-of-Experts (MoE) models requiring up to 5.8x the memory capacity of state-of-the-art GPUs. While High-Bandwidth Flash (HBF) closes this gap through 16x the density of High-Bandwidth Memory (HBM), it does so at 100-1000x higher read latency and lower bandwidth. Prior work hides this latency through prefetching, but the GPU&#x27;s cores remain exposed to HBF and thus are bound by its reduced bandwidth. To this end, we propose HBFetch, a heterogeneous memory architecture that stores the experts of an MoE model in HBF, keeps write-heavy data (e.g., the key-value cache) in HBM and migrates the experts selected by each layer to HBM shortly before their use. As a result, the GPU&#x27;s cores read exclusively from HBM, providing the capacity of HBF at the bandwidth and latency of HBM. HBFetch relies on the insight that MoE decoder layers leave sufficient HBM bandwidth idle to migrate the experts of the next layer while the current layer executes. To leverage this idle bandwidth, HBFetch introduces two key mechanisms: copy lists, which allow data-dependent migrations to be triggered by the GPU (i.e., without involving the host) while sustaining the full bandwidth of HBF, and interference-aware memory scheduling, which minimizes the interference of migration writes with the memory requests of the GPU&#x27;s cores. HBFetch therefore enables a single GPU to serve up to 5.8x larger models at 15 to 52 tokens per second, improving decode throughput by a geometric mean of 1.21x over back-end prefetching, 1.17x over a naive copy engine and 7.96x over expert offloading over PCIe.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>因此,HBFetch使单 GPU 能够以每秒15至52个令牌的5.8x的更大型号服务,以1.21x的几何平均值在后端预排上改进解码吞吐量,1.17x在天真复制引擎上改进,7.96x在专家卸载上改进PCIe.</dd></div><div><dt>创新点</dt><dd>1. 为此,我们提议HBFetch,一种异构内存架构,在HBF中存储MoE模型的专家,在HBM中保存重写数据(如键值缓存),并在使用前不久将每层选定的专家迁移到HBM.；2. 为了利用这种闲置的带宽,HBFetch引入了两种关键机制:复制列表,允许数据依赖的迁移由GPU(即不涉及主机)在保持HBF的全部带宽的同时触发,干扰-意识内存调度,将迁移的干扰与GPU核心的内存请求最小化.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.17137v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.17137v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.17039v1" target="_blank" rel="noopener">A Ray-Tracing GPU Simulator Calibrated Through LLM Agents</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Raul Taranco, Antonio González</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>实时射线跟踪将GPU的射线跟踪(RT)硬件变成了一个活跃的建筑研究主题. Vulkan-Sim,Vulkan射线追踪的公开循环级模拟器,使得大部分研究成为可能. 自2023年以来,在主要建筑大会上至少有六篇论文以此为基础. 然而,其RT单元型号的硬件没有NVIDIA的文档. 因此,其用户无法分辨每种机制在多大程度上紧跟真实的GPU. 其标准工作负载也来源于LumiBench,是一套固定的静态场景简化以运行在Vulkan-Sim上. 我们介绍ArcoSim,一个以Vulkan-Sim为基础的射线跟踪GPU模拟器,该模拟器以真实的GPU为标准。 使用我们的路径追踪器为glTF,ArcoSim模拟多帧动画应用. 它的功能模型遵循Vulkan的规格,因此它追踪的射线和GPU一样多,平均在0.3%。 对于计时模型,我们的目标是将NVIDIARTX 3070 Ti LaptopGPU作为案例研究,用微观基准测量其RT管道,并模拟其揭示的机制。 测量结果表明,RT核从许多曲面上取出单个射线,对流多处理器(SMs)共享一个资源,限制曲面. 我们校准 ArcoSim 在一个循环中,大型语言模型(LLM)代理提出模型更改和诊断错误. 【该句原文】We test each change on private workloads withheld from them. 据我们所知,ArcoSim的RT单位是第一个通过对一个商业RT核心的测量而建造并与之相对应的单位. 我们的评价显示,在LumiBench在128x128,Vulkan-Sim的这个GPU的公开规格上,平均帧周期误差为270%,而ArcoSim的误差为16.5%。 ArcoSim速度快于7.8x,这使得更大的帧实用. 在256x256上,其平均误差为57场公开glTF场景的7.2%来自LumiBench,3D模型收藏和游戏,以及动画场景30帧的4.4%.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Real-time ray tracing has turned the GPU&#x27;s ray-tracing (RT) hardware into an active topic of architecture research. Vulkan-Sim, the public cycle-level simulator of Vulkan ray tracing, made much of this research possible. Since 2023, at least six papers at major architecture conferences have built on it. However, its RT unit models hardware that NVIDIA does not document. Thus, its users cannot tell how closely each mechanism follows a real GPU. Its standard workloads also come from LumiBench, a fixed set of static scenes simplified to run on Vulkan-Sim.
+  We present ArcoSim, a ray-tracing GPU simulator built on Vulkan-Sim and calibrated against a real GPU. With our path tracer for glTF, ArcoSim simulates multi-frame animated graphics applications. Its functional model follows the Vulkan specification, so it traces as many rays as the GPU, to within 0.3% on average.
+  For the timing model, we target an NVIDIA RTX 3070 Ti Laptop GPU as a case study, measure its RT pipeline with microbenchmarks and model the mechanisms they reveal. The measurements suggest that the RT core takes individual rays from many warps and that pairs of streaming multiprocessors (SMs) share a resource that limits traversal. We calibrate ArcoSim in a loop in which large language model (LLM) agents propose model changes and diagnose errors. We test each change on private workloads withheld from them. To our knowledge, ArcoSim&#x27;s RT unit is the first built from measurements of a commercial RT core and validated against it.
+  Our evaluation shows that on LumiBench at 128x128, Vulkan-Sim with this GPU&#x27;s public specifications has an average frame-cycle error of 270%, compared to 16.5% for ArcoSim. ArcoSim is 7.8x faster, which makes larger frames practical. At 256x256, its average error is 7.2% on 57 public glTF scenes from LumiBench, 3D model collections and games, and 4.4% on an animated scene of 30 frames.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>我们的评价显示,在LumiBench在128x128,Vulkan-Sim的这个GPU的公开规格上,平均帧周期误差为270%,而ArcoSim的误差为16.5%。</dd></div><div><dt>创新点</dt><dd>1. 我们介绍ArcoSim,一个以Vulkan-Sim为基础的射线跟踪GPU模拟器,该模拟器以真实的GPU为标准。；2. 据我们所知,ArcoSim的RT单位是第一个通过对一个商业RT核心的测量而建造并与之相对应的单位.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.17039v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.17039v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.16842v1" target="_blank" rel="noopener">EnsembleCut: A Hierarchical Execution Framework for Resource-Constrained Heterogeneous Quantum Ensembles</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span> <span class="tag">quant-ph</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Alberto Marchisio, Muhammad Kashif, Muhammad Shafique</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>近代吵闹的中间尺度量子(NISQ)处理器受到有限量子容量,连通性和一致性的限制,阻止了大型量子神经网络(QNNs)在单个设备上的执行. 同时,基于芯片的量子架构正变得实用,瑞杰蒂的模块式多芯片量子处理器就是例证. 这部作品呈现EnsembleCut,是异构多芯粒量子系统的分级执行框架,将共聚学习,模型内电路切割,以及管道执行结合起来,以达到规模QNN推理,超出单个量子处理器的资源限度. 拟议的框架将每个综艺模型映射到一个专用量子芯片上,将每个模型分割成符合资源的子电路,并通过一个管道式的工作流程执行,在保持预测准确性的同时提高吞吐量. 对MNIST,Fashion-MNIST,和Digits的实验评价(典型的基准QNNs)使用理想的模拟,硬件校准IBM吵闹的后端,以及真实的IBM量子硬件显示,EnsembleCut在严格的方位限制下执行更大的逻辑QNNs,实现高达8%的分类精度,并在我们的硬件校准分析定时间模型下比常规的顺序执行实现最高8.9x的加速改进. 这些结果表明结合异构量子资源,模型内电路切割,以及全团执行的可行性和竞争性性能,激励未来系统对分布量子系统执行和资源分割进行设计研究.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Near-term noisy intermediate-scale quantum (NISQ) processors are constrained by limited qubit capacity, connectivity, and coherence, preventing the execution of large quantum neural networks (QNNs) on a single device. Meanwhile, chiplet-based quantum architectures are becoming practical, as exemplified by Rigetti&#x27;s modular multi-chip quantum processors. This work presents EnsembleCut, a hierarchical execution framework for heterogeneous multi-chiplet quantum systems that combines ensemble learning, intra-model circuit cutting, and pipelined execution to scale QNN inference beyond the resource limits of individual quantum processors. The proposed framework maps each ensemble model to a dedicated quantum chiplet, partitions each model into resource-compliant subcircuits, and executes them through a pipelined workflow that improves throughput while preserving prediction accuracy. Experimental evaluation on the MNIST, Fashion-MNIST, and Digits (typical benchmarks for QNNs) using ideal simulation, hardware-calibrated IBM noisy backends, and real IBM Quantum hardware demonstrates that EnsembleCut executes larger logical QNNs under strict qubit constraints, achieves up to 8% higher classification accuracy, and achieves up to 8.9x speedup improvement over conventional sequential execution under our hardware-calibrated analytical timing model. These results demonstrate the feasibility and competitive performance of combining heterogeneous quantum resources, intra-model circuit cutting, and ensemble execution, motivating future system design research on distributed quantum system execution and resource partitioning.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>拟议的框架将每个综艺模型映射到一个专用量子芯片上,将每个模型分割成符合资源的子电路,并通过一个管道式的工作流程执行,在保持预测准确性的同时提高吞吐量. 对MNIST,Fashion-MNIST,和Digits的实验评价(典型的基准QNNs)使用理想的模拟,硬件校准IBM吵闹的后端,以及真实的IBM量子硬件显示,EnsembleCut在严格的方位限制下执行更大的逻辑QNNs,实现高达8%的分类精度,并在我们的硬件校准分析定时间模型下比常规的顺序执行实现最高8.9x的加速改进.</dd></div><div><dt>创新点</dt><dd>1. 这部作品呈现EnsembleCut,是异构多芯粒量子系统的分级执行框架,将共聚学习,模型内电路切割,以及管道执行结合起来,以达到规模QNN推理,超出单个量子处理器的资源限度.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.16842v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.16842v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.16627v1" target="_blank" rel="noopener">HESTIA: Storage-Centric Algorithm-Hardware Co-Design for Efficient Query Processing on Homomorphically Encrypted Databases</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span> <span class="tag">cs.CR</span> <span class="tag">cs.DB</span></div>
+            <p class="paper-authors">Mayank Kabra, Harshita Gupta, Phillip Widdowson, Eirini Tzermpou 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>异态加密(HE)使关系查询能够在加密数据库上直接运行,而无需解密,为分析器相对于敏感数据提供了强大的隐私. 然而,HE数据库上的查询处理受到两个关键限制。 首先,之前的加密数据库系统在加密时会固定每个列的操作宽度,这迫使平等与范围比较进行权衡:16位操作使平等保持低廉,但使范围比较深度和缓慢,而小切数则相反. 第二,HE将数据库大小增加100-1000x,因此存储I/O主导了大型加密扫描的执行时间. 固态驱动器内部的处理(SSD)避免了这种转移,但现有的存储中HE设计要么无法评价关系上游,要么留下大部分逻辑闲置. 我们提议HESTIA,一个存储-以算法-硬件为中心共同设计的系统,用于加密数据库上的高性能和节能关系分析. 首先,HESTIA在加密前将每个宽柱排列为小的固定width位数,将一个深同位素比较替换为几个浅位比较,只要其成本模型预测有增益,则在运行时将多个平等测试合并为单一测试. 第二,由于浅的上游使密码和评价键保持小,HESTIA在NAND-flash-basedSSD的动力和热预算范围内适合它的加速器,直接从闪存中流出密码,并在芯片上持有活性评价键SRAM. 【该句原文】On nine TPC-H and TPC-DS filter-aggregate queries, our software-only implementation outperforms state-of-the-art exact software by 5.9x on a CPU and 5.8x on a GPU (up to 28.7x and 57.5x). 我们的型号in-SSD加速器的性能进一步超过GPU152x和前作中成绩最好的ASIC,平均15.6GB/s存储链路为1.5x,能耗减少23.6x.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Homomorphic encryption (HE) enables relational queries to run directly on an encrypted database without decryption, providing strong privacy for analytics over sensitive data. However, query processing on HE databases suffers from two key limitations. First, prior encrypted database systems fix the operand width of every column at encryption time, which forces a tradeoff between equality and range comparisons: 16-bit operands keep equality cheap but make range comparisons deep and slow, whereas small sliced digits do the opposite. Second, HE increases the database size by 100-1000x, so storage I/O dominates execution time for large encrypted scans. Processing inside a solid-state drive (SSD) avoids this transfer, but existing in-storage HE designs either cannot evaluate relational predicates or leave much of their logic idle.
+  We propose HESTIA, a storage-centric algorithm-hardware co-designed system for high-performance and energy-efficient relational analytics on encrypted databases. First, HESTIA lays out each wide column as small fixed-width digits before encryption, replacing one deep homomorphic comparison with several shallow ones, and merges multiple equality tests at runtime into a single test whenever its cost model predicts a gain. Second, because shallow predicates keep ciphertexts and evaluation keys small, HESTIA fits its accelerator inside the power and thermal budget of a NAND-flash-based SSD, streaming ciphertexts directly from flash and holding the active evaluation keys in on-chip SRAM.
+  On nine TPC-H and TPC-DS filter-aggregate queries, our software-only implementation outperforms state-of-the-art exact software by 5.9x on a CPU and 5.8x on a GPU (up to 28.7x and 57.5x). Our modeled in-SSD accelerator further outperforms the GPU by 152x and the best-performing prior ASIC with a 15.6 GB/s storage link by 1.5x on average, and reduces energy consumption by 23.6x.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】On nine TPC-H and TPC-DS filter-aggregate queries, our software-only implementation outperforms state-of-the-art exact software by 5.9x on a CPU and 5.8x on a GPU (up to 28.7x and 57.5x). 我们的型号in-SSD加速器的性能进一步超过GPU152x和前作中成绩最好的ASIC,平均15.6GB/s存储链路为1.5x,能耗减少23.6x.</dd></div><div><dt>创新点</dt><dd>1. 首先,之前的加密数据库系统在加密时会固定每个列的操作宽度,这迫使平等与范围比较进行权衡:16位操作使平等保持低廉,但使范围比较深度和缓慢,而小切数则相反.；2. 第二,HE将数据库大小增加100-1000x,因此存储I/O主导了大型加密扫描的执行时间.；3. 我们提议HESTIA,一个存储-以算法-硬件为中心共同设计的系统,用于加密数据库上的高性能和节能关系分析.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.16627v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.16627v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.16515v1" target="_blank" rel="noopener">OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Felix Arnold, Giulio Girelli, Ryan Amaudruz, Renzo Andri 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>LLM代理能够快速优化数字硬件,但其设计可能利用验证中的漏洞,违反规格. 我们提出OptiLean,一个具有可信核查门的优化循环. 代理人提出实施和利恩证明,大门将设计翻译为利恩,对照固定规格检查证明,只录取经核实的候选人. 为了进行规模验证,我们扩展了一个基于Python的RTL语言,并配有功能组合器,用于结构化的证明,并引入分级合同构成. 在计算-阵列案例研究中,我们改进了区域和完成时间,同时正式核实功能,并在最坏情况下完成时间。 【该句原文】Code: https://github.com/huawei-csl/optilean</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate. An agent proposes an implementation and a Lean proof, the gate translates the design to Lean, checks the proof against a fixed specification, and admits only verified candidates. To scale verification, we extend a Python-based RTL language with functional combinators for structured proofs and introduce hierarchical contract composition. In a compute-array case study, a blueprint for contract-based optimization across core and network levels, we improve area and completion time while formally verifying functionality and a bound on the worst-case completion time. Code: https://github.com/huawei-csl/optilean</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在计算-阵列案例研究中,我们改进了区域和完成时间,同时正式核实功能,并在最坏情况下完成时间。</dd></div><div><dt>创新点</dt><dd>1. 我们提出OptiLean,一个具有可信核查门的优化循环.；2. 为了进行规模验证,我们扩展了一个基于Python的RTL语言,并配有功能组合器,用于结构化的证明,并引入分级合同构成.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.16515v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.16515v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.16421v1" target="_blank" rel="noopener">Beyond the Headers: Execution-Tested Hardware Documentation for Coding Agents</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Yakup Koray Budanaz, Shriram Chandran, Alexandru Calotoiu, Torsten Hoefler</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>编码代理为主流写工作内核GPUs,但在新兴加速器上失败,其中公共本土代码稀缺,供应商手册省略了运行时合同. 由于每个架构的再培训并不规模化,模型在它们已经知道的目标的重量上差异很大,代理商需要一种方法来诊断缺失的硬件知识,并在推理时间提供. 我们介绍了硬件意识基准(HAB),17个在合成前衡量模型目标知识的无执行问题,以及合金,这是一份经执行测试的内核原始物目录,它们要么附在销售商手册上,要么通过一个交互式查询工具取代它们。 【该句原文】Across 17 model-target pairs, unassisted HAB scores track matrix pass rates without target execution (Spearman rho = 0.62), and all four pairs that score at least 95% go on to pass 100% of unassisted GPU matrix tasks. 在两个RISC-Vmany-PE加速器上,原始的供应商手册没有回答任何只执行的合同问题,而合金则提供缺失的规则,并提升了Kimi K3.1的GEMM和Dual-GEMM内核在RISC-V研究加速器上的份额,这些加速器是正确的,运行速度至少比最著名的执行速度快80%,从5%到55%. 校验内容驱动此跳动而不是工具包:附加的静态原始物以速度匹配交互检索,而交互式检索则将Kimi K3.1每通过内核的加权代号成本比矩阵内核的附加目录减少4.9x,将研究加速器矩阵和注意力内核的供应商手册减少12.1x. 因此,编码剂的硬件文件应围绕可重复使用、经执行检验的原始物加以组织,并按代理人已经知道的情况交付。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Coding agents write working kernels for mainstream GPUs but fail on emerging accelerators, where public native code is scarce and vendor manuals omit runtime contracts. Because retraining per architecture does not scale and models differ sharply in what their weights already know about a target, agents need a way to diagnose missing hardware knowledge and supply it at inference time. We present the Hardware Awareness Benchmark (HAB), 17 execution-free questions that measure a model&#x27;s target knowledge before synthesis, and Alloy, a catalog of execution-tested kernel primitives delivered either appended to vendor manuals or via an interactive lookup tool that replaces them. Across 17 model-target pairs, unassisted HAB scores track matrix pass rates without target execution (Spearman rho = 0.62), and all four pairs that score at least 95% go on to pass 100% of unassisted GPU matrix tasks. On two RISC-V many-PE accelerators, raw vendor manuals answer none of the execution-only contract questions, whereas Alloy supplies the missing rules and lifts the share of Kimi K3.1&#x27;s GEMM and Dual-GEMM kernels on the RISC-V research accelerator that are correct and run at least 80% as fast as the best-known implementation from 5% to 55%. Verified content drives this jump rather than the tool wrapper: appended static primitives match interactive lookup in speed, while interactive lookup cuts Kimi K3.1&#x27;s weighted token cost per passing kernel by 4.9x over the appended catalog on matrix kernels and 12.1x over vendor manuals on the research accelerator&#x27;s matrix and attention kernels. Hardware documentation for coding agents should therefore be organized around reusable, execution-tested primitives and delivered according to what the agent already knows.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>校验内容驱动此跳动而不是工具包:附加的静态原始物以速度匹配交互检索,而交互式检索则将Kimi K3.1每通过内核的加权代号成本比矩阵内核的附加目录减少4.9x,将研究加速器矩阵和注意力内核的供应商手册减少12.1x.</dd></div><div><dt>创新点</dt><dd>1. 我们介绍了硬件意识基准(HAB),17个在合成前衡量模型目标知识的无执行问题,以及合金,这是一份经执行测试的内核原始物目录,它们要么附在销售商手册上,要么通过一个交互式查询工具取代它们。；2. 【该句原文】Across 17 model-target pairs, unassisted HAB scores track matrix pass rates without target execution (Spearman rho = 0.62), and all four pairs that score at least 95% go on to pass 100% of unassisted GPU matrix tasks.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.16421v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.16421v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.16186v1" target="_blank" rel="noopener">ASIQ: Adaptive-Scale Integer Quantization and FeFET-RRAM Computing-in-Memory Co-Design for Accurate Low-Bit Transformer Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Wenshuai Yao, Wenyong Zhou, Zhiyuan Ning, Runteng Zhu 等 10 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>模拟计算(CIM)通过大规模平行的原位计算,为节能变换器推理提供了一个有希望的路径. 然而,在数组式低位统一量子化下,稀疏的重量外置器可以将可用分辨率限制在密集的集群小尺寸重量上. 增加整数精度一般需要更精细的RRAM导电控制或额外的位切片单元格,规定更严格的设备要求或更大的硬件管理费. 虽然精细的组分化可以提高局部分辨率,但它可以分割模拟堆积并产生依赖规模的外围间接费用,损害CIM的效率效益. 我们提议Adaptive-Scale整数量化(ASIQ),一种将低位整数曼提萨与离散适应尺度相结合的CIM-friendly量化方案. 我们引入一个 1FeFET-1RRAM 单元格,在 FeFET 阈电压状态中存储比例级,在 RRAM 导电态中存储曼提萨,将RRAM 精度要求限制在低位曼提萨存储中. 在共享阵列内,阈值-选择性累积读出和局部移积支持每个重量尺度. 我们评估ASIQ,涉及28种模式,涉及愿景、语言和多式联运任务。 在5位重量预算下,ASIQ在ViT-Base上将L_2量化误差减少24.5%,在Quen2.5-7B上比INT5下减少28.4%,并将Qwen3-8BC4的复杂度从16.09降至13.38. 包含CIM模拟器和测量的FeFET特性的评价显示,对RRAM导电变异的耐受性有所增强,并有限度的上/下比.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Analog computing-in-memory (CIM) offers a promising route to energy-efficient Transformer inference through massively parallel in situ computation. However, under array-wise low-bit uniform quantization, sparse weight outliers can limit the resolution available to densely clustered small-magnitude weights. Increasing integer precision typically requires finer RRAM conductance control or additional bit-sliced cells, imposing stricter device requirements or greater hardware overhead. Although fine-grained group-wise quantization improves local resolution, it can fragment analog accumulation and incur scale-dependent peripheral overhead, compromising the efficiency benefits of CIM. We propose Adaptive-Scale Integer Quantization (ASIQ), a CIM-friendly quantization scheme that combines low-bit integer mantissas with discrete adaptive scales. We introduce a 1FeFET-1RRAM cell that stores scale levels in FeFET threshold-voltage states and mantissas in RRAM conductance states, limiting the RRAM precision requirement to low-bit mantissa storage. Threshold-selective cumulative readout and local shift accumulation support per-weight scales within a shared array. We evaluate ASIQ across 28 models spanning vision, language, and multimodal tasks. Under a 5-bit weight budget, ASIQ reduces $L_2$ quantization error by 24.5% on ViT-Base and 28.4% on Qwen2.5-7B relative to INT5, and lowers Qwen3-8B C4 perplexity from 16.09 to 13.38. Evaluations incorporating CIM simulators and measured FeFET characteristics show improved tolerance to RRAM conductance variation and limited on/off ratios.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在5位重量预算下,ASIQ在ViT-Base上将L_2量化误差减少24.5%,在Quen2.5-7B上比INT5下减少28.4%,并将Qwen3-8BC4的复杂度从16.09降至13.38. 包含CIM模拟器和测量的FeFET特性的评价显示,对RRAM导电变异的耐受性有所增强,并有限度的上/下比.</dd></div><div><dt>创新点</dt><dd>1. 我们提议Adaptive-Scale整数量化(ASIQ),一种将低位整数曼提萨与离散适应尺度相结合的CIM-friendly量化方案.；2. 我们引入一个 1FeFET-1RRAM 单元格,在 FeFET 阈电压状态中存储比例级,在 RRAM 导电态中存储曼提萨,将RRAM 精度要求限制在低位曼提萨存储中.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.16186v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.16186v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.16181v1" target="_blank" rel="noopener">Vigil: Scalable Deductive Liveness Verification for RTL</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-10</span> <span class="tag">cs.AR</span> <span class="tag">cs.LO</span></div>
+            <p class="paper-authors">Jingyu Ke, Boxuan Liang, Jingyang Li, Guoqiang Li</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>验证无约束的注册-传输级别(RTL)硬件的活性对于排除僵局、活锁和饥饿至关重要,即使所有的安全变化者都持有这种系统,但对于现实的多模块设计来说,这种系统仍然难以承受。 在IC3/PDR的可达性搜索中,如果交叉模块握手时有宽的计数器,则在宽数据路径上以BDD大小爆炸,或者在站台上进行可达性搜索。 减法核查图避免通过上游图和排名函数使多帧解滚动,但将时间接受直接嵌入图表结构,依靠人工节点分割和排名构建. 我们提出Vigil,即一个基于全线性临时逻辑(LTL)的音效证书微积分的RTL活性验证器。 Vigil将过去的时间义务编码在定时布尔历史变量中,将规格和公平假设重写为无记忆反应的正常形式,将任意的LTL验证变成在无属性的上游图上公平的坏周期消除. 要解除候选人紧密连接的组件(SCCs)而不分割图节点,激活的比特向量排名函数触发硬件进度事件降级,并减少对独立的单步单词级SMT查询的校验,辅以象征性的拉索和经常设置的校验证人. 一个LLM-driven反示例制导的循环通过生成和精炼来自义务-局部检查器诊断的候选证书进行自动搜索. 超过340个SystemVerilog活性基准,包括来自OpenTitan、CVA6和PULP、Vigil的设计,解决了338(99.4%),证明为322个,反驳了16个,而nuXmv为241个(70.9%),101个多模块设计中有99个(98.0%),包括所有28个(100%)由基线前端支持,而SymbiYosys为8个(28.6%),而nuXmv为7个(25.0%)。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Verifying unbounded liveness of register-transfer-level (RTL) hardware is essential for ruling out deadlocks, livelocks, and starvation that can hang a system even when all safety invariants hold, yet remains intractable on realistic multi-module designs. Symbolic liveness checkers either blow up in BDD size on wide datapaths or stall during IC3/PDR reachability search once cross-module handshakes couple with wide counters. Deductive verification diagrams avoid multi-frame unrolling via predicate graphs and ranking functions, but embed temporal acceptance directly into the graph structure and rely on manual node splitting and rank construction. We present Vigil, a deductive RTL liveness verifier built on a sound certificate calculus for full Linear Temporal Logic (LTL). Vigil encodes past temporal obligations in deterministic Boolean history variables to rewrite specifications and fairness assumptions into memoryless reactivity normal form, turning arbitrary LTL verification into fair bad-cycle elimination on a property-free predicate graph. To discharge candidate strongly connected components (SCCs) without splitting graph nodes, activated bit-vector ranking functions trigger descent on hardware progress events and reduce proof checking to independent single-step word-level SMT queries, complemented by symbolic lasso and recurrent-set refutation witnesses. An LLM-driven counterexample-guided loop automates search by generating and refining candidate certificates from obligation-local checker diagnostics. Across 340 SystemVerilog liveness benchmarks, including designs from OpenTitan, CVA6, and PULP, Vigil resolves 338 (99.4%), proving 322 and refuting 16, versus 241 (70.9%) for nuXmv, and 99 of 101 (98.0%) multi-module designs, including all 28 (100%) supported by baseline frontends versus 8 (28.6%) for SymbiYosys and 7 (25.0%) for nuXmv.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>要解除候选人紧密连接的组件(SCCs)而不分割图节点,激活的比特向量排名函数触发硬件进度事件降级,并减少对独立的单步单词级SMT查询的校验,辅以象征性的拉索和经常设置的校验证人.</dd></div><div><dt>创新点</dt><dd>1. 我们提出Vigil,即一个基于全线性临时逻辑(LTL)的音效证书微积分的RTL活性验证器。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.16181v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.16181v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-11T23:55+08:00">2026-12-11 23:55</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
