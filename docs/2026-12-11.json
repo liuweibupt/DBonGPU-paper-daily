@@ -28,9 +28,10 @@
     "reasons": [
       "直接涉及 GPU 加速数据库操作"
     ],
-    "abstract_cn": "本文研究查询处理、扫描、数据库系统相关技术。\n\n核心内容：Homomorphic encryption (HE) enables relational queries to run directly on an encrypted database without decryption, providing strong privacy for analytics over sensitive data. However, query processing on HE databases suffers from two key limitations。",
-    "takeaway": "本文聚焦查询处理、扫描、数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 优化查询处理流程"
+    "abstract_cn": "同态加密（HE）允许直接在加密数据库上执行关系查询，无需解密，从而为敏感数据分析提供强有力的隐私保护。然而，同态加密数据库的查询处理存在两项主要限制。首先，既有加密数据库系统在加密时就固定了每一列的操作数位宽，因而必须在等值比较和范围比较之间权衡：16 位操作数使等值比较成本较低，但使范围比较的计算深度较大、速度较慢。将操作数切分为较窄的数位则会产生相反的效果。其次，同态加密会使数据库大小增至原来的 100–1000 倍，因此，在扫描大量加密数据时，存储 I/O 占据大部分执行时间。在固态硬盘（SSD）内部处理可以省去这部分数据传输，但现有的存内同态加密设计要么无法求值关系谓词，要么会使大量逻辑电路处于空闲状态。\n\n我们提出 HESTIA，这是一套以存储为中心的算法与硬件协同设计系统，旨在对加密数据库进行高性能、低能耗的关系分析。首先，HESTIA 在加密前将每个宽列组织成多个较窄的固定位宽数位，用多次低深度的同态比较代替一次高深度的同态比较，并在代价模型预测有收益时，于运行时将多项等值测试合并为一项。其次，低深度谓词使密文和求值密钥保持较小的体积，因此 HESTIA 可以在基于 NAND 闪存的 SSD 的功耗和散热预算内集成加速器，直接从闪存流式读取密文，并将当前使用的求值密钥保存在片上 SRAM 中。\n\n在 9 个来自 TPC-H 和 TPC-DS 的过滤聚合查询上，我们的纯软件实现相对于当前最先进的精确计算软件，在 CPU 和 GPU 上分别实现 5.9 倍和 5.8 倍的加速，最高分别达到 28.7 倍和 57.5 倍。建模结果表明，SSD 内部加速器相对于 GPU 和采用 15.6 GB/s 存储链路的既有最高性能 ASIC，平均分别实现 152 倍和 1.5 倍的加速，并将能耗降至原来的 1/23.6。",
+    "takeaway": "在 9 个 TPC-H 和 TPC-DS 过滤聚合查询上，HESTIA 的纯软件实现相对于当前最先进的精确计算软件，在 CPU 和 GPU 上分别实现 5.9 倍和 5.8 倍加速。建模结果显示，其 SSD 内部加速器相对于 GPU 和采用 15.6 GB/s 存储链路的既有最高性能 ASIC，平均分别加速 152 倍和 1.5 倍，能耗降至原来的 1/23.6，摘要未指明能耗比较的基线。",
+    "innovation": "1. 在加密前将宽列拆成较窄的固定位宽数位，以多次低深度同态比较代替一次高深度比较，并由代价模型决定是否在运行时合并等值测试；2. 利用低深度谓词缩小密文和求值密钥，在 NAND 闪存 SSD 的功耗和散热预算内集成加速器，直接从闪存流式读取密文，并将当前使用的求值密钥保存在片上 SRAM 中。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.17238",
@@ -56,9 +57,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：Accurate query execution time prediction is important for effective database management. However, we identify three limitations in existing methods: insufficient operator dependency modeling, overlooked configuration effects, and limited adaptability to changing database environments。",
-    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "准确预测查询执行时间对有效管理数据库十分重要。然而，我们发现现有方法存在三项局限：对算子依赖关系建模不足，忽略数据库配置的影响，以及对数据库环境变化的适应能力有限。为克服这些局限，我们提出 TFA，通过引入针对查询的执行建模，将预训练表格基础模型（PTFM）适配到查询执行时间预测任务。TFA 使用轻量级树模型预测算子的执行行为，并通过自顶向下的传播规则显式刻画算子之间的依赖关系。它还对数据库配置及其与查询计划的交互进行编码，以捕捉随配置变化的执行代价。TFA 将这些数据库特有的特征与参数冻结的 PTFM 结合，通过上下文学习（ICL）和残差校正预测执行时间。为了适应新环境，TFA 将带标签的目标环境查询纳入 PTFM 的上下文，无需更新任何模型参数。大量实验表明，在与代表性基线的比较中，TFA 的预测准确性最高，同时保持了有竞争力的推理延迟。跨环境评估进一步表明，TFA 无需微调模型，即可有效适应不同的数据规模、硬件实例和数据库模式。",
+    "takeaway": "与代表性基线相比，TFA 的查询执行时间预测准确性最高，同时保持了有竞争力的推理延迟。跨环境评估表明，TFA 无需微调即可有效适应不同的数据规模、硬件实例和数据库模式。",
+    "innovation": "1. 使用轻量级树模型预测算子执行行为，并通过自顶向下的传播规则显式建模算子依赖关系；2. 对数据库配置及其与查询计划的交互进行编码，以捕捉配置相关的执行代价；3. 将数据库特有的特征与参数冻结的预训练表格基础模型结合，通过上下文学习和残差校正预测查询执行时间；4. 将带标签的目标环境查询加入模型上下文，在不更新模型参数的情况下适应新环境。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.16945",
@@ -113,8 +115,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Data is an asset that spurs innovation, drives decision making, improves operations and impacts science, environment, health, energy, education, industry, and society in general. Nevertheless, the expanding sea of data remains mostly unexplored and underutilized。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "数据是一种资产，能够促进创新、推动决策、改善运营，并对科学、环境、健康、能源、教育、工业乃至整个社会产生影响。然而，随着数据规模不断扩大，其中大部分仍未得到探索和充分利用。欧盟资助的 DataGEMS 项目旨在改变这一现状，构建新一代数据集发现与管理生态系统，提供支持数据集发现、组合与探索的算法。我们介绍了 DataGEMS 的总体架构，其目标是开发先进的数据管理、自然语言处理和机器学习技术，用于发现和分析不同模态的数据集，包括表格数据、文本文档、知识图谱和图像。我们还说明了 DataGEMS 平台的实现方式，以应对数学、语言处理和气象学领域具有挑战性的用例。",
+    "takeaway": "DataGEMS 提出了面向多模态数据集发现、组合与探索的平台架构，覆盖表格数据、文本文档、知识图谱和图像。摘要介绍了平台如何支持数学、语言处理和气象学用例。",
+    "innovation": "1. 设计 DataGEMS 总体架构，面向数据集发现、组合与探索，计划运用数据管理、自然语言处理和机器学习技术支持多模态数据集的发现与分析；2. 实现 DataGEMS 平台，以处理数学、语言处理和气象学领域具有挑战性的用例。",
+    "enrichment_method": "codex"
   }
 ]
