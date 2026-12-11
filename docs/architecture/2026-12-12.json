@@ -1,0 +1,329 @@
+[
+  {
+    "id": "2612.16084",
+    "title": "APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving",
+    "authors": [
+      "Wei Xiong",
+      "Jie Zhang",
+      "Zitao Wang",
+      "Yang Tian",
+      "Weihang Ouyang"
+    ],
+    "abstract": "When the expert weights of a mixture-of-experts (MoE) model exceed the combined capacity of CPU and GPU memory, uniformly lowering their precision can degrade model quality, while loading whole experts from SSD on demand can stall inference. The latter problem is particularly pronounced during prefill and concurrent decoding, when a single forward pass may activate more experts than memory can hold. We present APRO-MoE, an adaptive precision offloading system for local MoE inference. Its nested weight representation keeps an executable low-precision base for every expert in memory, so only precision upgrades require SSD reads, and only the missing refinement data are fetched. We design a policy that uses recent routing history to select experts for higher precision by accumulated gating weight and gives frequently invoked experts within that set priority on the GPU. Our CPU and GPU kernels operate on the nested representation, increasing parallelism for small batches and reusing reconstructed weights across tokens in larger batches. On Qwen3.5-122B-A10B and Qwen3.5-397B-A17B, APRO-MoE delivers $10.0$--$20.9\\times$ the request-level prefill throughput and $2.1$--$2.6\\times$ the single-request decode rate of the fastest evaluated SSD offloading baseline for each metric and setting. At 16 concurrent requests, its aggregate output throughput reaches $19.75\\times$ and $9.86\\times$ that of the fastest evaluated baseline on the two models, respectively. On MMLU and HellaSwag, APRO-MoE's scores are within 0.3 percentage points of the uniform high-precision baseline in our quality evaluation setting.",
+    "published_date": "2026-12-10T04:13:41Z",
+    "updated_date": "2026-12-10T04:13:41Z",
+    "categories": [
+      "cs.LG",
+      "cs.AR"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.16084v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.16084v1",
+    "source": "arxiv",
+    "abstract_cn": "当专家混合物(MoE)模型的专家权重超过CPU和GPU内存的结合能力时,统一降低其精度可降低模型质量,而按需从SSD装入全部专家则可延缓推理. 后一个问题在预先填充和同时解码期间特别突出,因为一次前传可能比内存所能持有的更多专家被激活。 我们呈现APRO-MoE,一个适合本地MoE推理的适应性精密卸载系统. 其嵌入式重量表示法为每个存储器中的专家保留了一个可执行的低精度碱基,因此只有精度升级需要SSD读取,只有缺失的精度数据才被获取. 我们设计了一项政策,利用最近的路线历史,通过累积的线条重量来选择更精确的专家,并在确定GPU优先的线条内给予经常被引用的专家。 我们的CPU和GPU内核在嵌入式代表上运行,对小批量的并行性日益增强,并在较大的批量中重用重建过的重物. 在Qwen3.5-122B-A10B和Qwen3.5-397B-A17B,APRO-MoE交付了10.0-20.9×的请求级预填吞吐量和2.1-2.6×每个公尺和设定的最快评估SSD卸载基准的单请求解码率. 在同时提出的16项请求中,其总产出吞吐量分别达到两个模型评价最快的基准量的19.75×和9.86×。 在MMLU和HellaSwag上,APRO-MoE的分数在我们的质量评价设置中在统一高精度基线的0.3个百分点以内.",
+    "takeaway": "我们的CPU和GPU内核在嵌入式代表上运行,对小批量的并行性日益增强,并在较大的批量中重用重建过的重物.",
+    "innovation": "1. 我们呈现APRO-MoE,一个适合本地MoE推理的适应性精密卸载系统.；2. 我们设计了一项政策,利用最近的路线历史,通过累积的线条重量来选择更精确的专家,并在确定GPU优先的线条内给予经常被引用的专家。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Our CPU and GPU kernels operate on the nested representation, increasing parallelism for small batches and reusing reconstructed weights across tokens in larger batches."
+    ],
+    "innovation_source": [
+      "We present APRO-MoE, an adaptive precision offloading system for local MoE inference.",
+      "We design a policy that uses recent routing history to select experts for higher precision by accumulated gating weight and gives frequently invoked experts within that set priority on the GPU."
+    ]
+  },
+  {
+    "id": "2612.16065",
+    "title": "Hold with a Plate, Act with Two Digits: An Asymmetric Hand for Supported Dexterity",
+    "authors": [
+      "Yirui Yuan",
+      "Chenxu Zhang",
+      "Wolin Liang",
+      "Zhanpeng Jin",
+      "Yang Gao"
+    ],
+    "abstract": "Robot hand design has long been framed as a question of how many degrees of freedom a hand needs. We ask instead where the actuators should go. We identify supported dexterity: tasks in which one part of the hand holds an object steady while another part acts on it. Current hands are poorly matched to this regime. Across 59 audited hands (of 184 surveyed), five-finger designs with 6 to 22 actuators assign 50-60% of them to the middle, ring, and little fingers; yet across six human hand datasets these are the fingers whose motion is most compressible ($R^2 \\approx 0.85$ under a single shared command), whereas thumb and index motion is nearly independent. We hypothesize that, at a fixed actuator budget, concentrating independent actuation in the thumb and index finger and replacing these three fingers with an actively posed wide support preserves supported dexterity. We instantiate this hypothesis in HASP (Hold-and-Act with a Support Plate), an 11-actuator hand with a 4+4+3 allocation whose geometry is searched for thumb-index dexterity and support-based holding, report first simulation results (7 of 10 teleoperated hold-and-pull trials, against 3 and 1 for two baselines), and specify tests that could falsify it, including a predicted failure boundary at tools that require an independent middle finger.",
+    "published_date": "2026-12-10T03:52:39Z",
+    "updated_date": "2026-12-10T03:52:39Z",
+    "categories": [
+      "cs.RO",
+      "cs.AI",
+      "cs.AR"
+    ],
+    "primary_category": "cs.RO",
+    "pdf_url": "https://arxiv.org/pdf/2612.16065v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.16065v1",
+    "source": "arxiv",
+    "abstract_cn": "机器人手设计长期以来一直被设定为一个手需要多少自由度的问题. 我们却问起动者应该去哪里。 我们确定支持的节奏:一部分手握一个物体而另一部分手握一个物体。 目前的双手与这个制度不相称。 【该句原文】Across 59 audited hands (of 184 surveyed), five-finger designs with 6 to 22 actuators assign 50-60% of them to the middle, ring, and little fingers; yet across six human hand datasets these are the fingers whose motion is most compressible (R^2 \\approx 0.85 under a single shared command), whereas thumb and index motion is nearly independent. 我们假设,在一个固定的促动器预算中, 将独立促动集中在拇指和食指上,用一个积极的支持来取代这三根手指。 【该句原文】We instantiate this hypothesis in HASP (Hold-and-Act with a Support Plate), an 11-actuator hand with a 4+4+3 allocation whose geometry is searched for thumb-index dexterity and support-based holding, report first simulation results (7 of 10 teleoperated hold-and-pull trials, against 3 and 1 for two baselines), and specify tests that could falsify it, including a predicted failure boundary at tools that require an independent middle finger.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们确定支持的节奏:一部分手握一个物体而另一部分手握一个物体。；2. 【该句原文】Across 59 audited hands (of 184 surveyed), five-finger designs with 6 to 22 actuators assign 50-60% of them to the middle, ring, and little fingers; yet across six human hand datasets these are the fingers whose motion is most compressible (R^2 \\approx 0.85 under a single shared command), whereas thumb and index motion is nearly independent.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We identify supported dexterity: tasks in which one part of the hand holds an object steady while another part acts on it.",
+      "Across 59 audited hands (of 184 surveyed), five-finger designs with 6 to 22 actuators assign 50-60% of them to the middle, ring, and little fingers; yet across six human hand datasets these are the fingers whose motion is most compressible (R^2 \\approx 0.85 under a single shared command), whereas thumb and index motion is nearly independent."
+    ]
+  },
+  {
+    "id": "2612.15841",
+    "title": "VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation",
+    "authors": [
+      "Saeid Rajabi",
+      "Chengmo Yang",
+      "Satwik Patnaik"
+    ],
+    "abstract": "Large language models (LLMs) have shown strong potential for generating Register-Transfer Level (RTL) code from natural language specifications. However, many LLM-generated designs are not synthesizable, making them unusable in chip design flows. Existing methods optimize LLMs for functional correctness or improve design quality, but do not directly fine-tune LLMs to produce synthesizable RTL, despite its importance. To bridge this gap, this work introduces VeriTune, the first synthesis-driven LLM alignment framework for RTL code gen- eration. VeriTune uses the synthesis engine as a deterministic, verifiable oracle to provide binary pass-or-fail feedback for preference alignment toward synthesizability, teaching a model the structural patterns to avoid by learning from its own synthesis failures. It further incorporates cross-model knowledge transfer to broaden this supervision beyond a single model's experience using other open-source models. We demonstrate the generalizability of VeriTune by applying it to three open-source LLMs: Qwen-2.5-7B, Qwen-2.5-Coder-7B, and Llama-3.1-8B. Experimental results show that VeriTune achieves up to 96.0% synthesis pass rate on a large-scale benchmark and 98.7% on VerilogEval, substantially outperforming existing methods.",
+    "published_date": "2026-12-09T22:05:29Z",
+    "updated_date": "2026-12-09T22:05:29Z",
+    "categories": [
+      "cs.AI",
+      "cs.AR"
+    ],
+    "primary_category": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2612.15841v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.15841v1",
+    "source": "arxiv",
+    "abstract_cn": "大型语言模型(LLMs)显示出从自然语言规格生成寄存器传输级(RTL)代码的强大潜力. 然而,许多LLM-generated设计无法合成,使其在芯片设计流中无法使用. 现有方法优化LLMs功能正确性或改进设计质量,但不直接微调LLMs生产合成RTL,尽管其重要性. 为了弥补这一差距,本作引入了VeriTune,第一个合成驱动的LLM对齐框架用于RTL代码gen-verse. VeriTune 使用合成引擎作为决定性的,可核查的甲骨文,提供二进制通过或失败的反馈,用于偏好向合成的对齐,通过学习自身合成故障,教导一个模型的结构模式来避免. 它进一步纳入跨模式知识转让,以扩大这种监督,超越单一模式使用其他开源模式的经验。 我们通过将其应用到三个开源LLMs来证明VeriTune的通用性:Quen-2.5-7B,Quen-2.5-Coder-7B,以及Llama-3.1-8B. 实验结果表明,VeriTune在大规模基准上达到96.0%的合成通过率,在VerilogEval上达到98.7%,大大超过现有方法。",
+    "takeaway": "我们通过将其应用到三个开源LLMs来证明VeriTune的通用性:Quen-2.5-7B,Quen-2.5-Coder-7B,以及Llama-3.1-8B. 实验结果表明,VeriTune在大规模基准上达到96.0%的合成通过率,在VerilogEval上达到98.7%,大大超过现有方法。",
+    "innovation": "1. 为了弥补这一差距,本作引入了VeriTune,第一个合成驱动的LLM对齐框架用于RTL代码gen-verse.；2. VeriTune 使用合成引擎作为决定性的,可核查的甲骨文,提供二进制通过或失败的反馈,用于偏好向合成的对齐,通过学习自身合成故障,教导一个模型的结构模式来避免.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We demonstrate the generalizability of VeriTune by applying it to three open-source LLMs: Qwen-2.5-7B, Qwen-2.5-Coder-7B, and Llama-3.1-8B.",
+      "Experimental results show that VeriTune achieves up to 96.0% synthesis pass rate on a large-scale benchmark and 98.7% on VerilogEval, substantially outperforming existing methods."
+    ],
+    "innovation_source": [
+      "To bridge this gap, this work introduces VeriTune, the first synthesis-driven LLM alignment framework for RTL code gen- eration.",
+      "VeriTune uses the synthesis engine as a deterministic, verifiable oracle to provide binary pass-or-fail feedback for preference alignment toward synthesizability, teaching a model the structural patterns to avoid by learning from its own synthesis failures."
+    ]
+  },
+  {
+    "id": "2612.15798",
+    "title": "Beyond the Homogeneity Wall: A System-Level Perspective on Emerging Accelerators for Heterogeneous Agent Serving Clusters",
+    "authors": [
+      "Haoran Wu",
+      "Can Xiao",
+      "Hanzhang Shen",
+      "Keran Zheng",
+      "Youhe Jiang",
+      "Zeyu Cao",
+      "Kevin Wong",
+      "Cheuk Hang Lau",
+      "Zhiwen Mo",
+      "Yu Gao",
+      "Songqi Wang",
+      "Jiayi Nie",
+      "Jianyi Cheng",
+      "Robert Mullins",
+      "Ilia Shumailov",
+      "Aaron Zhao"
+    ],
+    "abstract": "Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware vendors and startups have announced approximately 500 accelerators. Few studies, however, examine how these accelerators perform in large, interconnected serving systems. We present QuettaSim, a composable framework for cluster-scale LLM serving simulation that enables system-level evaluation of existing and emerging accelerators. QuettaSim extrapolates from a small set of kernel-level measurements to predict end-to-end latency, throughput, power, and cost for realistic multi-turn workloads. It explores parallelization strategies, hierarchical KV caching, PD/AF/PDAF disaggregation, and speculative decoding. We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation. We then use published specifications to simulate more than 100 types of commercially available and emerging accelerators. Our simulations identify a performance limit for clusters built from a single hardware type today, which we call the homogeneity wall. Heterogeneous deployments can surpass this limit by assigning different devices to the serving stages they execute most efficiently.",
+    "published_date": "2026-12-09T21:15:46Z",
+    "updated_date": "2026-12-09T21:15:46Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.15798v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.15798v1",
+    "source": "arxiv",
+    "abstract_cn": "【该句原文】Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware vendors and startups have announced approximately 500 accelerators. 然而,很少有研究审查这些加速器在大型互联服务系统中的表现。 我们提出QuettaSim,这是一个集群尺度LLM的可复合框架,用于模拟,从而能够对现有和新出现的加速器进行系统级评价。 QuettaSim从一组小的内核水平测量中推断出,预测出现实的多转速的端到端的耐久性,吞吐量,功率,和成本工作负载. 它探索平行策略,分级KV 缓存,PD/AF/PDAF 分类,以及投机解码. 【该句原文】We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation. 然后我们用公布的规格模拟了100多种商业上可用的和新兴的加速器. 我们的模拟确定了从今天的单一硬件类型中构建的集群的性能极限,我们称之为同质墙. 异构 部署可以超过这一限度,办法是为其最高效地执行的服务阶段分配不同的设备。",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们提出QuettaSim,这是一个集群尺度LLM的可复合框架,用于模拟,从而能够对现有和新出现的加速器进行系统级评价。；2. 【该句原文】We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We present QuettaSim, a composable framework for cluster-scale LLM serving simulation that enables system-level evaluation of existing and emerging accelerators.",
+      "We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation."
+    ]
+  },
+  {
+    "id": "2612.15743",
+    "title": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing",
+    "authors": [
+      "Ahmed Mamdouh",
+      "Sabrina Hassan Moon",
+      "John Taylor Maurer",
+      "Dayane Reis"
+    ],
+    "abstract": "Hyperdimensional computing (HDC) represents information in a high-dimensional space, offering advantages over deep neural networks (DNNs) such as compact models, robustness to soft errors, and the ability to perform one/few-shot learning without significant accuracy loss. Despite its potential, encoding data into hyperdimensional representations is bottlenecked by data movement between processors and memory in conventional systems. Processing-in-memory (PIM) mitigates this by embedding computation near or within memory, reducing latency and energy consumption. High-Bandwidth Memory (HBM) is a 3D-stacked DRAM technology that provides high internal bandwidth and bank-level parallelism, making it well suited for data-intensive workloads. In this work, we present HELIOS, the first hyperdimensional in-HBM system for fast and energy-efficient classification. By performing encoding, training, and inference near memory, HELIOS eliminates off-chip data movement and fully exploits bank-level parallelism, achieving up to 39.5x training speedup over a CPU and up to 3.2x over a GPU. For inference, near-memory parallelism delivers even larger gains, reaching up to 1247.6x over the CPU and up to 100.0x over the GPU. These performance improvements come with energy reductions of over three orders of magnitude, while maintaining minimal impact on memory capacity, demonstrating HELIOS's hardware and energy-efficient performance on datasets such as MNIST, ISOLET, UCIHAR, and LANG.",
+    "published_date": "2026-12-09T19:56:27Z",
+    "updated_date": "2026-12-09T19:56:27Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.15743v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.15743v1",
+    "source": "arxiv",
+    "abstract_cn": "超维计算(HDC)代表高维空间中的信息,提供比深度神经网络(DNNs)的优势,如紧凑模型,坚固度至软误差,以及能够进行一弹/射的学习而不会明显失精. 尽管它具有潜力,但由于传统系统中处理器与内存之间的数据移动,将数据编码成超维表示法却成为瓶颈. 存内计算 (PIM)通过在内存附近或内部嵌入计算,降低耐久性和能量消耗来缓解这种情况. High-Bandwidth 内存(HBM)是一种3D-stacked的DRAM技术,提供高内带宽和银行级并行性,使其非常适合数据密集型工作负载. 在这项工作中,我们提出了HELIOS,第一个用于快速和节能分类的超维度in-HBM系统. 【该句原文】By performing encoding, training, and inference near memory, HELIOS eliminates off-chip data movement and fully exploits bank-level parallelism, achieving up to 39.5x training speedup over a CPU and up to 3.2x over a GPU. 对推理来说,近模平行主义带来更大的收益,在CPU上达到1247.6x,在GPU上达到100.0x. 这些性能的改进伴随着能量减少超过三个数量级,同时保持对内存容量的最小影响,证明了HELIOS在数据集上的硬件和节能性能,如MNIST,ISOLET,UCIHAR和LANG.",
+    "takeaway": "【该句原文】By performing encoding, training, and inference near memory, HELIOS eliminates off-chip data movement and fully exploits bank-level parallelism, achieving up to 39.5x training speedup over a CPU and up to 3.2x over a GPU. 这些性能的改进伴随着能量减少超过三个数量级,同时保持对内存容量的最小影响,证明了HELIOS在数据集上的硬件和节能性能,如MNIST,ISOLET,UCIHAR和LANG.",
+    "innovation": "1. 在这项工作中,我们提出了HELIOS,第一个用于快速和节能分类的超维度in-HBM系统.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "By performing encoding, training, and inference near memory, HELIOS eliminates off-chip data movement and fully exploits bank-level parallelism, achieving up to 39.5x training speedup over a CPU and up to 3.2x over a GPU.",
+      "These performance improvements come with energy reductions of over three orders of magnitude, while maintaining minimal impact on memory capacity, demonstrating HELIOS's hardware and energy-efficient performance on datasets such as MNIST, ISOLET, UCIHAR, and LANG."
+    ],
+    "innovation_source": [
+      "In this work, we present HELIOS, the first hyperdimensional in-HBM system for fast and energy-efficient classification."
+    ]
+  },
+  {
+    "id": "2612.15728",
+    "title": "SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash",
+    "authors": [
+      "Yifan Zhou",
+      "Tongbin Zhao",
+      "Shuzhang Zhong",
+      "Zizhuo Fu",
+      "Tenghao Zhao",
+      "Weikai Xu",
+      "Meng Li"
+    ],
+    "abstract": "Native sparse attention has emerged as a mainstream approach to reduce computation and memory traffic in long-context large language model (LLM) inference, yet it creates substantial key-value (KV) cache capacity demands under high concurrency. High-bandwidth flash (HBF) offers terabyte-scale near-GPU storage, but deploying sparse attention models on HBF faces three critical challenges: slow HBF writes block concurrent reads and cannot be amortized by sparse accesses; fine-grained indexer key pages create severe load imbalance across flash planes; and dynamic sparse selection produces skewed read patterns that leave most planes idle. We present SparseHBF, a KV management system for native sparse attention models on HBF-backed decode nodes. SparseHBF introduces three techniques. First, Prefill-Guided Selective KV Write uses selection statistics from prefill to write only frequently selected KV entries to HBF, reducing write-induced blocking. Second, Request-Aware Indexer Striping allocates dedicated stripes to each request so that its indexer keys spread evenly across planes and are read in parallel. Third, Opportunistic Layer-Lookahead KV Prefetching exploits the locality of KV selection across layers and decoding steps, using idle read slots to prefetch KV entries that subsequent layers are likely to select. We evaluate SparseHBF through trace-driven simulation on four production models. SparseHBF improves throughput over HBFlex by $2.06\\times$ on average and by up to $25.2\\times$, and outperforms H3, FlashAccel, and SPLASH by $2.36$--$7.13\\times$ on average.",
+    "published_date": "2026-12-09T19:42:44Z",
+    "updated_date": "2026-12-09T19:42:44Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.15728v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.15728v1",
+    "source": "arxiv",
+    "abstract_cn": "当地人很少注意,已经成为一种主流方法,在长文本大语言模型(LLM 推理)中减少计算和内存流量,然而,它却在高通币下创造了大量的密钥值(KV)缓存容量需求. 高带宽闪存(HBF)提供triabyte-scalenear-GPU存储,但在HBF上部署的稀疏关注模式面临三个关键挑战:缓慢HBF同时写出块,不能被稀疏访问器分期摊销;精细的索引器密钥页面在闪存机之间造成严重的负载不平衡;动态稀疏选择产生扭曲的读取模式,使得大多数飞机闲置. 我们提出SparseHBF,一个KV管理系统,用于在HBF-backed解码节点上的本土稀疏关注模型. SparseHBF引进三种技术. 首先,Prefill-Guided 选择 KV Write 使用从预填到只写经常选 KV 项到 HBF 的选择统计,减少由写入引起的阻断. 其次,Request-Aware Indexer Straping为每个请求分配专用条纹,使其索引器的密钥在平面上均匀分布,并平行阅读. 第三,机会主义 Layer-Lookahead KV 预选法利用分层选择和解码步骤的KV位置,利用闲置的读槽到预取 KV 后层可能选择的条目. 我们通过微量驱动模拟对四种生产模型进行评估SparseHBF。 SparseHBF平均比HBFlex提高吞吐量2.06×,最高达到25.2×,比H3,FlashAccel,SPLASH平均比2.36-7.13×.",
+    "takeaway": "SparseHBF平均比HBFlex提高吞吐量2.06×,最高达到25.2×,比H3,FlashAccel,SPLASH平均比2.36-7.13×.",
+    "innovation": "1. 我们提出SparseHBF,一个KV管理系统,用于在HBF-backed解码节点上的本土稀疏关注模型.；2. 首先,Prefill-Guided 选择 KV Write 使用从预填到只写经常选 KV 项到 HBF 的选择统计,减少由写入引起的阻断.；3. 其次,Request-Aware Indexer Straping为每个请求分配专用条纹,使其索引器的密钥在平面上均匀分布,并平行阅读.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "SparseHBF improves throughput over HBFlex by 2.06× on average and by up to 25.2×, and outperforms H3, FlashAccel, and SPLASH by 2.36--7.13× on average."
+    ],
+    "innovation_source": [
+      "We present SparseHBF, a KV management system for native sparse attention models on HBF-backed decode nodes.",
+      "First, Prefill-Guided Selective KV Write uses selection statistics from prefill to write only frequently selected KV entries to HBF, reducing write-induced blocking.",
+      "Second, Request-Aware Indexer Striping allocates dedicated stripes to each request so that its indexer keys spread evenly across planes and are read in parallel."
+    ]
+  },
+  {
+    "id": "2612.14358",
+    "title": "What Does 100% Functional Coverage Guarantee? Measuring and Achieving Closure Soundness in RTL Verification",
+    "authors": [
+      "Veni Mohan"
+    ],
+    "abstract": "Coverage closure is the signoff gate of RTL verification and, increasingly, the reward that LLM-driven stimulus generators optimize. Yet 100% coverage says only that every bin was hit, not which bugs it guarantees to expose. We define closure soundness: the fraction of faults for which a covergroup has a revealing bin, where every legal test exposes the fault. We derive bins from the map that determines hardware behavior: the compiler pullback of register-level regimes when firmware lowers user descriptors, and kill-region partitioning (KRP) of 2QBF robust-kill cubes when parameters reach RTL directly. On 45 deduplicated non-trivial mutants of three open-source modules, 1D covergroups guarantee none of the held-out axi_addr faults; KRP guarantees 92.3-100.0% and 85.7-100.0% on two modules (54.5-63.6% on the third) while partitioning the legal space; pinned covering arrays guarantee every fault but cover only 1.6-11.1%. On StridedTile-6L, a synthetic tiling compiler with 1.35M configurations and 750 random defects, a mechanical pullback guarantees 62.8% of mixed register defects in 11.8K bins, versus at most 44.8% for user-space crosses up to 30.6K bins. On an industrial block, both real bugs are mode-level and pullback bins grow only 1.008-1.21x under 4.8x scale-out. We release all code and data.",
+    "published_date": "2026-12-09T05:18:29Z",
+    "updated_date": "2026-12-09T05:18:29Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.14358v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.14358v1",
+    "source": "arxiv",
+    "abstract_cn": "覆盖率收敛是RTL核查的标志门,并且越来越多地是LLM-driven刺激发电机优化的奖励门. 【该句原文】Yet 100% coverage says only that every bin was hit, not which bugs it guarantees to expose. 我们定义了关闭音响:一个被掩盖的团体拥有一个揭示的bin的缺陷的一小部分,每一个法律测试都暴露了错误. 我们从决定硬件行为的地图中衍生出bins:当固件降低用户描述符时对寄存器级制度的编译器拉回,当参数直接到达RTL时对 2QBF 强杀立方体进行杀区分割(KRP). 【该句原文】On 45 deduplicated non-trivial mutants of three open-source modules, 1D covergroups guarantee none of the held-out axi_addr faults; KRP guarantees 92.3-100.0% and 85.7-100.0% on two modules (54.5-63.6% on the third) while partitioning the legal space; pinned covering arrays guarantee every fault but cover only 1.6-11.1%. 在StridedTile-6L上,一个具有1.35M配置和750随机缺陷的合成叠加编译器,机械拉回保证了11.8K bins中混合寄存器缺陷的62.8%,而用户-空间交叉最多可达30.6K bins时最多为44.8%. 在工业区块上,两个真正的bug都是模式级的,在4.8x scale-out下,拉回机箱只长出1.008-1.21x. 我们发布所有的代码和数据。",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们定义了关闭音响:一个被掩盖的团体拥有一个揭示的bin的缺陷的一小部分,每一个法律测试都暴露了错误.；2. 我们从决定硬件行为的地图中衍生出bins:当固件降低用户描述符时对寄存器级制度的编译器拉回,当参数直接到达RTL时对 2QBF 强杀立方体进行杀区分割(KRP).",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We define closure soundness: the fraction of faults for which a covergroup has a revealing bin, where every legal test exposes the fault.",
+      "We derive bins from the map that determines hardware behavior: the compiler pullback of register-level regimes when firmware lowers user descriptors, and kill-region partitioning (KRP) of 2QBF robust-kill cubes when parameters reach RTL directly."
+    ]
+  },
+  {
+    "id": "2612.14123",
+    "title": "Physics-based Analytical+Neural Model of Current-based CiM Arrays for Rapid DNN Accuracy Evaluation and Design Space Exploration",
+    "authors": [
+      "Saptashwa Bhattacharjee",
+      "Sumeet Kumar Gupta"
+    ],
+    "abstract": "Compute-in-Memory (CiM) has shown immense promise for Deep Neural Network (DNN) accelerators, but hardware non-idealities arising from parasitic resistances, device nonlinearities, variability, and drift can impair inference accuracy. Optimizing CiM designs, therefore, requires extensive cross-layer design space exploration (DSE), demanding fast and accurate evaluation tools. Existing non-ideality evaluation frameworks for current-based CiM offer either speed or rigor, but not both. To address this gap, this work presents PHASE, a physics-based hybrid analytical-neural framework for fast and accurate evaluation of crossbar non-idealities, enabling rapid DSE of current-based CiM. PHASE centers on a sensitivity-based analytical framework (SCOPE), initialized using a data-free, reduced-order Physics-Informed Neural Network with analytical reconstruction (ROPE). PHASE avoids iterative circuit simulations and labeled training data while capturing layout-aware interconnect parasitics and nonlinear memory-cell behavior. Comprehensive validation for SRAM-, RRAM- and FeFET-based arrays shows that PHASE closely matches the rigorous framework of [1], while achieving a 24.5x average DNN inference speedup and outperforming alternative modeling approaches in accuracy and runtime. Leveraging its computational efficiency, we demonstrate the capabilities of PHASE in enabling rapid cross-layer DSE across operating conditions, layout choices, and memory technologies, including process variations, conductance drift, and multilevel storage.",
+    "published_date": "2026-12-09T00:34:47Z",
+    "updated_date": "2026-12-09T00:34:47Z",
+    "categories": [
+      "cs.AR",
+      "cs.PF"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.14123v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.14123v1",
+    "source": "arxiv",
+    "abstract_cn": "Compute-in-Memory(CiM)对深神经网络(DNN)加速器表现出巨大的希望,但是由于寄生性阻力,设备非线性,变异性和漂移产生的硬件非理想性可以损害推理的精度. 因此,优化CiM设计需要广泛的跨层设计空间探索(DSE),要求快速准确的评价工具. 目前基于CiM的现有非理想性评价框架提供速度或刚度,但两者不同时提供。 为了弥补这一差距,本工作提出了PHASE,即一个物理学混合分析-神经框架,用于快速和准确地评价跨栏非理想性,从而能够快速地DSE对流CiM. PHASE 以基于敏感性的分析框架(SCOPE)为中心,采用无数据,减序Physics-Informed 神经网络与分析重建(ROPE)初始化. PHASE避免迭代电路模拟和标签化的训练数据,同时捕捉布局-意识间连接寄生虫和非线性内存-细胞行为. 对SRAM-,RRAM-和FeFET-based阵列的全面验证表明,PHASE与[1]的严格框架紧密匹配,同时在准确性和运行时间上实现24.5x平均DNN推理的加速和超效的替代建模方法. 利用其计算效率,我们展示了PHASE的能力,能够快速跨层DSE跨操作条件、布局选择和内存技术,包括流程变化、导流和多层存储。",
+    "takeaway": "对SRAM-,RRAM-和FeFET-based阵列的全面验证表明,PHASE与[1]的严格框架紧密匹配,同时在准确性和运行时间上实现24.5x平均DNN推理的加速和超效的替代建模方法. 利用其计算效率,我们展示了PHASE的能力,能够快速跨层DSE跨操作条件、布局选择和内存技术,包括流程变化、导流和多层存储。",
+    "innovation": "1. 为了弥补这一差距,本工作提出了PHASE,即一个物理学混合分析-神经框架,用于快速和准确地评价跨栏非理想性,从而能够快速地DSE对流CiM.；2. PHASE 以基于敏感性的分析框架(SCOPE)为中心,采用无数据,减序Physics-Informed 神经网络与分析重建(ROPE)初始化.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Comprehensive validation for SRAM-, RRAM- and FeFET-based arrays shows that PHASE closely matches the rigorous framework of [1], while achieving a 24.5x average DNN inference speedup and outperforming alternative modeling approaches in accuracy and runtime.",
+      "Leveraging its computational efficiency, we demonstrate the capabilities of PHASE in enabling rapid cross-layer DSE across operating conditions, layout choices, and memory technologies, including process variations, conductance drift, and multilevel storage."
+    ],
+    "innovation_source": [
+      "To address this gap, this work presents PHASE, a physics-based hybrid analytical-neural framework for fast and accurate evaluation of crossbar non-idealities, enabling rapid DSE of current-based CiM.",
+      "PHASE centers on a sensitivity-based analytical framework (SCOPE), initialized using a data-free, reduced-order Physics-Informed Neural Network with analytical reconstruction (ROPE)."
+    ]
+  },
+  {
+    "id": "2612.14113",
+    "title": "Lodger: Cutting the Memory Management Overhead of Shared Virtual Addressing",
+    "authors": [
+      "Peizhe Liu",
+      "Jovan Stojkovic"
+    ],
+    "abstract": "With Shared Virtual Addressing (SVA), which is becoming the standard for accelerators and GPUs, a process binds its address space to a device, and the device then uses the process's page table. However, we observe that SVA imposes large memory-management overheads with a single root cause: the host cannot see which pages a device uses. Thus, (i) every mapping change waits for a device invalidation, even for pages that the device never used, and (ii) page aging can swap out pages that the device is using. We present Lodger, a memory-management design for SVA, which gives the host a record of the pages that the device uses, so that only these pages incur invalidations, and page aging counts them as used. The IOMMU keeps the record as a bit for each page-table entry that it walks for the device. The challenge is that this bit must be set only for device translations, and cleared once the device holds no translation via the entry. Lodger-SW reuses the extended-accessed bit of Intel IOMMUs in software, and clears it on aging and along existing invalidations. Lodger-HW adds a hardware presence bit that any IOMMU sets when it hands out a translation, and clears once the translation is invalidated. On average, Lodger-SW outperforms Linux by 14.5% on an Intel server, and Lodger-HW outperforms Linux by 13.4% in emulation on an NVIDIA GH200.",
+    "published_date": "2026-12-09T00:15:37Z",
+    "updated_date": "2026-12-09T00:15:37Z",
+    "categories": [
+      "cs.OS",
+      "cs.AR"
+    ],
+    "primary_category": "cs.OS",
+    "pdf_url": "https://arxiv.org/pdf/2612.14113v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.14113v1",
+    "source": "arxiv",
+    "abstract_cn": "随着共享虚拟地址(SVA)成为加速器和GPUs的标准,一个进程将其地址空间绑定在一个设备上,设备然后使用进程的页面表. 然而,我们观察到SVA将大型的内存管理间接费用加成一个单一的根源:主机无法看到一个设备使用的哪一页. 因此,(一)每次映射更改都等待设备失效,甚至等待设备从未使用的页面,(二)页面老化可以互换设备正在使用的页面. 我们提出Lodger,是SVA的内存管理设计,它让主机记录设备使用的页面,这样只有这些页面才会发生无效,页面老化就算作它们使用的页面. IOMMU 将记录保留为它为设备行走的每个页面表条目的位数. 挑战在于,这个位必须只设定为设备翻译,并在设备没有通过条目翻译时清除. Lodger-SW在软件中重新使用扩展访问的位点英特尔IOMMUs,并在老化时和现有无效状态下清除. Lodger-HW 添加一个硬件存在位点,任何IOMMU在发送翻译时设置,一旦翻译无效,即可清除. 平均来说,Lodger-SW在Intel服务器上比Linux的成绩高出14.5%,Lodger-HW在模拟一个NVIDIAGH200上比Linux的成绩高出13.4%.",
+    "takeaway": "平均来说,Lodger-SW在Intel服务器上比Linux的成绩高出14.5%,Lodger-HW在模拟一个NVIDIAGH200上比Linux的成绩高出13.4%.",
+    "innovation": "1. 我们提出Lodger,是SVA的内存管理设计,它让主机记录设备使用的页面,这样只有这些页面才会发生无效,页面老化就算作它们使用的页面.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "On average, Lodger-SW outperforms Linux by 14.5% on an Intel server, and Lodger-HW outperforms Linux by 13.4% in emulation on an NVIDIA GH200."
+    ],
+    "innovation_source": [
+      "We present Lodger, a memory-management design for SVA, which gives the host a record of the pages that the device uses, so that only these pages incur invalidations, and page aging counts them as used."
+    ]
+  },
+  {
+    "id": "2612.14103",
+    "title": "Logical Compiler for Pauli-based Computation with QLDPC Codes",
+    "authors": [
+      "Pratyush Anand",
+      "Dhruv Devulapalli",
+      "Brendan Pankovich",
+      "Dirk R. Englund",
+      "Johannes Borregaard"
+    ],
+    "abstract": "A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC) is a natural logical ISA because multi-qubit Pauli product measurements (PPMs) can be executed natively via generalized code surgery. PBC decomposes a circuit into Clifford and non-Clifford operations, with the non-Clifford operations requiring external magic states supplied by dedicated, throughput-limited factories. In this work, we design a logical compiler for QLDPC codes that maximizes the parallel execution of commuting non-Clifford operations in PBC, reducing circuit depth while scheduling execution under magic-state factory supply constraints. Our compiler uses graph-based scheduling to group commuting operations into minimum-depth batches, then exploits the idle time between magic-state deliveries to lower their Pauli weights - shuffling measurement generators and selectively reintroducing Clifford gates to reduce QLDPC code-surgery space overhead with minimal change in total runtime. Our approach hence co-optimizes both the schedule and representation degrees of freedom of the circuit. Benchmarked across 63 QASMBench circuits and 11 FTCircuitBench Hamiltonian-simulation circuits, our compiler achieves average logical-depth reductions of 30-70% over a greedy parallelizer and further reduces space overhead by 18.6-25.0% through canonicalization for a representative factory and code configuration. Finally, to establish rigorous correctness guarantees for the core compiler stages, we formally verify key transformations of our pipeline in Lean 4.",
+    "published_date": "2026-12-08T23:49:01Z",
+    "updated_date": "2026-12-08T23:49:01Z",
+    "categories": [
+      "quant-ph",
+      "cs.AR",
+      "cs.ET"
+    ],
+    "primary_category": "quant-ph",
+    "pdf_url": "https://arxiv.org/pdf/2612.14103v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.14103v1",
+    "source": "arxiv",
+    "abstract_cn": "一个容错量子编译器将高阶量子算法翻译为符合基础错误校正代码和系统架构的逻辑指令集架构(ISA). 对于量子低密度等值检查(QLDPC)代码,基于Pauli的计算(PBC)是一种自然逻辑ISA,因为多qubit Pauli产品测量(PPMs)可以通过通用代码手术在本土执行. PBC将一个电路分解为克利福德和非克利福德业务,非克利福德业务需要由专用的,吞吐量有限的工厂提供外部魔法状态. 在这部作品中,我们为QLDPC代码设计了一个逻辑编译器,在PBC中最大限度地实现通勤非克莱福德操作的并行执行,减少电路深度,同时在魔法状态工厂供应限制下安排执行. 我们的编译器使用基于图表的调度,将通勤操作分组为最小深度的批次,然后利用魔法状态交付之间的闲置时间来降低其保利重量-洗刷测量发电机,并有选择地重新引入克利福德闸门,以减少QLDPC代码外科的空置空间,而总运行时间变化最小. 因此,我们的做法使线路自由的时间安排和表现程度得到最佳利用。 根据63 QASMBench 电路和11 FTCircuitBench 汉密尔顿模拟电路的基准,我们的编译器在逻辑上比贪婪的平行器平均实现30-70%的深度削减,并通过具有代表性的工厂和代码配置的卡通化,进一步将空间间接费用减少18.6-25.0%. 最后,为了对核心编译器阶段建立严格的正确性保障,我们正式核实了我们输油管在Lean 4中的关键转变.",
+    "takeaway": "我们的编译器使用基于图表的调度,将通勤操作分组为最小深度的批次,然后利用魔法状态交付之间的闲置时间来降低其保利重量-洗刷测量发电机,并有选择地重新引入克利福德闸门,以减少QLDPC代码外科的空置空间,而总运行时间变化最小. 根据63 QASMBench 电路和11 FTCircuitBench 汉密尔顿模拟电路的基准,我们的编译器在逻辑上比贪婪的平行器平均实现30-70%的深度削减,并通过具有代表性的工厂和代码配置的卡通化,进一步将空间间接费用减少18.6-25.0%.",
+    "innovation": "1. 在这部作品中,我们为QLDPC代码设计了一个逻辑编译器,在PBC中最大限度地实现通勤非克莱福德操作的并行执行,减少电路深度,同时在魔法状态工厂供应限制下安排执行.；2. 最后,为了对核心编译器阶段建立严格的正确性保障,我们正式核实了我们输油管在Lean 4中的关键转变.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Our compiler uses graph-based scheduling to group commuting operations into minimum-depth batches, then exploits the idle time between magic-state deliveries to lower their Pauli weights - shuffling measurement generators and selectively reintroducing Clifford gates to reduce QLDPC code-surgery space overhead with minimal change in total runtime.",
+      "Benchmarked across 63 QASMBench circuits and 11 FTCircuitBench Hamiltonian-simulation circuits, our compiler achieves average logical-depth reductions of 30-70% over a greedy parallelizer and further reduces space overhead by 18.6-25.0% through canonicalization for a representative factory and code configuration."
+    ],
+    "innovation_source": [
+      "In this work, we design a logical compiler for QLDPC codes that maximizes the parallel execution of commuting non-Clifford operations in PBC, reducing circuit depth while scheduling execution under magic-state factory supply constraints.",
+      "Finally, to establish rigorous correctness guarantees for the core compiler stages, we formally verify key transformations of our pipeline in Lean 4."
+    ]
+  }
+]
