@@ -8,7 +8,7 @@ on:
   workflow_run:
     workflows: [Daily Paper Update]
     types: [completed]
-    branches: [main]
+    branches: [main, codex/daily-trigger]
 
 permissions:
   contents: read

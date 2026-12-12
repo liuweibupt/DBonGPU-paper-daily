@@ -1,0 +1,13 @@
+[Unit]
+Description=Trigger the Paper Daily workflow over Git SSH
+
+[Service]
+Type=oneshot
+TimeoutStartSec=3min
+UMask=0077
+StateDirectory=paper-daily-trigger
+StateDirectoryMode=0700
+Environment=GIT_TERMINAL_PROMPT=0
+Environment="GIT_SSH_COMMAND=/usr/bin/ssh -oBatchMode=yes"
+Environment=PAPER_DAILY_REMOTE=git@github.com:liuweibupt/DBonGPU-paper-daily.git
+ExecStart=%h/.local/libexec/paper-daily-trigger ${PAPER_DAILY_REMOTE} %S/paper-daily-trigger

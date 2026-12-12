@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for missing Paper Daily reports at 09:00 and 09:30 Beijing time
+
+[Timer]
+OnCalendar=*-*-* 09:00,30:00 Asia/Shanghai
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -17,13 +17,28 @@ An intelligent, open-source Python tool that automates the tracking and recommen
 - 体系结构年度榜覆盖最近 365 天的 cs.AR 投稿。根据主分类以及题名和摘要的体系结构主题匹配评分，同分时优先近期提交。经典论文按研究主题编选，附中文摘要、核心结论、创新点和原文入口。
 - 两份日报和年度榜均保留可展开的英文原摘要。程序优先用 Codex 翻译摘要、提炼结论和贡献，其次尝试已配置的 OpenAI 兼容 API。体系结构页的本地英汉模型会保留摘要中的术语和数值，并标注机器翻译。模型源自 [OPUS-MT](https://aclanthology.org/2020.eamt-1.15/)，由 [Argos Translate](https://www.argosopentech.com/argospm/index/) 打包分发。
 
-GitHub Actions 每天在北京时间 09:00 和 09:30 触发。日报生成并推送到 main 后，GitHub Pages 自动发布。两份日报分别保存 HTML 和 JSON 日期归档。可在手动运行 Daily Paper Update 时更新两份年度榜。
+GitHub Actions 在北京时间 09:07 和 09:37 检查日报，实际启动时间可能因平台负载延后。定时任务以北京时间 09:00 为界，凌晨到达的任务只补前一天的缺报。两栏的 HTML 和 JSON 归档齐全时跳过抓取，零篇论文也算已生成。手动运行 Daily Paper Update 可重新生成当期日报并选择是否更新年度榜。日报提交到 main 后，GitHub Pages 自动发布。
 
 ```bash
 python main.py --html --feed all             # 生成两份日报
 python main.py --html --feed architecture    # 只生成体系结构日报
 python main.py --top100 --feed architecture  # 更新体系结构年度榜
 python main.py --classics --feed all          # 渲染两份经典论文选集
+```
+
+### 可选的服务器定时触发
+
+需要准点发起抓取时，可在有 Git SSH 推送权限的 Linux 服务器上启用用户级 systemd 定时器。它在北京时间 09:00 检查远端 `main`，09:30 再查一次。缺报时只向专用分支 `codex/daily-trigger` 推送带时间戳的触发标记。GitHub Actions 从 `main` 检出代码并复查归档，沿用相同的抓取、翻译与发布流程。GitHub 自带的定时检查继续作为备用。
+
+确认服务文件中的仓库地址和专用分支用途后，安装并启用定时器。首次缺报时脚本会创建远端触发分支。定时器启用了关机补跑，账户需启用 linger 才能在退出登录后继续运行。
+
+```bash
+install -D -m 755 scripts/trigger_daily_update.sh ~/.local/libexec/paper-daily-trigger
+install -D -m 644 ops/systemd/paper-daily-trigger.service ~/.config/systemd/user/paper-daily-trigger.service
+install -D -m 644 ops/systemd/paper-daily-trigger.timer ~/.config/systemd/user/paper-daily-trigger.timer
+systemctl --user daemon-reload
+systemctl --user enable --now paper-daily-trigger.timer
+systemctl --user list-timers paper-daily-trigger.timer
 ```
 
 ### Codex 翻译
