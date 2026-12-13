@@ -17,17 +17,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.14096v1",
     "arxiv_url": "https://arxiv.org/abs/2612.14096v1",
     "source": "arxiv",
-    "abstract_cn": "循环精确 RTL 模拟对于硬件开发是不可或缺的,然而日益复杂的设计驱动模拟运行时间越来越高,迫使核查工程师要么容忍较长的周转时间,要么缩小覆盖范围. 僵硬的单核性能让单行道模拟器无法跟上速度,多核CPUs为利用RTL模拟所固有的丰富的细纹平行主义而挣扎. 我们提出WaferSim,它通过将RTL模拟映射到第二代脑管 Wafer-Scale发动机(WSE-2)来瞄准这种精细的相平行性,这个空间结构有几十万个简单的核心,布置在一个网格上,由一个上瓦通信织件相接. WaferSim按相继元素边界(注册符和内存块)对电路进行分区,并指派每个状态持有人到一个单一的处理元素(PE)来计算它的下个值:PE接收它所依赖的状态值,评价介入的组合逻辑,将更新的值在网格上多播NoC到消耗它的每个PE. 编译这种绘图需要将这些PEs放在它们的数据依存于通信结构的圆盘上和路由上,以混合来自软件执行的概念(在PE之内)和FPGA模拟(PE它们之间的位置和路由). 因此,WaferSim是常规平行RTL模拟和FPGA-based逻辑模拟的混合:它获得模拟的空间平行主义,而无需长时间的编译multi-FPGACAD流. 我们提出绘图问题,以便VPR,一种开源FPGA的放入和通路流,能够在最小的改变下被再利用,而不需要一个点名的空间编译器. WaferSim在Verilator上实现可达18.5x的加速,这是一个被广泛使用的CPU-basedRTL模拟器,展示了华费尔尺度空间架构对加速RTL验证的希望.",
-    "takeaway": "WaferSim在Verilator上实现可达18.5x的加速,这是一个被广泛使用的CPU-basedRTL模拟器,展示了华费尔尺度空间架构对加速RTL验证的希望.",
-    "innovation": "1. 我们提出WaferSim,它通过将RTL模拟映射到第二代脑管 Wafer-Scale发动机(WSE-2)来瞄准这种精细的相平行性,这个空间结构有几十万个简单的核心,布置在一个网格上,由一个上瓦通信织件相接.；2. 我们提出绘图问题,以便VPR,一种开源FPGA的放入和通路流,能够在最小的改变下被再利用,而不需要一个点名的空间编译器.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "WaferSim achieves up to 18.5x speedup over Verilator, a widely used CPU-based RTL simulator, demonstrating the promise of wafer-scale spatial architectures for accelerating RTL verification."
-    ],
-    "innovation_source": [
-      "We present WaferSim, which targets this fine-grained parallelism by mapping RTL simulation onto the second generation Cerebras Wafer-Scale Engine (WSE-2), a spatial architecture with hundreds of thousands of simple cores laid out in a grid and connected by an on-wafer communication fabric.",
-      "We formulate the mapping problem so that VPR, an open source FPGA placement and routing flow, can be reused with minimal changes, without a bespoke spatial compiler."
-    ]
+    "abstract_cn": "周期精确的 RTL 仿真是硬件开发不可或缺的一环。然而，随着设计复杂度不断增加，仿真运行时间也越来越长，迫使验证工程师在忍受漫长的周转时间和降低验证覆盖率之间做出选择。单核性能停滞不前，使得单线程仿真器难以跟上需求增长，而多核 CPU 也难以充分利用 RTL 仿真中固有的丰富细粒度并行性。\n\n本文提出 WaferSim，通过将 RTL 仿真映射到第二代 Cerebras 晶圆级引擎（WSE-2）来利用这种细粒度并行性。WSE-2 采用空间架构，数十万个简单核心按网格排列，并通过晶圆上通信网络互连。WaferSim 以时序元件（寄存器和存储器块）为边界划分电路，将每个状态存储单元分配给一个处理单元（PE），由该 PE 计算其下一状态值。PE 接收所依赖的状态值，对其间的组合逻辑求值，再通过网格型片上网络（NoC）将更新后的值多播给所有使用该值的 PE。编译这一映射方案时，需要在晶圆上对这些 PE 进行布局，并在通信网络上为它们之间的数据依赖关系布线。该流程融合了软件执行（PE 内部）和 FPGA 硬件仿真（PE 布局及 PE 间布线）的概念。因此，WaferSim 结合了传统并行 RTL 仿真与基于 FPGA 的逻辑硬件仿真，既获得了硬件仿真的空间并行性，又避免了多 FPGA 计算机辅助设计（CAD）流程漫长的编译时间。我们对映射问题进行建模，使得只需极少改动即可复用开源 FPGA 布局布线流程 VPR，无需专门开发空间架构编译器。相较于广泛使用的 CPU 端 RTL 仿真器 Verilator，WaferSim 最高实现 18.5 倍加速，展示了晶圆级空间架构加速 RTL 验证的潜力。",
+    "takeaway": "WaferSim 将 RTL 仿真的细粒度并行计算映射到 Cerebras WSE-2，获得空间并行性并避免多 FPGA CAD 流程漫长的编译时间，相较于 Verilator 最高实现 18.5 倍加速。",
+    "innovation": "1. 以时序元件为边界划分电路，由各 PE 计算所分配状态的下一状态值，并通过网格型 NoC 多播更新结果；2. 将 PE 内的软件执行与 FPGA 硬件仿真中的布局布线方法结合，构建晶圆级并行 RTL 仿真流程；3. 对映射问题进行建模，使开源 FPGA 布局布线流程 VPR 仅需极少改动即可复用，无需专用空间架构编译器。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.13880",
@@ -47,17 +40,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.13880v1",
     "arxiv_url": "https://arxiv.org/abs/2612.13880v1",
     "source": "arxiv",
-    "abstract_cn": "FPGA架构越来越多地将特定域的硬块融合起来来加速深度学习(DL 推理),特别是通用矩阵乘法(GEMM),后者主导了DL的计算. 例子有:Altera AI Tensor Blocks, Tensor Slices, AzureLily 模拟点产品引擎,以及 AMD DSP58 块的点产品模式. 要实现这些硬块的性能,目前需要手动设计RTL. 设计者必须理解硬块微体系结构,在 RTL 中即时化,并管理平板和控制逻辑. 这一挑战也限制了FPGA架构探索. 修改现有基准套房,以使用新的硬块是手动的,耗费时间,容易出错. 我们提出了一个自动化编译框架ATLAS,在自定义 DL-optimized 硬块的 FPGA 上将高级 DL 模型描述转换为硬件执行,不需要手动RTL 设计,也不需要从终端用户中明确硬块即用. 我们在三个颗粒的硬块上评价ATLAS:点-产品(DSP块,以产品总和模式),矩阵-载体(Matrix-Vector引擎,MVE)和矩阵-矩阵硬块(传感器切片). 在全 MLP, CNN,和\"变形器\"模型上,ATLAS通过自动使用硬块来提高hls4ml基线上2.1x至7.8x跨三个架构的效率,并达到手写RTL效率的90%,同时需要与hls4ml相同的输入. 我们进行了两个案例研究,说明ATLAS如何能够(1)通过利用区块生成设计,用新的硬块(MVE)对FPGAs进行快速建筑探索;以及(2)用硬块(AMDDSP58产品总和模式)对现有FPGAs进行无缝编程。 因此,ATLAS为现有的DL-optimizedFPGAs编程和评价新的DL-optimizedFPGA架构提供了可移植和可重定向的编译框架.",
-    "takeaway": "在全 MLP, CNN,和\"变形器\"模型上,ATLAS通过自动使用硬块来提高hls4ml基线上2.1x至7.8x跨三个架构的效率,并达到手写RTL效率的90%,同时需要与hls4ml相同的输入.",
-    "innovation": "1. 我们提出了一个自动化编译框架ATLAS,在自定义 DL-optimized 硬块的 FPGA 上将高级 DL 模型描述转换为硬件执行,不需要手动RTL 设计,也不需要从终端用户中明确硬块即用.；2. 我们进行了两个案例研究,说明ATLAS如何能够(1)通过利用区块生成设计,用新的硬块(MVE)对FPGAs进行快速建筑探索;以及(2)用硬块(AMDDSP58产品总和模式)对现有FPGAs进行无缝编程。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On full MLP, CNN, and Transformer models, ATLAS improves efficiency over the hls4ml baseline by 2.1x to 7.8x across the three architectures by automatically using the hardblocks, and reaches 90% of the efficiency of handwritten RTL while requiring the same input as hls4ml."
-    ],
-    "innovation_source": [
-      "We present an automated compilation framework, ATLAS, that converts a high-level DL model description to a hardware implementation on an FPGA with custom DL-optimized hardblocks, requiring no manual RTL design or explicit hardblock instantiation from the end user.",
-      "We conduct two case studies showcasing how ATLAS enables (1) rapid architecture exploration of FPGAs with new hardblocks (MVE) by generating designs using the blocks, and (2) seamless programmability of existing FPGAs with hardblocks (AMD DSP58 sum-of-products mode)."
-    ]
+    "abstract_cn": "FPGA 架构越来越多地集成领域专用硬核模块，以加速深度学习（DL）推理，尤其是占深度学习计算主导地位的通用矩阵乘法（GEMM）。此类模块包括 Altera AI Tensor Blocks、Tensor Slices、AzureLily 模拟点积引擎，以及支持点积模式的 AMD DSP58 模块。目前，要发挥这些硬核模块的性能，仍需手工进行 RTL 设计。设计人员必须理解硬核模块的微架构，在 RTL 中将其实例化，并处理分块及控制逻辑。这一难题也限制了 FPGA 架构探索。改造现有基准测试套件以使用新的硬核模块需要大量手工工作，既耗时又容易出错。本文提出自动化编译框架 ATLAS，可将高层深度学习模型描述转换为面向集成定制深度学习优化硬核模块的 FPGA 的硬件实现，最终用户无需手工设计 RTL 或显式实例化硬核模块。我们在 3 种粒度的硬核模块上评估 ATLAS，分别为点积模块（乘积求和模式下的 DSP 模块）、矩阵向量乘法模块（矩阵向量引擎，MVE）和矩阵矩阵乘法模块（Tensor Slice）。在完整的 MLP、CNN 和 Transformer 模型上，ATLAS 通过自动使用硬核模块，在这 3 种架构上实现了 hls4ml 基线 2.1 至 7.8 倍的效率，且仅需与 hls4ml 相同的输入，效率即可达到手写 RTL 的 90%。我们通过 2 项案例研究展示了 ATLAS 如何支持以下工作。（1）通过生成使用新硬核模块（MVE）的设计，快速探索集成此类模块的 FPGA 架构。（2）为集成硬核模块的现有 FPGA 提供无缝编程支持（AMD DSP58 的乘积求和模式）。由此，ATLAS 提供了一个可移植、可重定向的编译框架，既可用于现有深度学习优化 FPGA 的编程，也可用于评估面向深度学习优化的新型 FPGA 架构。",
+    "takeaway": "在完整的 MLP、CNN 和 Transformer 模型及 3 种硬核模块架构上，ATLAS 的效率为 hls4ml 基线的 2.1 至 7.8 倍，达到手写 RTL 的 90%，且所需输入与 hls4ml 相同。",
+    "innovation": "1. 提出可移植、可重定向的自动化编译框架 ATLAS，将高层深度学习模型描述转换为使用定制硬核模块的 FPGA 硬件实现，用户无需手写 RTL 或显式实例化硬核模块；2. 支持点积、矩阵向量乘法和矩阵矩阵乘法 3 种粒度的硬核模块，可自动生成使用新硬核模块的设计以支持架构探索，也可为现有 FPGA 硬核模块提供编程支持。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.13790",
@@ -84,17 +70,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.13790v1",
     "arxiv_url": "https://arxiv.org/abs/2612.13790v1",
     "source": "arxiv",
-    "abstract_cn": "低位 Key-Value (KV) 缓存能缓解长文本中存储压力 LLM 服务. NVFP4配对4位有效载荷并有分级尺度,但在霍珀上代价高昂的去克分级可以抵消其带宽节省. 我们提出BiTonic,一个FP8执行管道,用于在Hopper上高效地进行NVFP4KV缓存解码. 它共同设计了固定比例的数字准备,在线网页包装,以及注册-直接的K重建. 平滑处理重建范围限制,而布局相匹配的更新则产生合作DQ的操作和注意计算,而无需重新包装已存在的缓存条目. 在2K-128K上下文的NVIDIAH100上,BiTonic在BF16,FP8,INT4和NVFP4,KV基线上分别实现2.60×,2.01×,2.29×和2.54×的几何平均解码速度,同时在被评价的任务上保持了接近BF16KV的平均准确度. 集成于 vLLM,相对于BF16 KV,它提供1.83--2.07×峰值端到端输出端的吞吐量.",
-    "takeaway": "在2K-128K上下文的NVIDIAH100上,BiTonic在BF16,FP8,INT4和NVFP4,KV基线上分别实现2.60×,2.01×,2.29×和2.54×的几何平均解码速度,同时在被评价的任务上保持了接近BF16KV的平均准确度.",
-    "innovation": "1. 我们提出BiTonic,一个FP8执行管道,用于在Hopper上高效地进行NVFP4KV缓存解码.；2. 它共同设计了固定比例的数字准备,在线网页包装,以及注册-直接的K重建.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On NVIDIA H100 across 2K--128K contexts, BiTonic achieves geometric mean decoding speedups of 2.60×, 2.01×, 2.29×, and 2.54× over BF16, FP8, INT4, and NVFP4 KV baselines, respectively, while retaining average accuracy close to BF16 KV on the evaluated tasks."
-    ],
-    "innovation_source": [
-      "We present BiTonic, an FP8 execution pipeline for efficient NVFP4 KV cache decoding on Hopper.",
-      "It co-designs fixed-scale numerical preparation, online paged packing, and register-direct K reconstruction."
-    ]
+    "abstract_cn": "低比特 KV 缓存可缓解长上下文大语言模型（LLM）推理服务的存储压力。NVFP4 将 4 位数据与分层缩放因子配合使用，但在 Hopper 上，反量化的高昂开销可能抵消其节省带宽带来的收益。本文提出 BiTonic，一条面向 Hopper 的 FP8 执行流水线，可在使用 NVFP4 KV 缓存时实现高效解码。BiTonic 协同设计了固定缩放因子的数值预处理、在线分页打包和寄存器内直接重建 K 的机制。平滑处理用于应对重建时的数值范围限制，与数据布局匹配的更新操作则可为协同反量化（DQ）和注意力计算生成操作数，无需重新打包已有的缓存条目。在 NVIDIA H100 上、上下文长度为 2K 至 128K 时，BiTonic 相较于 BF16、FP8、INT4 和 NVFP4 KV 缓存基线的解码加速比几何平均值分别为 2.60 倍、2.01 倍、2.29 倍和 2.54 倍，同时在所评估任务上的平均准确率接近采用 BF16 KV 缓存时的水平。集成到 vLLM 后，其端到端输出 token 峰值吞吐量为采用 BF16 KV 缓存时的 1.83 至 2.07 倍。",
+    "takeaway": "在 NVIDIA H100 上、上下文长度为 2K 至 128K 时，BiTonic 相较于 BF16 和 NVFP4 KV 缓存基线的解码加速比几何平均值分别为 2.60 倍和 2.54 倍，平均准确率接近 BF16 KV。集成到 vLLM 后，端到端输出 token 峰值吞吐量达到 BF16 KV 基线的 1.83 至 2.07 倍。",
+    "innovation": "1. 提出面向 Hopper 的 FP8 执行流水线 BiTonic，协同设计固定缩放因子的数值预处理、在线分页打包和寄存器内直接重建 K 的机制；2. 采用平滑处理应对数值重建的范围限制；3. 采用与数据布局匹配的更新操作，为协同反量化和注意力计算生成操作数，避免重新打包已有缓存条目。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.12722",
@@ -112,17 +91,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.12722v1",
     "arxiv_url": "https://arxiv.org/abs/2612.12722v1",
     "source": "arxiv",
-    "abstract_cn": "通过KV-head共享来减少LLMKV-cache的间接注意力(GQA),但传统的以头为中心稀疏的加速器未充分利用过头数据再利用. 我们提议THiS:一种以瓦片为基础的分级稀有GQA算法和加速器. Tile-major excuse 支持独立的每头穿行和点播的交叉头K再使用. 在线更新的注意力-分数最大值可以实现平板块级过滤和渐进式代币查取. 高位 QK 部分总和 引导 符 活化后再用于全分计算,减少内存流量并进行计算. THiS-Acc共享跨相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相 THiS实现10.91×提速,17.26×节能率高于桑格尔.",
-    "takeaway": "高位 QK 部分总和 引导 符 活化后再用于全分计算,减少内存流量并进行计算. THiS实现10.91×提速,17.26×节能率高于桑格尔.",
-    "innovation": "1. 我们提议THiS:一种以瓦片为基础的分级稀有GQA算法和加速器.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "High-bit QK partial sums guide token pruning and are reused for full-score computation, reducing memory traffic and computation.",
-      "THiS achieves 10.91× speedup and 17.26× higher energy efficiency over Sanger."
-    ],
-    "innovation_source": [
-      "We propose THiS: a tile-based hierarchical sparse GQA algorithm and accelerator."
-    ]
+    "abstract_cn": "分组查询注意力（GQA）通过共享 KV 头降低大语言模型的 KV 缓存开销，但传统以注意力头为中心的稀疏注意力加速器未能充分利用跨头数据复用。本文提出 THiS，一种基于分块的分层稀疏 GQA 算法及其加速器。以分块为主序的执行方式支持各注意力头独立剪枝，并按需跨头复用 K。在线更新的注意力分数最大值支持分块内部的块级过滤和渐进式 token 剪枝。QK 乘积的高位部分和用于指导 token 剪枝，并在计算完整注意力分数时复用，从而减少访存流量和计算量。THiS-Acc 在不同阶段之间共享计算、访存和剪枝控制资源，并通过按头管理状态实现高效的分块执行。相较于 Sanger，THiS 实现了 10.91 倍加速，能效达到其 17.26 倍。",
+    "takeaway": "THiS 通过分块执行兼顾各注意力头独立剪枝与跨头 K 复用，相较于 Sanger 实现 10.91 倍加速，能效达到其 17.26 倍。",
+    "innovation": "1. 提出基于分块的分层稀疏 GQA 算法及加速器 THiS，以分块为主序执行，支持按头独立剪枝和按需跨头复用 K；2. 在线更新注意力分数最大值，实现分块内部的块级过滤和渐进式 token 剪枝；3. 利用 QK 乘积的高位部分和指导 token 剪枝，并将其复用于完整分数计算；4. 在 THiS-Acc 中跨阶段共享计算、访存及剪枝控制资源，通过按头管理状态支持高效分块执行。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.12701",
@@ -142,18 +114,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.12701v1",
     "arxiv_url": "https://arxiv.org/abs/2612.12701v1",
     "source": "arxiv",
-    "abstract_cn": "图表神经网络(GNNs)在社会网络分析,分子属性预测等方面取得了巨大成功. 然而,GNN处理继承了稀有的,不规则的内存访问模式,这些模式影响了图解分析,同时使密集神经网络操作互通. Full-batch训练在每个纪元中使用了整个图,但面对的是大型的工作集,图不规则,和离芯片内存流量. 为了避免相联的内存带宽相壁,之前的FPGA-based GNN培训努力采用以取样为基础的方法,并用精心选取的超参数来进行算法-architecture Co-优化,以斯多克近似为代价获得可扩展性. 这部作品呈现出一种节能multi-SLRFPGA-based加速器,用于Graph Cinvolutional Networks(GCN)的全批训练,是一种受欢迎的GNN模型. 为了克服这些全面批量训练的挑战,我们开发了高效的模块化数据流和内存子系统技术,以 (1)鼓励在内存约束的相邻汇总过程中对地物矢量进行芯片上的数据再用, (2) 能够同时计算出各种GNN 消息传递步骤,并 (3)在内存子系统中保留数个飞行请求. 这些优化通过与GNN计算相重叠来缓解内存带宽相关的延迟,并被融入了我们深层基于数据流的管道架构中,该架构运行在Alveo U250 FPGA上. 我们的GCN培训加速器的每个世纪的能耗与16个核心的32线CPU基线相比达到16.74x更低,每个世纪的能耗与GPU基线相比达到2.8x更低。 我们的GCN训练加速器在每一个周期的运行时间里都超过了我们的CPU基线,达到1.6xx.",
-    "takeaway": "我们的GCN培训加速器的每个世纪的能耗与16个核心的32线CPU基线相比达到16.74x更低,每个世纪的能耗与GPU基线相比达到2.8x更低。 我们的GCN训练加速器在每一个周期的运行时间里都超过了我们的CPU基线,达到1.6xx.",
-    "innovation": "1. 这部作品呈现出一种节能multi-SLRFPGA-based加速器,用于Graph Cinvolutional Networks(GCN)的全批训练,是一种受欢迎的GNN模型.；2. 为了克服这些全面批量训练的挑战,我们开发了高效的模块化数据流和内存子系统技术,以 (1)鼓励在内存约束的相邻汇总过程中对地物矢量进行芯片上的数据再用, (2) 能够同时计算出各种GNN 消息传递步骤,并 (3)在内存子系统中保留数个飞行请求.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Our GCN training accelerator achieves up to 16.74× lower energy consumption per epoch relative to our 16-core/32-thread CPU baseline, and upto 2.8× lower energy per epoch relative to the GPU baseline.",
-      "Our GCN training accelerator outperforms our CPU baseline up to 1.6× in per-epoch running time."
-    ],
-    "innovation_source": [
-      "This work presents an energy-efficient multi-SLR FPGA-based accelerator for full-batch training for Graph Convolutional Networks (GCN), a popular GNN model.",
-      "To overcome these challenges of full-batch training, we developed efficient modular dataflow and memory subsystem techniques to (1) encourage on-chip data reuse of feature vectors during memory-bound neighbourhood aggregations, (2) enable simultaneous computation of various GNN message-passing steps, and (3) keep several requests in-flight in the memory subsystem."
-    ]
+    "abstract_cn": "图神经网络（GNN）在社交网络分析、分子性质预测等领域取得了巨大成功。然而，GNN 处理沿袭了图分析中棘手的稀疏、不规则访存模式，其间还穿插着稠密的神经网络运算。全批量训练在每个训练轮次（epoch）中使用整张图，但面临工作集庞大、图结构不规则以及片外访存流量大等问题。为避开由此产生的内存带宽瓶颈，以往基于 FPGA 的 GNN 训练研究采用采样方法，精心选择超参数以协同优化算法和架构，以引入随机近似为代价获得可扩展性。本文针对一种常用的 GNN 模型——图卷积网络（GCN），提出了基于多超级逻辑区域（SLR）FPGA 的高能效全批量训练加速器。为克服全批量训练的上述挑战，我们开发了高效的模块化数据流和存储子系统技术，用于（1）在受内存性能限制的邻域聚合过程中促进特征向量的片上复用，（2）支持同时计算 GNN 消息传递的多个步骤，以及（3）使存储子系统能够同时维持多个在途请求。这些优化通过将访存与 GNN 计算重叠，缓解了内存带宽受限造成的延迟。我们将这些优化集成到基于深度数据流的流水线架构中，该架构运行在 Alveo U250 FPGA 上。与我们的 16 核 32 线程 CPU 基线相比，GCN 训练加速器的每轮能耗最低为其 1/16.74，与 GPU 基线相比，每轮能耗最低为其 1/2.8。以每轮运行时间衡量，GCN 训练加速器相较于 CPU 基线最高实现 1.6 倍加速。",
+    "takeaway": "在 Alveo U250 FPGA 上进行 GCN 全批量训练时，Gannet 的每轮能耗最低分别为 16 核 32 线程 CPU 基线的 1/16.74 和 GPU 基线的 1/2.8，相较于 CPU 基线的每轮运行时间最高实现 1.6 倍加速。",
+    "innovation": "1. 提出面向 GCN 全批量训练的多 SLR FPGA 加速器，采用基于深度数据流的流水线架构；2. 设计模块化数据流，在受内存性能限制的邻域聚合过程中促进特征向量的片上复用，并支持并行计算多个 GNN 消息传递步骤；3. 设计可维持多个在途请求的存储子系统，通过访存与 GNN 计算重叠来隐藏内存带宽受限造成的延迟。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.12488",
@@ -173,17 +137,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.12488v1",
     "arxiv_url": "https://arxiv.org/abs/2612.12488v1",
     "source": "arxiv",
-    "abstract_cn": "【该句原文】This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-bit integers, and its integration into a five-stage pipelined processor that implements a subset of RV32I on a Zynq UltraScale+ FPGA (PYNQ-ZU). 操作本身与现有的CORE-V指令cv.dotsp.h相匹配,我们在执行后才发现;贡献是端到端,被测量地融入到一个小核心中去. XDOTP16是自定义-0 opcode空间中的一种R-型指令,在两个DSP48E2切片上执行EX阶段的单循环;现有的转发和危险逻辑无需修改即可被再用. 核心还支持Zbb比特操纵扩展和RV32M的MUL指令. 它被包装为AXI4-LiteIP并被Python控制在处理系统上. 校验结合了一个独立的写作的PythonISA参考模型与12个定向试管,64个riscv-arch-test案例,突变测试,并逐个周期地在棋盘上进行微量比较,我们报告哪个层暴露出我们发现的每个问题. 【该句原文】In RTL simulation, XDOTP16 speeds up dot-product, FIR, and 8x8 matrix-multiplication kernels by 1.53-1.81x over a scalar MUL-and-ADD baseline, entirely by shortening the dynamic instruction stream; per-repetition cycle counts measured on the board differ from simulation by at most 0.021%. 【该句原文】A controlled out-of-context ablation over 12 implementation runs shows that the instruction costs two DSP48E2 slices, changes LUT and register counts by less than 1.5% at 100 MHz, and is not on the critical path. 整个系统在100 MHz 时与时相会,最差的负减速为+1.979 ns.",
-    "takeaway": "校验结合了一个独立的写作的PythonISA参考模型与12个定向试管,64个riscv-arch-test案例,突变测试,并逐个周期地在棋盘上进行微量比较,我们报告哪个层暴露出我们发现的每个问题. 【该句原文】In RTL simulation, XDOTP16 speeds up dot-product, FIR, and 8x8 matrix-multiplication kernels by 1.53-1.81x over a scalar MUL-and-ADD baseline, entirely by shortening the dynamic instruction stream; per-repetition cycle counts measured on the board differ from simulation by at most 0.021%.",
-    "innovation": "1. 【该句原文】This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-bit integers, and its integration into a five-stage pipelined processor that implements a subset of RV32I on a Zynq UltraScale+ FPGA (PYNQ-ZU).",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Verification combines an independently written Python ISA reference model with 12 directed testbenches, 64 riscv-arch-test cases, mutation testing, and cycle-by-cycle trace comparison on the board, and we report which layer exposed each problem we found.",
-      "In RTL simulation, XDOTP16 speeds up dot-product, FIR, and 8x8 matrix-multiplication kernels by 1.53-1.81x over a scalar MUL-and-ADD baseline, entirely by shortening the dynamic instruction stream; per-repetition cycle counts measured on the board differ from simulation by at most 0.021%."
-    ],
-    "innovation_source": [
-      "This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-bit integers, and its integration into a five-stage pipelined processor that implements a subset of RV32I on a Zynq UltraScale+ FPGA (PYNQ-ZU)."
-    ]
+    "abstract_cn": "本文提出了一条自定义 RISC-V 指令 XDOTP16，用于计算两组打包的有符号 16 位整数对的点积，并将其集成到 Zynq UltraScale+ FPGA（PYNQ-ZU）上的一款五级流水线处理器中，该处理器实现了 RV32I 的一个子集。该指令的运算语义与已有的 CORE-V 指令 cv.dotsp.h 相同，我们在完成实现后才发现这一点。本文的贡献在于将该指令端到端地集成到小型处理器核中并进行实测。XDOTP16 是一条位于 custom-0 操作码空间的 R 型指令，在执行（EX）阶段利用 2 个 DSP48E2 单元于单周期内完成运算，已有的前递和冒险处理逻辑无需修改即可复用。该处理器核还支持 Zbb 位操作扩展和 RV32M 的 MUL 指令。处理器核封装为 AXI4-Lite IP，通过运行在处理系统上的 Python 程序进行控制。验证工作结合了独立编写的 Python ISA 参考模型、12 个定向测试平台、64 个 riscv-arch-test 测试用例、变异测试以及板上逐周期执行轨迹比对。我们还报告了发现的每个问题分别由哪一层验证检出。在 RTL 仿真中，相比使用标量 MUL 和 ADD 指令的基线，XDOTP16 为点积、有限冲激响应（FIR）滤波和 8×8 矩阵乘法内核带来了 1.53–1.81 倍的加速，加速完全来自动态指令序列的缩短。板上实测的每次重复执行周期数与仿真结果的偏差不超过 0.021%。涵盖 12 次实现运行的受控独立模块（out-of-context）消融实验表明，该指令额外占用 2 个 DSP48E2 单元，在 100 MHz 下，查找表（LUT）和寄存器数量的变化幅度均小于 1.5%，且该指令不在关键路径上。完整系统在 100 MHz 下满足时序要求，最差负裕量（WNS）为 +1.979 ns。",
+    "takeaway": "在 RTL 仿真中，XDOTP16 仅通过减少动态指令数，就使点积、FIR 滤波和 8×8 矩阵乘法内核相对标量 MUL 和 ADD 基线加速 1.53–1.81 倍，板上周期数与仿真结果的偏差不超过 0.021%。该指令额外占用 2 个 DSP48E2 单元，完整系统在 100 MHz 下满足时序要求。",
+    "innovation": "1. 将与 CORE-V 指令 cv.dotsp.h 运算语义相同的 XDOTP16 端到端集成到五级流水线小型 RISC-V 核中，使用 2 个 DSP48E2 单元在 EX 阶段单周期执行，直接复用已有前递和冒险处理逻辑；2. 结合独立 ISA 参考模型、定向测试、架构测试、变异测试和板上逐周期轨迹比对开展分层验证，并记录各问题的检出层次；3. 通过板上实测和涵盖 12 次实现运行的受控独立模块消融实验，量化指令的性能收益、资源开销和时序影响。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.12358",
@@ -212,18 +169,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.12358v1",
     "arxiv_url": "https://arxiv.org/abs/2612.12358v1",
     "source": "arxiv",
-    "abstract_cn": "算术精度是深神经网络(DNN 推理)中节省能能和降低耐久性的主要杠杆,但在常规二进制硬件上却是空间资源:每个被支持的宽度都需要自己的计算单位,因此加速器只暴露出少数粗细的精度水平和精细的混合精度仍然无法达到. 我们呈现 PaYN,一种算法-硬件共设计,通过分解计算(SC)使精度时间化,它将一个比特流的密度编码出一个值,并用一门将两个流相乘. 精度会变成一个流的运行时间:一个数据路径暴露出128个可选流长度,每个计算组都可以自己取出. 在算法层面上,分出两相的离线校正在计算预算下为每组分配流长 -- --首先来自测量重建错误,然后针对端到端的损失进行微调 -- -- 并发出一个紧凑的阈值表,从中推理使用廉价的操作统计来选择每个组的长度,不进行再培训和在线搜索. 在硬件层面,PaYN将SC systolic 阵列的设计空间正规化并扩展,并重组阵列以分期摊还在前作SC设计中占主导地位的流积记录器和每流积分器;阵列会以所选择的长度终止每个组的流. 在寄存器传输级 TSMC 22nm中执行,并在语言模型的每个匹配目标上,通过分流、传播、世界模型和语言工作负载、PaYN来提高模糊度,而不是统一度SC。 【该句原文】Holding perplexity within 1.10x of FP16, it cuts stream compute by 60-74%. 【该句原文】On 14B, at 1.03x of FP16, it reaches a 2.0x energy-delay product (EDP) reduction over a binary-parallel INT8 array. 在6.58比特上,它花费的能量比所有四种语言模型上的W6A6整数阵列少了19-24%,在FP16的通性上是1.03-1.09x.",
-    "takeaway": "【该句原文】On 14B, at 1.03x of FP16, it reaches a 2.0x energy-delay product (EDP) reduction over a binary-parallel INT8 array. 在6.58比特上,它花费的能量比所有四种语言模型上的W6A6整数阵列少了19-24%,在FP16的通性上是1.03-1.09x.",
-    "innovation": "1. 我们呈现 PaYN,一种算法-硬件共设计,通过分解计算(SC)使精度时间化,它将一个比特流的密度编码出一个值,并用一门将两个流相乘.；2. 在算法层面上,分出两相的离线校正在计算预算下为每组分配流长 -- --首先来自测量重建错误,然后针对端到端的损失进行微调 -- -- 并发出一个紧凑的阈值表,从中推理使用廉价的操作统计来选择每个组的长度,不进行再培训和在线搜索.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On 14B, at 1.03x of FP16, it reaches a 2.0x energy-delay product (EDP) reduction over a binary-parallel INT8 array.",
-      "At 6.58 bits, it spends 19-24% less energy than a W6A6 integer array on all four language models, at 1.03-1.09x of FP16 perplexity."
-    ],
-    "innovation_source": [
-      "We present PaYN, an algorithm-hardware co-design that makes precision temporal through stochastic computing (SC), which encodes a value in the density of a bit stream and multiplies two streams with a single gate.",
-      "At the algorithm level, a two-phase offline calibration allocates stream length per group under a compute budget -- first from measured reconstruction error, then fine-tuned against end-to-end loss -- and emits a compact threshold table from which inference selects each group's length using a cheap operand statistic with no retraining and no online search."
-    ]
+    "abstract_cn": "运算精度是降低深度神经网络（DNN）推理能耗和延迟的主要调节手段，但在传统二进制硬件上，精度是一种空间资源。每种受支持的位宽都需要专用计算单元，因此加速器只能提供少数几个粗粒度的精度档位，难以实现细粒度混合精度。本文提出算法与硬件协同设计方案 PaYN，通过随机计算（SC）将精度转化为时间维度上的可调参数。随机计算利用比特流中 1 的密度编码数值，仅需一个逻辑门即可实现两条比特流的乘法。精度由比特流的运行时长决定，单条数据通路提供 128 种可选的比特流长度，每个计算组均可独立选择。在算法层面，两阶段离线校准在计算预算约束下为各组分配比特流长度，先依据实测重构误差进行分配，再根据端到端损失进行微调，最终生成一张紧凑的阈值表。推理时，利用计算开销很低的操作数统计量查表，即可为各组选择比特流长度，无需重新训练或在线搜索。在硬件层面，PaYN 对随机计算脉动阵列的设计空间进行了形式化描述和拓展，并重构阵列，以分摊此前随机计算设计中占主要开销的比特流暂存寄存器和逐流累加器的成本。阵列在各组的比特流达到所选长度时终止该组的比特流。PaYN 采用台积电 22 nm 工艺进行寄存器传输级实现，并在卷积、扩散、世界模型和语言模型工作负载上进行评估。在语言模型上，PaYN 在所有目标值相同的对比中均比采用统一比特流长度的随机计算方案取得更低的困惑度。将困惑度控制在 FP16 的 1.10 倍以内时，PaYN 将比特流计算量减少了 60%–74%。在 14B 模型上，当困惑度为 FP16 的 1.03 倍时，其能量延迟积（EDP）降至二进制位并行 INT8 阵列的 1/2。在 6.58 位精度下，PaYN 在全部 4 个语言模型上的能耗均比 W6A6 整数阵列低 19%–24%，困惑度为 FP16 的 1.03–1.09 倍。",
+    "takeaway": "PaYN 通过逐组调节随机计算比特流长度，在语言模型困惑度不超过 FP16 的 1.10 倍时，将比特流计算量减少了 60%–74%。在 14B 模型上，当困惑度为 FP16 的 1.03 倍时，其能量延迟积降至二进制位并行 INT8 阵列的 1/2。",
+    "innovation": "1. 通过随机计算将精度映射到比特流运行时长，使单条数据通路支持 128 种可由各计算组独立选择的比特流长度；2. 提出受计算预算约束的两阶段离线校准方法，依据实测重构误差分配长度，再根据端到端损失微调并生成紧凑阈值表，推理时利用低开销操作数统计量选取长度，无需重新训练或在线搜索；3. 形式化描述并拓展随机计算脉动阵列的设计空间，重构阵列以分摊比特流暂存寄存器和逐流累加器的开销，并支持各组按所选长度终止比特流。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.12161",
@@ -243,16 +192,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.12161v1",
     "arxiv_url": "https://arxiv.org/abs/2612.12161v1",
     "source": "arxiv",
-    "abstract_cn": "Fault-Tolerant 量子计算机(FTQCs)使用错误校正来保护整个程序执行过程中的程序克比特. 现代FTQC架构使用表面代码来进行计算. 然而,由于表面代码低效地存储了程序qubits,FTQCs取而代之的是使用量子低密度对等检查(QLDPC)代码来高效地存储闲置程序qubits. 表面代码计算子系统与 QLDPC 代码内存子系统组成了 存储层次结构. 理想的情况是,计算子系统应快到能最大限度地发挥性能. 内存子系统应该有很高的能力来存储许多程序qubit. 不幸的是,目前没有任何单一的硬件平台既支持高指令吞吐量,也支持高容量。 在本文中,我们用一个分解的存储层次结构来研究FTQCs,其中计算子系统的执行使用能够高指令吞吐量的硬件(如超导),内存子系统的执行使用能够实现高容量的硬件(如中性原子). 在被分解的 FTQC (DA-FTQC)中,内存子系统比计算子系统慢1000x. 【该句原文】Our studies find that high memory access latency coupled with suboptimal memory access scheduling causes DA-FTQCs to be 13.4x slower than an idealized (fast and high capacity) FTQC. 为此,我们提出High-Intensity (HINT)内存访问调度器. HINT优化内存流,用于 (1)计算强度,或每个内存访问完成的计算数量; (2)内存水平平行,或同时完成的内存访问量. HINT将DA-FTQC相对于理想的减速从13.4x降低到1.8x,弥补了93.7%的性能差距.",
-    "takeaway": "HINT将DA-FTQC相对于理想的减速从13.4x降低到1.8x,弥补了93.7%的性能差距.",
-    "innovation": "1. 为此,我们提出High-Intensity (HINT)内存访问调度器.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "HINT reduces the slowdown of a DA-FTQC relative to ideal from 13.4x to 1.8x, bridging 93.7% of the performance gap."
-    ],
-    "innovation_source": [
-      "To this end, we propose the High-Intensity (HINT) memory access scheduler."
-    ]
+    "abstract_cn": "容错量子计算机（FTQC）利用纠错机制，在程序执行全过程中保护程序量子比特。现代 FTQC 架构使用表面码进行计算。然而，由于表面码存储程序量子比特的效率较低，FTQC 转而使用量子低密度奇偶校验（QLDPC）码高效存储空闲的程序量子比特。采用表面码的计算子系统与采用 QLDPC 码的存储子系统共同构成存储层次结构。理想情况下，计算子系统应具备较高的运行速度，以最大限度地提高性能。存储子系统则应具备较大的容量，以存储大量程序量子比特。遗憾的是，目前尚无单一硬件平台能够同时提供高指令吞吐量和大容量。\n\n本文研究采用解耦式存储层次结构的 FTQC，其中计算子系统使用可提供高指令吞吐量的硬件（如超导硬件）实现，存储子系统使用可实现大容量的硬件（如中性原子硬件）实现。在解耦式 FTQC（DA-FTQC）中，存储子系统的运行速度仅为计算子系统的 1/1000。研究发现，存储访问延迟高，加之存储访问调度不够理想，使得 DA-FTQC 的执行时间达到理想化 FTQC（兼具高速和大容量）的 13.4 倍。为此，我们提出高强度（HINT）存储访问调度器。HINT 从两个方面优化存储访问序列，一是计算强度，即每次存储访问所完成的计算量，二是存储级并行度，即并发执行的存储访问量。HINT 将 DA-FTQC 相对理想系统的执行时间倍数从 13.4 倍降至 1.8 倍，弥合了 93.7% 的性能差距。",
+    "takeaway": "在存储子系统速度仅为计算子系统 1/1000 的解耦式容错量子计算机中，HINT 将相对理想化高速大容量 FTQC 的执行时间倍数从 13.4 倍降至 1.8 倍，弥合了 93.7% 的性能差距。",
+    "innovation": "1. 研究采用异构硬件分别实现高吞吐量计算子系统和大容量存储子系统的解耦式 FTQC，量化高访存延迟与调度不佳共同造成的性能损失；2. 提出 HINT 存储访问调度器，通过优化访存序列，同时提高每次访存所完成的计算量和存储访问的并行度。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.12096",
@@ -273,14 +216,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.12096v1",
     "arxiv_url": "https://arxiv.org/abs/2612.12096v1",
     "source": "arxiv",
-    "abstract_cn": "基于可再配置原子阵列(RAAs)的中-原子量子计算已经出现,成为可扩展量子计算的一个有希望的平台,提供大型原子阵列,高真能操作,可再配置的连通性. 与固定连接架构不同,RAAs可以物理上迁移原子,将相互作用的qubit带入需要的Rydberg相互作用范围内,从而减少对SWAP-based路由的需要. 然而,这种灵活性引入了涉及原子放置、SLM-AOD转移、移动和闸门调度的相互依存的汇编决定。 在保持电路依赖性和硬件限制的同时,高效地协调这些决定,仍然是中原子编译的关键挑战. 在本文中,我们提出一个可核查的智能体式编译框架,使用大型语言模型(LLM)代理从电路结构和中性原子硬件限制中合成闪烁绘图. 我们进一步引入了Neutral-Atom MLIR (NA-MLIR)方言,明确代表了架构上的具体操作,包括原子放置,SLM-AOD转移,运动,拉曼操作,和雷德伯格相互作用等. 由于LLM-generated绘图无法通过构建来假定正确,因此确定性验证器检查逻辑依赖性,原子映射和移动,以及符合硬件的闸门执行,返回被检测到的违反情况进行再合成. 我们从忠诚度、执行延迟和原子移动起伏的角度,对照既定的中原子编译器,对QASMBench电路框架进行评估。 我们还通过分析智能体式管道产生有效汇编结果的能力,对不同LLMs管道的可靠性和可扩展性进行评估。 结果表明,结合智能体式绘图、特定结构的中间代表以及硬件意识中和原子汇编的确定性核查是可行的。",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 在本文中,我们提出一个可核查的智能体式编译框架,使用大型语言模型(LLM)代理从电路结构和中性原子硬件限制中合成闪烁绘图.；2. 我们进一步引入了Neutral-Atom MLIR (NA-MLIR)方言,明确代表了架构上的具体操作,包括原子放置,SLM-AOD转移,运动,拉曼操作,和雷德伯格相互作用等.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "In this paper, we propose a verifiable agentic compilation framework that uses large language model (LLM) agents to synthesize shuttling mappings from circuit structure and neutral atom hardware constraints.",
-      "We further introduce a Neutral-Atom MLIR (NA-MLIR) dialect that explicitly represents architecture specific operations, including atom placement, SLM-AOD transfer, movement, Raman operations, and Rydberg interactions."
-    ]
+    "abstract_cn": "基于可重构原子阵列（RAA）的中性原子量子计算能够提供大规模原子阵列、高保真度操作和可重构的连接关系，已成为颇具前景的可扩展量子计算平台。与连接关系固定的架构不同，RAA 可以通过物理移动原子，使需要相互作用的量子比特进入所需的里德伯相互作用范围，从而减少对基于 SWAP 门的路由的需求。然而，这种灵活性也使原子布局、SLM-AOD 转移、原子移动和量子门调度等编译决策相互依赖。如何在满足电路依赖关系和硬件约束的同时高效协调这些决策，仍是中性原子量子编译面临的关键挑战。本文提出一种可验证的智能体编译框架，利用大语言模型（LLM）智能体，根据电路结构和中性原子硬件约束合成原子穿梭映射方案。我们进一步引入中性原子 MLIR（NA-MLIR）方言，显式表示架构特有的操作，包括原子布局、SLM-AOD 转移、原子移动、拉曼操作和里德伯相互作用。由于无法假定 LLM 生成的映射方案在构造时就能保证正确性，框架采用确定性验证器检查逻辑依赖关系、原子映射与移动，以及量子门执行是否符合硬件约束，并将检测到的违规情况反馈给智能体以重新合成映射方案。我们在 QASMBench 电路上评估该框架，并从保真度、执行延迟和原子移动开销方面与已有的中性原子编译器进行比较。此外，我们还分析了智能体编译流程在采用不同 LLM 时生成有效编译结果的能力，以评估其可靠性和可扩展性。结果表明，将智能体映射、架构专用中间表示和确定性验证结合起来，用于硬件感知的中性原子量子编译是可行的。",
+    "takeaway": "QASMBench 电路上的评估表明，将 LLM 智能体映射、NA-MLIR 和确定性验证结合起来用于硬件感知的中性原子量子编译是可行的。摘要未给出相对已有编译器的量化性能结果。",
+    "innovation": "1. 提出可验证的智能体编译框架，利用 LLM 智能体根据电路结构和中性原子硬件约束合成原子穿梭映射方案；2. 引入 NA-MLIR 方言，显式表示原子布局、SLM-AOD 转移、原子移动、拉曼操作和里德伯相互作用等架构专用操作；3. 引入确定性验证器，检查逻辑依赖关系、原子映射与移动以及量子门执行的硬件合规性，并反馈违规情况以重新合成映射方案。",
+    "enrichment_method": "codex"
   }
 ]
