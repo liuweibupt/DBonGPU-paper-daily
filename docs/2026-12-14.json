@@ -1,0 +1,138 @@
+[
+  {
+    "id": "2612.18682",
+    "title": "Machine-Checking Two Years of Database Theory Complexity Results, with Logic and with Machines",
+    "authors": [
+      "Pierre Senellart",
+      "Anton Gnatenko"
+    ],
+    "abstract": "Hardness and completeness results are among the most common contributions of database theory papers, and their proofs are almost never machine-checked. We report an experimental study of these foundations of the field: whether such results can be machine-checked, and at what cost, for every result of two years of PODS and ICDT stated for a class that both libraries of the study define, 134 results from 36 papers. A language model formalizes each result in Lean from the published text, on its own, with no statement assumed and no human help with the proofs, in two settings: one based on descriptive complexity, where complexity classes are defined by logics and hardness by first-order reductions, and one based on Turing machines. Of these, 115 are proved in at least one setting, at a median cost of 21.42 US dollars with logic and 9.43 US dollars with machines; only 9 are out of reach in both, and 7 after a second attempt. For 10 results, the claim or its proof does not hold as published, one of them because the main theorem of its paper fails in one direction; among proved results, 11 require a correction to the published proof. Each of the 99 results proved with logic is obtained through first-order reductions, which strengthens most of the published results, stated with polynomial-time or logarithmic-space reductions. Two contributions make the study possible. The first is a Lean library for descriptive complexity, with a catalog of problems complete under first-order reductions that covers Karp's 21 problems and, for #P, counting problems under parsimonious and one-call reductions. The second is a protocol under which the formal statement remains trustworthy: a problem definition common to both settings and reviewed against the paper, a claim fixed in advance, and a proof, each checked mechanically.",
+    "published_date": "2026-12-11T15:24:13Z",
+    "updated_date": "2026-12-11T15:24:13Z",
+    "categories": [
+      "cs.DB",
+      "cs.LO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.18682v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.18682v1",
+    "source": "arxiv",
+    "score": 0.1958946430683136,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Hardness and completeness results are among the most common contributions of database theory papers, and their proofs are almost never machine-checked. We report an experimental study of these foundations of the field: whether such results can be machine-checked, and at what cost, for every result o...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.18629",
+    "title": "New Compilation Lower Bounds for Lineages",
+    "authors": [
+      "Stefan Mengel",
+      "Harry Vinall-Smeeth"
+    ],
+    "abstract": "An important object in database theory is the lineage of a query over a database, which intuitively encodes information about why a query result is non-empty. In this paper we ask: for which conjunctive queries does this lineage have a polynomial sized representation as a d-DNNF circuit? One reason for studying this is that we can perform probabilistic query evaluation via weighted model counting on the lineage. Since the lineage is a DNF, for which weighted model counting is hard, a natural approach -- known as grounded inference -- transforms the lineage into a tractable circuit where weighted model counting can be done efficiently. The class d-DNNF is a very general such circuit class and includes classes such as OBDD and dec-DNNF, which have been previously studied in this setting. Thus, d-DNNF lower bounds show the limits of grounded inference.\n  It is known from previous work that if a query is hierarchical then its lineage always admits polynomial sized circuit representations and that, assuming FP $\\ne$ #P, no other query has this property. Our main result is to make the lower bound unconditional, by proving a circuit lower bound against d-DNNF. A major barrier to proving this result, was that no separation of DNF and d-DNNF was known. Indeed this has been an open question for over 25 years. Our main technical contribution is to break through this barrier by demonstrating a lineage which has a quadratic-sized DNF but such that any equivalent d-DNNF has exponential size.",
+    "published_date": "2026-12-11T14:59:22Z",
+    "updated_date": "2026-12-11T14:59:22Z",
+    "categories": [
+      "cs.DB",
+      "cs.CC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.18629v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.18629v1",
+    "source": "arxiv",
+    "score": 0.18068496823310853,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：An important object in database theory is the lineage of a query over a database, which intuitively encodes information about why a query result is non-empty. In this paper we ask: for which conjunctive queries does this lineage have a polynomial sized representation as a d-DNNF circuit。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.17791",
+    "title": "CleanBench: A Real-World Benchmark for Unsupervised Data Cleaning",
+    "authors": [
+      "Kaiwen Chen",
+      "Yeye He",
+      "Tal Kariv",
+      "Itay Ariav",
+      "Yair Helman",
+      "Surajit Chaudhuri"
+    ],
+    "abstract": "Detecting and repairing errors in tables is hard, because real errors are rare, and real-world tables are full of unfamiliar but legitimate values that can resemble errors. For these reasons, building benchmarks by labeling real errors exhaustively is also hard, and existing benchmarks rely mostly on only a handful of tables ($\\sim$10) that have been reused repeatedly, many with synthetically injected errors that are not very realistic and prone to overfitting. We present CleanBench, the first large-scale benchmark of naturally occurring errors from 1,000 real-world tables. It contains a comprehensive label of 1,409 labeled erroneous cells out of 364,804 total cells, covering diverse error types such as spelling mistakes, formatting problems, and inconsistencies. We present a new and reproducible method that allows us to scale labeling, using LLM-generated candidates followed by careful human verification, with precise statistical guarantees on label quality and coverage. CleanBench enables a systematic evaluation of diverse data-cleaning techniques on real errors, which we believe is an important step toward supporting future research in this area.\n  Code and data used in this study are available at https://github.com/kckevinchen/cleanbenchfull",
+    "published_date": "2026-12-11T00:10:13Z",
+    "updated_date": "2026-12-11T00:10:13Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.17791v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.17791v1",
+    "source": "arxiv",
+    "score": 0.14780649542808533,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Detecting and repairing errors in tables is hard, because real errors are rare, and real-world tables are full of unfamiliar but legitimate values that can resemble errors. For these reasons, building benchmarks by labeling real errors exhaustively is also hard, and existing benchmarks rely mostly o...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.18850",
+    "title": "GReDI: Relational Database Imputation via Conditional Heterogeneous Graph Diffusion",
+    "authors": [
+      "Yaqi Yang",
+      "Ziqi Xu",
+      "Yongli Ren",
+      "Xin Zheng"
+    ],
+    "abstract": "Relational databases (RDBs) have attracted increasing attention for representing structured tabular data through multiple tables connected by primary-foreign key relations. Despite recent advances in predictive learning, RDB missing value imputation remains largely unexplored. Unlike single-table imputation, RDB imputation faces several unique challenges, including cross-table dependency capture, complex relational topology learning, and the trade-off between distribution alignment and imputation quality. To address these challenges, we propose the first generative and conditional heterogeneous graph learning framework for relational database imputation, namely conditional heterogeneous Graph diffusion based Relational Database Imputation, dubbed GReDI. Specifically, our proposed GReDI contains three core submodules, including (1) dynamic observation-aware diffusion, (2) intra-table attribute dependency modeling, and (3) distribution-imputation representation consistency, enabling effective and accurate imputation of missing values in RDBs. We further introduce a comprehensive evaluation scheme covering four real-world RDB datasets with four missingness ratios, eleven baseline methods, and three evaluation metrics. Across more than 700 experimental cases, GReDI consistently demonstrates its superior performance for RDB imputation.",
+    "published_date": "2026-12-11T17:10:07Z",
+    "updated_date": "2026-12-11T17:10:07Z",
+    "categories": [
+      "cs.LG",
+      "cs.DB"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.18850v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.18850v1",
+    "source": "arxiv",
+    "score": 0.14511986017227174,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究异构计算相关技术。\n\n核心内容：Relational databases (RDBs) have attracted increasing attention for representing structured tabular data through multiple tables connected by primary-foreign key relations. Despite recent advances in predictive learning, RDB missing value imputation remains largely unexplored。",
+    "takeaway": "本文聚焦异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 异构 CPU-GPU 协同执行策略"
+  },
+  {
+    "id": "2612.18626",
+    "title": "Cypher2Text: Schema-Guided Generation with Structural Encoding and Large Language Models",
+    "authors": [
+      "Sriom Chakrabarti",
+      "Arijit Khan",
+      "Borun Shi",
+      "Makbule Gulcin Ozsoy"
+    ],
+    "abstract": "Cypher, Neo4j's graph query language, represents directed paths, variable-length traversals, and topological constraints that differ fundamentally from SQL. Although Text2Cypher generation has received growing attention, the reverse task, Cypher2Text, translating Cypher queries into faithful natural language explanations, remains largely unexplored. We propose CSEncoder, a schema-aware retrieval-augmented framework that models Cypher's structural and directional properties. It integrates semantic embeddings, AST-based shortest-path features, Magnetic Laplacian positional encodings, and an IDF-based rarity-aware bias, combined with structure-aware contrastive fine-tuning, to retrieve structurally aligned Cypher-text exemplars. These examples are used with schema-conditioned chain-of-thought prompting under full, pruned, and no-schema settings. Using a Round-Trip evaluation protocol (Cypher $\\rightarrow$ Text $\\rightarrow$ Cypher), CSEncoder improves Execution Accuracy and Exact Match across benchmark datasets, demonstrating the importance of structure-aware retrieval and schema context for reliable Cypher2Text generation. Our code and data are available at https://github.com/iamsriom/KDD2027_Cypher2Text.",
+    "published_date": "2026-12-11T14:55:40Z",
+    "updated_date": "2026-12-11T14:55:40Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.18626v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.18626v1",
+    "source": "arxiv",
+    "score": 0.11756052821874619,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Cypher, Neo4j's graph query language, represents directed paths, variable-length traversals, and topological constraints that differ fundamentally from SQL. Although Text2Cypher generation has received growing attention, the reverse task, Cypher2Text, translating Cypher queries into faithful natural...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  }
+]
