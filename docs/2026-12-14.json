@@ -21,9 +21,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Hardness and completeness results are among the most common contributions of database theory papers, and their proofs are almost never machine-checked. We report an experimental study of these foundations of the field: whether such results can be machine-checked, and at what cost, for every result o...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "困难性和完备性结果是数据库理论论文中最常见的贡献之一，但其证明几乎从未经过机器检验。我们对这一领域的理论基础开展了一项实验研究，考察此类结果能否通过机器检验，以及所需的成本。研究涵盖了 PODS 和 ICDT 两年间发表的论文中，针对本研究所用的两个库均有定义的复杂度类给出的全部结果，共计 36 篇论文中的 134 项结果。语言模型根据已发表的文本，在两种体系下独立使用 Lean 对每项结果进行形式化，不将任何待证命题作为假设，证明过程也没有人工协助。一种体系基于描述复杂性，用逻辑定义复杂度类，用一阶归约定义困难性，另一种体系基于图灵机。其中，115 项结果在至少一种体系下得到证明，基于逻辑和基于图灵机的证明成本中位数分别为 21.42 美元和 9.43 美元。仅有 9 项结果在两种体系下均未能证明，第 2 次尝试后这一数字降至 7 项。有 10 项结果的命题或证明按发表时的表述并不成立，其中 1 项是因为所在论文的主定理有一个方向不成立。在已证明的结果中，有 11 项需要修正已发表的证明。基于逻辑证明的 99 项结果均通过一阶归约得到，这加强了其中大多数原本采用多项式时间归约或对数空间归约表述的已发表结果。两项贡献使本研究得以开展。第一项是一个用于描述复杂性的 Lean 库，其中收录了在一阶归约下完备的问题，涵盖 Karp 的 21 个问题，以及针对 #P 的、在保数归约和单次调用归约下的计数问题。第二项是一套保障形式化陈述可信度的协议。两种体系共用同一份经对照论文审核的问题定义，待证命题预先固定，问题定义、待证命题和证明均分别接受机器检验。",
+    "takeaway": "在 36 篇论文的 134 项结果中，语言模型在无人协助证明的情况下，使用 Lean 在至少一种体系下证明了 115 项，基于逻辑和图灵机的证明成本中位数分别为 21.42 美元和 9.43 美元。基于逻辑证明的 99 项结果均采用一阶归约，加强了其中大多数已发表的结果。",
+    "innovation": "1. 构建描述复杂性的 Lean 库，收录一阶归约下的完备问题，覆盖 Karp 的 21 个问题及 #P 中涉及保数归约和单次调用归约的计数问题；2. 提出形式化陈述可信度保障协议，在两种体系中共用经对照原论文审核的问题定义，预先固定待证命题，并分别对问题定义、待证命题和证明进行机器检验。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.18629",
@@ -47,9 +48,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：An important object in database theory is the lineage of a query over a database, which intuitively encodes information about why a query result is non-empty. In this paper we ask: for which conjunctive queries does this lineage have a polynomial sized representation as a d-DNNF circuit。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "数据库理论中的一个重要研究对象是查询在数据库上的血缘表达式（lineage）。直观而言，它编码了查询结果为何非空的信息。本文研究哪些合取查询的血缘表达式可以用多项式规模的 d-DNNF 电路表示。研究这一问题的一个原因是，我们可以通过对血缘表达式进行加权模型计数来求值概率查询。由于血缘表达式采用析取范式（DNF），而对 DNF 进行加权模型计数是困难的，因此一种自然的方法是将血缘表达式转换为可高效进行加权模型计数的易处理电路，这种方法称为实例化推理（grounded inference）。d-DNNF 是一类非常通用的此类电路，包含此前在这一场景下已有研究的 OBDD 和 dec-DNNF 等电路类。因此，d-DNNF 的下界揭示了实例化推理的局限。\n\n已有研究表明，如果查询是层次化的，其血缘表达式总能用多项式规模的电路表示，并且在 FP ≠ #P 的假设下，其他查询均不具备这一性质。我们的主要结果是通过证明 d-DNNF 的电路规模下界，消除了该下界对上述假设的依赖。证明这一结果的一大障碍在于，此前尚无已知结果能够分离 DNF 和 d-DNNF。事实上，这一问题已悬而未决超过 25 年。我们的主要技术贡献是突破了这一障碍，给出了一个具有二次规模 DNF 表示的血缘表达式，而任何与之等价的 d-DNNF 都具有指数规模。",
+    "takeaway": "论文无条件证明了非层次化合取查询的血缘表达式无法保证具有多项式规模的 d-DNNF 表示，消除了此前对 FP ≠ #P 假设的依赖。作者构造的血缘表达式具有二次规模的 DNF 表示，但任何等价的 d-DNNF 都具有指数规模，解决了悬而未决超过 25 年的分离问题。",
+    "innovation": "1. 构造具有二次规模 DNF 表示、但任何等价 d-DNNF 均需指数规模的查询血缘表达式，证明 DNF 与 d-DNNF 的规模分离；2. 证明针对 d-DNNF 的无条件电路规模下界，解除非层次化合取查询血缘表示下界对 FP ≠ #P 假设的依赖。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.17791",
@@ -76,9 +78,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Detecting and repairing errors in tables is hard, because real errors are rare, and real-world tables are full of unfamiliar but legitimate values that can resemble errors. For these reasons, building benchmarks by labeling real errors exhaustively is also hard, and existing benchmarks rely mostly o...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "检测和修复表格中的错误十分困难，因为真实错误很少见，而现实世界的表格中充满了看似错误、实际却合法的陌生取值。出于同样的原因，通过穷尽标注真实错误来构建基准也很困难。现有基准大多仅依赖少数反复使用的表格（约 10 张），其中许多表格含有人工注入的合成错误，这些错误与现实情况不够相符，容易导致过拟合。我们推出 CleanBench，这是首个汇集 1,000 张真实表格中自然发生错误的大规模基准。CleanBench 对总计 364,804 个单元格进行了全面的错误标注，共标出 1,409 个错误单元格，涵盖拼写错误、格式问题和不一致等多种错误类型。我们提出了一种新的、可复现的方法，先由大语言模型（LLM）生成候选错误，再由人工仔细核验，从而实现大规模标注，并为标注质量和覆盖率提供精确的统计保证。CleanBench 支持在真实错误上系统评估多种数据清洗技术，我们认为这是支持该领域未来研究的重要一步。\n\n本研究所用的代码和数据见 https://github.com/kckevinchen/cleanbenchfull",
+    "takeaway": "CleanBench 汇集了 1,000 张真实表格，在 364,804 个单元格中标出 1,409 个自然发生错误的单元格，可用于系统评估多种数据清洗技术。其标注方法结合大语言模型生成候选错误与人工核验，并为标注质量和覆盖率提供统计保证。",
+    "innovation": "1. 构建首个汇集 1,000 张真实表格中自然发生错误的大规模基准 CleanBench，覆盖拼写错误、格式问题和不一致等多种错误类型；2. 提出可复现的大规模标注方法，由大语言模型生成候选错误，再经人工仔细核验，并为标注质量和覆盖率提供精确的统计保证。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.18850",
@@ -104,9 +107,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究异构计算相关技术。\n\n核心内容：Relational databases (RDBs) have attracted increasing attention for representing structured tabular data through multiple tables connected by primary-foreign key relations. Despite recent advances in predictive learning, RDB missing value imputation remains largely unexplored。",
-    "takeaway": "本文聚焦异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 异构 CPU-GPU 协同执行策略"
+    "abstract_cn": "关系数据库（RDB）通过由主外键关系连接的多张表来表示结构化表格数据，日益受到关注。尽管预测学习近期取得了进展，关系数据库中的缺失值填补仍鲜有研究。与单表填补相比，关系数据库填补面临若干特有挑战，包括捕获跨表依赖关系、学习复杂的关系拓扑结构，以及权衡分布对齐与填补质量。为应对这些挑战，我们提出了首个用于关系数据库填补的生成式条件异构图学习框架，即基于条件异构图扩散的关系数据库填补框架 GReDI。具体而言，GReDI 包含 3 个核心子模块，分别为（1）动态观测感知扩散、（2）表内属性依赖关系建模和（3）分布与填补的表示一致性，使其能够有效、准确地填补关系数据库中的缺失值。我们还提出了一套全面的评估方案，涵盖 4 个真实世界的关系数据库数据集、4 种缺失比例、11 种基线方法和 3 项评估指标。在超过 700 个实验案例中，GReDI 在关系数据库填补任务上始终表现出优越的性能。",
+    "takeaway": "在涵盖 4 个真实关系数据库数据集、4 种缺失比例、11 种基线方法和 3 项评估指标的超过 700 个实验案例中，GReDI 在关系数据库缺失值填补任务上持续表现出性能优势。",
+    "innovation": "1. 提出首个用于关系数据库缺失值填补的生成式条件异构图学习框架 GReDI，采用条件异构图扩散，整合动态观测感知扩散、表内属性依赖关系建模以及分布与填补的表示一致性 3 个核心子模块；2. 提出覆盖 4 个真实关系数据库数据集、4 种缺失比例、11 种基线方法和 3 项评估指标的综合评估方案。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.18626",
@@ -131,8 +135,9 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Cypher, Neo4j's graph query language, represents directed paths, variable-length traversals, and topological constraints that differ fundamentally from SQL. Although Text2Cypher generation has received growing attention, the reverse task, Cypher2Text, translating Cypher queries into faithful natural...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "Neo4j 的图查询语言 Cypher 能够表示有向路径、变长遍历和拓扑约束，这些特性与 SQL 有根本区别。尽管从文本生成 Cypher 查询（Text2Cypher）日益受到关注，其逆向任务 Cypher2Text，即将 Cypher 查询忠实地翻译成自然语言解释，仍鲜有研究。我们提出 CSEncoder，这是一个感知数据库模式的检索增强框架，能够对 Cypher 的结构和方向特性进行建模。该框架整合了语义嵌入、基于抽象语法树（AST）的最短路径特征、磁拉普拉斯算子位置编码，以及基于逆文档频率（IDF）的稀有性感知偏置，并结合结构感知的对比微调，检索与输入查询结构匹配的 Cypher–文本示例。在提供完整模式、提供剪枝后的模式和不提供模式 3 种设置下，我们将这些示例与以模式信息为条件的思维链提示结合使用。采用往返评估协议（Cypher → 文本 → Cypher）进行评估时，CSEncoder 在多个基准数据集上均提高了执行准确率和精确匹配率，表明结构感知检索和模式上下文对可靠生成 Cypher 查询的自然语言解释十分重要。代码和数据见 https://github.com/iamsriom/KDD2027_Cypher2Text。",
+    "takeaway": "在 Cypher → 文本 → Cypher 的往返评估中，CSEncoder 在多个基准数据集上均提高了执行准确率和精确匹配率，表明结构感知检索和数据库模式上下文有助于生成忠实的 Cypher 查询解释。",
+    "innovation": "1. 提出感知数据库模式的检索增强框架 CSEncoder，融合语义嵌入、基于 AST 的最短路径特征、磁拉普拉斯算子位置编码和基于 IDF 的稀有性感知偏置，结合结构感知的对比微调，检索结构匹配的 Cypher–文本示例；2. 将检索示例与以模式信息为条件的思维链提示结合，在完整模式、剪枝模式和无模式 3 种设置下生成自然语言解释；3. 采用 Cypher → 文本 → Cypher 的往返评估协议，以执行准确率和精确匹配率评估生成结果。",
+    "enrichment_method": "codex"
   }
 ]
