@@ -1,0 +1,335 @@
+[
+  {
+    "id": "2612.22645",
+    "title": "Selective Partial Sum Reuse for Bit-Sliced Matrix Multiplication",
+    "authors": [
+      "Yuta Nagahara",
+      "Takuto Nakamori",
+      "Yuki Ichikawa",
+      "Hikari Otsuka",
+      "Tatsuya Kaneko",
+      "Thiem Van Chu",
+      "Masato Motomura",
+      "Daichi Fujiki"
+    ],
+    "abstract": "Bit-slicing for GEMM computation has become a widely adopted technique for accelerating quantized DNNs, replacing costly integer multiplications with lightweight shift-and-add operations and naturally exposing bit-level sparsity. However, bit-level sparsity alone typically eliminates only about half of the additions. Although prior studies have attempted to go beyond this limit through comprehensive reuse of partial sums across all exposed bit-vector patterns, this approach requires costly routing or exponentially growing lookup tables, limiting scalability under practical hardware budgets.\n  To overcome this limitation, we shift from comprehensive reuse to selective reuse, which retains only a compact set of high-contribution recurring patterns, termed hot patterns. We realize this principle through an algorithm-architecture co-design framework consisting of Hot Pattern Encoding (HPE) and Hot Pattern Precompute Caching (HPPC). HPE constructs a budgeted set of hot patterns while accounting for pattern overlap and encodes their dependency-ordered definitions and reuse locations. HPPC consumes this representation to materialize and cache the selected pattern sums on chip and reuse them through lightweight direct lookups on a shared datapath. By decoupling reuse-scope size from pattern-cache capacity, the framework enables fine-grained performance-resource tradeoffs while preserving substantial reuse benefits. Across the evaluated LLM weight GEMMs, HPPC achieves geometric-mean speedups of 1.32$\\times$ and 1.38$\\times$ over state-of-the-art dependency-based and LUT-based accelerators, respectively.",
+    "published_date": "2026-12-14T16:37:44Z",
+    "updated_date": "2026-12-14T16:37:44Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.22645v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.22645v1",
+    "source": "arxiv",
+    "abstract_cn": "用于GEMM计算位切换已成为一种被广泛采纳的加速量化DNNs的技术,它用轻量级的转动和加载操作取代了昂贵的整数乘法,自然地暴露了位切换性. 然而,单是比特级的垃圾邮件通常只消除约一半的添加. 虽然先前的研究试图通过对所有暴露的位变量模式全面重新使用部分量来超越这一限度,但这种方法需要昂贵的路由或指数增长的检索表,限制了实际硬件预算下的可扩展性。 为了克服这一限制,我们从全面再利用转向选择性再利用,这只保留一套紧凑的高贡献重复模式,称为热模式。 我们通过一个由Hot图案编码(HPE)和Hot图案预计算Caching(HPPC)组成的算法-architecture协同设计框架,实现了这一原则. HPE 构建一套编入预算的热模式,同时考虑模式重叠,并编码其依附顺序定义和再利用位置. HPPC 消耗这种表示实现并缓存芯片上选定的图案金额,并通过对共享数据路径的轻量级直接检查加以再利用。 该框架通过将再利用范围与模式-缓冲能力脱钩,可以进行精细的性能资源权衡,同时保留大量的再利用效益。 在整个评价中,LLM重量GEMMs,HPPC分别比最先进的依赖性加速器和LUT-based加速器达到1.32×和1.38×的几何-平均值速度.",
+    "takeaway": "在整个评价中,LLM重量GEMMs,HPPC分别比最先进的依赖性加速器和LUT-based加速器达到1.32×和1.38×的几何-平均值速度.",
+    "innovation": "1. 我们通过一个由Hot图案编码(HPE)和Hot图案预计算Caching(HPPC)组成的算法-architecture协同设计框架,实现了这一原则.；2. HPE 构建一套编入预算的热模式,同时考虑模式重叠,并编码其依附顺序定义和再利用位置.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across the evaluated LLM weight GEMMs, HPPC achieves geometric-mean speedups of 1.32× and 1.38× over state-of-the-art dependency-based and LUT-based accelerators, respectively."
+    ],
+    "innovation_source": [
+      "We realize this principle through an algorithm-architecture co-design framework consisting of Hot Pattern Encoding (HPE) and Hot Pattern Precompute Caching (HPPC).",
+      "HPE constructs a budgeted set of hot patterns while accounting for pattern overlap and encodes their dependency-ordered definitions and reuse locations."
+    ]
+  },
+  {
+    "id": "2612.22502",
+    "title": "AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures",
+    "authors": [
+      "Junbin Long",
+      "Saitao Zhang",
+      "Zhong Sun"
+    ],
+    "abstract": "Matrix inversion (INV) is a key primitive in scientific computing, machine learning, and signal processing. Although recent progress has been made toward high-precision and scalable analog matrix inversion, there remains a lack of comprehensive tools for evaluating architectural performance, especially in the presence of hardware non-idealities. We present AMISim, a circuit-to-system modeling framework for high-precision and scalable analog INV architectures. AMISim integrates circuit-level and system-level models to capture the impact of hardware non-idealities on computational accuracy, as well as the influence of parameter configurations on overall system performance. The framework evaluates key metrics including area, latency, and energy from the circuit level to the system level. The framework is validated against SPICE, demonstrating close output agreement and substantial simulation speedups. A Kalman-filter case study evaluated using AMISim further shows that analog INV achieves 12.9x and 3.6x speedups and 24.4x and 3.8x higher energy efficiencies over CPU and GPU solvers, respectively, at comparable solution accuracy. These results demonstrate AMISim's effectiveness for early-stage evaluation of analog INV systems.",
+    "published_date": "2026-12-14T15:31:44Z",
+    "updated_date": "2026-12-14T15:31:44Z",
+    "categories": [
+      "cs.AR",
+      "cs.DC"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.22502v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.22502v1",
+    "source": "arxiv",
+    "abstract_cn": "矩阵反演(INV)是科学计算,机器学习,和信号处理中的关键原始. 虽然最近在高精度和可扩展的模拟矩阵反演方面取得了进展,但仍然缺乏评价建筑性能的综合工具,特别是在硬件非理想的情况下。 我们提出AMISim,是用于高精度和可缩放模拟INV架构的电路对系统模型框架. AMISim集成电路级和系统级模型,以捕捉硬件非理想对计算精度的影响,以及参数配置对整体系统性能的影响. 该框架评价了从电路到系统一级的主要衡量标准,包括面积、耐久性和能量。 参照SPICE对框架进行验证,显示近似输出协议和大量模拟速度. 一项使用AMISim进行评价的Kalman-filter案例研究进一步表明,模拟INV分别比CPU和GPU溶液精度达到12.9x和3.6x加速和24.4x和3.8x更高的能效。 这些结果表明AMISim对模拟INV系统的早期评价是有效的。",
+    "takeaway": "一项使用AMISim进行评价的Kalman-filter案例研究进一步表明,模拟INV分别比CPU和GPU溶液精度达到12.9x和3.6x加速和24.4x和3.8x更高的能效。",
+    "innovation": "1. 我们提出AMISim,是用于高精度和可缩放模拟INV架构的电路对系统模型框架.；2. AMISim集成电路级和系统级模型,以捕捉硬件非理想对计算精度的影响,以及参数配置对整体系统性能的影响.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "A Kalman-filter case study evaluated using AMISim further shows that analog INV achieves 12.9x and 3.6x speedups and 24.4x and 3.8x higher energy efficiencies over CPU and GPU solvers, respectively, at comparable solution accuracy."
+    ],
+    "innovation_source": [
+      "We present AMISim, a circuit-to-system modeling framework for high-precision and scalable analog INV architectures.",
+      "AMISim integrates circuit-level and system-level models to capture the impact of hardware non-idealities on computational accuracy, as well as the influence of parameter configurations on overall system performance."
+    ]
+  },
+  {
+    "id": "2612.22383",
+    "title": "MOCHA: Modeling and Optimization of Carbon for Hybrid-Bonded LLM Accelerators",
+    "authors": [
+      "Hongbang Wu",
+      "Yuan Xie",
+      "Chen Bai",
+      "Wei Zhang"
+    ],
+    "abstract": "The rapid proliferation of Large Language Models (LLMs) imposes unprecedented demands on LLM accelerators, contributing to a growing share of global environmental footprints. While emerging hybrid bonding technologies offer a promising pathway toward high-bandwidth, energy-efficient computing, their end-to-end environmental impact remains poorly understood. To address this gap, we present MOCHA, the first lifecycle carbon modeling framework designed specifically for hybrid-bonded LLM accelerators, spanning from manufacturing (embodied carbon) to deployment (operational carbon). MOCHA enables embodied carbon estimation across diverse stacking flows and package designs, while incorporating a stage-aware operational power model to capture power variations across prefill and decode phases. Our evaluations demonstrate that 3D chiplet designs reduce embodied carbon by up to 39.8$\\%$ compared to monolithic design under identical stacking flow. Furthermore, carbon-efficient architectural optimizations improve the Total Carbon Delay Product (tCDP) by 1.53$\\times$ for short-sequence workloads and 5.28$\\times$ for long-sequence workloads.",
+    "published_date": "2026-12-14T14:48:11Z",
+    "updated_date": "2026-12-14T14:48:11Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.22383v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.22383v1",
+    "source": "arxiv",
+    "abstract_cn": "大语言模型的迅速扩散(LLMs)对LLM加速器提出了前所未有的要求,促进了全球环境足迹的不断增长。 虽然新兴的混合连接技术为实现高频带、节能计算提供了一条有希望的道路,但其端到端的环境影响仍然没有得到很好的了解。 为了弥补这一差距,我们提出了MOCHA,这是专门为混合键LLM加速器设计的首个生命周期碳模型框架,从制造(固碳)到部署(运行中的碳)不等。 MOCHA 能够对各种堆叠流和包件设计进行内含的碳估计,同时纳入一种预填和解码阶段的能动性能模型,以捕捉各种能动性能的变化。 我们的评价表明,3D芯片设计与同一堆叠流下的单体设计相比,将含碳减少39.8%。 此外,碳效率建筑优化将碳总延缓产值(tCDP)提高1.53×,短序工作负载,长序工作负载5.28×。",
+    "takeaway": "我们的评价表明,3D芯片设计与同一堆叠流下的单体设计相比,将含碳减少39.8%。 此外,碳效率建筑优化将碳总延缓产值(tCDP)提高1.53×,短序工作负载,长序工作负载5.28×。",
+    "innovation": "1. 为了弥补这一差距,我们提出了MOCHA,这是专门为混合键LLM加速器设计的首个生命周期碳模型框架,从制造(固碳)到部署(运行中的碳)不等。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Our evaluations demonstrate that 3D chiplet designs reduce embodied carbon by up to 39.8% compared to monolithic design under identical stacking flow.",
+      "Furthermore, carbon-efficient architectural optimizations improve the Total Carbon Delay Product (tCDP) by 1.53× for short-sequence workloads and 5.28× for long-sequence workloads."
+    ],
+    "innovation_source": [
+      "To address this gap, we present MOCHA, the first lifecycle carbon modeling framework designed specifically for hybrid-bonded LLM accelerators, spanning from manufacturing (embodied carbon) to deployment (operational carbon)."
+    ]
+  },
+  {
+    "id": "2612.21977",
+    "title": "Enabling Real-Time Full-Duplex Omni-Modal Inference on Smartphones",
+    "authors": [
+      "Hailong Zou",
+      "Kaiwen Lin",
+      "Maoliang Li",
+      "Taohong Han",
+      "Jiayu Chen",
+      "Zihao Zheng",
+      "Jiawei Yang",
+      "Haoze Chi",
+      "Xiang Chen"
+    ],
+    "abstract": "Smartphones are ubiquitous interfaces for everyday human-computer interaction, motivating natural and responsive conversational AI. Full-duplex omni-modal models enable continuous audiovisual perception while generating speech, but executing these models entirely on smartphones remains challenging due to resource contention across heterogeneous processors, redundant work on latency-critical paths, and inefficient execution on mobile hardware. We present an open-source, fully on-device MiniCPM-o 4.5 inference system for Snapdragon 8 Elite smartphones. Our system combines interference-aware scheduling, adaptive sparse vision encoding, protocol-aware token execution, and hardware-optimized kernels and memory management. Experiments show that adaptive vision processing reduces concurrent CPU decoding latency by 28.8% while maintaining high visual feature similarity. Protocol-aware execution reduces CPU forwards per SPEAK unit by 52.0%. The optimized system achieves an end-to-end real-time factor (RTF) approaching 1 under stable CPU frequencies. Our code is available at https://github.com/Hailong-Zou/llama.cpp-omni-smartphone .",
+    "published_date": "2026-12-14T11:00:34Z",
+    "updated_date": "2026-12-14T11:00:34Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.21977v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21977v1",
+    "source": "arxiv",
+    "abstract_cn": "智能手机是日常人机交互的无所不在的界面,激发自然和应变的对话AI. 完全繁复的全方位模式在生成语音时能够持续地进行视听感知,但由于异构处理器全方位的资源争用,关于延迟关键路径的冗余工作,以及移动硬件执行效率低下,完全在智能手机上执行这些模式仍然具有挑战性. 我们为Snapdragon 8 Elite智能手机推出一个开源的全开源软件MiniCPM-o 4.5 推理系统. 我们的系统结合了干扰感知调度,适应性的零星视觉编码,协议感知符执行,以及硬件优化的内核和内存管理. 实验显示,适应性视觉处理同时将CPU解码延迟降低28.8%,同时保持高视觉特征的相似性. 了解协议的执行将每SPEAK个单位的CPU向前减少52.0%. 优化后的系统在稳定CPU频率下实现端对端实时因子(RTF)接近1. 我们的代码可见于https://github.com/Hailong-Zou/llama.cpp-omni-smartphone.",
+    "takeaway": "实验显示,适应性视觉处理同时将CPU解码延迟降低28.8%,同时保持高视觉特征的相似性. 了解协议的执行将每SPEAK个单位的CPU向前减少52.0%.",
+    "innovation": "1. 我们为Snapdragon 8 Elite智能手机推出一个开源的全开源软件MiniCPM-o 4.5 推理系统.；2. 我们的系统结合了干扰感知调度,适应性的零星视觉编码,协议感知符执行,以及硬件优化的内核和内存管理.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Experiments show that adaptive vision processing reduces concurrent CPU decoding latency by 28.8% while maintaining high visual feature similarity.",
+      "Protocol-aware execution reduces CPU forwards per SPEAK unit by 52.0%."
+    ],
+    "innovation_source": [
+      "We present an open-source, fully on-device MiniCPM-o 4.5 inference system for Snapdragon 8 Elite smartphones.",
+      "Our system combines interference-aware scheduling, adaptive sparse vision encoding, protocol-aware token execution, and hardware-optimized kernels and memory management."
+    ]
+  },
+  {
+    "id": "2612.21969",
+    "title": "Quantization-Aware Non-Linear Primitives: A Self-Contained RVV ISA Extension for AI Inference",
+    "authors": [
+      "Danilo Cammarata",
+      "Francesco Murande",
+      "Hong Pang",
+      "Arpan Suravi Prasad",
+      "Angelo Garofalo",
+      "Luca Benini"
+    ],
+    "abstract": "Aggressive quantization and massively parallel tensor engines accelerate linear operations ((general matrix multiplication (GEMM)) in AI inference, increasing the relative importance of non-GEMM operators such as non-linearities. As the set of non-linear functions used in AI models keeps evolving, addressing this shifting bottleneck requires programmable solutions that retain both flexibility and acceleration. However, existing programmable solutions present limitations: some target a single function, others require control and status registers (CSRs) to configure execution, and those that do account for quantization derive their precision allocation empirically, per function and per model, without offering a transferable operator-level criterion. To close this gap, we propose a self-contained RISC-V vector (RVV) instruction set architecture (ISA) extension for seven non-linear primitives across FP32, BF16, and FP16, guided by precision targets set by the storage format for quantized inference and validated against a high-precision mpmath reference across multiple datatypes. We validate our approximations end-to-end on RoBERTa, DeiT-Tiny, and Qwen2-0.5B, where task-level accuracy loss stays under 1% compared to exact functions, while our ISA extension delivers 1.05x-3.45x speedup over optimized RVV software baselines. Energy and area costs lead the state-of-the-art for flexible non-linear function acceleration, achieving 2.4 pJ/Op in a 12 nm node and only 25 kGE area overhead per floating-point unit (FPU) by reusing existing FPU sub-units in parallel.",
+    "published_date": "2026-12-14T10:56:42Z",
+    "updated_date": "2026-12-14T10:56:42Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.21969v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21969v1",
+    "source": "arxiv",
+    "abstract_cn": "主动量化和大规模平行的拉伸发动机在AI推理中加速线性操作((一般矩阵乘法(GEMM))),增加了非线性等non-GEMM运算器的相对重要性. 由于在AI模型中使用的一组非线性函数不断演变,解决这个不断变化的瓶颈需要保留灵活性和加速度的可编程解决方案. 然而,现有的可编程解决方案存在局限性:有些针对单一函数,有些则要求控制与状态登记册(CSRs)来配置执行,而那些计入量化的解决方案则从经验上,从每个函数和每个模型中,得出精确的配置,而不提供可转移的运营商一级标准. 为了缩小这一差距,我们提出一个自成一体的RISC-V矢量(RVV)指令集架构(ISA)扩展,用于跨越FP32,BF16,FP16的七个非线性原始人,以存储格式确定的精确目标为指导,进行量化推理,并对照跨多个数据类型高精度的mpmath参考进行验证. 我们在 RoBERTa, DeiT-Tiny 和 Qun2-0.5B 上验证了我们的近似值,与精确函数相比,任务级别准确性损失保持在1%以下,而我们的ISA扩展比优化后的RVV软件基线提供1.05x-3.45x的加速. 能量和面积成本是弹性非线性函数加速的最先进水平,通过同时使用现有的FPU子单元,在12nm节点中实现2.4pJ/Op,每个浮点单元(FPU)仅实现25kGE区间间接费用.",
+    "takeaway": "我们在 RoBERTa, DeiT-Tiny 和 Qun2-0.5B 上验证了我们的近似值,与精确函数相比,任务级别准确性损失保持在1%以下,而我们的ISA扩展比优化后的RVV软件基线提供1.05x-3.45x的加速. 能量和面积成本是弹性非线性函数加速的最先进水平,通过同时使用现有的FPU子单元,在12nm节点中实现2.4pJ/Op,每个浮点单元(FPU)仅实现25kGE区间间接费用.",
+    "innovation": "1. 为了缩小这一差距,我们提出一个自成一体的RISC-V矢量(RVV)指令集架构(ISA)扩展,用于跨越FP32,BF16,FP16的七个非线性原始人,以存储格式确定的精确目标为指导,进行量化推理,并对照跨多个数据类型高精度的mpmath参考进行验证.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We validate our approximations end-to-end on RoBERTa, DeiT-Tiny, and Qwen2-0.5B, where task-level accuracy loss stays under 1% compared to exact functions, while our ISA extension delivers 1.05x-3.45x speedup over optimized RVV software baselines.",
+      "Energy and area costs lead the state-of-the-art for flexible non-linear function acceleration, achieving 2.4 pJ/Op in a 12 nm node and only 25 kGE area overhead per floating-point unit (FPU) by reusing existing FPU sub-units in parallel."
+    ],
+    "innovation_source": [
+      "To close this gap, we propose a self-contained RISC-V vector (RVV) instruction set architecture (ISA) extension for seven non-linear primitives across FP32, BF16, and FP16, guided by precision targets set by the storage format for quantized inference and validated against a high-precision mpmath reference across multiple datatypes."
+    ]
+  },
+  {
+    "id": "2612.21915",
+    "title": "AdaptRA: Adaptive ILP-based Heterogeneous CGRA sizing",
+    "authors": [
+      "Mohamed Bouaziz",
+      "Aly K. Mohamed",
+      "Abdurauf Abdurakhmanov",
+      "Krishnan B. Iyer",
+      "Ammar M. Seliaman",
+      "Suhaib A. Fahmy"
+    ],
+    "abstract": "Heterogeneous coarse-grained reconfigurable arrays (CGRAs) reduce power and area by keeping in each processing element only the functional units that the target kernels need. The challenge is deciding how many units of each class to keep, and REVAMP, an established method, answers it by giving each class a share of the array proportional to its share of the kernels' operations. However, this makes it orthogonal to the throughput. As a result, the rule can keep too many or too few units. Instead, we size units from what each kernel requires at its target throughput. Each kernel becomes a short list of unit counts, and a small integer linear program (ILP) selects the cheapest array that serves all of them. Kernel rewrites adapt the ILP by alternative unit counts, and a unit-cost model fitted to synthesized designs ranks the candidates with 3.7% average error. We measure every final design after place and route on three CGRA architectures and nine benchmark suites. We demonstrate that our adaptive ILP sizing method removes 2.7x as much cost as the REVAMP method (12.0 against 4.5 points) and is cheaper in all 9 suites.",
+    "published_date": "2026-12-14T10:24:57Z",
+    "updated_date": "2026-12-14T10:24:57Z",
+    "categories": [
+      "cs.AR",
+      "cs.PL"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.21915v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21915v1",
+    "source": "arxiv",
+    "abstract_cn": "异构 粗重的可重组阵列(CGRAs)通过在每个处理元件中只保留目标内核所需的功能单元来减少功率和面积. 挑战在于决定每个类中要保留多少个单位,以及REVAMP,一个既定的方法,通过给每个类一个与其内核操作份额成比例的数组份额来解答. 然而,这使得它与吞吐量成正交. 因此,该规则可以保留太多或太少的单位. 相反,我们从每个内核对它的目标吞吐量的要求中 来计算单位的大小。 每个内核成为单位计数的短列表,一个小整数线性程序(ILP)选择最便宜的阵列,为它们服务. 内核重写通过替代单位计数来调整ILP,一个安装在合成设计上的单位成本模型以平均3.7%的误差对考生进行排名. 【该句原文】We measure every final design after place and route on three CGRA architectures and nine benchmark suites. 我们证明,我们的适应性 ILP 测距法消除了2.7x的成本,与REVAMP法一样多的费用(12.0比4.5分),并且在所有9套套房中都更便宜.",
+    "takeaway": "我们证明,我们的适应性 ILP 测距法消除了2.7x的成本,与REVAMP法一样多的费用(12.0比4.5分),并且在所有9套套房中都更便宜.",
+    "innovation": "摘要未明确列出可提取的方法贡献。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We demonstrate that our adaptive ILP sizing method removes 2.7x as much cost as the REVAMP method (12.0 against 4.5 points) and is cheaper in all 9 suites."
+    ],
+    "innovation_source": []
+  },
+  {
+    "id": "2612.21875",
+    "title": "IterSim: Rethinking Training Simulation in the Agent Era",
+    "authors": [
+      "Yanru Li",
+      "Ting Sun",
+      "Xiaojie Huang",
+      "Zeyu Li",
+      "Junfeng Lin",
+      "Zongle Huang",
+      "Xingyi Li",
+      "Zhehao Lin",
+      "Guangrong He",
+      "ChonLam Lao",
+      "Mingyu Gao"
+    ],
+    "abstract": "In large-scale LLM training, every bit of GPU performance matters. Achieving high training performance increasingly requires labor-intensive optimizations at the kernel level. Coding agents are beginning to automate this process, but require frequent and inexpensive performance feedback. Training simulation can provide such feedback, yet existing simulators are designed primarily for configuration exploration rather than the continuous evaluation of evolving implementations.\n  We present IterSim, a training simulator designed for agent-driven performance optimization. IterSim evaluates large-scale distributed training using a single physical GPU by emulating local kernel interactions, simulating remote GPU behavior, and adaptively reusing performance measurements across implementation changes.\n  Across 35 training configurations on 32-256 H200 GPUs, IterSim achieves mean absolute percentage errors of 1.75% in step time and 0.66% in peak memory, using $126\\times$ fewer GPU-hours than a state-of-the-art training emulator. Given a kernel optimization task targeting $1.5\\times$ the original training throughput, a coding agent using IterSim reaches the target $7.24\\times$ faster and consumes $155.6\\times$ fewer GPU-hours than the same agent using a state-of-the-art simulator, with a final step-time prediction error of only 2.7% for the resulting implementation.",
+    "published_date": "2026-12-14T10:00:52Z",
+    "updated_date": "2026-12-14T10:00:52Z",
+    "categories": [
+      "cs.DC",
+      "cs.AI",
+      "cs.AR",
+      "cs.LG",
+      "cs.PF"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.21875v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21875v1",
+    "source": "arxiv",
+    "abstract_cn": "在大规模LLM训练中,每一点GPU的性能都很重要. 实现高水平的培训绩效,越来越需要在内核层面进行劳动密集型优化. 编码代理人正在开始使这一过程自动化,但需要频繁和廉价的性能反馈。 培训模拟可以提供这种反馈,但现有的模拟器主要设计用于配置探索,而不是持续评价不断变化的执行情况。 我们介绍IterSim,一个训练模拟器,设计以代理驱动的性能优化. IterSim通过模拟局部内核相互作用,模拟远程GPU行为,并适应性地使用跨执行变化的性能测量,利用单个物理GPU来评价大规模分布式训练. 在32-256 H200 GPUs上的35个培训配置中,IterSim实现了步数时间的绝对百分率差1.75%和峰值内存的0.66%,使用比最先进的培训模拟器少126xGPU-hours. 鉴于内核优化任务以1.5×初始训练吞吐量为目标,使用IterSim的编码剂更快地达到目标7.24×,消耗量比使用最先进的模拟器的同一剂少155.6×GPU-hours,最终的步态预测误差只有2.7%用于最终执行.",
+    "takeaway": "在32-256 H200 GPUs上的35个培训配置中,IterSim实现了步数时间的绝对百分率差1.75%和峰值内存的0.66%,使用比最先进的培训模拟器少126xGPU-hours.",
+    "innovation": "1. 我们介绍IterSim,一个训练模拟器,设计以代理驱动的性能优化.；2. IterSim通过模拟局部内核相互作用,模拟远程GPU行为,并适应性地使用跨执行变化的性能测量,利用单个物理GPU来评价大规模分布式训练.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across 35 training configurations on 32-256 H200 GPUs, IterSim achieves mean absolute percentage errors of 1.75% in step time and 0.66% in peak memory, using 126× fewer GPU-hours than a state-of-the-art training emulator."
+    ],
+    "innovation_source": [
+      "We present IterSim, a training simulator designed for agent-driven performance optimization.",
+      "IterSim evaluates large-scale distributed training using a single physical GPU by emulating local kernel interactions, simulating remote GPU behavior, and adaptively reusing performance measurements across implementation changes."
+    ]
+  },
+  {
+    "id": "2612.21707",
+    "title": "PSD: Pairwise Signed-Digit Encoding Framework for Mitigating Errors in OR-Approximated SRAM-Based Digital Compute-in-Memory",
+    "authors": [
+      "Jiing-Ping Wang",
+      "An-Yeu \"Andy\" Wu"
+    ],
+    "abstract": "Although SRAM-based digital compute-in-memory (DCIM) is promising for energy-efficient neural-network inference, its reduction adder tree incurs significant hardware overhead. OR-based approximate reduction can improve summation efficiency with simple logic; however, it also introduces severe approximation error when neighboring operands have overlapping nonzero digits. This work proposes pairwise signed-digit (PSD) encoding, a training-free, encoding-based approach for OR-approximated DCIM that mitigates this error without requiring gradient-based retraining, weight updates, or model-specific hardware search, while preserving the hardware advantage of OR-based reduction. Two types of PSD are developed: 1) lossless PSD, which minimizes digit overlap while preserving exact representability, and 2) lossy PSD, which removes unavoidable overlap through a controlled encoding loss. Fundamental structural properties of pairwise signed-digit conversion are established, together with analytical error bounds and expected-error characterizations. Hardware-friendly bit-serial realizations are developed for low-overhead streaming operation. Experimental results on representative CNN, Transformer, and language models show that PSD preserves model performance substantially better than prior encoding-based work and, despite requiring no retraining, achieves accuracy competitive with a representative retraining-based approach. Hardware synthesis results further show that the proposed PSD encoders incur only modest encoding logic overhead relative to the reduction tree and bit cells. By eliminating the auxiliary circuitry required by prior encoding-based work, PSD achieves lower overall area and power than both the exact baseline and prior work.",
+    "published_date": "2026-12-14T08:02:39Z",
+    "updated_date": "2026-12-14T08:02:39Z",
+    "categories": [
+      "cs.AR",
+      "eess.SP"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.21707v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21707v1",
+    "source": "arxiv",
+    "abstract_cn": "虽然SRAM-based数字计算(DCIM)对节能神经网络推理很有希望,但是其还原添加树却引起大量的硬件间接费用. OR-based 近似减少可以用简单的逻辑来提高总和效率;然而,当相邻的操作有重叠的非零位数时,它也引入了严重的近似错误. 这项工作提出了对偶的签名数字(PSD)编码,一种对OR-approximatedDCIM进行无培训,基于编码的方法,可以减轻这个错误,而不需要基于梯度的再培训,重量更新,或模型特定的硬件搜索,同时保留OR-based减少的硬件优势. 开发了两种PSD:1)无损失PSD,在保留精确的可代表性的同时尽量减少数字重叠;2)有损失PSD,通过有控制的编码损失来消除不可避免的重叠. 双向签名数字转换的基本结构性质,连同分析错误界限和预期-错误特征确定。 硬件友好的比特-串行实现是为低覆盖源流操作而开发的. 代表性CNN,变形器,以及语言模型的实验结果显示,PSD保留模型性能大大优于之前的编码基础工作,尽管不需要再培训,但通过具有代表性的再培训方式,实现准确性. 硬件综合结果进一步表明,相对于还原树和比特单元格而言,提议的PSD编码器只发生微小的编码逻辑管理费用. 通过消除之前基于编码的工作所需的辅助电路,PSD实现了比精确基线和之前的工作都更低的总体面积和功率.",
+    "takeaway": "硬件综合结果进一步表明,相对于还原树和比特单元格而言,提议的PSD编码器只发生微小的编码逻辑管理费用. 通过消除之前基于编码的工作所需的辅助电路,PSD实现了比精确基线和之前的工作都更低的总体面积和功率.",
+    "innovation": "1. 这项工作提出了对偶的签名数字(PSD)编码,一种对OR-approximatedDCIM进行无培训,基于编码的方法,可以减轻这个错误,而不需要基于梯度的再培训,重量更新,或模型特定的硬件搜索,同时保留OR-based减少的硬件优势.；2. 开发了两种PSD:1)无损失PSD,在保留精确的可代表性的同时尽量减少数字重叠;2)有损失PSD,通过有控制的编码损失来消除不可避免的重叠.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Hardware synthesis results further show that the proposed PSD encoders incur only modest encoding logic overhead relative to the reduction tree and bit cells.",
+      "By eliminating the auxiliary circuitry required by prior encoding-based work, PSD achieves lower overall area and power than both the exact baseline and prior work."
+    ],
+    "innovation_source": [
+      "This work proposes pairwise signed-digit (PSD) encoding, a training-free, encoding-based approach for OR-approximated DCIM that mitigates this error without requiring gradient-based retraining, weight updates, or model-specific hardware search, while preserving the hardware advantage of OR-based reduction.",
+      "Two types of PSD are developed: 1) lossless PSD, which minimizes digit overlap while preserving exact representability, and 2) lossy PSD, which removes unavoidable overlap through a controlled encoding loss."
+    ]
+  },
+  {
+    "id": "2612.21510",
+    "title": "Towards Automated Algebraic Side-Channel Analysis of Sequential Circuits",
+    "authors": [
+      "Shakil Ahmed",
+      "Kaveh Shamsi"
+    ],
+    "abstract": "Algebraic side-channel analysis leverages formal methods such as SAT or SMT to recover secret key bits from side-channel information. For generic combinational circuits, recent pseudo-Boolean SAT-based procedures (PowerSAT attacks used in circuit deobfuscation) automate this process by iteratively generating and performing informative power queries and incrementally constraining the key space to keys consistent with the power side-channel observations until a consistent key assignment is found or the current power model is proven insufficient to determine a functionally unambiguous key. However, existing PowerSAT variants are combinational. We present a SAT-based framework for sequential side-channel analysis that operates over sequential transition-power models using incremental bounded model checking (BMC) techniques. While the base procedure is sufficient for theoretical security analysis of sequential circuits against error-free toggle-count-observing attackers, for live attacks, we use small machine learning (ML) models to map real traces to the Boolean/integer information that the algebraic side needs. We explore predicting toggle counts of subsets of wires using ML from traces, which works in practice because real traces leak more than aggregate toggle counts. We pair this with error handling and modeling on the SAT side. We evaluate our procedures using ideal and FPGA traces against small generic sequential circuits and against full-unknown-state Trivium. Our ML-algebraic hybrid framework was able to recover the 288-bit state of Trivium in its post-initialization phase in less than a minute with little circuit-specific manual work by simply feeding its sequential circuit description to the procedure.",
+    "published_date": "2026-12-14T05:17:54Z",
+    "updated_date": "2026-12-14T05:17:54Z",
+    "categories": [
+      "cs.CR",
+      "cs.AR",
+      "cs.LO"
+    ],
+    "primary_category": "cs.CR",
+    "pdf_url": "https://arxiv.org/pdf/2612.21510v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21510v1",
+    "source": "arxiv",
+    "abstract_cn": "代数侧通道分析利用SAT或SMT等正式方法,从侧通道信息中回收密钥位. 对于通用的组合电路,最近的伪BooleanSAT-based程序(PowerSAT在电路解析中使用的攻击)通过迭代生成和进行信息化的电源查询,使这一过程自动化,并逐渐将密钥空间限制在与电源侧通道观测一致的密钥上,直到找到一致的密钥分配或事实证明目前的电源模型不足以确定一个功能上毫不含糊的密钥. 然而,现有的PowerSAT变体是组合的. 我们提出了一个SAT-based框架,用于采用增量限模型检查(BMC)技术,对相继过渡动力模型进行连续的侧通道分析。 虽然基础程序足以对连续电路进行理论安全分析,以对抗无误的切换计数攻击者,但对于实弹攻击,我们使用小型机器学习(ML)模型来将真实的痕迹映射到代数方需要的布尔/整数信息. 我们探索利用ML从痕迹中切除线条数的预测,这在实际操作中是有效的,因为真实的痕迹泄露多于聚合切除数. 我们把这个配上 SAT 侧的错误处理和模型。 我们利用理想和FPGA的痕迹来评估我们的程序,这些痕迹是针对小的通用顺序电路和全不为人知的状态的Trivium的。 我们的ML-algebraic混合框架通过简单地向程序输入其顺序电路描述,在不到一分钟的时间内恢复了Trivium在初始化后阶段的288位状态,并且没有多少电路特有的手动工作.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们提出了一个SAT-based框架,用于采用增量限模型检查(BMC)技术,对相继过渡动力模型进行连续的侧通道分析。；2. 虽然基础程序足以对连续电路进行理论安全分析,以对抗无误的切换计数攻击者,但对于实弹攻击,我们使用小型机器学习(ML)模型来将真实的痕迹映射到代数方需要的布尔/整数信息.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We present a SAT-based framework for sequential side-channel analysis that operates over sequential transition-power models using incremental bounded model checking (BMC) techniques.",
+      "While the base procedure is sufficient for theoretical security analysis of sequential circuits against error-free toggle-count-observing attackers, for live attacks, we use small machine learning (ML) models to map real traces to the Boolean/integer information that the algebraic side needs."
+    ]
+  },
+  {
+    "id": "2612.21497",
+    "title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+    "authors": [
+      "Maxwell Michalec",
+      "Swamit Tannu",
+      "Gurindar S. Sohi"
+    ],
+    "abstract": "Large language model (LLM) inference places high demands on memory capacity and bandwidth through model weights and the key-value (KV) cache. We present Page Parcels, a memory-system organization that stores these data in a compact, bit-exact form and reconstructs native FP8 or BF16 values before computation. A fixed-width exponent code, an outlier stream, and unchanged sign and mantissa fields provide the evaluated lossless codec. The architectural contribution is the organization around that codec: independently decodable, variable-size chunks; chunk-vector indexing; packing of parcels across physical-frame boundaries; and shared metadata for offline-recoded weights and dynamically generated KV entries. Where Linearly Compressed Pages uses fixed-size compressed cache-line slots, Page Parcels uses independently decodable chunks of variable physical length and packs their parcels across frame boundaries. The design targets read-only weights and write-once KV chunks and requires operating-system and allocation support while retaining native inference arithmetic and kernels. Across four LLMs, checkpoint and captured-KV analysis yields net footprints of 70.9-71.2% of native size for BF16 configurations and 84.4-88.2% for mixed-precision configurations with FP8 weights and BF16 KV data. Two-layer DRAM replay reports 24.7-28.7% lower BF16 traffic. Native-A100-calibrated roofline models project 1.26-1.40$\\times$ decode speedup for three models, conditional on sufficient decoder throughput. These projections establish potential under the modeled conditions; they are not measurements of an integrated Page Parcels system.",
+    "published_date": "2026-12-14T05:00:43Z",
+    "updated_date": "2026-12-14T05:00:43Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.21497v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21497v1",
+    "source": "arxiv",
+    "abstract_cn": "大语言模型(LLM)推理通过模型权重和键值(KV)缓存对内存容量和带宽提出了很高的要求. 我们提出 Page Parcels,这是一个内存系统组织,在计算前将这些数据存储在一个紧凑的,比特精确的形式中,并重建原生 FP8 或 BF16 值. 一个固定宽度的代号,一个外流,以及不变的标志和mantissa字段提供了评估的无损失的代号. 建筑贡献是围绕该编码器的组织:独立可解码的可变尺寸块;块向量索引;包裹的包装跨越实体框架界限;以及离线重码和动态生成的共享元数据KV条目。 在线性压缩页面使用固定大小的压缩缓存行插槽的地方,Page解码器使用可变物理长度的独立可解码块,并包装其包裹跨越帧边界. 设计目标只读重和写入KV块,需要操作系统和分配支持,同时保留原生推理算术和内核. 【该句原文】Across four LLMs, checkpoint and captured-KV analysis yields net footprints of 70.9-71.2% of native size for BF16 configurations and 84.4-88.2% for mixed-precision configurations with FP8 weights and BF16 KV data. 双层DRAM重播报道24.7%-28.7%降低BF16流量. Native-A100-calibrated 屋顶线型号项目 1.26-1.40× 三个型号的解码速度,条件是有足够的解码器吞吐量. 这些预测确定了在模型条件下的潜力;它们不是对一个集成的Page薄膜系统的测量.",
+    "takeaway": "Native-A100-calibrated 屋顶线型号项目 1.26-1.40× 三个型号的解码速度,条件是有足够的解码器吞吐量.",
+    "innovation": "1. 我们提出 Page Parcels,这是一个内存系统组织,在计算前将这些数据存储在一个紧凑的,比特精确的形式中,并重建原生 FP8 或 BF16 值.；2. 在线性压缩页面使用固定大小的压缩缓存行插槽的地方,Page解码器使用可变物理长度的独立可解码块,并包装其包裹跨越帧边界.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Native-A100-calibrated roofline models project 1.26-1.40× decode speedup for three models, conditional on sufficient decoder throughput."
+    ],
+    "innovation_source": [
+      "We present Page Parcels, a memory-system organization that stores these data in a compact, bit-exact form and reconstructs native FP8 or BF16 values before computation.",
+      "Where Linearly Compressed Pages uses fixed-size compressed cache-line slots, Page Parcels uses independently decodable chunks of variable physical length and packs their parcels across frame boundaries."
+    ]
+  }
+]

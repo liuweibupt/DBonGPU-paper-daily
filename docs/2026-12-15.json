@@ -1,0 +1,293 @@
+[
+  {
+    "id": "2612.21906",
+    "title": "Rethinking Vector Search in Databases with Local Indexes",
+    "authors": [
+      "Leonardo Kuffo",
+      "Simon van Noort",
+      "Peter Boncz"
+    ],
+    "abstract": "We propose to rethink vector indexing in databases by adapting vector storage and lookup to the facilities of a DBMS, rather than bolting a vector library onto it. Concretely, we introduce DuckIR, a deep database integration of PDX vector indexing in DuckDB that creates one local index per DuckDB row group. Doing so defeats many standing vector search problems: it achieves efficient ingestion at any scale, resilience against distribution drift, parallelism of all operations via row groups, and efficient execution of queries that contain both database and vector predicates. We finally argue that the idea of local indexes could also work for other data (e.g., text, geo) and could facilitate indexing in Data Lakes. We open-source DuckIR as a DuckDB community extension at: https://github.com/cwida/DuckIR",
+    "published_date": "2026-12-14T10:19:13Z",
+    "updated_date": "2026-12-14T10:19:13Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.21906v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21906v1",
+    "source": "arxiv",
+    "score": 0.4296021008491516,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：We propose to rethink vector indexing in databases by adapting vector storage and lookup to the facilities of a DBMS, rather than bolting a vector library onto it. Concretely, we introduce DuckIR, a deep database integration of PDX vector indexing in DuckDB that creates one local index per DuckDB ro...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.21227",
+    "title": "Fractal: Navigating the LABS Trade-off in Branchable Databases with CXL Shared Memory",
+    "authors": [
+      "Jiyu Hu",
+      "Kiran Hombal",
+      "Shreesha G. Bhat",
+      "Ramnatthan Alagappan",
+      "Aishwarya Ganesan"
+    ],
+    "abstract": "AI agents increasingly explore by creating many short-lived branches of a database. Such workloads demand scalability, low access latency, and low branching latency from a branchable database. We identify the LABS trade-off among these properties and show that existing branchable databases optimize two of them and heavily sacrifice the third. We observe that CXL shared memory enables a better point in the LABS space because data in CXL memory is shared by many hosts and yet is close to every one of them. Based on this insight, we build Fractal, the first branchable database to share the data of all branches in CXL memory. Fractal addresses CXL's lack of cache coherence across hosts with branch-point coherence, a novel approach that exploits how branches share data to enforce coherence only when a branch is created, so accesses incur no coherence overhead. Fractal further uses many novel design techniques to achieve a better point in the LABS space than existing branchable databases.",
+    "published_date": "2026-12-13T23:02:58Z",
+    "updated_date": "2026-12-13T23:02:58Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.21227v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21227v1",
+    "source": "arxiv",
+    "score": 0.4024498748779297,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：AI agents increasingly explore by creating many short-lived branches of a database. Such workloads demand scalability, low access latency, and low branching latency from a branchable database。",
+    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略；2. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.20367",
+    "title": "From NoSQL to KnowSQL: Queryable Schema Inference in NoSQL Databases",
+    "authors": [
+      "Calvin Thomas Dani",
+      "Shiva Jahangiri",
+      "Thomas Hutter",
+      "Wail Alkowaileet",
+      "Michael J. Carey"
+    ],
+    "abstract": "Semi-structured data (e.g., JSON documents, logs, IoT telemetry, and API outputs) is central to modern analytics, governance, and operational monitoring. Because its structure evolves and varies across sources, NoSQL DBMSs often store it without a dependable schema, complicating exploration, query authoring, validation, and schema-drift detection.\n  We present four native SQL schema-inference functions implemented inside the database engine. Unlike external, Spark-style pipelines, our functions avoid data export and separate analytics jobs, enabling low-latency, iterative schema-on-read workflows over large collections. They infer schemas from datasets, query results, and internal system structures by leveraging LSM components, existing metadata, and sampling, making schema information directly queryable in the DBMS. Experiments on real-world datasets show at least two orders of magnitude speedup over Spark-based methods.",
+    "published_date": "2026-12-13T02:32:25Z",
+    "updated_date": "2026-12-13T02:32:25Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.20367v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.20367v1",
+    "source": "arxiv",
+    "score": 0.36589898109436036,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：Semi-structured data (e.g., JSON documents, logs, IoT telemetry, and API outputs) is central to modern analytics, governance, and operational monitoring. Because its structure evolves and varies across sources, NoSQL DBMSs often store it without a dependable schema, complicating exploration, query a...。",
+    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.21642",
+    "title": "SpecDB: Assessing the Faithfulness of Database Writes",
+    "authors": [
+      "Yueting Chen",
+      "Belina Zhu",
+      "Nick Koudas",
+      "Divesh Srivastava",
+      "Xiaohui Yu"
+    ],
+    "abstract": "Text-to-SQL lets users interact with databases in natural language. Large language models (LLMs) have advanced this capability. Research has largely focused on read queries. Writes can change the given database instance, so translation errors can affect later requests and applications. We study whether generated SQL produces the requested database state on every instance satisfying the schema. We consider inserts, updates, deletes, and ordered programs that combine them. To solve the task, we propose SpecDB, a checker placed between the text-to-SQL model and the DBMS. Given the request and schema, the contract extractor produces a contract that describes which data to change and how to change it. We then parse the candidate SQL into the same contract representation and compare the two contracts symbolically. By reasoning about possible rows, we can identify differences that execution on the given database instance may miss. We further extend this comparison to programs, and use symbolic checking with limited rows for additional cases. Comparisons that remain undecided pass to execution checks or an LLM judge. To evaluate SpecDB, we construct SpecBench for single writes and SpecProgram for ordered programs. With the reference contract, SpecDB detects every candidate labeled unfaithful on both benchmarks. End to end, it reduces misses by 56-100% compared with execution using the same constructed instances.",
+    "published_date": "2026-12-14T07:18:27Z",
+    "updated_date": "2026-12-14T07:18:27Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.21642v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21642v1",
+    "source": "arxiv",
+    "score": 0.35421903371810914,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Text-to-SQL lets users interact with databases in natural language. Large language models (LLMs) have advanced this capability。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.20425",
+    "title": "Clearline: Multi-Host Dynamic Vector Search on Non-Coherent CXL Memory",
+    "authors": [
+      "Qi Lin",
+      "Zhenyu Zhang",
+      "Yong Chen",
+      "Zhichao Cao"
+    ],
+    "abstract": "Graph-based approximate nearest neighbor search (ANNS) is widely used in recommendation and retrieval-augmented generation. CXL shared memory is a promising substrate for serving dynamic ANNS graph indexes across hosts: load/store access to a single graph copy avoids the storage and update costs of replication and the cross-shard search overhead of sharding. However, shared CXL memory typically lacks cross-host cache coherence and atomics. Coordinating graph edits through locks or synchronous messages incurs costly round trips, while explicit cache-line invalidations slow queries and skipping them degrades recall.\n  Our key insight is that ANNS tolerates temporary inconsistency in traversal state, requiring exact validation only on returned results and timely visibility rather than serialized edits. We build Clearline, a dynamic ANNS system for non-coherent shared CXL memory. State separation isolates single-owner exact metadata and vectors from mutable neighbor hints on separate cache lines, validating only the final k results. Visibility coordination refreshes modified lists strictly on access via local changed bits and decouples fast local updates from background sweeping via substitute-neighbor forwarding. Selective change processing curbs cross-host notification overhead by passing compact metadata over single-writer log rings and keeping route-preserving sweeps silent.\n  On SIFT, DEEP, and SPACEV at 100M scale with a real CXL 2.0 device and eight emulated hosts sharing one index, Clearline achieves 8.6x-18.6x higher update throughput and 4.1x-8.0x higher search throughput than prior Vamana-based CXL ports and sharded baselines at matched recall. It retains 91% of local DRAM search throughput, keeps P99 search latency within 1.14x, and achieves sub-60 ms P99 remote update visibility, showing that non-coherent shared CXL memory supports scalable concurrent graph search and updates.",
+    "published_date": "2026-12-13T04:56:58Z",
+    "updated_date": "2026-12-13T04:56:58Z",
+    "categories": [
+      "cs.DB",
+      "cs.DC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.20425v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.20425v1",
+    "source": "arxiv",
+    "score": 0.2924297595024109,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、延迟优化、吞吐量相关技术。\n\n核心内容：Graph-based approximate nearest neighbor search (ANNS) is widely used in recommendation and retrieval-augmented generation. CXL shared memory is a promising substrate for serving dynamic ANNS graph indexes across hosts: load/store access to a single graph copy avoids the storage and update costs of ...。",
+    "takeaway": "本文聚焦近邻搜索、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略；2. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.21696",
+    "title": "Return of the Graph: Cost-Effective Large-k ANNS for Production Search and Recommendation",
+    "authors": [
+      "Qiao Liang",
+      "Zhiguang Chen",
+      "Yue Yu",
+      "Nong Xiao"
+    ],
+    "abstract": "Production search and recommendation return hundreds to thousands of results for downstream reranking. Existing disk-based ANNS systems then spend most I/Os fetching on-disk full-precision vectors of candidates already discovered, which lowers throughput and raises latency. Under typical search and recommendation settings, adjacency lists take most of a graph index's space. RevANN keeps vectors in DRAM and packs the adjacency lists of nearby vectors into shared SSD pages. At 90% recall it serves 4.8 to 10x the QPS per dollar of Helmsman and PipeANN, and matches in-memory HNSW's (0.7 to 1.1x) with 4 to 10x less DRAM.",
+    "published_date": "2026-12-14T07:55:16Z",
+    "updated_date": "2026-12-14T07:55:16Z",
+    "categories": [
+      "cs.DB",
+      "cs.IR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.21696v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21696v1",
+    "source": "arxiv",
+    "score": 0.2651454210281372,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究内存数据库、延迟优化、吞吐量相关技术。\n\n核心内容：Production search and recommendation return hundreds to thousands of results for downstream reranking. Existing disk-based ANNS systems then spend most I/Os fetching on-disk full-precision vectors of candidates already discovered, which lowers throughput and raises latency。",
+    "takeaway": "本文聚焦内存数据库、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.21165",
+    "title": "Semantic Data Management Workflows for Materials Science: Applications in Formulation Science and Synchrotron X-ray Diffraction",
+    "authors": [
+      "Van D. Tran",
+      "Isabella M. Giammattei",
+      "Prateek Dwivedi",
+      "Quynh D. Tran",
+      "Christoper L. Wirth",
+      "David A. Hall",
+      "Ozan Dernek",
+      "Neamul H. Khansur",
+      "Erika I. Barcelos",
+      "Roger H. French"
+    ],
+    "abstract": "Materials science, due to its interdisciplinary nature, has a large and complex vocabulary that is highly dependent on the experimental context. This is a barrier to data interoperability, reuse, and stewardship as data moves between researchers and research groups. Additionally, as data-driven research becomes more commonplace, there is an increasing need for automated processing, which requires computer-readable semantics. Semantic data management (SDM) practices must be used to achieve this goal. To help researchers create and maintain SDM workflows, we introduce FAIRlinked, a software package that creates RDF Linked Data knowledge graphs, allowing users to FAIRifiy data and analysis metadata. The package works seamlessly with MDS-Onto Ontology, an ontology created to provide semantic context to materials data, facilitating data interoperability and scientific reproducibility. We apply the tools in FAIRlinked to two data sets from two applications domains of materials science, formulation science and synchrotron X-ray diffraction, demonstrating its ease of use and applicability.",
+    "published_date": "2026-12-13T21:18:28Z",
+    "updated_date": "2026-12-13T21:18:28Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.21165v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21165v1",
+    "source": "arxiv",
+    "score": 0.21730771660804749,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Materials science, due to its interdisciplinary nature, has a large and complex vocabulary that is highly dependent on the experimental context. This is a barrier to data interoperability, reuse, and stewardship as data moves between researchers and research groups。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.19375",
+    "title": "WAFFLE: Expressive Loop Control for Distributed Visual Dataflows",
+    "authors": [
+      "Xinyuan Lin",
+      "Xiaozhen Liu",
+      "Chen Li"
+    ],
+    "abstract": "Workflows represented as directed acyclic graphs (DAGs) give analysts and AI agents a structured view of a data analysis. Analysts can build and inspect workflows through a graphical interface, while agents can use a large language model to reason about individual steps and their dependencies. Yet the rules for repeating part of a workflow can be difficult to express on the graph. For example, an analyst running k-means may want to try several cluster counts and stop when a quality score reaches a target. Many visual workflow systems provide specialized operators for different loop patterns and focus on single-machine execution. We present WAFFLE, a novel framework for expressive loop control in distributed visual workflows. An author marks the part of the workflow to repeat and uses four programmable primitives to specify how the loop starts, what input each iteration receives, how the loop state changes, and when to continue. To execute such loops across machines, WAFFLE delivers loop variables to the workers that need them and coordinates when each iteration can begin. We implemented WAFFLE in Apache Texera and evaluated it through experiments and a user study. Our results show that WAFFLE expresses a wider range of loop behaviors than the specialized operators in existing systems and supports loops in both materialized and pipelined execution.",
+    "published_date": "2026-12-11T20:51:39Z",
+    "updated_date": "2026-12-11T20:51:39Z",
+    "categories": [
+      "cs.DB",
+      "cs.DC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.19375v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.19375v1",
+    "source": "arxiv",
+    "score": 0.19096893072128296,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Workflows represented as directed acyclic graphs (DAGs) give analysts and AI agents a structured view of a data analysis. Analysts can build and inspect workflows through a graphical interface, while agents can use a large language model to reason about individual steps and their dependencies。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.20761",
+    "title": "Semantically-driven Scientific Workflows in Materials Data Science: Spanning historical and Sparse datasets from Experimental Studie",
+    "authors": [
+      "Erika I. Barcelos",
+      "Quynh D. Tran",
+      "Hein Htet Aung",
+      "Van D. Tran",
+      "Gabriel Ponon",
+      "Rishabh Kundu",
+      "Meredith Francis",
+      "Isabella Giammattei",
+      "Redad Mehdi",
+      "Ozan Dernek",
+      "Shawn G Liang",
+      "Kyle R. Henrikson",
+      "Prateek Dwivedi",
+      "Yinghui Wu",
+      "Christopher Wirth",
+      "Roger H. French",
+      "Laura S. Bruckman"
+    ],
+    "abstract": "Despite recent advances in AI and data sciences, the reproducibility of scientific studies remains a challenge. A wide variety of factors contribute to scientists' inability to replicate results, including poor data management practices, non-machine-understandable data formats, and a lack of standards or terminologies.\n  In addition, due to a lack of effective metadata management, scientists typically are not able to use historical datasets to expand the scientific foundation of their studies; answering any question requires beginning new experimentation to produce new data, without the quantitative use of historical data.\n  In this work, we illustrate how scientific studies using semantic data management and the MDS-Onto Open Framework provide a semantic framework of study protocols formed by a collection of open-source tools designed to promote ontology-driven, RDF FAIR linked data throughout all the stages in scientific research studies.\n  This semantic framework is founded on Study Protocols and provides a holistic approach that leverages historical data, advanced statistics, and machine learning to maximize the value of data and extract knowledge from scientific investigations through FAIR linked data.\n  Herein, we introduce the tools as well as their usability and practical implementations for different communities with various levels of knowledge and experience in linked data and ontology development.\n  We exemplify the usage of the tools and the relevance of the semantic framework in two real-world experimental studies: the development and characterization of silica suspensions and the extraction of insights from historical PMMA degradation studies with semantic reasoning.",
+    "published_date": "2026-12-13T13:32:44Z",
+    "updated_date": "2026-12-13T13:32:44Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.20761v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.20761v1",
+    "source": "arxiv",
+    "score": 0.18915073573589325,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Despite recent advances in AI and data sciences, the reproducibility of scientific studies remains a challenge. A wide variety of factors contribute to scientists' inability to replicate results, including poor data management practices, non-machine-understandable data formats, and a lack of standar...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.20378",
+    "title": "LogPoseCC: Cost-Efficient Concurrency Control Synthesis via Early Candidate Selection",
+    "authors": [
+      "Yusuke Miyazaki",
+      "Hideyuki Kawashima"
+    ],
+    "abstract": "Large language models enable automatic synthesis of bespoke concurrency control (CC) protocols tailored to specific workloads. Recent work, HakiCC, pairs multi-agent protocol design and serializability verification (Stage 1) with evolutionary optimization (Stage 2), yet running 1,000 iterations uniformly per candidate causes Stage 2 to consume over 96% of total API cost and nearly 98% of compute time. Analyzing full Stage 2 trajectories, we show that under serializability and invariant checks, localized diff mutations do not alter core protocol paradigms: performance ceilings are largely set by the Stage 1 architecture, while Stage 2 splits into rapid early de-noising of implementation defects followed by diminishing-returns intra-architecture micro-tuning. We therefore propose LogPoseCC, pairing 6-metric full-lifecycle latency profiling with a 50-iteration warm-up to strip implementation noise and focus the remaining budget on the single most promising architecture. On 48-core TPC-C and AuctionMark benchmarks, LogPoseCC cuts HakiCC's Stage 2 API cost and compute time by about 74% while retaining 96% of its throughput, and surpasses it by up to 13% under TPC-C hotspots. On HakiCC's 1,000-iteration Stage 2 trajectories, evolving only the fastest initial candidate finishes 18% below the top candidate on average, whereas at 50 iterations LogPoseCC selects candidates finishing within 0.5%, positioning it as a fast evaluator for Stage 1 exploration. Our interactive demonstration lets attendees explore Stage 2 trajectories and candidate selection, 6-metric bottleneck diagnostics with LLM Java diffs, live 48-thread JVM benchmarks, and precedence-graph serializability verification.",
+    "published_date": "2026-12-13T03:11:36Z",
+    "updated_date": "2026-12-13T03:11:36Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.20378v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.20378v1",
+    "source": "arxiv",
+    "score": 0.18814778327941895,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：Large language models enable automatic synthesis of bespoke concurrency control (CC) protocols tailored to specific workloads. Recent work, HakiCC, pairs multi-agent protocol design and serializability verification (Stage 1) with evolutionary optimization (Stage 2), yet running 1,000 iterations unif...。",
+    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
