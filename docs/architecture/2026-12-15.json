@@ -22,17 +22,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.22645v1",
     "arxiv_url": "https://arxiv.org/abs/2612.22645v1",
     "source": "arxiv",
-    "abstract_cn": "用于GEMM计算位切换已成为一种被广泛采纳的加速量化DNNs的技术,它用轻量级的转动和加载操作取代了昂贵的整数乘法,自然地暴露了位切换性. 然而,单是比特级的垃圾邮件通常只消除约一半的添加. 虽然先前的研究试图通过对所有暴露的位变量模式全面重新使用部分量来超越这一限度,但这种方法需要昂贵的路由或指数增长的检索表,限制了实际硬件预算下的可扩展性。 为了克服这一限制,我们从全面再利用转向选择性再利用,这只保留一套紧凑的高贡献重复模式,称为热模式。 我们通过一个由Hot图案编码(HPE)和Hot图案预计算Caching(HPPC)组成的算法-architecture协同设计框架,实现了这一原则. HPE 构建一套编入预算的热模式,同时考虑模式重叠,并编码其依附顺序定义和再利用位置. HPPC 消耗这种表示实现并缓存芯片上选定的图案金额,并通过对共享数据路径的轻量级直接检查加以再利用。 该框架通过将再利用范围与模式-缓冲能力脱钩,可以进行精细的性能资源权衡,同时保留大量的再利用效益。 在整个评价中,LLM重量GEMMs,HPPC分别比最先进的依赖性加速器和LUT-based加速器达到1.32×和1.38×的几何-平均值速度.",
-    "takeaway": "在整个评价中,LLM重量GEMMs,HPPC分别比最先进的依赖性加速器和LUT-based加速器达到1.32×和1.38×的几何-平均值速度.",
-    "innovation": "1. 我们通过一个由Hot图案编码(HPE)和Hot图案预计算Caching(HPPC)组成的算法-architecture协同设计框架,实现了这一原则.；2. HPE 构建一套编入预算的热模式,同时考虑模式重叠,并编码其依附顺序定义和再利用位置.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across the evaluated LLM weight GEMMs, HPPC achieves geometric-mean speedups of 1.32× and 1.38× over state-of-the-art dependency-based and LUT-based accelerators, respectively."
-    ],
-    "innovation_source": [
-      "We realize this principle through an algorithm-architecture co-design framework consisting of Hot Pattern Encoding (HPE) and Hot Pattern Precompute Caching (HPPC).",
-      "HPE constructs a budgeted set of hot patterns while accounting for pattern overlap and encodes their dependency-ordered definitions and reuse locations."
-    ]
+    "abstract_cn": "在通用矩阵乘法（GEMM）计算中，位切片已成为加速量化深度神经网络（DNN）的常用技术。它以轻量级移位和加法操作取代代价高昂的整数乘法，并自然地暴露出位级稀疏性。然而，仅利用位级稀疏性通常只能消除约一半的加法操作。尽管已有研究尝试在所有暴露出的位向量模式之间全面复用部分和，以突破这一限制，但这种方法需要代价高昂的路由或规模呈指数增长的查找表，在实际硬件预算下可扩展性有限。\n\n为克服这一局限，我们将全面复用改为选择性复用，仅保留一小组贡献大且反复出现的模式，称为热点模式。我们通过一个算法与体系结构协同设计框架实现这一思路，该框架由热点模式编码（HPE）和热点模式预计算缓存（HPPC）组成。HPE 在考虑模式重叠的同时，构建满足预算约束的热点模式集合，并对按依赖关系排序的模式定义及其复用位置进行编码。HPPC 利用这一表示，在片上计算并缓存所选模式对应的部分和，再通过共享数据通路上的轻量级直接查表操作复用这些部分和。该框架将复用范围的大小与模式缓存容量解耦，在保留可观复用收益的同时，支持在性能与资源开销之间进行细粒度权衡。在所评估的大语言模型（LLM）权重 GEMM 运算中，相较于当前最先进的基于依赖关系和基于查找表（LUT）的加速器，HPPC 的几何平均加速比分别为 1.32× 和 1.38×。",
+    "takeaway": "选择性复用少量高贡献热点模式，能够在有限的硬件预算下保留可观的部分和复用收益。在所评估的 LLM 权重 GEMM 运算中，HPPC 相较于当前最先进的基于依赖关系和基于 LUT 的加速器，几何平均加速比分别为 1.32× 和 1.38×。",
+    "innovation": "1. 提出选择性部分和复用策略，仅保留贡献大且反复出现的热点模式；2. 提出热点模式编码（HPE），考虑模式重叠，在预算约束下选择热点模式，并编码按依赖关系排序的模式定义及复用位置；3. 提出热点模式预计算缓存（HPPC），在片上计算并缓存所选模式的部分和，通过共享数据通路直接查表复用；4. 将复用范围大小与模式缓存容量解耦，支持细粒度的性能与资源开销权衡。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.22502",
@@ -53,17 +46,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.22502v1",
     "arxiv_url": "https://arxiv.org/abs/2612.22502v1",
     "source": "arxiv",
-    "abstract_cn": "矩阵反演(INV)是科学计算,机器学习,和信号处理中的关键原始. 虽然最近在高精度和可扩展的模拟矩阵反演方面取得了进展,但仍然缺乏评价建筑性能的综合工具,特别是在硬件非理想的情况下。 我们提出AMISim,是用于高精度和可缩放模拟INV架构的电路对系统模型框架. AMISim集成电路级和系统级模型,以捕捉硬件非理想对计算精度的影响,以及参数配置对整体系统性能的影响. 该框架评价了从电路到系统一级的主要衡量标准,包括面积、耐久性和能量。 参照SPICE对框架进行验证,显示近似输出协议和大量模拟速度. 一项使用AMISim进行评价的Kalman-filter案例研究进一步表明,模拟INV分别比CPU和GPU溶液精度达到12.9x和3.6x加速和24.4x和3.8x更高的能效。 这些结果表明AMISim对模拟INV系统的早期评价是有效的。",
-    "takeaway": "一项使用AMISim进行评价的Kalman-filter案例研究进一步表明,模拟INV分别比CPU和GPU溶液精度达到12.9x和3.6x加速和24.4x和3.8x更高的能效。",
-    "innovation": "1. 我们提出AMISim,是用于高精度和可缩放模拟INV架构的电路对系统模型框架.；2. AMISim集成电路级和系统级模型,以捕捉硬件非理想对计算精度的影响,以及参数配置对整体系统性能的影响.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "A Kalman-filter case study evaluated using AMISim further shows that analog INV achieves 12.9x and 3.6x speedups and 24.4x and 3.8x higher energy efficiencies over CPU and GPU solvers, respectively, at comparable solution accuracy."
-    ],
-    "innovation_source": [
-      "We present AMISim, a circuit-to-system modeling framework for high-precision and scalable analog INV architectures.",
-      "AMISim integrates circuit-level and system-level models to capture the impact of hardware non-idealities on computational accuracy, as well as the influence of parameter configurations on overall system performance."
-    ]
+    "abstract_cn": "矩阵求逆（INV）是科学计算、机器学习和信号处理中的关键基础运算。尽管高精度、可扩展的模拟矩阵求逆技术近期取得了进展，但仍缺乏全面评估体系结构性能的工具，尤其是在存在硬件非理想因素的情况下。我们提出 AMISim，一个面向高精度、可扩展模拟矩阵求逆体系结构的电路级到系统级建模框架。AMISim 集成电路级和系统级模型，用于刻画硬件非理想因素对计算精度的影响，以及参数配置对系统整体性能的影响。该框架可从电路级到系统级评估面积、延迟和能耗等关键指标。与 SPICE 的对照验证表明，AMISim 的输出与 SPICE 高度一致，且仿真速度大幅提升。使用 AMISim 评估的卡尔曼滤波案例进一步表明，在求解精度相当的情况下，模拟矩阵求逆相较于 CPU 和 GPU 求解器的加速比分别为 12.9× 和 3.6×，能效分别为二者的 24.4 倍和 3.8 倍。这些结果表明，AMISim 能够有效支持模拟矩阵求逆系统的早期评估。",
+    "takeaway": "AMISim 的输出与 SPICE 高度一致，且仿真速度大幅提升。在使用 AMISim 评估的卡尔曼滤波案例中，求解精度相当时，模拟矩阵求逆相较于 CPU 和 GPU 求解器分别实现 12.9× 和 3.6× 加速，能效分别为二者的 24.4 倍和 3.8 倍。",
+    "innovation": "1. 提出面向高精度、可扩展模拟矩阵求逆体系结构的跨层建模框架 AMISim，集成电路级与系统级模型；2. 建模分析硬件非理想因素对计算精度的影响和参数配置对系统整体性能的影响，并支持从电路级到系统级的面积、延迟与能耗评估。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.22383",
@@ -84,17 +70,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.22383v1",
     "arxiv_url": "https://arxiv.org/abs/2612.22383v1",
     "source": "arxiv",
-    "abstract_cn": "大语言模型的迅速扩散(LLMs)对LLM加速器提出了前所未有的要求,促进了全球环境足迹的不断增长。 虽然新兴的混合连接技术为实现高频带、节能计算提供了一条有希望的道路,但其端到端的环境影响仍然没有得到很好的了解。 为了弥补这一差距,我们提出了MOCHA,这是专门为混合键LLM加速器设计的首个生命周期碳模型框架,从制造(固碳)到部署(运行中的碳)不等。 MOCHA 能够对各种堆叠流和包件设计进行内含的碳估计,同时纳入一种预填和解码阶段的能动性能模型,以捕捉各种能动性能的变化。 我们的评价表明,3D芯片设计与同一堆叠流下的单体设计相比,将含碳减少39.8%。 此外,碳效率建筑优化将碳总延缓产值(tCDP)提高1.53×,短序工作负载,长序工作负载5.28×。",
-    "takeaway": "我们的评价表明,3D芯片设计与同一堆叠流下的单体设计相比,将含碳减少39.8%。 此外,碳效率建筑优化将碳总延缓产值(tCDP)提高1.53×,短序工作负载,长序工作负载5.28×。",
-    "innovation": "1. 为了弥补这一差距,我们提出了MOCHA,这是专门为混合键LLM加速器设计的首个生命周期碳模型框架,从制造(固碳)到部署(运行中的碳)不等。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Our evaluations demonstrate that 3D chiplet designs reduce embodied carbon by up to 39.8% compared to monolithic design under identical stacking flow.",
-      "Furthermore, carbon-efficient architectural optimizations improve the Total Carbon Delay Product (tCDP) by 1.53× for short-sequence workloads and 5.28× for long-sequence workloads."
-    ],
-    "innovation_source": [
-      "To address this gap, we present MOCHA, the first lifecycle carbon modeling framework designed specifically for hybrid-bonded LLM accelerators, spanning from manufacturing (embodied carbon) to deployment (operational carbon)."
-    ]
+    "abstract_cn": "大语言模型（LLM）的迅速普及对 LLM 加速器提出了前所未有的需求，使其在全球环境足迹中所占的比重不断上升。尽管新兴的混合键合技术为实现高带宽、高能效计算提供了有前景的途径，但人们对其端到端环境影响的认识仍然有限。为填补这一空白，我们提出 MOCHA，首个专为混合键合 LLM 加速器设计的全生命周期碳排放建模框架，覆盖从制造阶段（隐含碳排放）到部署阶段（运行碳排放）的整个过程。MOCHA 支持估算不同堆叠工艺流程和封装设计下的隐含碳排放，同时引入区分推理阶段的运行功耗模型，以刻画预填充和解码阶段的功耗变化。评估结果表明，在堆叠工艺流程相同的条件下，与单片式设计相比，3D 芯粒（chiplet）设计最多可减少 39.8% 的隐含碳排放。此外，以提高碳效率为目标的体系结构优化使短序列和长序列工作负载的总碳排放延迟积（tCDP）分别改善了 1.53× 和 5.28×。",
+    "takeaway": "在相同堆叠工艺流程下，3D 芯粒设计相较于单片式设计最多可减少 39.8% 的隐含碳排放。以提高碳效率为目标的体系结构优化使短序列和长序列工作负载的 tCDP 分别改善了 1.53× 和 5.28×。",
+    "innovation": "1. 提出首个专为混合键合 LLM 加速器设计的全生命周期碳排放建模框架 MOCHA，覆盖制造阶段的隐含碳排放与部署阶段的运行碳排放；2. 支持估算不同堆叠工艺流程和封装设计下的隐含碳排放；3. 引入区分推理阶段的运行功耗模型，刻画预填充与解码阶段的功耗变化。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21977",
@@ -120,18 +99,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21977v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21977v1",
     "source": "arxiv",
-    "abstract_cn": "智能手机是日常人机交互的无所不在的界面,激发自然和应变的对话AI. 完全繁复的全方位模式在生成语音时能够持续地进行视听感知,但由于异构处理器全方位的资源争用,关于延迟关键路径的冗余工作,以及移动硬件执行效率低下,完全在智能手机上执行这些模式仍然具有挑战性. 我们为Snapdragon 8 Elite智能手机推出一个开源的全开源软件MiniCPM-o 4.5 推理系统. 我们的系统结合了干扰感知调度,适应性的零星视觉编码,协议感知符执行,以及硬件优化的内核和内存管理. 实验显示,适应性视觉处理同时将CPU解码延迟降低28.8%,同时保持高视觉特征的相似性. 了解协议的执行将每SPEAK个单位的CPU向前减少52.0%. 优化后的系统在稳定CPU频率下实现端对端实时因子(RTF)接近1. 我们的代码可见于https://github.com/Hailong-Zou/llama.cpp-omni-smartphone.",
-    "takeaway": "实验显示,适应性视觉处理同时将CPU解码延迟降低28.8%,同时保持高视觉特征的相似性. 了解协议的执行将每SPEAK个单位的CPU向前减少52.0%.",
-    "innovation": "1. 我们为Snapdragon 8 Elite智能手机推出一个开源的全开源软件MiniCPM-o 4.5 推理系统.；2. 我们的系统结合了干扰感知调度,适应性的零星视觉编码,协议感知符执行,以及硬件优化的内核和内存管理.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Experiments show that adaptive vision processing reduces concurrent CPU decoding latency by 28.8% while maintaining high visual feature similarity.",
-      "Protocol-aware execution reduces CPU forwards per SPEAK unit by 52.0%."
-    ],
-    "innovation_source": [
-      "We present an open-source, fully on-device MiniCPM-o 4.5 inference system for Snapdragon 8 Elite smartphones.",
-      "Our system combines interference-aware scheduling, adaptive sparse vision encoding, protocol-aware token execution, and hardware-optimized kernels and memory management."
-    ]
+    "abstract_cn": "智能手机是日常人机交互中无处不在的终端，推动了对自然、响应迅速的对话式人工智能的需求。全双工全模态模型能够在生成语音的同时持续感知视听信息，但由于异构处理器之间存在资源争用、延迟关键路径上存在冗余计算，以及移动硬件上的执行效率较低，要完全在智能手机上运行这些模型仍面临挑战。我们推出了一套开源的 MiniCPM-o 4.5 推理系统，可完全在搭载骁龙 8 至尊版（Snapdragon 8 Elite）的智能手机上运行。该系统结合了干扰感知调度、自适应稀疏视觉编码、协议感知的词元（token）执行机制，以及针对硬件优化的计算内核和内存管理。实验表明，自适应视觉处理在保持较高视觉特征相似度的同时，将并发执行的 CPU 解码延迟降低了 28.8%。协议感知执行机制将每个 SPEAK 单元所需的 CPU 前向传播次数减少了 52.0%。在 CPU 频率稳定的条件下，优化后系统的端到端实时因子（RTF）接近 1。代码已开源，地址为 https://github.com/Hailong-Zou/llama.cpp-omni-smartphone 。",
+    "takeaway": "在搭载骁龙 8 至尊版的智能手机上，完全在端侧运行的 MiniCPM-o 4.5 推理系统在 CPU 频率稳定时，端到端实时因子接近 1。自适应视觉处理在保持较高视觉特征相似度的同时将并发 CPU 解码延迟降低了 28.8%，协议感知执行机制将每个 SPEAK 单元的 CPU 前向传播次数减少了 52.0%。",
+    "innovation": "1. 开发并开源面向骁龙 8 至尊版智能手机的全端侧 MiniCPM-o 4.5 推理系统；2. 采用干扰感知调度，协调异构处理器上的执行；3. 采用自适应稀疏视觉编码，减少视觉处理对并发 CPU 解码的影响；4. 引入协议感知的词元执行机制，减少每个 SPEAK 单元所需的 CPU 前向传播次数；5. 针对移动硬件优化计算内核和内存管理。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21969",
@@ -155,17 +126,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21969v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21969v1",
     "source": "arxiv",
-    "abstract_cn": "主动量化和大规模平行的拉伸发动机在AI推理中加速线性操作((一般矩阵乘法(GEMM))),增加了非线性等non-GEMM运算器的相对重要性. 由于在AI模型中使用的一组非线性函数不断演变,解决这个不断变化的瓶颈需要保留灵活性和加速度的可编程解决方案. 然而,现有的可编程解决方案存在局限性:有些针对单一函数,有些则要求控制与状态登记册(CSRs)来配置执行,而那些计入量化的解决方案则从经验上,从每个函数和每个模型中,得出精确的配置,而不提供可转移的运营商一级标准. 为了缩小这一差距,我们提出一个自成一体的RISC-V矢量(RVV)指令集架构(ISA)扩展,用于跨越FP32,BF16,FP16的七个非线性原始人,以存储格式确定的精确目标为指导,进行量化推理,并对照跨多个数据类型高精度的mpmath参考进行验证. 我们在 RoBERTa, DeiT-Tiny 和 Qun2-0.5B 上验证了我们的近似值,与精确函数相比,任务级别准确性损失保持在1%以下,而我们的ISA扩展比优化后的RVV软件基线提供1.05x-3.45x的加速. 能量和面积成本是弹性非线性函数加速的最先进水平,通过同时使用现有的FPU子单元,在12nm节点中实现2.4pJ/Op,每个浮点单元(FPU)仅实现25kGE区间间接费用.",
-    "takeaway": "我们在 RoBERTa, DeiT-Tiny 和 Qun2-0.5B 上验证了我们的近似值,与精确函数相比,任务级别准确性损失保持在1%以下,而我们的ISA扩展比优化后的RVV软件基线提供1.05x-3.45x的加速. 能量和面积成本是弹性非线性函数加速的最先进水平,通过同时使用现有的FPU子单元,在12nm节点中实现2.4pJ/Op,每个浮点单元(FPU)仅实现25kGE区间间接费用.",
-    "innovation": "1. 为了缩小这一差距,我们提出一个自成一体的RISC-V矢量(RVV)指令集架构(ISA)扩展,用于跨越FP32,BF16,FP16的七个非线性原始人,以存储格式确定的精确目标为指导,进行量化推理,并对照跨多个数据类型高精度的mpmath参考进行验证.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We validate our approximations end-to-end on RoBERTa, DeiT-Tiny, and Qwen2-0.5B, where task-level accuracy loss stays under 1% compared to exact functions, while our ISA extension delivers 1.05x-3.45x speedup over optimized RVV software baselines.",
-      "Energy and area costs lead the state-of-the-art for flexible non-linear function acceleration, achieving 2.4 pJ/Op in a 12 nm node and only 25 kGE area overhead per floating-point unit (FPU) by reusing existing FPU sub-units in parallel."
-    ],
-    "innovation_source": [
-      "To close this gap, we propose a self-contained RISC-V vector (RVV) instruction set architecture (ISA) extension for seven non-linear primitives across FP32, BF16, and FP16, guided by precision targets set by the storage format for quantized inference and validated against a high-precision mpmath reference across multiple datatypes."
-    ]
+    "abstract_cn": "激进量化和大规模并行张量引擎加速了 AI 推理中的线性运算（通用矩阵乘法，GEMM），使非线性运算等非 GEMM 算子的相对重要性日益凸显。随着 AI 模型使用的非线性函数种类不断演变，要应对这一逐渐转移的性能瓶颈，需要兼顾灵活性与加速能力的可编程方案。然而，现有可编程方案存在局限。有些方案仅针对单个函数，有些需要通过控制与状态寄存器（CSR）配置执行方式，而考虑了量化的方案则依靠经验，针对每个函数和每个模型分别确定精度分配，未能提供可迁移的算子级判据。为填补这一空白，我们提出一种自包含的 RISC-V 向量（RVV）指令集架构（ISA）扩展，支持 FP32、BF16 和 FP16 格式下的 7 种非线性原语。该扩展以量化推理中存储格式所确定的精度目标为指导，并在多种数据类型下以 mpmath 的高精度计算结果为参考进行验证。我们在 RoBERTa、DeiT-Tiny 和 Qwen2-0.5B 上对近似方法进行了端到端验证。与使用精确函数相比，任务级准确率损失均低于 1%，同时该 ISA 扩展相较于经过优化的 RVV 软件基线实现了 1.05× 至 3.45× 的加速。在灵活的非线性函数加速方案中，该扩展的能耗和面积开销达到当前领先水平。通过并行复用现有浮点单元（FPU）的子单元，该扩展在 12 nm 工艺节点下实现了 2.4 pJ/次操作的能耗，每个 FPU 的额外面积开销仅为 25 千门等效（kGE）。",
+    "takeaway": "在 RoBERTa、DeiT-Tiny 和 Qwen2-0.5B 上，该 RVV 扩展采用近似函数后，相较于精确函数的任务级准确率损失均低于 1%，相较于优化的 RVV 软件基线实现了 1.05× 至 3.45× 加速。在 12 nm 工艺下，每次操作能耗为 2.4 pJ，每个 FPU 的额外面积开销仅为 25 kGE。",
+    "innovation": "1. 提出自包含的 RVV ISA 扩展，支持 FP32、BF16 和 FP16 格式下的 7 种非线性原语；2. 以量化推理的存储格式确定算子级精度目标，指导非线性函数近似，并使用 mpmath 高精度参考结果进行跨数据类型验证；3. 并行复用现有 FPU 子单元，降低非线性函数加速的能耗与额外面积开销。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21915",
@@ -189,14 +153,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21915v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21915v1",
     "source": "arxiv",
-    "abstract_cn": "异构 粗重的可重组阵列(CGRAs)通过在每个处理元件中只保留目标内核所需的功能单元来减少功率和面积. 挑战在于决定每个类中要保留多少个单位,以及REVAMP,一个既定的方法,通过给每个类一个与其内核操作份额成比例的数组份额来解答. 然而,这使得它与吞吐量成正交. 因此,该规则可以保留太多或太少的单位. 相反,我们从每个内核对它的目标吞吐量的要求中 来计算单位的大小。 每个内核成为单位计数的短列表,一个小整数线性程序(ILP)选择最便宜的阵列,为它们服务. 内核重写通过替代单位计数来调整ILP,一个安装在合成设计上的单位成本模型以平均3.7%的误差对考生进行排名. 【该句原文】We measure every final design after place and route on three CGRA architectures and nine benchmark suites. 我们证明,我们的适应性 ILP 测距法消除了2.7x的成本,与REVAMP法一样多的费用(12.0比4.5分),并且在所有9套套房中都更便宜.",
-    "takeaway": "我们证明,我们的适应性 ILP 测距法消除了2.7x的成本,与REVAMP法一样多的费用(12.0比4.5分),并且在所有9套套房中都更便宜.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We demonstrate that our adaptive ILP sizing method removes 2.7x as much cost as the REVAMP method (12.0 against 4.5 points) and is cheaper in all 9 suites."
-    ],
-    "innovation_source": []
+    "abstract_cn": "异构粗粒度可重构阵列（CGRA）通过在每个处理单元中仅保留目标内核所需的功能单元，降低功耗和面积。难点在于确定每类功能单元应保留多少个。现有的成熟方法 REVAMP 按照各类操作在内核操作总数中的占比，为相应类别的功能单元分配同比例的阵列资源。然而，这种分配方式没有考虑吞吐量，因此可能保留过多或过少的功能单元。我们根据各内核达到目标吞吐量时的需求确定功能单元数量。每个内核的需求可表示为一份简短的功能单元数量配置列表，再由一个小规模整数线性规划（ILP）模型选出能够满足所有内核需求且成本最低的阵列。通过改写内核，我们为 ILP 提供备选的功能单元数量配置，使其能够自适应调整。利用综合后的设计拟合得到的单元成本模型对候选方案进行排序，平均误差为 3.7%。我们在 3 种 CGRA 架构和 9 个基准测试套件上，对每个最终设计完成布局布线后进行测量。结果表明，我们的自适应 ILP 规模配置方法所节省的成本是 REVAMP 的 2.7 倍（分别降低 12.0 个点和 4.5 个点），且在全部 9 个测试套件上的成本均更低。",
+    "takeaway": "在 3 种 CGRA 架构和 9 个基准测试套件的布局布线后测量中，AdaptRA 节省的成本是 REVAMP 的 2.7 倍（12.0 个点对 4.5 个点），且在全部 9 个套件上的成本均更低。",
+    "innovation": "1）根据各内核达到目标吞吐量所需的功能单元数量构建小规模 ILP，选择满足所有内核需求的最低成本阵列；2）通过内核改写生成备选的功能单元数量配置，使 ILP 能够自适应调整；3）利用综合后的设计拟合单元成本模型，对候选方案进行排序。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21875",
@@ -228,17 +188,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21875v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21875v1",
     "source": "arxiv",
-    "abstract_cn": "在大规模LLM训练中,每一点GPU的性能都很重要. 实现高水平的培训绩效,越来越需要在内核层面进行劳动密集型优化. 编码代理人正在开始使这一过程自动化,但需要频繁和廉价的性能反馈。 培训模拟可以提供这种反馈,但现有的模拟器主要设计用于配置探索,而不是持续评价不断变化的执行情况。 我们介绍IterSim,一个训练模拟器,设计以代理驱动的性能优化. IterSim通过模拟局部内核相互作用,模拟远程GPU行为,并适应性地使用跨执行变化的性能测量,利用单个物理GPU来评价大规模分布式训练. 在32-256 H200 GPUs上的35个培训配置中,IterSim实现了步数时间的绝对百分率差1.75%和峰值内存的0.66%,使用比最先进的培训模拟器少126xGPU-hours. 鉴于内核优化任务以1.5×初始训练吞吐量为目标,使用IterSim的编码剂更快地达到目标7.24×,消耗量比使用最先进的模拟器的同一剂少155.6×GPU-hours,最终的步态预测误差只有2.7%用于最终执行.",
-    "takeaway": "在32-256 H200 GPUs上的35个培训配置中,IterSim实现了步数时间的绝对百分率差1.75%和峰值内存的0.66%,使用比最先进的培训模拟器少126xGPU-hours.",
-    "innovation": "1. 我们介绍IterSim,一个训练模拟器,设计以代理驱动的性能优化.；2. IterSim通过模拟局部内核相互作用,模拟远程GPU行为,并适应性地使用跨执行变化的性能测量,利用单个物理GPU来评价大规模分布式训练.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across 35 training configurations on 32-256 H200 GPUs, IterSim achieves mean absolute percentage errors of 1.75% in step time and 0.66% in peak memory, using 126× fewer GPU-hours than a state-of-the-art training emulator."
-    ],
-    "innovation_source": [
-      "We present IterSim, a training simulator designed for agent-driven performance optimization.",
-      "IterSim evaluates large-scale distributed training using a single physical GPU by emulating local kernel interactions, simulating remote GPU behavior, and adaptively reusing performance measurements across implementation changes."
-    ]
+    "abstract_cn": "在大规模大语言模型（LLM）训练中，GPU 性能的每一点提升都至关重要。要实现高性能训练，越来越需要投入大量人力开展内核级优化。编程智能体正开始自动化这一过程，但需要频繁且低成本的性能反馈。训练模拟可以提供此类反馈，然而现有模拟器主要面向配置探索，难以持续评估不断演进的实现。\n\n我们提出 IterSim，一款面向智能体驱动的性能优化而设计的训练模拟器。IterSim 通过仿真本地内核之间的交互、模拟远端 GPU 的行为，并在实现发生变化时自适应地复用性能测量结果，仅用 1 块物理 GPU 即可评估大规模分布式训练。\n\n在使用 32–256 块 H200 GPU 的 35 种训练配置下，IterSim 对单步训练时间和峰值显存占用的预测平均绝对百分比误差分别为 1.75% 和 0.66%，消耗的 GPU 小时数仅为一种当前领先的训练仿真器的 1/126。在一项旨在将训练吞吐量提升至原始值 1.5 倍的内核优化任务中，与使用一种当前领先的模拟器相比，同一编程智能体使用 IterSim 达到目标的速度提高至 7.24 倍，消耗的 GPU 小时数仅为前者的 1/155.6，对最终实现的单步训练时间预测误差仅为 2.7%。",
+    "takeaway": "在覆盖 32–256 块 H200 GPU 的 35 种训练配置下，IterSim 的单步时间和峰值显存预测平均绝对百分比误差分别为 1.75% 和 0.66%，GPU 小时消耗仅为领先训练仿真器的 1/126。在吞吐量目标为原始值 1.5 倍的内核优化任务中，同一编程智能体使用 IterSim 达标的速度是使用领先模拟器时的 7.24 倍，GPU 小时消耗仅为其 1/155.6。",
+    "innovation": "1）设计面向编程智能体持续优化的训练模拟器 IterSim，通过仿真本地内核交互和模拟远端 GPU 行为，在单块物理 GPU 上评估大规模分布式训练；2）在实现迭代过程中自适应地复用性能测量结果。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21707",
@@ -258,18 +211,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21707v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21707v1",
     "source": "arxiv",
-    "abstract_cn": "虽然SRAM-based数字计算(DCIM)对节能神经网络推理很有希望,但是其还原添加树却引起大量的硬件间接费用. OR-based 近似减少可以用简单的逻辑来提高总和效率;然而,当相邻的操作有重叠的非零位数时,它也引入了严重的近似错误. 这项工作提出了对偶的签名数字(PSD)编码,一种对OR-approximatedDCIM进行无培训,基于编码的方法,可以减轻这个错误,而不需要基于梯度的再培训,重量更新,或模型特定的硬件搜索,同时保留OR-based减少的硬件优势. 开发了两种PSD:1)无损失PSD,在保留精确的可代表性的同时尽量减少数字重叠;2)有损失PSD,通过有控制的编码损失来消除不可避免的重叠. 双向签名数字转换的基本结构性质,连同分析错误界限和预期-错误特征确定。 硬件友好的比特-串行实现是为低覆盖源流操作而开发的. 代表性CNN,变形器,以及语言模型的实验结果显示,PSD保留模型性能大大优于之前的编码基础工作,尽管不需要再培训,但通过具有代表性的再培训方式,实现准确性. 硬件综合结果进一步表明,相对于还原树和比特单元格而言,提议的PSD编码器只发生微小的编码逻辑管理费用. 通过消除之前基于编码的工作所需的辅助电路,PSD实现了比精确基线和之前的工作都更低的总体面积和功率.",
-    "takeaway": "硬件综合结果进一步表明,相对于还原树和比特单元格而言,提议的PSD编码器只发生微小的编码逻辑管理费用. 通过消除之前基于编码的工作所需的辅助电路,PSD实现了比精确基线和之前的工作都更低的总体面积和功率.",
-    "innovation": "1. 这项工作提出了对偶的签名数字(PSD)编码,一种对OR-approximatedDCIM进行无培训,基于编码的方法,可以减轻这个错误,而不需要基于梯度的再培训,重量更新,或模型特定的硬件搜索,同时保留OR-based减少的硬件优势.；2. 开发了两种PSD:1)无损失PSD,在保留精确的可代表性的同时尽量减少数字重叠;2)有损失PSD,通过有控制的编码损失来消除不可避免的重叠.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Hardware synthesis results further show that the proposed PSD encoders incur only modest encoding logic overhead relative to the reduction tree and bit cells.",
-      "By eliminating the auxiliary circuitry required by prior encoding-based work, PSD achieves lower overall area and power than both the exact baseline and prior work."
-    ],
-    "innovation_source": [
-      "This work proposes pairwise signed-digit (PSD) encoding, a training-free, encoding-based approach for OR-approximated DCIM that mitigates this error without requiring gradient-based retraining, weight updates, or model-specific hardware search, while preserving the hardware advantage of OR-based reduction.",
-      "Two types of PSD are developed: 1) lossless PSD, which minimizes digit overlap while preserving exact representability, and 2) lossy PSD, which removes unavoidable overlap through a controlled encoding loss."
-    ]
+    "abstract_cn": "基于 SRAM 的数字存内计算（DCIM）有望实现高能效神经网络推理，但其归约加法器树会带来显著的硬件开销。基于逻辑或（OR）的近似归约可以利用简单逻辑提高求和效率，但当相邻操作数的非零数位发生重叠时，也会引入严重的近似误差。本文提出成对有符号数位（PSD）编码，这是一种面向 OR 近似 DCIM 的免训练编码方法。该方法无需基于梯度的重新训练、权重更新或针对特定模型的硬件搜索，即可减小上述误差，同时保留 OR 归约的硬件优势。我们开发了 2 种 PSD 编码。1）无损 PSD 在保持数值可精确表示的前提下，最大限度地减少数位重叠。2）有损 PSD 通过引入可控的编码损失，消除无法避免的重叠。我们确立了成对有符号数位转换的基本结构性质，推导了解析误差界，并刻画了误差的期望值。我们还开发了便于硬件实现的位串行方案，以支持低开销的流式处理。在代表性的卷积神经网络（CNN）、Transformer 和语言模型上的实验结果表明，PSD 在保持模型性能方面显著优于以往基于编码的方法，且尽管无需重新训练，其准确率仍可与一种代表性的重新训练方法相媲美。硬件综合结果进一步表明，相对于归约树和存储位单元，所提出的 PSD 编码器仅引入少量编码逻辑开销。通过消除以往编码方法所需的辅助电路，PSD 的总面积和功耗均低于精确计算基线和以往方法。",
+    "takeaway": "在代表性的 CNN、Transformer 和语言模型上，PSD 无需重新训练即可取得与代表性重新训练方法相媲美的准确率，且比以往编码方法更好地保持模型性能。硬件综合结果显示，其总面积和功耗均低于精确计算基线和以往方法。",
+    "innovation": "1）提出面向 OR 近似 DCIM 的免训练成对有符号数位编码，无损版本在保持精确可表示性的同时尽量减少数位重叠，有损版本通过可控编码损失消除剩余重叠；2）确立成对有符号数位转换的基本结构性质，推导解析误差界并刻画误差期望；3）开发支持低开销流式处理的位串行硬件实现，省去以往编码方法所需的辅助电路。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21510",
@@ -290,15 +235,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21510v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21510v1",
     "source": "arxiv",
-    "abstract_cn": "代数侧通道分析利用SAT或SMT等正式方法,从侧通道信息中回收密钥位. 对于通用的组合电路,最近的伪BooleanSAT-based程序(PowerSAT在电路解析中使用的攻击)通过迭代生成和进行信息化的电源查询,使这一过程自动化,并逐渐将密钥空间限制在与电源侧通道观测一致的密钥上,直到找到一致的密钥分配或事实证明目前的电源模型不足以确定一个功能上毫不含糊的密钥. 然而,现有的PowerSAT变体是组合的. 我们提出了一个SAT-based框架,用于采用增量限模型检查(BMC)技术,对相继过渡动力模型进行连续的侧通道分析。 虽然基础程序足以对连续电路进行理论安全分析,以对抗无误的切换计数攻击者,但对于实弹攻击,我们使用小型机器学习(ML)模型来将真实的痕迹映射到代数方需要的布尔/整数信息. 我们探索利用ML从痕迹中切除线条数的预测,这在实际操作中是有效的,因为真实的痕迹泄露多于聚合切除数. 我们把这个配上 SAT 侧的错误处理和模型。 我们利用理想和FPGA的痕迹来评估我们的程序,这些痕迹是针对小的通用顺序电路和全不为人知的状态的Trivium的。 我们的ML-algebraic混合框架通过简单地向程序输入其顺序电路描述,在不到一分钟的时间内恢复了Trivium在初始化后阶段的288位状态,并且没有多少电路特有的手动工作.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出了一个SAT-based框架,用于采用增量限模型检查(BMC)技术,对相继过渡动力模型进行连续的侧通道分析。；2. 虽然基础程序足以对连续电路进行理论安全分析,以对抗无误的切换计数攻击者,但对于实弹攻击,我们使用小型机器学习(ML)模型来将真实的痕迹映射到代数方需要的布尔/整数信息.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present a SAT-based framework for sequential side-channel analysis that operates over sequential transition-power models using incremental bounded model checking (BMC) techniques.",
-      "While the base procedure is sufficient for theoretical security analysis of sequential circuits against error-free toggle-count-observing attackers, for live attacks, we use small machine learning (ML) models to map real traces to the Boolean/integer information that the algebraic side needs."
-    ]
+    "abstract_cn": "代数侧信道分析利用布尔可满足性（SAT）或可满足性模理论（SMT）等形式化方法，从侧信道信息中恢复密钥位。对于一般组合电路，近期基于伪布尔 SAT 的方法（用于电路去混淆的 PowerSAT 攻击）实现了这一过程的自动化。这些方法迭代生成并执行能够提供有效信息的功耗查询，逐步将密钥空间限定为与功耗侧信道观测结果一致的密钥，直至找到一致的密钥赋值，或证明当前功耗模型不足以确定一个在功能上无歧义的密钥。然而，现有 PowerSAT 变体仅适用于组合电路。我们提出一种基于 SAT 的时序电路侧信道分析框架，利用增量式有界模型检测（BMC）技术，在时序电路的翻转功耗模型上开展分析。对于能够无误差地观测翻转次数的攻击者，基础分析流程已足以从理论上分析时序电路抵御此类攻击者的安全性。对于实际攻击，我们使用小型机器学习（ML）模型，将真实功耗迹线映射为代数分析所需的布尔值或整数信息。我们探索了利用机器学习从迹线预测部分连线翻转次数的方法。该方法在实践中可行，因为真实迹线泄露的信息比总翻转次数更丰富。我们还在 SAT 求解端配合使用误差处理与建模方法。我们使用理想迹线和 FPGA 迹线，在小型通用时序电路以及全部状态均未知的 Trivium 上评估了所提出的分析流程。只需将 Trivium 的时序电路描述输入该流程，几乎无需针对电路进行人工处理，我们的机器学习与代数分析混合框架便能在不到 1 分钟内恢复 Trivium 初始化后的 288 位状态。",
+    "takeaway": "在全部状态均未知的 Trivium 上，该混合框架能够在不到 1 分钟内恢复初始化后的 288 位状态，且几乎无需针对电路进行人工处理。",
+    "innovation": "1）提出基于 SAT 的时序电路侧信道分析框架，利用增量式有界模型检测分析时序电路翻转功耗模型；2）将小型机器学习模型与代数分析结合，从真实迹线估计部分连线的翻转次数，并在 SAT 求解端进行误差处理与建模。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21497",
@@ -320,16 +260,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.21497v1",
     "arxiv_url": "https://arxiv.org/abs/2612.21497v1",
     "source": "arxiv",
-    "abstract_cn": "大语言模型(LLM)推理通过模型权重和键值(KV)缓存对内存容量和带宽提出了很高的要求. 我们提出 Page Parcels,这是一个内存系统组织,在计算前将这些数据存储在一个紧凑的,比特精确的形式中,并重建原生 FP8 或 BF16 值. 一个固定宽度的代号,一个外流,以及不变的标志和mantissa字段提供了评估的无损失的代号. 建筑贡献是围绕该编码器的组织:独立可解码的可变尺寸块;块向量索引;包裹的包装跨越实体框架界限;以及离线重码和动态生成的共享元数据KV条目。 在线性压缩页面使用固定大小的压缩缓存行插槽的地方,Page解码器使用可变物理长度的独立可解码块,并包装其包裹跨越帧边界. 设计目标只读重和写入KV块,需要操作系统和分配支持,同时保留原生推理算术和内核. 【该句原文】Across four LLMs, checkpoint and captured-KV analysis yields net footprints of 70.9-71.2% of native size for BF16 configurations and 84.4-88.2% for mixed-precision configurations with FP8 weights and BF16 KV data. 双层DRAM重播报道24.7%-28.7%降低BF16流量. Native-A100-calibrated 屋顶线型号项目 1.26-1.40× 三个型号的解码速度,条件是有足够的解码器吞吐量. 这些预测确定了在模型条件下的潜力;它们不是对一个集成的Page薄膜系统的测量.",
-    "takeaway": "Native-A100-calibrated 屋顶线型号项目 1.26-1.40× 三个型号的解码速度,条件是有足够的解码器吞吐量.",
-    "innovation": "1. 我们提出 Page Parcels,这是一个内存系统组织,在计算前将这些数据存储在一个紧凑的,比特精确的形式中,并重建原生 FP8 或 BF16 值.；2. 在线性压缩页面使用固定大小的压缩缓存行插槽的地方,Page解码器使用可变物理长度的独立可解码块,并包装其包裹跨越帧边界.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Native-A100-calibrated roofline models project 1.26-1.40× decode speedup for three models, conditional on sufficient decoder throughput."
-    ],
-    "innovation_source": [
-      "We present Page Parcels, a memory-system organization that stores these data in a compact, bit-exact form and reconstructs native FP8 or BF16 values before computation.",
-      "Where Linearly Compressed Pages uses fixed-size compressed cache-line slots, Page Parcels uses independently decodable chunks of variable physical length and packs their parcels across frame boundaries."
-    ]
+    "abstract_cn": "大语言模型（LLM）推理中的模型权重和键值（KV）缓存对内存容量和带宽提出了很高的要求。我们提出 Page Parcels，一种以紧凑且逐位精确的形式存储这些数据，并在计算前还原原生 FP8 或 BF16 数值的内存系统组织方式。所评估的无损编解码方案采用定长指数编码、离群值数据流以及保持不变的符号位和尾数字段。本文在体系结构方面的贡献在于围绕该编解码方案设计的组织方式，包括可独立解码的变长数据块、数据块向量索引、跨物理页框边界的分段打包，以及供离线重编码的权重和动态生成的 KV 条目共用的元数据。Linearly Compressed Pages 为压缩后的缓存行使用固定大小的存储槽，Page Parcels 则采用物理长度可变且可独立解码的数据块，并将其各个分段跨页框边界打包。该设计面向只读权重和仅写入一次的 KV 数据块，需要操作系统和内存分配机制的支持，同时保留原生推理算术运算和内核。在 4 个 LLM 上对检查点和采集的 KV 数据进行分析，结果显示，BF16 配置下的净内存占用为原生大小的 70.9%–71.2%，采用 FP8 权重和 BF16 KV 数据的混合精度配置下则为 84.4%–88.2%。对 2 层模型的 DRAM 访问进行回放，结果显示 BF16 配置下的流量减少了 24.7%–28.7%。在解码器吞吐量充足的条件下，使用 A100 原生执行数据校准的 Roofline 模型预测，3 个模型的解码加速比为 1.26–1.40 倍。这些预测展示了建模条件下的潜在收益，尚非集成 Page Parcels 系统的实测结果。",
+    "takeaway": "在 4 个 LLM 上，Page Parcels 的净内存占用在 BF16 配置下为原生大小的 70.9%–71.2%，在 FP8 权重与 BF16 KV 混合精度配置下为 84.4%–88.2%。在解码器吞吐量充足的条件下，Roofline 模型预测 3 个模型可获得 1.26–1.40 倍的解码加速，该结果尚未经集成系统实测。",
+    "innovation": "1）围绕逐位精确的无损编解码方案，将权重和 KV 数据组织为可独立解码的变长数据块，并采用数据块向量索引；2）将数据块的各个分段跨物理页框边界打包；3）为离线重编码的权重和动态生成的 KV 条目设计共用的元数据组织方式，在计算前还原原生 FP8 或 BF16 数值，保留原生推理算术运算和内核。",
+    "enrichment_method": "codex"
   }
 ]
