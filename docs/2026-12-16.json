@@ -1,0 +1,278 @@
+[
+  {
+    "id": "2612.23612",
+    "title": "DeciDB: In-Database Processing of Decision Queries",
+    "authors": [
+      "Anh L. Mai",
+      "Filip Milisov",
+      "Hatim Rehmanjee",
+      "Azza Abouzied",
+      "Peter J. Haas",
+      "Alexandra Meliou"
+    ],
+    "abstract": "We present DeciDB, a database system with built-in constrained optimization capability, and its SQL extension, DeciQL. The DeciQL language allows specification of a wide variety of optimization problems arising both in decision support settings, such as emergency response, and in common data management tasks such as data cleaning. In DeciDB, decision variables are treated as first-class relational values, which lets queries express multiple independently-typed decisions together with constraints and objectives over data-defined groups and sequences. Queries compose constrained optimization with relational operators and feed solved results into subsequent SQL processing. This language design generalizes our prior work on package queries and yields optimization queries that are significantly more concise than other language attempts. DeciDB's query engine, implemented over DuckDB, optimizes relational computation and mathematical program (MP) processing together. For supported problem classes, relational rewrites compute optimal assignments using relational operations alone, avoiding MP construction and solving. Otherwise, the engine automatically generates the underlying MP, sends it to a backend solver, and maps the solution back to an output relation. An adapter-based architecture lets DeciDB target multiple backend solvers and ensures that the generated MP leverages the chosen solver's capabilities. Finally, DeciDB provides novel support for explaining optimization-query outcomes and suggesting repairs if needed. Thus, our initial DeciDB prototype is an important step towards democratizing prescriptive analytics and providing a uniform framework for a wide range of data management tasks.",
+    "published_date": "2026-12-15T02:45:25Z",
+    "updated_date": "2026-12-15T02:45:25Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.23612v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23612v1",
+    "source": "arxiv",
+    "score": 0.3848243498802185,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究数据库系统相关技术。\n\n核心内容：We present DeciDB, a database system with built-in constrained optimization capability, and its SQL extension, DeciQL. The DeciQL language allows specification of a wide variety of optimization problems arising both in decision support settings, such as emergency response, and in common data managem...。",
+    "takeaway": "本文聚焦数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.25012",
+    "title": "QNDB: A Prototype Open-Source Quantum-Native Database Engine for Fault-Tolerant Data Management and Grover-Accelerated Query Processing",
+    "authors": [
+      "Abhishek Panthee",
+      "Rajad Shakya"
+    ],
+    "abstract": "Quantum algorithms such as Grover search and HHL offer provable asymptotic speedups over classical counterparts, yet few systems attempt to integrate these algorithms with data encoding, fault-tolerant storage, and distributed consensus into a unified database architecture. We explore this design space with QNDB, a proof-of-concept quantum-native database engine built on Google Cirq. Running entirely on a classical state-vector simulator, QNDB does not demonstrate quantum advantage but investigates whether theoretical speedups are preserved when quantum subroutines are composed end-to-end. The prototype contributes three design ideas: (1) a multi-strategy encoding layer that maps relational data to amplitude, basis-state, or QRAM representations depending on access patterns; (2) a fault-tolerant storage layer based on rotated surface codes with configurable code distances, magic state distillation, and lattice surgery; and (3) an end-to-end query pipeline in which a predicate AST is compiled directly into a Grover oracle, enabling $O(\\sqrt{N})$ unstructured search. Empirical evaluation on Cirq's state-vector simulator shows that Grover search scales as $O(N^{0.63\\pm0.04})$, closely tracking the theoretical $\\sqrt{N}$ bound, while the classical Python linear-scan baseline scales linearly. Surface code syndrome extraction completes in 0.074 ms at code distance $d=3$, growing to 0.218 ms at $d=5$, consistent with the expected $d^2$ qubit overhead. The system passes all 591 unit tests and is released under the MIT license.",
+    "published_date": "2026-12-15T18:09:06Z",
+    "updated_date": "2026-12-15T18:09:06Z",
+    "categories": [
+      "cs.DB",
+      "quant-ph"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.25012v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25012v1",
+    "source": "arxiv",
+    "score": 0.3235490906238556,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、查询处理、扫描相关技术。\n\n核心内容：Quantum algorithms such as Grover search and HHL offer provable asymptotic speedups over classical counterparts, yet few systems attempt to integrate these algorithms with data encoding, fault-tolerant storage, and distributed consensus into a unified database architecture. We explore this design sp...。",
+    "takeaway": "本文聚焦隐私信息检索、查询处理、扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.24464",
+    "title": "Unlocking Over 100 Million Brazilian Addresses: A Geocoding API and Web GIS for CNEFE",
+    "authors": [
+      "André M. Perez",
+      "Eduardo L. T. Baptista",
+      "Fernando R. G. Soares"
+    ],
+    "abstract": "The Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE) provides nationwide address data, but its distribution as bulk files requires additional infrastructure for interactive use. This paper presents a geocoding API and web GIS combining CNEFE-specific textual matching with PostgreSQL/PostGIS spatial queries. A shared GeoJSON interface supports forward geocoding, reverse geocoding and area search. Sequential tests using São Paulo address samples against the national database of 107 million records yielded 95th-percentile server-side response times of 25-31 ms for reverse geocoding, 439 ms for area search and 666-673 ms for forward geocoding, considering successful requests. Retrieval correctness was 100% for reverse geocoding and area search, 99.26% for canonical forward geocoding and 81.74% for forward queries with street-name perturbations. A household address query illustrates research-oriented spatial exploration. The platform provides a reusable access layer for integrating official address records into research and external applications.",
+    "published_date": "2026-12-15T13:26:36Z",
+    "updated_date": "2026-12-15T13:26:36Z",
+    "categories": [
+      "cs.DB",
+      "cs.CY"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24464v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24464v1",
+    "source": "arxiv",
+    "score": 0.2919242823123932,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE) provides nationwide address data, but its distribution as bulk files requires additional infrastructure for interactive use. This paper presents a geocoding API and web GIS combining CNEFE-specific textual matching with PostgreSQL/Pos...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.24657",
+    "title": "CoSearch: Cooperative Estimation across Memory and SSD for Graph-Based Vector Search",
+    "authors": [
+      "Kejing Lu",
+      "Zhenpeng Pan",
+      "Yoshiharu Ishikawa",
+      "Chuan Xiao",
+      "Ye Yuan",
+      "Jianbin Qin"
+    ],
+    "abstract": "SSD-based graph search uses compact in-memory codes to select vector records for retrieval, but longer codes improve routing at the cost of collection-wide memory. We present CoSearch, which combines estimates from point codes in memory and edge codes stored with parent SSD records. CoSearch builds on CoEst, a unified unbiased inner-product estimator with variance and probability bounds that guide codebook design and fusion. As edge information arrives from multiple parents, CoSearch incrementally refines candidate priorities before issuing SSD reads. Independently adjustable point and edge budgets let SSD information compensate for short or absent point codes. With no point codes, CoSearch achieves about twice the geometric-mean QPS of PipeANN at 95% recall for top-100 search while using 60-88% less peak search memory. At matched standard point-code budgets, it performs 15-74% fewer random I/Os than PipeANN.",
+    "published_date": "2026-12-15T15:20:21Z",
+    "updated_date": "2026-12-15T15:20:21Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.AR",
+      "cs.IR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24657v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24657v1",
+    "source": "arxiv",
+    "score": 0.29190248250961304,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究内存数据库相关技术。\n\n核心内容：SSD-based graph search uses compact in-memory codes to select vector records for retrieval, but longer codes improve routing at the cost of collection-wide memory. We present CoSearch, which combines estimates from point codes in memory and edge codes stored with parent SSD records。",
+    "takeaway": "本文聚焦内存数据库，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.24317",
+    "title": "SeQL: An Expressive Query Language for Patterns over Sequence Inverted Indexes",
+    "authors": [
+      "Christos Balaktsis",
+      "Neron Panagiotopoulos",
+      "Anastasios Gounaris"
+    ],
+    "abstract": "Analysing large logs of events grouped into traces, such as process cases, user sessions, or security incidents, often requires retrieving the traces that contain a behavioural pattern. Index-based detectors answer such queries efficiently by pruning traces through an activity inverted-index before validating the rest, but accept only restricted patterns, whereas expressive SQL variants such as MATCH_RECOGNIZE or Complex Event Process- ing (CEP) languages scan the whole log for every query. To that end, we present the Sequence Query Language (SeQL), a compact, regex-like language designed as the front-end of index-based detectors. SeQL supports alternation, Kleene and optional quantifiers, attribute conditions against literals or cross- activity variables with arithmetic offsets, and a position-scoped negation. A pattern compiles into the ordered activity pairs whose order it fixes, each annotated with data conditions and with the activities forbidden in between: the pairs that every match contains prune the traces, auxiliary pairs retrieve the other events that validation needs, and a CEP engine validates the reduced traces. We formalise the grammar, the match semantics, and the compilation, show that index-based pruning and retrieval preserve the answer of every query, implement SeQL as the pattern language of a known pattern query processor that uses OpenCEP validation, and relate it to existing query languages.",
+    "published_date": "2026-12-15T11:58:14Z",
+    "updated_date": "2026-12-15T11:58:14Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24317v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24317v1",
+    "source": "arxiv",
+    "score": 0.265886127948761,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究扫描相关技术。\n\n核心内容：Analysing large logs of events grouped into traces, such as process cases, user sessions, or security incidents, often requires retrieving the traces that contain a behavioural pattern. Index-based detectors answer such queries efficiently by pruning traces through an activity inverted-index before ...。",
+    "takeaway": "本文聚焦扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.23301",
+    "title": "Entity Resolution in Ontology-Based Data Access",
+    "authors": [
+      "Federico Scafoglieri"
+    ],
+    "abstract": "In Ontology-Based Data Access (OBDA), queries over an ontology are rewritten, through mappings, into queries over the sources. The mappings also build the entities of the ontology from source values, and distinct values yield distinct entities. Hence, entity resolution (ER), the task of recognizing records that describe the same real-world individual, is limited to exact matching. In this paper, we go beyond exact matching by introducing matching mappings, which state that two entities built from the sources denote the same real-world individual, possibly based on similarity. Matched entities, however, often have conflicting values, violating functionality assertions under the classical semantics. We therefore adopt the semantics of Fagin et al. for ontologies of tgds and egds, where merged entities form equivalence classes and conflicting values are collected into sets, so that inconsistency never arises. We first show that conjunctive query answering is no longer first-order rewritable as soon as matching mappings are present, even with an empty ontology. Our main result asserts that, for linear tgds that do not interact with merges, if merges propagate acyclically, then query answering is rewritable in first-order logic with symmetric transitive closure. Thus, it is in L in data complexity, and entities can be resolved at query time in recursive SQL, without materializing the merged data. In contrast, cyclic propagation of merges can make query answering PTime-complete, even with two role functionalities. Finally, we compare matching mappings with matching rules in the ontology. In the acyclic case, pairwise rules, which depend only on the sources, can be compiled into matching mappings, whereas collective rules, which depend on other merges, in general cannot. Conversely, matching mappings can express policies that no ontology can, such as matching only records of different sources.",
+    "published_date": "2026-12-14T20:43:26Z",
+    "updated_date": "2026-12-14T20:43:26Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.23301v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23301v1",
+    "source": "arxiv",
+    "score": 0.2482832819223404,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：In Ontology-Based Data Access (OBDA), queries over an ontology are rewritten, through mappings, into queries over the sources. The mappings also build the entities of the ontology from source values, and distinct values yield distinct entities。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.23348",
+    "title": "Bag Containment with Hierarchical Queries",
+    "authors": [
+      "Jesse Comer"
+    ],
+    "abstract": "The decidability of conjunctive query containment under bag semantics is a longstanding open problem in database theory. We study the special cases of the problem in which one of the queries is required to be hierarchical. We prove that bag containment is NP-complete when the contained query is hierarchical, with no restriction on the containing conjunctive query. Abo Khamis, Kolaitis, Ngo, and Suciu (2021) showed that the bag containment problem when the containing query is acyclic is computably equivalent to the max-information inequality problem (Max-IIP). We strengthen this result by showing the surprising polynomial-time equivalence of the following four problems: bag containment with the containing query hierarchical, bag containment with the containing query acyclic, the Max-IIP problem, and the information inequality problem (IIP). The equivalence of Max-IIP and IIP answers an open problem of Abo Khamis et al.",
+    "published_date": "2026-12-14T21:37:57Z",
+    "updated_date": "2026-12-14T21:37:57Z",
+    "categories": [
+      "cs.DB",
+      "cs.IT"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.23348v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23348v1",
+    "source": "arxiv",
+    "score": 0.21753232121467592,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The decidability of conjunctive query containment under bag semantics is a longstanding open problem in database theory. We study the special cases of the problem in which one of the queries is required to be hierarchical。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.23632",
+    "title": "Studying and Benchmarking Automated Test Generation for SQL",
+    "authors": [
+      "Xiaohui Wang",
+      "Tianqin Meng",
+      "Chloe Wei",
+      "Lizhi Liao",
+      "Weiyi Shang",
+      "Andrei Toma",
+      "Catalin Sporea",
+      "Sarah Sajedi"
+    ],
+    "abstract": "SQL routines implement data retrieval, business logic, and persistent state changes, but unit testing them is labor-intensive because tests must recreate schema context, database state, dependencies, side effects, and execution assumptions. While LLMs show promise for automated test generation, most evidence focuses on conventional programming languages like Java. SQL routines pose a distinct challenge because routines are query-oriented and tightly coupled to database state.\n  This paper first presents an empirical study of LLM-based SQL test generation on four open-source SQL projects and an industrial project from Company A. On open-source subjects, one-shot generation succeeds on 1,236 of 2,470 test cases (50.0%), while an agent-based generation improves success to 1,762 of 2,450 cases (71.9%). Company A remains substantially harder: one-shot generation succeeds on 103 of 427 test cases (24.1%), and the agent-based generation succeeds on 222 of 430 cases (51.6%). To explore the challenges of testing industrial SQL routines, we analyze unsuccessful routines from Company A and derive six challenge families: Hidden Dependencies, Stateful Data and Side Effects, Runtime-Constructed Context, Transaction and Test-Isolation Interaction, Environment-Coupled Logic, and Non-Trivial Behavioral Oracle. These challenges indicate that industrial SQL test generation often requires reconstructing required database state, object dependencies, execution conditions, and complex behavioral contracts that are underrepresented in existing open-source projects. Based on these findings, we propose a taxonomy-guided benchmark that augments open-source SQL routines with industrial-style challenge characteristics. The resulting BenchWWI contains 90 validated variants derived from 46 WWI seeds, covers all six challenge families.",
+    "published_date": "2026-12-15T03:05:12Z",
+    "updated_date": "2026-12-15T03:05:12Z",
+    "categories": [
+      "cs.SE",
+      "cs.DB"
+    ],
+    "primary_category": "cs.SE",
+    "pdf_url": "https://arxiv.org/pdf/2612.23632v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23632v1",
+    "source": "arxiv",
+    "score": 0.20751790642738344,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：SQL routines implement data retrieval, business logic, and persistent state changes, but unit testing them is labor-intensive because tests must recreate schema context, database state, dependencies, side effects, and execution assumptions. While LLMs show promise for automated test generation, most...。",
+    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.24969",
+    "title": "A Calculus of $(k-1)$-ary Relations for $k$-Variable First-Order Queries over Relations of Unbounded Arity: Query Evaluation via $(k-1)$-wise Matrix Products with Conditions",
+    "authors": [
+      "Yoshiki Nakamura",
+      "Yuya Uezato"
+    ],
+    "abstract": "Over binary relations, three-variable first-order ($\\mathsf{FO}^{3}$) queries with at most two free variables can be translated into equivalent terms of Tarski's calculus of relations ($\\mathrm{CoR}$), which yields a fast evaluation algorithm via Boolean matrix multiplication. In this paper, we lift the results to $\\mathsf{FO}^{k}$ over relations of unbounded arity, for arbitrary $k \\ge 2$. To this end, we introduce $\\mathrm{CoR}^{k-1}$, a calculus of $(k-1)$-ary relations whose terms serve as a normal form of $\\mathsf{FO}^{k}$. The central operator is the Boolean $(k-1)$-wise matrix product with a condition, for handling atoms in which all $k$ variables occur. On expressive power, we show that $\\mathsf{FO}^{k}$ queries with at most $k-1$ free variables are exactly the queries expressed by $\\mathrm{CoR}^{k-1}$-terms, level by level in the quantifier-alternation hierarchy. On query evaluation, we show that on structures with $n$ elements and $m$ tuples, $\\mathrm{CoR}^{k-1}$-terms $t$ can be evaluated in $O_k(|t|\\cdot(n^{ω_{k-1}} + m))$ time, whereas $\\mathsf{FO}^{k}$-sentences $\\varphi$ can be evaluated in $2^{O_k(|\\varphi|)}\\cdot(n^{ω_{k-1}} + m)$ time, where $ω_{k-1}$ is the exponent of the $(k-1)$-wise matrix product.\n  Toward more efficient evaluation, could we obtain a calculus of $(k-2)$-ary relations for $\\mathsf{FO}^{k}$? Unfortunately, we show that the arity $k-1$ is optimal: there is no calculus of $(k-2)$-ary relations with finitely many first-order definable operators that expresses all primitive positive $\\mathsf{FO}^{k}$-sentences, even over a single binary relation.",
+    "published_date": "2026-12-15T17:45:55Z",
+    "updated_date": "2026-12-15T17:45:55Z",
+    "categories": [
+      "cs.DB",
+      "cs.CC",
+      "cs.LO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24969v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24969v1",
+    "source": "arxiv",
+    "score": 0.2006654590368271,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Over binary relations, three-variable first-order ($\\mathsf{FO}^{3}$) queries with at most two free variables can be translated into equivalent terms of Tarski's calculus of relations ($\\mathrm{CoR}$), which yields a fast evaluation algorithm via Boolean matrix multiplication. In this paper, we lift...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.23517",
+    "title": "CoRE: An Agentic Framework for Relational Schema Evolution",
+    "authors": [
+      "Runze Li",
+      "Hanchen Wang",
+      "Ying Zhang",
+      "Wenjie Zhang"
+    ],
+    "abstract": "When a new table arrives at a relational database (RDB), the system must determine whether to insert its rows into an existing relation, extend that relation with new attributes, or create a new relation. Schema correspondences can suggest related columns, but do not determine the role of the incoming rows or the structural changes needed to accommodate them. We formulate this task as incoming-table-driven RDB evolution and present CoRE, a hybrid agentic framework combining semantic profiling and relational candidate selection with joint database-level evolution reasoning. CoRE compiles the inferred transformation into an explicit proposal and assesses a before-and-after preview through deterministic structural checks and large language model (LLM)-based semantic plausibility assessment. Across 1,100 controlled cases spanning four database benchmarks, CoRE achieves the highest decision macro-F1, target-table accuracy, and proposal F1 among the evaluated methods, exceeding a single-shot LLM baseline by up to 27.9 percentage points in decision macro-F1. The source code and accompanying artifacts are available at https://github.com/RazeenLI/CoRE.git.",
+    "published_date": "2026-12-15T01:04:12Z",
+    "updated_date": "2026-12-15T01:04:12Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.23517v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23517v1",
+    "source": "arxiv",
+    "score": 0.19738417804241182,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：When a new table arrives at a relational database (RDB), the system must determine whether to insert its rows into an existing relation, extend that relation with new attributes, or create a new relation. Schema correspondences can suggest related columns, but do not determine the role of the incomi...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
