@@ -1,0 +1,274 @@
+[
+  {
+    "id": "2612.25710",
+    "title": "Helios: A Fast, Fresh, and Fault-Tolerant MySQL-Compatible HTAP System",
+    "authors": [
+      "Masahide Fukuyama",
+      "Yusuke Miyazaki",
+      "Sho Nakazono",
+      "Hideyuki Kawashima"
+    ],
+    "abstract": "A hybrid transactional/analytical processing (HTAP) system should scale both transactions and analytics, keep both strictly serializable, make committed updates visible to subsequent analytics, and remain compatible with a widely used DBMS. Single-node systems bound capacity to one server, whereas primary-replica and partitioned systems give up strong consistency, data freshness, or DBMS compatibility. We present Helios, which places unmodified MySQL query nodes over one shared storage server that validates transactions at commit time via epoch-based optimistic concurrency control and resolves statement-level read plans in one RPC to avoid per-row round trips. Analytical queries run on DuckDB over one PAX layout either in place on storage or on analytical query nodes' incrementally updated PAX copies, reading a fresh, consistent view of the data via on-demand epoch images under strict serializability. Eight query nodes reach 158,317 txn/s TPC-C goodput, 5.83x one node, and on TPC-H SF 10 Helios is 2.9x faster than TiDB with TiFlash on an identical single machine. Attendees scale query nodes, toggle read plans, move DuckDB under a freshness probe, and kill the Raft leader. The code is available at https://github.com/Noxy3301/helios.",
+    "published_date": "2026-12-16T01:12:24Z",
+    "updated_date": "2026-12-16T01:12:24Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.25710v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25710v1",
+    "source": "arxiv",
+    "score": 0.34404291152954103,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究分析查询相关技术。\n\n核心内容：A hybrid transactional/analytical processing (HTAP) system should scale both transactions and analytics, keep both strictly serializable, make committed updates visible to subsequent analytics, and remain compatible with a widely used DBMS. Single-node systems bound capacity to one server, whereas p...。",
+    "takeaway": "本文聚焦分析查询，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.26961",
+    "title": "Agent-Driven Optimization for Semantic Query Plans",
+    "authors": [
+      "Joy Ren",
+      "Matthew Russo",
+      "Michael Cafarella",
+      "Tim Kraska",
+      "Samuel Madden"
+    ],
+    "abstract": "Semantic query processing engines use LLM-powered maps, filters, joins, and aggregates to query large unstructured datasets. These engines execute trees of LLM-powered and relational operators called semantic query plans. Optimizing these plans is difficult due to the combinatorial nature of the plan search space and the complex performance trade-offs between optimizations. Current optimizers for these plans are ineffective and inefficient: they often fail to find the best-performing plans and have large optimization overheads. To address these limitations, we present RAPTOR: an agent-driven query optimizer that efficiently finds high-performing plans by iteratively exploring the dataset and plan performance, writing semantic query plans, and learning optimization trade-offs. Unlike existing optimizers that use predefined algorithms to apply one optimization at a time, our agent-driven framework fully leverages frontier LLMs' strong reasoning capabilities to make several high-potential query rewrites and accelerate the search process. Furthermore, RAPTOR supports a broader space of operator- and plan-level optimizations and is equipped with finer-grained metrics to better understand complex interactions between operators. We evaluated RAPTOR on workloads with varying domains, query tasks, and query complexity against baselines and MOAR, a state-of-the-art optimizer. RAPTOR's plans achieved higher quality than any plan on MOAR's frontier in 28% of queries with an average $1.12\\times$ quality improvement, and, averaged over the remaining queries, $3.79\\times$ lower cost than a MOAR plan with similar quality. RAPTOR achieved these gains while also searching very efficiently. Averaged across searches, 58% of RAPTOR's explored plans improved the cost-quality Pareto frontier (only 23% of MOAR's did) and RAPTOR incurred $6.05\\times$ and $2.89\\times$ lower optimization cost and latency.",
+    "published_date": "2026-12-16T17:00:33Z",
+    "updated_date": "2026-12-16T17:00:33Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.26961v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26961v1",
+    "source": "arxiv",
+    "score": 0.3129635298252106,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理、延迟优化相关技术。\n\n核心内容：Semantic query processing engines use LLM-powered maps, filters, joins, and aggregates to query large unstructured datasets. These engines execute trees of LLM-powered and relational operators called semantic query plans。",
+    "takeaway": "本文聚焦查询处理、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.25811",
+    "title": "TIDAL: Query-Adaptive Edge Reweighting for Multi-Dataset Retrieval in Data Lakes",
+    "authors": [
+      "Zhengcheng Liu",
+      "Yue Zhang",
+      "Yingli Zhou",
+      "Chenhao Ma"
+    ],
+    "abstract": "The rapid growth of heterogeneous data lakes has made identifying a task-relevant set of datasets for downstream analytical tasks an important data management challenge. Existing dataset search methods primarily rely on keyword matching or embedding similarity, treating datasets as independent objects and overlooking their logical dependencies. Recent structure-aware approaches exploit dataset hierarchies or graph-based connections, but their generic, static structures neither capture data-lake-specific operational and contextual relations nor adapt graph traversal to query intent. Consequently, they may miss complementary datasets or drift into irrelevant neighborhoods during multi-hop retrieval.\n  To address these limitations, we present TIDAL (Task-Intent-Driven Adaptive Linking), a query-adaptive framework for multi-dataset retrieval in heterogeneous data lakes. TIDAL constructs a data-discovery-oriented graph index that represents datasets using hierarchy-enriched metadata and connects them through typed operational and contextual relations. It further introduces Query-Adaptive Edge Reweighting (QAER) to assign query-dependent relevance weights to individual typed edges using their relation types and edge-specific rationales. Starting from initially relevant datasets, TIDAL performs query-guided graph expansion to discover complementary datasets and uses both dataset semantics and retrieval provenance to produce a task-relevant final result. Across five data lake benchmarks, TIDAL achieves the best F1 and Exact Match results, with relative F1 gains of 8.6% to 47.7% over the strongest competing baseline on each benchmark.",
+    "published_date": "2026-12-16T03:16:33Z",
+    "updated_date": "2026-12-16T03:16:33Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.25811v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25811v1",
+    "source": "arxiv",
+    "score": 0.24316586554050446,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究异构计算相关技术。\n\n核心内容：The rapid growth of heterogeneous data lakes has made identifying a task-relevant set of datasets for downstream analytical tasks an important data management challenge. Existing dataset search methods primarily rely on keyword matching or embedding similarity, treating datasets as independent objec...。",
+    "takeaway": "本文聚焦异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 异构 CPU-GPU 协同执行策略"
+  },
+  {
+    "id": "2612.25910",
+    "title": "A Composable Graph Index for Hybrid Vector Search",
+    "authors": [
+      "Tengyue Guo",
+      "Bin Wang",
+      "Ziwen Song",
+      "Xiaochun Yang"
+    ],
+    "abstract": "Hybrid search combines approximate nearest neighbor search with predicates over structured attributes, such as category or price conditions. For graph-based methods, a graph built over the full dataset typically reflects vector proximity and may lack useful edges among objects satisfying a predicate. When only a small fraction of objects satisfy it, restricting traversal to them may break search paths, while traversing other objects adds overhead. Building separate graphs for the potentially exponential number of subsets would require prohibitive space. The challenge is to provide effective navigation for different predicates while controlling search and storage costs.\n  We present iPreGraph, a composable graph indexing framework for general Boolean predicates over multiple structured attributes. It organizes objects into attribute-based groups of different sizes and builds reusable base graphs for them. For each query, iPreGraph selects and combines edges from the base graphs to construct a predicate-dedicated graph over the objects satisfying the predicate. Search proceeds on this graph, with its edges composed on demand during traversal. This composition allows iPreGraph to reuse pre-built edges from attribute groups relevant to the current predicate, select more suitable neighbors, and reduce exploration of objects that fail the predicate without constructing a separate index for each predicate. Experiments on five real-world vector datasets cover numeric, categorical, and hybrid predicates. At Recall@10 >= 0.90, iPreGraph outperforms all evaluated baselines on most workloads, delivering up to 41.7 times the throughput of the fastest baseline on the same workload.",
+    "published_date": "2026-12-16T05:16:06Z",
+    "updated_date": "2026-12-16T05:16:06Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.25910v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25910v1",
+    "source": "arxiv",
+    "score": 0.23599140346050262,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、吞吐量相关技术。\n\n核心内容：Hybrid search combines approximate nearest neighbor search with predicates over structured attributes, such as category or price conditions. For graph-based methods, a graph built over the full dataset typically reflects vector proximity and may lack useful edges among objects satisfying a predicate。",
+    "takeaway": "本文聚焦近邻搜索、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.25885",
+    "title": "Foundations of State Replication Without a Change Log",
+    "authors": [
+      "Andreas Andreakis"
+    ],
+    "abstract": "Applications routinely keep search indexes, caches and analytical replicas synchronized with a live primary data source. Even when a database log exists, a team may prefer classic dual writes without utilizing log-based change data capture (CDC), or the source may not expose a change log at all. Without a change log, initializing new replicas, repairing failed dual writes and continuously syncing from a read-only source all rely on ordinary read queries while concurrent updates continue.\n  Because intermediate updates between two reads go unseen, querying current state cannot recover a full event history. Instead of replaying every mutation, we formalize state replication by requiring each replica to catch up once the view or attributes it serves stabilize, either eventually or within a bounded time window. Given a source query budget, we analyze paginated scans that avoid long-lived snapshots during concurrent updates and determine the local memory needed to feed sinks with different write limits without re-querying the source. We also show when choosing which key to read next based on observed values can keep more keys fresh than reading keys in a fixed order.\n  Finally, these results yield practical guidelines for implementing replication and reconciliation. They identify the per-sink state needed so partial failures or targeted repairs do not leave a replica permanently stale and the ordering rules that prevent delayed writes from resurrecting deleted records. They also clarify why timestamp polling misses updates and when recording every touched key lets separate reads recover a consistent snapshot.",
+    "published_date": "2026-12-16T04:45:49Z",
+    "updated_date": "2026-12-16T04:45:49Z",
+    "categories": [
+      "cs.DB",
+      "cs.DC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.25885v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25885v1",
+    "source": "arxiv",
+    "score": 0.22774352073669435,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究扫描相关技术。\n\n核心内容：Applications routinely keep search indexes, caches and analytical replicas synchronized with a live primary data source. Even when a database log exists, a team may prefer classic dual writes without utilizing log-based change data capture (CDC), or the source may not expose a change log at all。",
+    "takeaway": "本文聚焦扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.25349",
+    "title": "Decision Models for Continuous Semantic Queries in VectraFlow-D",
+    "authors": [
+      "Peter Popescu",
+      "Shu Chen",
+      "Ugur Cetintemel",
+      "Deepti Raghavan"
+    ],
+    "abstract": "Continuous semantic queries repeatedly evaluate natural-language conditions over arriving records. Many of these evaluations require a decision rather than generated text: whether an article matches a question, whether a new record continues a semantic window, or how relevant a record is to a standing query. Building on the decision-model implementations described in Continuous Prompts, we present VectraFlow-D, a software release that includes a library and the VectraFlow Studio interface for composing, executing, and inspecting continuous semantic queries over archived and live data. The execution engine maintains query state, and each operator uses a backend suited to its task. This report focuses on implementation and functionality rather than query optimization or comparative performance.",
+    "published_date": "2026-12-15T19:04:09Z",
+    "updated_date": "2026-12-15T19:04:09Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.25349v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25349v1",
+    "source": "arxiv",
+    "score": 0.221026211977005,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询优化相关技术。\n\n核心内容：Continuous semantic queries repeatedly evaluate natural-language conditions over arriving records. Many of these evaluations require a decision rather than generated text: whether an article matches a question, whether a new record continues a semantic window, or how relevant a record is to a standi...。",
+    "takeaway": "本文聚焦查询优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.26405",
+    "title": "OPAQUE-Nets: Optimizing Prescriptive Analytics Queries with Constrained Neural Networks",
+    "authors": [
+      "Martin Moesmann",
+      "Matthias Boehm",
+      "Torben Bach Pedersen"
+    ],
+    "abstract": "Prescriptive analytics turns data into decisions by solving large and complex constrained optimization problems. Systems for in-database prescriptive analytics compile declarative optimization queries into Mixed-Integer Linear Programs (MILPs), whose solving often dominates query cost. Yet MILP solvers and recent Machine Learning (ML) heuristics struggle with large-scale problems and low-latency optimization requests. We introduce OPAQUE-Nets as a general framework for learned parametric query optimization of Prescriptive Analytics Queries (PAQs). A PAQ is an optimization query template whose instantiations generate a recurring workload of similar MILPs across data inputs and parameters. Our framework encodes MILPs as bipartite graphs and trains a constrained neural network: a graph neural network with a self-supervised loss and a novel polytope projection layer, scaled via incremental, distributed computation. At inference, each prediction yields a plan for an iterative search algorithm that finds close-to-optimal solutions early, with an eventual optimality guarantee. Compared to state-of-the-art ML heuristics, OPAQUE-Nets models are easier to train and handle over an order of magnitude more variables and constraints than previously shown, while achieving a ~2.4x to ~51x smaller optimality gap over time than the Gurobi solver.",
+    "published_date": "2026-12-16T11:38:57Z",
+    "updated_date": "2026-12-16T11:38:57Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.26405v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26405v1",
+    "source": "arxiv",
+    "score": 0.2206867927312851,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询优化、网络、延迟优化相关技术。\n\n核心内容：Prescriptive analytics turns data into decisions by solving large and complex constrained optimization problems. Systems for in-database prescriptive analytics compile declarative optimization queries into Mixed-Integer Linear Programs (MILPs), whose solving often dominates query cost。",
+    "takeaway": "本文聚焦查询优化、网络、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.26905",
+    "title": "ACES: Specializing Query Engines with AI Agents under Assumption Contracts",
+    "authors": [
+      "Chenyang Zhang",
+      "Baotong Lu",
+      "Ruize Tang",
+      "Tianzheng Wang",
+      "Chen Xu",
+      "Qi Chen",
+      "Jing Liu"
+    ],
+    "abstract": "LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specialization that misses optimizations. We introduce ACES, the first agent system to address this problem through an assumptions as specification paradigm that states user-permitted assumptions explicitly as part of a specialization contract. To support this paradigm, we design an abstract relational assumption model that expresses data properties as machine-checkable predicates, enabling ACES to combine refinement-based verification and witness-guided optimization to prevent over-specialization and mitigate under-specialization. On TPC-H across five frontier LLMs, ACES generates engines that correctly exploit 67.9%-85.8% of assumptions versus at most 26.8% for prior approaches, with 2.1x-5.9x geometric mean speedups over them and up to 23.9x over DuckDB.",
+    "published_date": "2026-12-16T16:30:46Z",
+    "updated_date": "2026-12-16T16:30:46Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.MA",
+      "cs.SE"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.26905v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26905v1",
+    "source": "arxiv",
+    "score": 0.21790291368961334,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specializa...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.24011",
+    "title": "Reusing Computation to Maintain Earth Embeddings of Dynamic Rasters",
+    "authors": [
+      "Adam Nelson-Archer",
+      "Carlos Ordonez"
+    ],
+    "abstract": "Earth embeddings are dense vector layers that a neural network, the encoder, computes over satellite images, elevation models and other rasters. Keeping them current is hard because these rasters are large, high-resolution and refreshed often. A national elevation collection holds more than a hundred billion cells and is re-issued tile by tile, and satellite images of a place are refreshed every few days. Today the layer over a re-issued tile is recomputed in full, at a cost set by its area and resolution, however small the change. With an update every few minutes, recomputation would redo almost all of its work hundreds of times a day. A convolutional encoder computes each output from the input cells near it, so a change can reach only nearby outputs, known in advance. Although the encoder is not linear, the Gamma summaries of the layer can be corrected exactly from the old and new values of these outputs. We propose an I/O-efficient algorithm that finds the changed blocks by comparing the compressed files and recomputes only the parts of the layer that the change can reach. Its result equals a full recomputation, and a cost model predicts which of the two is faster. Reuse pays off for local changes, and more so for costly encoders and frequent updates, but not when a change covers most of the tile. On the 2012-2025 history of a USGS elevation tile, maintenance is exact, and faster for the re-issues that are local and keep the block layout.",
+    "published_date": "2026-12-15T08:39:31Z",
+    "updated_date": "2026-12-15T08:39:31Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24011v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24011v1",
+    "source": "arxiv",
+    "score": 0.19544771313667297,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究网络相关技术。\n\n核心内容：Earth embeddings are dense vector layers that a neural network, the encoder, computes over satellite images, elevation models and other rasters. Keeping them current is hard because these rasters are large, high-resolution and refreshed often。",
+    "takeaway": "本文聚焦网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.24918",
+    "title": "Undecidability of bag query containment and unconditional linear information inequalities",
+    "authors": [
+      "Ruiyang Chen"
+    ],
+    "abstract": "We prove that containment of Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics, answering a question of Chaudhuri and Vardi from 1993. The same reduction works for connected, $α$-acyclic queries over a fixed finite schema.\n  The central step proves co-r.e.-completeness of validity for a single unconditional linear information inequality, even with a fixed number of random variables. A finite list of entropy terms describes a two-stack machine. Along a run, a conditional-entropy potential doubles at each step up to a linearly growing error. Discounting these errors proves validity for nonhalting computations. Halting gives a finite binary linear counterexample.\n  We obtain undecidability for linear rank inequalities over every field, for comparing the homomorphism densities of two connected simple graphs and for improving a supplied index code. We also give four fixed graphs whose density profile has nonsemialgebraic tropicalization. The central entropy and query reductions have public Lean 4 proofs.",
+    "published_date": "2026-12-15T17:20:29Z",
+    "updated_date": "2026-12-15T17:20:29Z",
+    "categories": [
+      "cs.DB",
+      "cs.IT",
+      "cs.LO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24918v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24918v1",
+    "source": "arxiv",
+    "score": 0.19328802824020386,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：We prove that containment of Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics, answering a question of Chaudhuri and Vardi from 1993. The same reduction works for connected, $α$-acyclic queries over a fixed finite schema.\n  The central step proves co-r.e.-complete...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  }
+]

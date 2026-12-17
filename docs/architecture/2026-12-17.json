@@ -1,0 +1,315 @@
+[
+  {
+    "id": "2612.27211",
+    "title": "Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design",
+    "authors": [
+      "Ruirong Huang",
+      "Zhe Ou",
+      "Jienan Chen",
+      "Zihan Wang",
+      "Renjie Zhao"
+    ],
+    "abstract": "AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator's geometry rules, not the limits in each part's datasheet, so violations of those limits surface weeks later on a built board. We present PCBUnit, a harness that gives circuit boards unit tests. Our key observation is that the test oracle is already written in datasheets and standards. The harness gives each part a cell per physics category, an agent fills in the failure modes and their quoted limits, and each simulated reading carries an error band. What simulation cannot decide becomes safe bench steps. The agent writes each simulation, but the harness computes the error band and grades the reading, so the agent cannot grade its own test. On 15 open-source boards, PCBUnit checked 2.8 times as many parts as a bare agent given the same simulators and datasheets, quoted every limit from the page it cited and took 25 times as many verdicts from validated simulators. Its bench plans would leave 0.1% of the risk (vs. 82%), with no step that could damage the board. More details can be found at https://hopwinslab.com/project/2027-MobiSys-PCBUnit.",
+    "published_date": "2026-12-16T18:56:23Z",
+    "updated_date": "2026-12-16T18:56:23Z",
+    "categories": [
+      "cs.AI",
+      "cs.AR",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2612.27211v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.27211v1",
+    "source": "arxiv",
+    "abstract_cn": "AI 代理可以设计电路板,但他们没有单位测试来检查自己的编辑. 设计规则检查只涵盖编织器的几何规则,而不是每个部分数据表的限度,因此几周后在建成的棋盘上违反这些界限的表面. 我们介绍PCBUnit,一个带子 给电路板单位测试。 我们的关键观察是测试甲骨文已经写入了数据表和标准. 牵引带给每个部分每个物理类别一个单元格,一个代理填充故障模式及其引用的限度,每个模拟读取带一个错误波段. 什么模拟不能决定 成为安全的长凳阶梯。 代理编写每次模拟,但吊带会计算错误波段并分级阅读,因此代理无法分级自己的测试. 在15个开源板上,PCBUnit根据相同的模拟器和数据表,检查了2.8倍于光线代理的部位,引用了它所引用的页面的每一个限制,并且从经过验证的模拟器中提取了25倍的判断. 它的板凳计划会留下0.1%的风险(vs.82%),没有任何步骤会损害板子. 【该句原文】More details can be found at https://hopwinslab.com/project/2027-MobiSys-PCBUnit.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们介绍PCBUnit,一个带子 给电路板单位测试。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We present PCBUnit, a harness that gives circuit boards unit tests."
+    ]
+  },
+  {
+    "id": "2612.27039",
+    "title": "ExpertFetch: An Autonomous Engine for Predictive Prefetching and Deterministic Caching in LLMs",
+    "authors": [
+      "Abhishek Tyagi",
+      "Bharadwaj Veeravalli",
+      "Xuanyao Fong"
+    ],
+    "abstract": "Mixture-of-Experts (MoE) models reduce inference computation through sparse expert activation, but loading expert weights remains a performance bottleneck. Small expert footprints and predictable routing create an opportunity to prefetch weights into on-chip caches before execution. Yet existing software prefetching primarily targets CPU-GPU transfers, leaving this on-chip opportunity under-exploited. We propose ExpertFetch, an autonomous caching unit alongside GPU L2 that coordinates expert prediction, prefetching, and residency management. A compact neural predictor anticipates future expert selections and supports online adaptation through near-memory computation. A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion. Trace-driven simulations of real BurstGPT workloads show reductions in mean time-to-first-token (TTFT), time-per-output-token (TPOT), and end-to-end (E2E) latency of 29.4%, 40.2%, and 37.5%, respectively.",
+    "published_date": "2026-12-16T17:44:31Z",
+    "updated_date": "2026-12-16T17:44:31Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG",
+      "cs.PF"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.27039v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.27039v1",
+    "source": "arxiv",
+    "abstract_cn": "Mixture-of-Experts(MoE)模型通过稀缺的专家激活来减少推理的计算,但装载专家的权重仍然是一个性能瓶颈. 小型的专家脚印和可预测的路由为预取在执行前在芯片缓存中加权创造了机会. 然而,现有的软件主要针对CPU-GPU传输,使这一芯片机会没有得到充分利用。 我们提议ExpertFetch,一个与GPUL2并列的自主缓存单位,负责协调专家预测,预选和居住管理. 一个紧凑的神经预测器预见到未来的专家选择,并通过近模计算支持在线适应. 【该句原文】A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion. Trace驱动的真 BurstGPT工作负载模拟显示,平均时间到第一地(TTFT),时间到输出地(TPOT),端到端(E2E)的延迟率分别下降29.4%,40.2%和37.5%。",
+    "takeaway": "【该句原文】A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion. Trace驱动的真 BurstGPT工作负载模拟显示,平均时间到第一地(TTFT),时间到输出地(TPOT),端到端(E2E)的延迟率分别下降29.4%,40.2%和37.5%。",
+    "innovation": "1. 我们提议ExpertFetch,一个与GPUL2并列的自主缓存单位,负责协调专家预测,预选和居住管理.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion.",
+      "Trace-driven simulations of real BurstGPT workloads show reductions in mean time-to-first-token (TTFT), time-per-output-token (TPOT), and end-to-end (E2E) latency of 29.4%, 40.2%, and 37.5%, respectively."
+    ],
+    "innovation_source": [
+      "We propose ExpertFetch, an autonomous caching unit alongside GPU L2 that coordinates expert prediction, prefetching, and residency management."
+    ]
+  },
+  {
+    "id": "2612.26952",
+    "title": "Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps",
+    "authors": [
+      "Jongyeop Kim",
+      "Chaeyeon Kim",
+      "Jeongwoo Park"
+    ],
+    "abstract": "The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone (all left as implementation-defined in the Open Compute Project (OCP) MX specification) is the sole source of these deterministic inference score discrepancies. Emulated MMA configurations on different physical GPUs produce bit-exact log-probabilities matching native execution across all evaluated LLM benchmarks. Low-precision inference results are therefore not reproducible across GPU platforms unless the MMA accumulation microarchitecture is specified. To isolate and characterize this effect, we construct a bit-accurate MMA emulation framework that reproduces the internal accumulation arithmetic of commercial MMA units on CUDA cores and integrates directly into the vLLM inference pipeline, enabling end-to-end evaluation of both language and vision-language models under arbitrary accumulation configurations. A sweep of the accumulation design space across FP8, MXFP4, and NVFP4 formats reveals that the model's iso-accuracy threshold lies well below commercially deployed precision levels. Hardware synthesis confirms that Pareto-optimal configurations within the iso-accuracy region yield 18.6-20.4% lower area and 16.3-16.7% lower energy relative to commercially deployed configurations. These results provide empirical grounds for standardizing MMA accumulation semantics in the OCP MX specification and offer concrete design-point targets for future low-precision MMA implementations. We release the emulation framework and evaluation infrastructure as open source (https://github.com/IDSLab-SKKU/NADPE) to enable reproducible cross-platform inference evaluation.",
+    "published_date": "2026-12-16T16:54:08Z",
+    "updated_date": "2026-12-16T16:54:08Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.26952v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26952v1",
+    "source": "arxiv",
+    "abstract_cn": "相同的大语言模型(LLM),量化为相同的微缩(MX)浮点格式,在NVIDIAHopper和BlackwellGPUs上产生不同的推理结果. 我们利用跨结构模拟法,证明矩阵的乘积(MMA)积微体系结构单独(所有都作为Open Computing Project(OCP)MX规格中定义的执行)是这些确定性推理分数差异的唯一来源. 在不同的物理 GPUs 上模拟 MMA 配置产生比特精确的日志概率,在所有评价 LLM 基准上匹配本地执行. 因此,低精度推理结果不能跨GPU平台复制,除非指定MMA堆积微体系结构. 为了孤立并描述这种效应,我们构建了一个比特精确的MMA模拟框架,在CUDA核心上复制商业MMA单位的内部积分算术,并直接融入vLLM推理管道,从而能够在任意积分配置下对语言和视觉语言模型进行端到端的评价. 横扫FP8,MXFP4和NVFP4格式的积累设计空间显示,该模型的异精度阈值远低于商业部署的精度水平. 硬件综合证实,异精度区域内的Pareto-优化配置比商业部署配置低18.6%-20.4%和16.3-16.7%。 这些结果为OCPMX规格中的MMA累积语义标准化提供了经验依据,并为今后的低精度MMA执行提供了具体的设计点目标. 我们公布模拟框架和评价基础设施作为开放源码(https://github.com/IDSLab-SKKU/NADPE),以便能够复制跨平台推理评价。",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 为了孤立并描述这种效应,我们构建了一个比特精确的MMA模拟框架,在CUDA核心上复制商业MMA单位的内部积分算术,并直接融入vLLM推理管道,从而能够在任意积分配置下对语言和视觉语言模型进行端到端的评价.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "To isolate and characterize this effect, we construct a bit-accurate MMA emulation framework that reproduces the internal accumulation arithmetic of commercial MMA units on CUDA cores and integrates directly into the vLLM inference pipeline, enabling end-to-end evaluation of both language and vision-language models under arbitrary accumulation configurations."
+    ]
+  },
+  {
+    "id": "2612.26821",
+    "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+    "authors": [
+      "Yinshuai Li",
+      "Jinyan Xu",
+      "Liangwei Qiu",
+      "Wei Peng",
+      "Yinqian Zhang"
+    ],
+    "abstract": "Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation. We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting assertion, and positive/negative stimuli. The three references validate one another in co-simulation, and each of them scores a separate task on the bug. In these tasks, the agent must localize the bug, write an assertion that detects it, and generate a stimulus that triggers it. In addition, design-comprehension probes on the six processor and SoC designs that contain the bugs show how well agents comprehend the RTL. In total, Triptych comprises 1,300 task instances over 122,888 lines of RTL. Seven LLM agents with repository-navigation tools localize the buggy module with 83.0% F1 on average but the buggy statements with 54.0%. They reach 61.4% on assertion generation and 46.5% on stimulus generation. Per-bug scores of the three tasks correlate weakly, with mean Spearman coefficients between 0.11 and 0.21. Therefore, for each bug, the score of one task is a weak proxy for the others, and Triptych reports all three.",
+    "published_date": "2026-12-16T15:41:45Z",
+    "updated_date": "2026-12-16T15:41:45Z",
+    "categories": [
+      "cs.AR",
+      "cs.CR",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.26821v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26821v1",
+    "source": "arxiv",
+    "abstract_cn": "为RTL调试和核查而部署LLM剂需要判断哪些推理步骤成功,哪些失败。 然而,现有的基准通常会评价每个错误的单一端到端结果,如补丁通过率,从而模糊故障是否源于错误本地化,不一致的规格,或者测试生成. 我们引入 Triptych,一个寄存器级基准,该基准对130个RTLbug中每一个都进行注释,并附有三个链接的引用,即其根源性陈述,一个违反行为侦测论,以及正/负刺激. 三个参考文献在共模拟中互相验证,每个参考文献在bug上分别评分一个任务. 在这些任务中,代理必须使bug本地化,写出一个检测它的断言,并产生触发它的刺激. 【该句原文】In addition, design-comprehension probes on the six processor and SoC designs that contain the bugs show how well agents comprehend the RTL. 【该句原文】In total, Triptych comprises 1,300 task instances over 122,888 lines of RTL. 【该句原文】Seven LLM agents with repository-navigation tools localize the buggy module with 83.0% F1 on average but the buggy statements with 54.0%. 生产量达到61.4%,刺激量达到46.5%。 三个任务的偶差分数关联度微弱,平均Spearman系数在0.11到0.21之间. 因此,对于每个bug来说,一个任务的分数是其它任务的弱代名词,Triptych报告全部三个.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们引入 Triptych,一个寄存器级基准,该基准对130个RTLbug中每一个都进行注释,并附有三个链接的引用,即其根源性陈述,一个违反行为侦测论,以及正/负刺激.；2. 在这些任务中,代理必须使bug本地化,写出一个检测它的断言,并产生触发它的刺激.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting assertion, and positive/negative stimuli.",
+      "In these tasks, the agent must localize the bug, write an assertion that detects it, and generate a stimulus that triggers it."
+    ]
+  },
+  {
+    "id": "2612.26480",
+    "title": "HPIC: A High Performance Instruction Cache for RISC-V manycores",
+    "authors": [
+      "Joaquin Borras-Sarsa",
+      "Neiel Leyva",
+      "Raimon Casanova",
+      "Lluc Alvarez"
+    ],
+    "abstract": "Today's compute power requirements forced Europe to seek for alternatives like RISC-V to avoid relying on foreign industries. Nevertheless, the only option to equal its industrial competitors capabilities is by manycore configurations. This is where OpenPiton with its up to 64 Ki cores/chip scalability takes the spotlight. Nevertheless, OpenPiton's instruction cache is a simple model that can be optimized. Thus, the objective of this work is to explain the implementation, verification, synthesis and analysis of a newer instruction cache called HPIC. The HPIC keeps the same interfaces and compatibility as its predecessor. This HPIC achieves a geometric mean speedup of 1.06x on extra-large benchmarks after adding a prefetch module. Its logic is redistributed into 4 stages that allows to increase its frequency up to 2.3 GHz in 7nm technology while maintaining a 2-cycle hit latency.",
+    "published_date": "2026-12-16T12:34:33Z",
+    "updated_date": "2026-12-16T12:34:33Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.26480v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26480v1",
+    "source": "arxiv",
+    "abstract_cn": "今天的计算动力要求迫使欧洲寻找像RISC-V这样的替代品以避免依赖外国工业. 然而,平等其工业竞争能力的唯一选择是多种核心结构。 这是OpenPiton 及其高达64Ki核/芯片可伸缩性能的聚光灯。 尽管如此,OpenPiton的指令缓存是一个简单的模型,可以优化. 因此,这项工作的目标是解释称为HPIC的较新的指令缓存的执行、核查、综合和分析。 HPIC保持与前身相同的接口和兼容性. 这HPIC在添加一个预取模块后,在超大基准上实现了1.06x的几何平均速度. 其逻辑被重新分配为4个阶段,允许在7nm技术中将其频率提高到2.3GHz,同时保持2循环命中潜伏.",
+    "takeaway": "这HPIC在添加一个预取模块后,在超大基准上实现了1.06x的几何平均速度. 其逻辑被重新分配为4个阶段,允许在7nm技术中将其频率提高到2.3GHz,同时保持2循环命中潜伏.",
+    "innovation": "摘要未明确列出可提取的方法贡献。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "This HPIC achieves a geometric mean speedup of 1.06x on extra-large benchmarks after adding a prefetch module.",
+      "Its logic is redistributed into 4 stages that allows to increase its frequency up to 2.3 GHz in 7nm technology while maintaining a 2-cycle hit latency."
+    ],
+    "innovation_source": []
+  },
+  {
+    "id": "2612.26400",
+    "title": "Benchmarking the Energy of Successful AI Goals on the NVIDIA GB10: Readings, Trust and a Public Leaderboard",
+    "authors": [
+      "Deepak Panigrahy",
+      "Sirisha Kota",
+      "Alex Flesher",
+      "Aakash Tyagi",
+      "David Kebo Houngninou",
+      "Rabi Mahapatra"
+    ],
+    "abstract": "The energy efficiency of an AI system should be judged by how efficiently it accomplishes useful tasks, not only by how efficiently it generates tokens. The distinction matters most for agents, where extra model calls, retries and wrong answers raise energy without a proportional gain in successful outcomes. Measuring it requires choosing which hardware to count, and the NVIDIA GB10 exposes fifteen energy and power readings. We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines. Agents used 3.6 to 5.1 times as much chip energy per successful goal as single calls, at nearly the same energy per output token. For one goal, reported energy ranged from 3,063 J for the GPU, as measured by NVIDIA's DCGM, to 9,757 J at the board input. The GPU counter, DCGM, the package counter and the board ranked all eight configurations in the same order, yet the lead of the best agent over the runner-up grew from 1.7% on the GPU counter to 5.3% at the board. Comparing readings that cover the same hardware cross-checked every attempt and exposed faulty records that a duration cutoff would have accepted. These findings motivate an outcome-centric, measurement-aware approach to benchmarking AI energy. A-LEMS, the GB10Bench dataset and a reproducible leaderboard let others trace each score to its attempts and repeat the study on their own GB10 systems.",
+    "published_date": "2026-12-16T11:34:19Z",
+    "updated_date": "2026-12-16T11:34:19Z",
+    "categories": [
+      "cs.PF",
+      "cs.AI",
+      "cs.AR",
+      "cs.LG",
+      "cs.OS"
+    ],
+    "primary_category": "cs.PF",
+    "pdf_url": "https://arxiv.org/pdf/2612.26400v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26400v1",
+    "source": "arxiv",
+    "abstract_cn": "判断AI系统的能源效率,应看它如何高效地完成有用的任务,而不仅仅是它如何高效地产生信号。 对于代理商来说,区别最为重要,其中额外的模型调用,重复和错误的答案可以提高能量,而不会在成功结果中获得成比例的收益. 【该句原文】Measuring it requires choosing which hardware to count, and the NVIDIA GB10 exposes fifteen energy and power readings. 【该句原文】We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines. 代理每个成功目标使用的芯片能量是单调的3.6至5.1倍,每个输出符的能量几乎相同. 在一个目标上,报告的能量从NVIDIA的DCGM测量的GPU的3,063焦耳到理事会输入的9,757焦耳不等。 【该句原文】The GPU counter, DCGM, the package counter and the board ranked all eight configurations in the same order, yet the lead of the best agent over the runner-up grew from 1.7% on the GPU counter to 5.3% at the board. 比较涵盖同样硬件的读数,可以交叉检查每次尝试,并曝光一个持续时间截断本会接受的错误记录. 这些结果促使人们以注重结果、注重衡量的方法来制定基准AI。 A-LEMS,GB10Bench数据集和一个可复制的引板让其他人追踪每个得分的尝试,并自己重复研究GB10系统.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 【该句原文】We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines."
+    ]
+  },
+  {
+    "id": "2612.26037",
+    "title": "SEED: State-of-the-Art CPU Hardware Prefetcher Evolution through Agentic Design",
+    "authors": [
+      "Buqing Xu",
+      "Mengming Li",
+      "Zhicheng Guo",
+      "Zhiyao Xie"
+    ],
+    "abstract": "Hardware prefetchers improve CPU performance by fetching data before it is needed, reducing memory stalls. Designing effective prefetchers requires careful choices in pattern learning, metadata management, and request generation. Traditional manual design relies on extensive expert effort, while existing agentic approaches provide limited guidance for prefetcher evolution or rely on impractical additions of prefetching engines.\n  We propose SEED, an agentic framework that evolves the existing state-of-the-art hardware prefetchers using interpretable execution evidence. SEED combines per-instruction execution metrics with memory access patterns and uses clustering to select representative instructions and traces. Guided by this evidence and design history, agents propose changes along four predefined directions: Pattern, Trigger, Metadata, and Feedback. SEED evaluates four candidates through simulation in each iteration and retains the best design if performance improves. We evaluate SEED on six systems built from five SOTA prefetchers: Triangel, Berti, BertiGO, Alecto, and Pythia. SEED evolves prefetchers using only SPEC CPU2006, and the resulting designs achieve 4.15%--16.75% geometric mean IPC speedups over their initial designs across SPEC CPU2006, SPEC CPU2017, and GAP, demonstrating generalization to unseen workloads.",
+    "published_date": "2026-12-16T07:20:28Z",
+    "updated_date": "2026-12-16T07:20:28Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.26037v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.26037v1",
+    "source": "arxiv",
+    "abstract_cn": "硬件预选器通过在需要前获取数据来改进CPU性能,减少内存档. 设计有效的预选器需要在模式学习,元数据管理和请求生成方面做出谨慎的选择. 传统的人工设计依赖于广泛的专家努力,而现有的智能体式方法为预发器进化提供了有限的指导,或者依赖于不切实际的添加预发引擎. 我们提议SEED,一个智能体式框架,利用可解释的执行证据来演化现有的最先进的硬件预选器. SEED 将每个指令的执行度量衡与内存访问模式相结合,并使用集群来选择具有代表性的指令和痕迹. 在这种证据和设计历史的指导下,代理商按照四个预先确定的方向提出修改:模式、触发器、元数据和反馈。 SEED通过模拟每个迭代来评价四个候选人,如果性能改善,保留最佳设计. 我们从五个SOTA的预选手上对六个系统进行SEED的评价:Triangel,Berti,BertiGO,Alecto,和Pythia. SEED仅使用SPECCPU2006来演化预触器,由此而来的设计实现4.15%-16.75%的几何表示IPC在初始设计上加速,跨越SPECCPU2006,SPECCPU2017,以及GAP,显示通缩到看不见的工作负载.",
+    "takeaway": "SEED通过模拟每个迭代来评价四个候选人,如果性能改善,保留最佳设计. SEED仅使用SPECCPU2006来演化预触器,由此而来的设计实现4.15%-16.75%的几何表示IPC在初始设计上加速,跨越SPECCPU2006,SPECCPU2017,以及GAP,显示通缩到看不见的工作负载.",
+    "innovation": "1. 我们提议SEED,一个智能体式框架,利用可解释的执行证据来演化现有的最先进的硬件预选器.；2. SEED 将每个指令的执行度量衡与内存访问模式相结合,并使用集群来选择具有代表性的指令和痕迹.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "SEED evaluates four candidates through simulation in each iteration and retains the best design if performance improves.",
+      "SEED evolves prefetchers using only SPEC CPU2006, and the resulting designs achieve 4.15%--16.75% geometric mean IPC speedups over their initial designs across SPEC CPU2006, SPEC CPU2017, and GAP, demonstrating generalization to unseen workloads."
+    ],
+    "innovation_source": [
+      "We propose SEED, an agentic framework that evolves the existing state-of-the-art hardware prefetchers using interpretable execution evidence.",
+      "SEED combines per-instruction execution metrics with memory access patterns and uses clustering to select representative instructions and traces."
+    ]
+  },
+  {
+    "id": "2612.25931",
+    "title": "Characterizing Responsiveness in Interactive World Model Serving",
+    "authors": [
+      "Jimin Lee",
+      "Sanghyeon Lee",
+      "Hongbeen Kim",
+      "Jaehyuk Huh"
+    ],
+    "abstract": "Interactive world models, which generate a world as video while a player or an agent acts in it, are moving into games, agent training, and robotics. Their serving is judged by throughput, which developers raise by adding GPUs per session. A session at the native frame rate of its video can still respond slowly, however, because the model applies a new action only at the boundary between the chunks that it generates. This paper characterizes the action-to-frame latency and throughput of four open models on NVIDIA H100 GPUs, from the kernels of one chunk to sessions driven by recorded user input. The chunk sets both metrics. A finer chunk shortens both the wait for a boundary and the render time, but lowers throughput, because its per-chunk overhead recurs more often. This trade-off matters because users change their actions faster than a released chunk size applies them. Added GPUs supply the throughput that a finer chunk spends, but they help different terms: a separate decoder GPU mainly removes decoding from the wait, whereas splitting the generative network also speeds up the render time. For a model that supports several chunk sizes, choosing the size together with the GPUs meets a latency target with fewer GPUs than keeping the released size.",
+    "published_date": "2026-12-16T05:25:35Z",
+    "updated_date": "2026-12-16T05:25:35Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.25931v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25931v1",
+    "source": "arxiv",
+    "abstract_cn": "互动世界模型在玩家或代理人在游戏中行事时,以视频的形式生成一个世界,这些模型正在进入游戏,代理训练,以及机器人. 其服务由吞吐量来判断,开发者通过每期增加GPUs来提高. 然而,一个按其视频的原生帧率的会话仍然可以缓慢地响应,因为模型只在它所产生的块之间的边界上应用新的动作. 【该句原文】This paper characterizes the action-to-frame latency and throughput of four open models on NVIDIA H100 GPUs, from the kernels of one chunk to sessions driven by recorded user input. 块设置了两个度量衡。 更细的块会缩短等待边界的时间和渲染时间,但会降低吞吐量,因为其每圆柱高空经常发生。 这种权衡很重要,因为用户改变动作的速度快于释放的块大小应用它们的速度. 添加 GPUs 提供了一个更细块所花费的吞吐量,但它们帮助了不同的术语:一个单独的解码器 GPU 主要是去除等待器的解码,而分割基因网络也加速了渲染时间. 对于一个支持几个块大小的模型,选择大小和GPUs一起满足一个耐久目标,比保留释放的大小要少GPUs.",
+    "takeaway": "添加 GPUs 提供了一个更细块所花费的吞吐量,但它们帮助了不同的术语:一个单独的解码器 GPU 主要是去除等待器的解码,而分割基因网络也加速了渲染时间.",
+    "innovation": "摘要未明确列出可提取的方法贡献。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Added GPUs supply the throughput that a finer chunk spends, but they help different terms: a separate decoder GPU mainly removes decoding from the wait, whereas splitting the generative network also speeds up the render time."
+    ],
+    "innovation_source": []
+  },
+  {
+    "id": "2612.25480",
+    "title": "Dovetail: Sound Assume-Guarantee Proofs for Out-of-Order Cores",
+    "authors": [
+      "Abdullah",
+      "Vincent Quentin Ulitzsch",
+      "Shixin Song",
+      "Mengjia Yan"
+    ],
+    "abstract": "Model checking can provide formal guarantees about a design's correctness, but does not scale to large out-of-order (OoO) cores. Compositional proofs can address this scalability problem, but require tedious and error-prone manual effort. This paper presents Dovetail, a framework that automates compositional proofs on large hardware designs such as OoO cores using LLMs. Two challenges arise: soundness, since LLMs can hallucinate false lemmas and produce unsound reasoning; and the efficiency of proof search. Dovetail addresses both challenges. To ensure soundness, we introduce the proof graph, a data structure where nodes encode lemmas and edges encode the assume-guarantee relationships between lemmas in a given compositional proof. Confining proofs to the strategy imposed by this proof graph makes them mechanically checkable by a small trusted computing base (TCB), which detects and eliminates unsound reasoning. To facilitate efficient proof search, we extend the proof graph to support multi-cycle invariants and sound reasoning about circular dependencies in the design and proof. In addition, Dovetail's search algorithm guides LLM agents to construct the graph incrementally, using frequent model-checking feedback to detect incorrect candidate lemmas early and redirect the search. Further optimizations and a CEGAR-inspired agent harness design lead to an algorithm that is efficient in practice. We evaluate Dovetail on MegaBOOM, a state-of-the-art OoO RISC-V core with 1.3 million bits of state. Across 25 selected designer assertions, Dovetail fully proves and certifies 10 assertions and refutes 1 via a 2,048-cycle concrete counterexample program, outperforming monolithic IC3, which proved only 4.",
+    "published_date": "2026-12-15T21:04:17Z",
+    "updated_date": "2026-12-15T21:04:17Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI",
+      "cs.LO"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.25480v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25480v1",
+    "source": "arxiv",
+    "abstract_cn": "型号检查可以提供设计正确性的正式保证,但不会规模化为大乱序(OoO)核. 组成证明可以解决这个可伸缩性问题,但需要乏味和容易出错的人工努力. 本文提出Dovetail,一个框架,将OoO核心等大型硬件设计的构件证明自动化,使用LLMs. 出现了两个挑战:健全性,因为LLMs可以产生假的lemma的幻觉,产生不健全的推理;以及证据搜索的效率. Dovetail 应对这两项挑战。 为了确保声音,我们引入了证明图,一个数据结构,节点将lemma和边缘编码为在给定的构成证明中lemma之间的假设-担保关系. 将证据与这个证明图所施加的策略结合,使得它们可以被一个小的可信赖的计算基础(TCB)机械地核查,这个基础检测并消除了不合理的推理. 为了便于高效的证明搜索,我们扩展了证明图,以支持多周期的偏差和关于设计和证明中循环依赖性的合理推理. 此外,Dovetail的搜索算法指导LLM代理以渐进方式构建图,使用频繁的模型检查反馈来及早检测不正确的候选lemmas并重定向搜索. 进一步的优化和CEGAR-inspired剂牵引设计导致一种在实际操作中高效的算法. 【该句原文】We evaluate Dovetail on MegaBOOM, a state-of-the-art OoO RISC-V core with 1.3 million bits of state. 在25项选定的设计师断言中,Dovetail通过一个2,048循环混凝土反实例程序,充分证明和证明10项断言和反驳1项断言,表现优于单体IC3,这证明只有4项断言。",
+    "takeaway": "在25项选定的设计师断言中,Dovetail通过一个2,048循环混凝土反实例程序,充分证明和证明10项断言和反驳1项断言,表现优于单体IC3,这证明只有4项断言。",
+    "innovation": "1. 本文提出Dovetail,一个框架,将OoO核心等大型硬件设计的构件证明自动化,使用LLMs.；2. 为了确保声音,我们引入了证明图,一个数据结构,节点将lemma和边缘编码为在给定的构成证明中lemma之间的假设-担保关系.；3. 为了便于高效的证明搜索,我们扩展了证明图,以支持多周期的偏差和关于设计和证明中循环依赖性的合理推理.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across 25 selected designer assertions, Dovetail fully proves and certifies 10 assertions and refutes 1 via a 2,048-cycle concrete counterexample program, outperforming monolithic IC3, which proved only 4."
+    ],
+    "innovation_source": [
+      "This paper presents Dovetail, a framework that automates compositional proofs on large hardware designs such as OoO cores using LLMs.",
+      "To ensure soundness, we introduce the proof graph, a data structure where nodes encode lemmas and edges encode the assume-guarantee relationships between lemmas in a given compositional proof.",
+      "To facilitate efficient proof search, we extend the proof graph to support multi-cycle invariants and sound reasoning about circular dependencies in the design and proof."
+    ]
+  },
+  {
+    "id": "2612.25381",
+    "title": "Tailor: Compiling Triton and PyTorch for a Configurable Open GPU",
+    "authors": [
+      "Chihyo Ahn",
+      "Shinnung Jeong",
+      "Hyesoon Kim"
+    ],
+    "abstract": "Supporting machine learning (ML) frameworks on configurable open GPUs entails substantial compiler development and maintenance costs because hardware-specific implementation decisions span multiple levels of abstraction. Reusing existing ML compiler pipelines can reduce these costs, but their decisions for commercial GPUs may be invalid or suboptimal for a given open GPU configuration. We present Tailor, a compilation framework that extends VOLT to support unmodified Triton and PyTorch on Vortex. The key question is where and how to revise existing lowering decisions for a given hardware configuration. Our insight is that many hardware-specific decisions can be revised by rewriting the generated code while preserving the existing lowering stages and their optimizations. Guided by this insight, Tailor selectively adapts the lowering at four layers and determines when to apply configuration-dependent optimizations. Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x. Where Tailor computes whether to apply an optimization, its choice is within 4.2% of the best measured option.",
+    "published_date": "2026-12-15T19:26:16Z",
+    "updated_date": "2026-12-15T19:26:16Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR",
+      "cs.PL"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.25381v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.25381v1",
+    "source": "arxiv",
+    "abstract_cn": "支持机器学习(ML)关于可配置开放式GPUs的框架需要大量的编译器开发和维护费用,因为硬件特定执行决定跨越多个抽象层次. 重用现有的ML编译器管道可以降低这些成本,但其商业GPUs的决定对于给定的开放GPU配置可能无效或不理想. 我们提出Tailor,一个扩展VOLT的编译框架,支持未经修改的Triton和在Vortex上的PyTorch. 关键问题是,在何地以及如何修改现有的降低特定硬件配置的决定。 我们的洞察力是,许多针对硬件的决定可以通过改写生成的代码来修改,同时保留现有的降低阶段及其优化. 以这种洞察力为指导,Tailor有选择地调整四层的下调,并决定何时应用依赖配置的优化. 【该句原文】Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x. Tailor计算是否应用优化时,其选择在最佳测量选项的4.2%以内.",
+    "takeaway": "【该句原文】Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x.",
+    "innovation": "1. 我们提出Tailor,一个扩展VOLT的编译框架,支持未经修改的Triton和在Vortex上的PyTorch.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x."
+    ],
+    "innovation_source": [
+      "We present Tailor, a compilation framework that extends VOLT to support unmodified Triton and PyTorch on Vortex."
+    ]
+  }
+]
