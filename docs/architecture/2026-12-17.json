@@ -21,14 +21,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27211v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27211v1",
     "source": "arxiv",
-    "abstract_cn": "AI 代理可以设计电路板,但他们没有单位测试来检查自己的编辑. 设计规则检查只涵盖编织器的几何规则,而不是每个部分数据表的限度,因此几周后在建成的棋盘上违反这些界限的表面. 我们介绍PCBUnit,一个带子 给电路板单位测试。 我们的关键观察是测试甲骨文已经写入了数据表和标准. 牵引带给每个部分每个物理类别一个单元格,一个代理填充故障模式及其引用的限度,每个模拟读取带一个错误波段. 什么模拟不能决定 成为安全的长凳阶梯。 代理编写每次模拟,但吊带会计算错误波段并分级阅读,因此代理无法分级自己的测试. 在15个开源板上,PCBUnit根据相同的模拟器和数据表,检查了2.8倍于光线代理的部位,引用了它所引用的页面的每一个限制,并且从经过验证的模拟器中提取了25倍的判断. 它的板凳计划会留下0.1%的风险(vs.82%),没有任何步骤会损害板子. 【该句原文】More details can be found at https://hopwinslab.com/project/2027-MobiSys-PCBUnit.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们介绍PCBUnit,一个带子 给电路板单位测试。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present PCBUnit, a harness that gives circuit boards unit tests."
-    ]
+    "abstract_cn": "AI 智能体能够设计电路板，但缺乏用于检查自身修改的单元测试。设计规则检查仅涵盖制造商的几何规则，未涉及各元器件数据手册中规定的限值，因此，违反这些限值的问题往往要到数周后电路板制成时才会暴露。本文提出 PCBUnit，一个为电路板提供单元测试的测试框架。我们的关键观察是，数据手册和标准中已经写明了测试判定依据。该框架为每个元器件按物理类别分别设置一个单元格，由智能体填入失效模式及其引用的限值，并为每个仿真读数附加误差带。对于仿真无法判定的情况，框架会生成安全的台架测试步骤。每项仿真均由智能体编写，但误差带的计算和读数的判定由框架负责，因此智能体无法自行评判其编写的测试。在 15 块开源电路板上，与配备相同仿真器和数据手册、但未使用该框架的智能体相比，PCBUnit 检查的元器件数量为其 2.8 倍，所有引用的限值均可在所引页面中找到，依据经过验证的仿真器作出的判定数量为其 25 倍。按照其台架测试方案执行后，预计仅剩 0.1% 的风险（对照组为 82%），且没有任何步骤可能损坏电路板。更多详情见 https://hopwinslab.com/project/2027-MobiSys-PCBUnit。",
+    "takeaway": "在 15 块开源电路板上，PCBUnit 检查的元器件数量是使用相同仿真器和数据手册的独立智能体的 2.8 倍，依据经过验证的仿真器作出的判定数量为其 25 倍。其台架测试方案预计可将剩余风险降至 0.1%，对照组为 82%，且所有步骤均不会损坏电路板。",
+    "innovation": "1. 提出电路板单元测试框架 PCBUnit，以数据手册和标准作为测试判定依据，按元器件和物理类别组织失效模式及其限值；2. 将仿真编写与结果判定分离，由框架独立计算误差带并判定仿真读数；3. 将仿真无法判定的情况转化为安全的台架测试步骤。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.27039",
@@ -50,17 +46,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27039v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27039v1",
     "source": "arxiv",
-    "abstract_cn": "Mixture-of-Experts(MoE)模型通过稀缺的专家激活来减少推理的计算,但装载专家的权重仍然是一个性能瓶颈. 小型的专家脚印和可预测的路由为预取在执行前在芯片缓存中加权创造了机会. 然而,现有的软件主要针对CPU-GPU传输,使这一芯片机会没有得到充分利用。 我们提议ExpertFetch,一个与GPUL2并列的自主缓存单位,负责协调专家预测,预选和居住管理. 一个紧凑的神经预测器预见到未来的专家选择,并通过近模计算支持在线适应. 【该句原文】A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion. Trace驱动的真 BurstGPT工作负载模拟显示,平均时间到第一地(TTFT),时间到输出地(TPOT),端到端(E2E)的延迟率分别下降29.4%,40.2%和37.5%。",
-    "takeaway": "【该句原文】A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion. Trace驱动的真 BurstGPT工作负载模拟显示,平均时间到第一地(TTFT),时间到输出地(TPOT),端到端(E2E)的延迟率分别下降29.4%,40.2%和37.5%。",
-    "innovation": "1. 我们提议ExpertFetch,一个与GPUL2并列的自主缓存单位,负责协调专家预测,预选和居住管理.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "A prefetch controller limits interference between prefetch traffic and memory accesses from executing inference kernels, while kernel metadata ensures that expert weights remain resident until the kernels finish and triggers cache-space reclamation upon completion.",
-      "Trace-driven simulations of real BurstGPT workloads show reductions in mean time-to-first-token (TTFT), time-per-output-token (TPOT), and end-to-end (E2E) latency of 29.4%, 40.2%, and 37.5%, respectively."
-    ],
-    "innovation_source": [
-      "We propose ExpertFetch, an autonomous caching unit alongside GPU L2 that coordinates expert prediction, prefetching, and residency management."
-    ]
+    "abstract_cn": "混合专家（MoE）模型通过稀疏激活专家减少推理计算量，但专家权重的加载仍是性能瓶颈。单个专家的存储占用较小，且路由具有可预测性，因此有机会在执行前将权重预取至片上缓存。然而，现有软件预取主要面向 CPU 与 GPU 之间的数据传输，尚未充分利用这一片上预取机会。本文提出 ExpertFetch，一个与 GPU L2 缓存并设的自主缓存单元，负责协调专家预测、预取和驻留管理。该单元采用紧凑的神经网络预测器预测后续将选中的专家，并通过近存计算支持在线自适应。预取控制器限制预取流量与正在执行的推理内核所发起的访存请求之间的相互干扰，同时利用内核元数据确保专家权重在内核执行结束前始终驻留在缓存中，并在内核执行结束后触发缓存空间回收。基于真实 BurstGPT 工作负载的轨迹驱动仿真表明，平均首词元延迟（TTFT）、每输出词元耗时（TPOT）和端到端（E2E）延迟分别降低了 29.4%、40.2% 和 37.5%。",
+    "takeaway": "在基于真实 BurstGPT 工作负载的轨迹驱动仿真中，ExpertFetch 使平均 TTFT、TPOT 和端到端延迟分别降低了 29.4%、40.2% 和 37.5%。摘要未说明比较基线。",
+    "innovation": "1. 提出与 GPU L2 缓存并设的自主缓存单元 ExpertFetch，统一协调专家预测、权重预取和缓存驻留管理；2. 采用紧凑的神经网络预测器预测后续专家选择，并利用近存计算实现在线自适应；3. 设计预取控制器，限制预取流量与推理内核访存之间的干扰；4. 利用内核元数据管理专家权重的驻留周期，并在内核执行结束后触发缓存空间回收。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26952",
@@ -81,14 +70,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.26952v1",
     "arxiv_url": "https://arxiv.org/abs/2612.26952v1",
     "source": "arxiv",
-    "abstract_cn": "相同的大语言模型(LLM),量化为相同的微缩(MX)浮点格式,在NVIDIAHopper和BlackwellGPUs上产生不同的推理结果. 我们利用跨结构模拟法,证明矩阵的乘积(MMA)积微体系结构单独(所有都作为Open Computing Project(OCP)MX规格中定义的执行)是这些确定性推理分数差异的唯一来源. 在不同的物理 GPUs 上模拟 MMA 配置产生比特精确的日志概率,在所有评价 LLM 基准上匹配本地执行. 因此,低精度推理结果不能跨GPU平台复制,除非指定MMA堆积微体系结构. 为了孤立并描述这种效应,我们构建了一个比特精确的MMA模拟框架,在CUDA核心上复制商业MMA单位的内部积分算术,并直接融入vLLM推理管道,从而能够在任意积分配置下对语言和视觉语言模型进行端到端的评价. 横扫FP8,MXFP4和NVFP4格式的积累设计空间显示,该模型的异精度阈值远低于商业部署的精度水平. 硬件综合证实,异精度区域内的Pareto-优化配置比商业部署配置低18.6%-20.4%和16.3-16.7%。 这些结果为OCPMX规格中的MMA累积语义标准化提供了经验依据,并为今后的低精度MMA执行提供了具体的设计点目标. 我们公布模拟框架和评价基础设施作为开放源码(https://github.com/IDSLab-SKKU/NADPE),以便能够复制跨平台推理评价。",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 为了孤立并描述这种效应,我们构建了一个比特精确的MMA模拟框架,在CUDA核心上复制商业MMA单位的内部积分算术,并直接融入vLLM推理管道,从而能够在任意积分配置下对语言和视觉语言模型进行端到端的评价.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "To isolate and characterize this effect, we construct a bit-accurate MMA emulation framework that reproduces the internal accumulation arithmetic of commercial MMA units on CUDA cores and integrates directly into the vLLM inference pipeline, enabling end-to-end evaluation of both language and vision-language models under arbitrary accumulation configurations."
-    ]
+    "abstract_cn": "同一个大语言模型（LLM）量化为相同的微缩放（Microscaling，MX）浮点格式后，在 NVIDIA Hopper 和 Blackwell GPU 上会产生不同的推理结果。通过跨架构仿真，我们证明，矩阵乘累加（MMA）单元的累加微架构是这些确定性推理得分差异的唯一来源，而开放计算项目（OCP）的 MX 规范将累加微架构的所有细节都留给具体实现自行定义。在所有受评估的 LLM 基准测试中，在不同物理 GPU 上仿真相应的 MMA 配置，所得对数概率均与原生执行结果逐位完全一致。因此，除非明确规定 MMA 的累加微架构，否则低精度推理结果无法跨 GPU 平台复现。为了单独考察并刻画这一影响，我们构建了一个位精确的 MMA 仿真框架，在 CUDA 核心上复现商用 MMA 单元内部的累加运算，并将其直接集成到 vLLM 推理流水线中，从而能够在任意累加配置下对语言模型和视觉语言模型进行端到端评估。对 FP8、MXFP4 和 NVFP4 格式下的累加设计空间进行扫描后发现，模型保持同等准确率所需的精度阈值远低于商用硬件实际采用的精度水平。硬件综合结果证实，与商用配置相比，等准确率区域内的帕累托最优配置可将面积减少 18.6%–20.4%，将能耗降低 16.3%–16.7%。这些结果为在 OCP MX 规范中将 MMA 累加语义标准化提供了实证依据，也为未来低精度 MMA 实现提供了具体的目标设计点。我们开源了仿真框架和评估基础设施（https://github.com/IDSLab-SKKU/NADPE），以支持可复现的跨平台推理评估。",
+    "takeaway": "跨架构仿真表明，在所评估的基准测试中，MMA 累加微架构是 Hopper 与 Blackwell GPU 上相同 MX 量化模型产生确定性推理得分差异的唯一来源。硬件综合显示，在保持模型准确率的条件下，帕累托最优配置较商用配置可减少 18.6%–20.4% 的面积和 16.3%–16.7% 的能耗。",
+    "innovation": "1. 构建位精确的跨架构 MMA 仿真框架，在 CUDA 核心上复现商用 MMA 单元的内部累加运算，分离并验证累加微架构对推理结果的影响；2. 将仿真框架直接集成到 vLLM，支持在任意累加配置下对语言模型和视觉语言模型进行端到端评估；3. 扫描 FP8、MXFP4 和 NVFP4 的累加设计空间，确定等准确率精度阈值，并通过硬件综合评估等准确率区域内的帕累托最优设计点；4. 开源仿真框架及评估基础设施，支持可复现的跨平台推理评估。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26821",
@@ -112,15 +97,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.26821v1",
     "arxiv_url": "https://arxiv.org/abs/2612.26821v1",
     "source": "arxiv",
-    "abstract_cn": "为RTL调试和核查而部署LLM剂需要判断哪些推理步骤成功,哪些失败。 然而,现有的基准通常会评价每个错误的单一端到端结果,如补丁通过率,从而模糊故障是否源于错误本地化,不一致的规格,或者测试生成. 我们引入 Triptych,一个寄存器级基准,该基准对130个RTLbug中每一个都进行注释,并附有三个链接的引用,即其根源性陈述,一个违反行为侦测论,以及正/负刺激. 三个参考文献在共模拟中互相验证,每个参考文献在bug上分别评分一个任务. 在这些任务中,代理必须使bug本地化,写出一个检测它的断言,并产生触发它的刺激. 【该句原文】In addition, design-comprehension probes on the six processor and SoC designs that contain the bugs show how well agents comprehend the RTL. 【该句原文】In total, Triptych comprises 1,300 task instances over 122,888 lines of RTL. 【该句原文】Seven LLM agents with repository-navigation tools localize the buggy module with 83.0% F1 on average but the buggy statements with 54.0%. 生产量达到61.4%,刺激量达到46.5%。 三个任务的偶差分数关联度微弱,平均Spearman系数在0.11到0.21之间. 因此,对于每个bug来说,一个任务的分数是其它任务的弱代名词,Triptych报告全部三个.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们引入 Triptych,一个寄存器级基准,该基准对130个RTLbug中每一个都进行注释,并附有三个链接的引用,即其根源性陈述,一个违反行为侦测论,以及正/负刺激.；2. 在这些任务中,代理必须使bug本地化,写出一个检测它的断言,并产生触发它的刺激.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting assertion, and positive/negative stimuli.",
-      "In these tasks, the agent must localize the bug, write an assertion that detects it, and generate a stimulus that triggers it."
-    ]
+    "abstract_cn": "将大语言模型（LLM）智能体用于寄存器传输级（RTL）调试和验证，需要诊断哪些推理步骤成功、哪些步骤失败。然而，现有基准测试通常仅针对每个缺陷评估一项端到端结果，例如补丁通过率，因而难以判断失败究竟源于故障定位、不变量规约还是测试生成。本文提出 Triptych，一个代码仓库级基准测试，为 130 个 RTL 缺陷中的每一个标注了 3 项相互关联的参考信息，分别是导致缺陷的根因语句、能够检测违规行为的断言，以及正、负激励。这 3 项参考信息在协同仿真中相互验证，并分别用于评估针对该缺陷的一项独立任务。在这些任务中，智能体必须定位缺陷、编写能够检测该缺陷的断言，并生成能够触发该缺陷的激励。此外，我们还针对包含这些缺陷的 6 个处理器和片上系统（SoC）设计设置了设计理解探测任务，用以衡量智能体对 RTL 的理解程度。Triptych 共包含 1,300 个任务实例，覆盖 122,888 行 RTL 代码。7 个配备代码仓库导航工具的 LLM 智能体在定位缺陷模块时的平均 F1 分数为 83.0%，在定位缺陷语句时为 54.0%。它们在断言生成和激励生成任务上的得分分别为 61.4% 和 46.5%。按缺陷统计，3 项任务的得分之间仅呈弱相关，平均 Spearman 相关系数介于 0.11 与 0.21 之间。因此，对于每个缺陷，单项任务的得分难以反映其他任务的表现，Triptych 会同时报告全部 3 项得分。",
+    "takeaway": "7 个 LLM 智能体定位缺陷模块和缺陷语句的平均 F1 分数分别为 83.0% 和 54.0%，断言生成和激励生成得分分别为 61.4% 和 46.5%。3 项任务按缺陷统计的得分仅呈弱相关，平均 Spearman 相关系数为 0.11–0.21，单项得分难以代表其余任务的表现。",
+    "innovation": "1. 提出代码仓库级 RTL 缺陷基准 Triptych，为每个缺陷关联标注根因语句、违规检测断言及正负激励，并通过协同仿真使三者相互验证；2. 针对同一缺陷分别评估缺陷定位、断言生成和激励生成，独立报告各项得分；3. 为 6 个处理器和 SoC 设计设置设计理解探测任务，评估智能体对 RTL 的理解能力。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26480",
@@ -141,15 +121,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.26480v1",
     "arxiv_url": "https://arxiv.org/abs/2612.26480v1",
     "source": "arxiv",
-    "abstract_cn": "今天的计算动力要求迫使欧洲寻找像RISC-V这样的替代品以避免依赖外国工业. 然而,平等其工业竞争能力的唯一选择是多种核心结构。 这是OpenPiton 及其高达64Ki核/芯片可伸缩性能的聚光灯。 尽管如此,OpenPiton的指令缓存是一个简单的模型,可以优化. 因此,这项工作的目标是解释称为HPIC的较新的指令缓存的执行、核查、综合和分析。 HPIC保持与前身相同的接口和兼容性. 这HPIC在添加一个预取模块后,在超大基准上实现了1.06x的几何平均速度. 其逻辑被重新分配为4个阶段,允许在7nm技术中将其频率提高到2.3GHz,同时保持2循环命中潜伏.",
-    "takeaway": "这HPIC在添加一个预取模块后,在超大基准上实现了1.06x的几何平均速度. 其逻辑被重新分配为4个阶段,允许在7nm技术中将其频率提高到2.3GHz,同时保持2循环命中潜伏.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "This HPIC achieves a geometric mean speedup of 1.06x on extra-large benchmarks after adding a prefetch module.",
-      "Its logic is redistributed into 4 stages that allows to increase its frequency up to 2.3 GHz in 7nm technology while maintaining a 2-cycle hit latency."
-    ],
-    "innovation_source": []
+    "abstract_cn": "当今的算力需求迫使欧洲寻求 RISC-V 等替代方案，以避免依赖国外产业。然而，要达到产业竞争对手的能力水平，唯一的选择是采用众核配置。OpenPiton 的可扩展性使其在这方面备受关注，其单芯片核心数最多可达 64 Ki（65,536）个。不过，OpenPiton 的指令缓存设计较为简单，仍有优化空间。因此，本文旨在介绍一款名为 HPIC 的新型指令缓存的实现、验证、综合与分析。HPIC 保留了前代设计的接口和兼容性。加入预取模块后，HPIC 在超大规模基准测试上取得了 1.06 倍的几何平均加速比。其逻辑被重新划分为 4 个流水级，从而在保持 2 个周期命中延迟的同时，使其在 7 nm 工艺下的工作频率最高可达 2.3 GHz。",
+    "takeaway": "加入预取模块后，HPIC 在超大规模基准测试上取得了 1.06 倍的几何平均加速比。采用 4 级流水线后，HPIC 在 7 nm 工艺下的工作频率最高可达 2.3 GHz，同时保持 2 个周期的命中延迟。",
+    "innovation": "1. 面向 OpenPiton 众核平台实现新型指令缓存 HPIC，保留前代设计的接口和兼容性；2. 在指令缓存中加入预取模块；3. 将缓存逻辑重新划分为 4 个流水级，在保持 2 个周期命中延迟的同时提高工作频率。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26400",

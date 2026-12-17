@@ -22,9 +22,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究分析查询相关技术。\n\n核心内容：A hybrid transactional/analytical processing (HTAP) system should scale both transactions and analytics, keep both strictly serializable, make committed updates visible to subsequent analytics, and remain compatible with a widely used DBMS. Single-node systems bound capacity to one server, whereas p...。",
-    "takeaway": "本文聚焦分析查询，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "混合事务与分析处理（HTAP）系统应能同时扩展事务处理和分析处理能力，保证两类处理均满足严格可串行化，使已提交的更新对后续分析查询可见，并与广泛使用的数据库管理系统（DBMS）保持兼容。单节点系统的容量受限于单台服务器，而主从复制系统和分区系统则会牺牲强一致性、数据新鲜度或 DBMS 兼容性。我们提出 Helios，在一台共享存储服务器之上部署未经修改的 MySQL 查询节点。存储服务器采用基于纪元（epoch）的乐观并发控制，在事务提交时进行验证，并通过一次远程过程调用（RPC）完成语句级读取计划的解析，避免逐行往返通信。分析查询由 DuckDB 执行，统一采用 PAX 数据布局，既可直接在存储端就地执行，也可在分析查询节点上利用增量更新的 PAX 副本执行。通过按需生成的纪元映像，分析查询能够在严格可串行化保证下读取最新且一致的数据视图。使用 8 个查询节点时，TPC-C 有效吞吐量达到 158,317 笔事务/秒，为单节点的 5.83 倍。在相同的单机硬件配置下，Helios 在 TPC-H SF 10 上的运行速度为配备 TiFlash 的 TiDB 的 2.9 倍。演示参与者可以扩缩查询节点、切换读取计划、在监测数据新鲜度的同时改变 DuckDB 的执行位置，以及终止 Raft 领导者。代码已公开，地址为 https://github.com/Noxy3301/helios。",
+    "takeaway": "Helios 在兼容未经修改的 MySQL、保证严格可串行化和数据新鲜度的同时，使用 8 个查询节点实现了 158,317 笔事务/秒的 TPC-C 有效吞吐量，为单节点的 5.83 倍。在相同单机配置下，其 TPC-H SF 10 运行速度为配备 TiFlash 的 TiDB 的 2.9 倍。",
+    "innovation": "1. 在共享存储服务器之上部署未经修改的 MySQL 查询节点，由存储端通过基于纪元的乐观并发控制执行提交时验证；2. 通过一次 RPC 解析语句级读取计划，避免逐行往返通信；3. 采用统一的 PAX 布局，支持 DuckDB 在存储端就地分析或在分析节点的增量更新副本上执行查询，并通过按需生成的纪元映像提供严格可串行化的最新一致视图。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26961",
@@ -51,9 +52,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究查询处理、延迟优化相关技术。\n\n核心内容：Semantic query processing engines use LLM-powered maps, filters, joins, and aggregates to query large unstructured datasets. These engines execute trees of LLM-powered and relational operators called semantic query plans。",
-    "takeaway": "本文聚焦查询处理、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "语义查询处理引擎使用由大语言模型（LLM）驱动的映射、过滤、连接和聚合算子查询大规模非结构化数据集。这些引擎执行由 LLM 驱动的算子和关系算子组成的树形结构，称为语义查询计划。计划搜索空间具有组合爆炸的特点，且各种优化之间存在复杂的性能权衡，因此这类计划难以优化。现有优化器在优化效果和效率方面均存在不足，往往无法找到性能最佳的计划，且优化开销较大。为解决这些问题，我们提出智能体驱动的查询优化器 RAPTOR。它通过反复探索数据集和计划性能、编写语义查询计划并学习各种优化之间的权衡，高效地找到高性能计划。现有优化器使用预定义算法，每次应用一种优化。相比之下，我们的智能体驱动框架充分利用前沿 LLM 强大的推理能力，一次进行多项潜力较大的查询改写，从而加快搜索。此外，RAPTOR 支持更广泛的算子级和计划级优化，并配备粒度更细的指标，以便更好地理解算子之间的复杂交互。我们在涵盖不同领域、查询任务和查询复杂度的工作负载上，将 RAPTOR 与多种基线及先进优化器 MOAR 进行了比较。在 28% 的查询中，RAPTOR 生成的计划质量超过 MOAR 帕累托前沿上的所有计划，质量平均达到后者最佳水平的 1.12 倍。在其余查询中，RAPTOR 计划的成本平均为质量相近的 MOAR 计划的 1/3.79。RAPTOR 在取得这些收益的同时也保持了很高的搜索效率。对各次搜索取平均，RAPTOR 探索的计划中有 58% 改善了成本与质量的帕累托前沿，MOAR 的这一比例仅为 23%。RAPTOR 的优化成本和优化延迟分别为 MOAR 的 1/6.05 和 1/2.89。",
+    "takeaway": "在 28% 的查询中，RAPTOR 的计划质量超过 MOAR 前沿上的所有计划，平均达到 MOAR 最佳水平的 1.12 倍。在其余查询中，其计划成本平均为质量相近的 MOAR 计划的 1/3.79，且总体优化成本和延迟分别为 MOAR 的 1/6.05 和 1/2.89。",
+    "innovation": "1. 提出智能体驱动的语义查询优化框架，通过迭代探索数据集和计划性能、编写计划并学习优化权衡来搜索高性能计划；2. 利用前沿 LLM 的推理能力，一次进行多项潜力较大的查询改写以加快搜索；3. 扩展算子级和计划级优化空间，并引入更细粒度的指标来分析算子间的复杂交互。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25811",
@@ -78,9 +80,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究异构计算相关技术。\n\n核心内容：The rapid growth of heterogeneous data lakes has made identifying a task-relevant set of datasets for downstream analytical tasks an important data management challenge. Existing dataset search methods primarily rely on keyword matching or embedding similarity, treating datasets as independent objec...。",
-    "takeaway": "本文聚焦异构计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 异构 CPU-GPU 协同执行策略"
+    "abstract_cn": "随着异构数据湖迅速扩张，如何为下游分析任务找出一组与任务相关的数据集，已成为数据管理领域的一项重要挑战。现有数据集搜索方法主要依赖关键词匹配或嵌入相似度，将各数据集视为独立对象，忽略了它们之间的逻辑依赖关系。近期的结构感知方法利用数据集层次结构或图中的连接关系，但其通用且静态的结构既无法捕捉数据湖特有的操作关系和上下文关系，也无法根据查询意图调整图遍历策略。因此，这些方法在多跳检索中可能遗漏互补数据集，或逐渐偏离目标，进入不相关的邻域。\n\n为解决这些问题，我们提出 TIDAL（Task-Intent-Driven Adaptive Linking，任务意图驱动的自适应链接），一种面向异构数据湖多数据集检索的查询自适应框架。TIDAL 构建面向数据发现的图索引，使用融入层次信息的元数据表示数据集，并通过带有类型标记的操作关系和上下文关系将它们连接起来。TIDAL 进一步引入查询自适应边重加权（QAER）机制，根据每条边的关系类型和该边特有的关联依据，为其赋予随查询而变化的相关性权重。TIDAL 从初步判定为相关的数据集出发，在查询引导下扩展图以发现互补数据集，并综合数据集语义和检索溯源信息，生成与任务相关的最终结果。在 5 个数据湖基准上，TIDAL 的 F1 和精确匹配（Exact Match）指标均取得最佳结果。与各基准上最强的竞争基线相比，其 F1 相对提升了 8.6% 至 47.7%。",
+    "takeaway": "TIDAL 根据查询意图调整图中各条边的权重，以发现互补数据集。在 5 个数据湖基准上，其 F1 和精确匹配指标均为最佳，F1 相对各基准上的最强竞争基线提升了 8.6% 至 47.7%。",
+    "innovation": "1. 构建面向数据发现的图索引，以融入层次信息的元数据表示数据集，并显式建模不同类型的操作关系和上下文关系；2. 提出查询自适应边重加权机制 QAER，结合关系类型和每条边的关联依据计算与查询相关的边权重；3. 从初始相关数据集出发进行查询引导的图扩展，并结合数据集语义和检索溯源信息确定最终结果。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25910",
@@ -105,9 +108,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究近邻搜索、吞吐量相关技术。\n\n核心内容：Hybrid search combines approximate nearest neighbor search with predicates over structured attributes, such as category or price conditions. For graph-based methods, a graph built over the full dataset typically reflects vector proximity and may lack useful edges among objects satisfying a predicate。",
-    "takeaway": "本文聚焦近邻搜索、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "混合搜索将近似最近邻搜索与结构化属性上的谓词相结合，例如类别或价格条件。对于基于图的方法，在完整数据集上构建的图通常反映向量之间的邻近关系，满足某个谓词的对象之间可能缺少有助于搜索的边。当仅有少量对象满足谓词时，若将遍历范围限制在这些对象内，搜索路径可能中断，而遍历其他对象又会增加开销。对象子集的数量可能呈指数级增长，为每个子集单独建图所需的存储空间将难以承受。挑战在于如何在控制搜索和存储成本的同时，为不同谓词提供有效的图导航能力。\n\n我们提出 iPreGraph，一种可组合的图索引框架，支持多个结构化属性上的一般布尔谓词。该框架根据属性将对象组织为大小不同的组，并为这些组构建可复用的基础图。对于每个查询，iPreGraph 从基础图中选择并组合边，在满足谓词的对象上构建该谓词的专用图。搜索在这张图上进行，图中的边在遍历过程中按需组合。通过这种组合方式，iPreGraph 能够复用与当前谓词相关的属性组中预先构建的边，选择更合适的邻居，并减少对不满足谓词的对象的探索，无须为每个谓词单独构建索引。实验采用 5 个真实世界的向量数据集，涵盖数值型、类别型和混合型谓词。当 Recall@10 ≥ 0.90 时，iPreGraph 在大多数工作负载上优于所有参评基线，吞吐量最高达到同一工作负载下最快基线的 41.7 倍。",
+    "takeaway": "iPreGraph 在遍历过程中按需组合基础图的边，为不同谓词提供专用搜索图。在 5 个真实向量数据集上，当 Recall@10 ≥ 0.90 时，iPreGraph 在大多数工作负载上优于所有参评基线，吞吐量最高达到同一工作负载下最快基线的 41.7 倍。",
+    "innovation": "1. 提出支持多属性一般布尔谓词的可组合图索引框架，按属性将对象划分为大小不同的组并构建可复用的基础图；2. 针对每个查询，从相关基础图中选择边并在遍历时按需组合，形成仅包含满足谓词对象的专用图，从而改善邻居选择并减少对不满足谓词对象的探索。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25885",
@@ -130,9 +134,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究扫描相关技术。\n\n核心内容：Applications routinely keep search indexes, caches and analytical replicas synchronized with a live primary data source. Even when a database log exists, a team may prefer classic dual writes without utilizing log-based change data capture (CDC), or the source may not expose a change log at all。",
-    "takeaway": "本文聚焦扫描，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 智能缓存与数据放置优化"
+    "abstract_cn": "应用程序通常需要使搜索索引、缓存和分析副本与持续运行的主数据源保持同步。即使数据库日志可用，开发团队也可能更倾向于采用传统双写方式，不使用基于日志的变更数据捕获（CDC）。有些数据源则完全不提供变更日志。在没有变更日志的情况下，初始化新副本、修复失败的双写操作以及从只读数据源持续同步，都需要在并发更新持续进行的同时依靠普通读取查询完成。\n\n由于两次读取之间的中间更新不可见，查询当前状态无法恢复完整的事件历史。我们对状态复制进行形式化定义，要求每个副本所提供的视图或属性一旦稳定下来，该副本就必须最终追上源端状态，或在限定时间窗口内追上源端状态，无须重放每一次变更。在给定源端查询预算的情况下，我们分析了如何在并发更新期间通过分页扫描避免长期持有快照，并确定了在不重复查询源端的前提下，向写入能力上限不同的各个目标端供给数据所需的本地内存。我们还说明了在何种条件下，根据已观测到的值选择下一个待读取的键，能够比按固定顺序读取键使更多键保持最新状态。\n\n最后，这些结果为实现复制和数据核对提供了实践指导。研究明确了需要为每个目标端维护哪些状态，才能避免部分失败或定向修复导致副本永久过时，并给出了防止延迟写入使已删除记录重新出现的顺序规则。研究还阐明了时间戳轮询为何会遗漏更新，以及在何种条件下，记录所有被操作过的键能够让多次独立读取恢复出一致快照。",
+    "takeaway": "无变更日志时，读取当前状态无法恢复完整的事件历史，但可以用视图或属性稳定后副本能否最终或在限定时间内追上源端来定义状态复制。论文分析了查询预算、目标端写入限制与本地内存需求之间的关系，并给出了避免副本永久过时和已删除记录重新出现的条件。",
+    "innovation": "1. 以视图或属性稳定后的最终追赶或限时追赶为要求，形式化定义无变更日志的状态复制；2. 在给定源端查询预算下分析并发更新期间无须长期持有快照的分页扫描，并确定适配不同目标端写入限制且无须重复查询源端的本地内存需求；3. 给出依据观测值自适应选择读取键比固定顺序读取能使更多键保持最新的条件；4. 明确应为各目标端维护的状态及防止延迟写入恢复已删除记录的顺序规则；5. 解释时间戳轮询遗漏更新的原因，并给出记录所有被操作过的键后可通过独立读取恢复一致快照的条件。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25349",
@@ -157,9 +162,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究查询优化相关技术。\n\n核心内容：Continuous semantic queries repeatedly evaluate natural-language conditions over arriving records. Many of these evaluations require a decision rather than generated text: whether an article matches a question, whether a new record continues a semantic window, or how relevant a record is to a standi...。",
-    "takeaway": "本文聚焦查询优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "连续语义查询会对不断到达的记录反复求值，判断其是否满足自然语言描述的条件。许多此类求值任务需要做出决策，例如判断一篇文章是否与某个问题匹配、一条新记录是否延续当前语义窗口，或评估一条记录与某个常驻查询的相关程度，无需生成文本。基于《Continuous Prompts》中介绍的决策模型实现，我们推出了 VectraFlow-D。该软件包含一个程序库和 VectraFlow Studio 界面，支持用户针对归档数据和实时数据构建、执行和检查连续语义查询。执行引擎负责维护查询状态，各算子则采用适合自身任务的后端。本报告重点介绍系统实现与功能，不涉及查询优化或性能对比。",
+    "takeaway": "VectraFlow-D 支持对归档数据和实时数据执行有状态的连续语义查询，并为各算子选用适合其任务的后端。报告主要介绍实现与功能，未提供性能对比。",
+    "innovation": "1. 基于《Continuous Prompts》中的决策模型实现，推出集成程序库与 VectraFlow Studio 界面的 VectraFlow-D，支持构建、执行和检查连续语义查询；2. 由执行引擎维护查询状态，各算子采用与任务相适配的后端。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26405",
@@ -183,9 +189,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究查询优化、网络、延迟优化相关技术。\n\n核心内容：Prescriptive analytics turns data into decisions by solving large and complex constrained optimization problems. Systems for in-database prescriptive analytics compile declarative optimization queries into Mixed-Integer Linear Programs (MILPs), whose solving often dominates query cost。",
-    "takeaway": "本文聚焦查询优化、网络、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "处方性分析通过求解大规模复杂约束优化问题，将数据转化为决策。数据库内处方性分析系统将声明式优化查询编译为混合整数线性规划（MILP）问题，其求解成本往往占查询总成本的大部分。然而，MILP 求解器和近期提出的机器学习（ML）启发式方法在处理大规模问题和低延迟优化请求时仍面临困难。我们提出 OPAQUE-Nets，一个面向处方性分析查询（PAQ）的通用学习式参数化查询优化框架。PAQ 是一种优化查询模板，在不同输入数据和参数下对其实例化，会形成由相似 MILP 问题构成的重复性工作负载。该框架将 MILP 问题编码为二部图，并训练一个受约束的神经网络。该网络采用图神经网络架构，结合自监督损失函数和一种新颖的多面体投影层，通过增量式分布式计算扩展处理规模。推理时，每次预测都会为迭代搜索算法生成一个方案，使算法能够在搜索早期找到近似最优解，并保证最终找到最优解。与当前最先进的机器学习启发式方法相比，OPAQUE-Nets 模型更易训练，能够处理的变量和约束数量比此前报道的规模高出 1 个数量级以上。在求解过程中，其最优性差距约为 Gurobi 求解器的 1/2.4 至 1/51。",
+    "takeaway": "OPAQUE-Nets 比当前最先进的机器学习启发式方法更易训练，可处理的变量和约束数量比此前报道的规模高出 1 个数量级以上。其迭代搜索保证最终找到最优解，求解过程中的最优性差距约为 Gurobi 的 1/2.4 至 1/51。",
+    "innovation": "1. 提出面向重复性 MILP 工作负载的学习式参数化查询优化框架 OPAQUE-Nets；2. 将 MILP 问题编码为二部图，结合自监督损失函数和新型多面体投影层训练受约束的图神经网络，并通过增量式分布式计算扩展处理规模；3. 利用模型预测为迭代搜索生成方案，使搜索能在早期找到近似最优解，并保证最终获得最优解。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26905",
@@ -216,9 +223,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specializa...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "借助大语言模型（LLM）编程智能体，如今无需投入高昂的人工工程成本，即可针对特定工作负载生成高性能查询引擎。然而，现有方法隐含了特化所依赖的假设，完全交由智能体自行决定采用哪些假设，因而可能出现危及正确性的过度特化，或因特化不足而错失优化机会。我们提出 ACES，这是首个通过“假设即规约”范式解决这一问题的智能体系统。该范式将用户允许采用的假设明确写入特化契约。为支持这一范式，我们设计了一个抽象的关系假设模型，将数据属性表示为可由机器检查的谓词，使 ACES 能够结合基于精化的验证与见证引导的优化，防止过度特化并缓解特化不足。在 TPC-H 上使用 5 个前沿大语言模型进行的实验表明，ACES 生成的引擎能够正确利用 67.9%–85.8% 的假设，而以往方法最多只能正确利用 26.8% 的假设。与以往方法相比，ACES 所生成引擎的几何平均加速比为 2.1–5.9 倍，相较于 DuckDB 的加速比最高达 23.9 倍。",
+    "takeaway": "在基于 5 个前沿大语言模型的 TPC-H 实验中，ACES 生成的引擎能正确利用 67.9%–85.8% 的假设，以往方法最多为 26.8%。相较于以往方法，其几何平均加速比为 2.1–5.9 倍，相较于 DuckDB 最高加速 23.9 倍。",
+    "innovation": "1. 提出“假设即规约”范式，将用户允许采用的假设显式纳入查询引擎特化契约；2. 设计抽象关系假设模型，以机器可检查的谓词表达数据属性；3. 结合基于精化的验证与见证引导的优化，防止过度特化并缓解特化不足。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.24011",
@@ -241,9 +249,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究网络相关技术。\n\n核心内容：Earth embeddings are dense vector layers that a neural network, the encoder, computes over satellite images, elevation models and other rasters. Keeping them current is hard because these rasters are large, high-resolution and refreshed often。",
-    "takeaway": "本文聚焦网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "地球嵌入（Earth embeddings）是由称为编码器的神经网络根据卫星影像、高程模型及其他栅格数据计算得到的稠密向量图层。由于这些栅格数据规模大、分辨率高且更新频繁，保持嵌入图层实时更新颇具挑战。一套全国范围的高程数据包含超过 1000 亿个栅格单元，按瓦片逐一重新发布，而同一地点的卫星影像每隔几天就会更新。现行做法是对重新发布的瓦片所对应的图层进行全量重算，无论变化多小，计算成本都取决于瓦片面积和分辨率。如果每隔几分钟更新一次，重算就会让几乎全部计算工作每天重复数百次。卷积编码器根据每个输出位置附近的输入单元计算该位置的输出，因此一次变化只能影响附近的输出，而且可预先确定受影响的范围。尽管编码器是非线性的，仍可根据这些输出的新旧值精确修正图层的 Gamma 摘要。我们提出一种 I/O 高效的算法，通过比较压缩文件找出发生变化的数据块，仅重新计算图层中可能受变化影响的部分。其结果与全量重算完全一致，并可借助成本模型预测两种方法中哪一种更快。对于局部变化，复用计算能够带来收益，编码器计算成本越高、更新越频繁，收益就越大。但当变化覆盖瓦片的大部分区域时，复用计算就不再划算。在美国地质调查局（USGS）某一高程瓦片 2012–2025 年的历史数据上，该方法能精确维护嵌入图层，且对于变化局限于局部并保留原有数据块布局的重发布版本，其速度快于全量重算。",
+    "takeaway": "在 USGS 某一高程瓦片 2012–2025 年的历史数据上，增量维护结果与全量重算完全一致，且在变化局限于局部、数据块布局保持不变时速度更快。编码器计算成本越高、更新越频繁，复用收益越大，但变化覆盖瓦片大部分区域时不再划算。",
+    "innovation": "1. 通过比较压缩文件识别发生变化的数据块，利用卷积编码器的局部依赖关系限定重算范围，降低 I/O 开销；2. 根据受影响输出的新旧值精确修正图层的 Gamma 摘要，适用于非线性编码器；3. 建立成本模型，预测复用计算与全量重算哪一种更快。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.24918",
@@ -267,8 +276,9 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：We prove that containment of Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics, answering a question of Chaudhuri and Vardi from 1993. The same reduction works for connected, $α$-acyclic queries over a fixed finite schema.\n  The central step proves co-r.e.-complete...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "我们证明，在多重集（bag）语义和多重集-集合（bag-set）语义下，布尔合取查询的包含判定问题均为余递归可枚举完备（co-r.e.-complete），从而解答了 Chaudhuri 和 Vardi 于 1993 年提出的问题。同一归约也适用于固定有限数据库模式上的连通且 α-无环的查询。\n\n证明的关键步骤是证明单个无条件线性信息不等式的有效性判定问题具有余递归可枚举完备性，即使随机变量的数量固定，该结论仍然成立。我们用有限个熵项描述一台双栈机。在机器运行过程中，一个以条件熵定义的势函数每一步都会翻倍，误差至多呈线性增长。通过对这些误差进行折现，我们证明了不停止计算所对应的不等式有效。若计算停止，则可得到一个有限的二元线性反例。\n\n我们还证明了以下问题均不可判定，包括任意域上的线性秩不等式的有效性判定、两个连通简单图的同态密度比较，以及能否改进给定的索引码。我们还给出了 4 个固定的图，其密度剖面的热带化结果不是半代数集。核心的熵归约和查询归约均有公开的 Lean 4 形式化证明。",
+    "takeaway": "布尔合取查询的包含判定问题在多重集和多重集-集合语义下均为余递归可枚举完备，即使限定为固定有限模式上的连通且 α-无环查询，结论仍成立。单个无条件线性信息不等式的有效性判定即使在随机变量数量固定时也具有同样的完备性。",
+    "innovation": "1. 构造归约，证明两种语义下布尔合取查询包含判定的余递归可枚举完备性，并将结论推广到固定有限模式上的连通且 α-无环查询；2. 用有限个熵项描述双栈机，利用条件熵势函数及误差折现证明不停止情形下的不等式有效性，并在停止情形下构造有限二元线性反例；3. 证明任意域上的线性秩不等式有效性判定、两个连通简单图的同态密度比较及给定索引码的可改进性判定均不可判定；4. 构造 4 个固定的图，使其密度剖面的热带化结果不是半代数集；5. 公开核心熵归约与查询归约的 Lean 4 形式化证明。",
+    "enrichment_method": "codex"
   }
 ]
