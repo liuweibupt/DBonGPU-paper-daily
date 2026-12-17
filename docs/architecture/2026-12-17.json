@@ -151,14 +151,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.26400v1",
     "arxiv_url": "https://arxiv.org/abs/2612.26400v1",
     "source": "arxiv",
-    "abstract_cn": "判断AI系统的能源效率,应看它如何高效地完成有用的任务,而不仅仅是它如何高效地产生信号。 对于代理商来说,区别最为重要,其中额外的模型调用,重复和错误的答案可以提高能量,而不会在成功结果中获得成比例的收益. 【该句原文】Measuring it requires choosing which hardware to count, and the NVIDIA GB10 exposes fifteen energy and power readings. 【该句原文】We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines. 代理每个成功目标使用的芯片能量是单调的3.6至5.1倍,每个输出符的能量几乎相同. 在一个目标上,报告的能量从NVIDIA的DCGM测量的GPU的3,063焦耳到理事会输入的9,757焦耳不等。 【该句原文】The GPU counter, DCGM, the package counter and the board ranked all eight configurations in the same order, yet the lead of the best agent over the runner-up grew from 1.7% on the GPU counter to 5.3% at the board. 比较涵盖同样硬件的读数,可以交叉检查每次尝试,并曝光一个持续时间截断本会接受的错误记录. 这些结果促使人们以注重结果、注重衡量的方法来制定基准AI。 A-LEMS,GB10Bench数据集和一个可复制的引板让其他人追踪每个得分的尝试,并自己重复研究GB10系统.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 【该句原文】We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines."
-    ]
+    "abstract_cn": "评判 AI 系统的能效时，应考察其完成有用任务的效率，而不能仅看生成 token 的效率。这一区别对智能体尤为重要，因为额外的模型调用、重试和错误答案都会增加能耗，却不会带来成比例的成功次数增长。衡量这种能效需要确定将哪些硬件纳入统计范围，而 NVIDIA GB10 提供了 15 种能耗和功率读数。我们开发了智能体大语言模型能耗测量系统（A-LEMS），在每次尝试达成 AI 目标的全过程中记录全部 15 种读数，并用它构建了 GB10Bench。该数据集涵盖在一套 GB10 系统上执行的 1,655 个目标，其中主实验包含 1,361 个目标，覆盖 57 项任务和 6 个模型，分别以单次调用和智能体两种方式在 2 个推理服务引擎上运行。智能体每成功达成一个目标所消耗的芯片能量是单次调用的 3.6 至 5.1 倍，而两者每个输出 token 的能耗几乎相同。对于同一个目标，不同测量方式报告的能耗从 NVIDIA DCGM 测得的 GPU 能耗 3,063 J 到板卡输入端测得的 9,757 J 不等。GPU 计数器、DCGM、封装级计数器和板卡测量结果对全部 8 种配置给出的排序完全一致，但排名第一的智能体相对第二名的领先幅度从 GPU 计数器测得的 1.7% 扩大到板卡端测得的 5.3%。通过比较覆盖相同硬件范围的读数，我们对每次尝试进行了交叉核验，发现了一些仅凭持续时间阈值筛选会被接受的错误记录。这些发现表明，AI 能耗基准测试应以任务结果为中心，并充分考虑测量方式的影响。借助 A-LEMS、GB10Bench 数据集和可复现的排行榜，其他研究者可以将每项得分追溯到对应的尝试记录，并在自己的 GB10 系统上复现这项研究。",
+    "takeaway": "在 GB10 上，智能体每成功达成一个目标的芯片能耗是单次调用的 3.6 至 5.1 倍，尽管两者每个输出 token 的能耗几乎相同。4 种测量方式对 8 种配置给出的排序一致，但最优智能体的领先幅度随测量范围从 GPU 扩展到板卡而由 1.7% 增至 5.3%。",
+    "innovation": "1. 开发 A-LEMS，在每次尝试达成 AI 目标的全过程中记录 GB10 的全部 15 种能耗和功率读数；2. 通过比较覆盖相同硬件范围的读数，逐次交叉核验测量记录并识别错误数据；3. 构建以成功达成目标的能耗为核心的 GB10Bench 数据集及可复现的公开排行榜，支持将得分追溯到每次尝试。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.26037",
@@ -180,18 +176,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.26037v1",
     "arxiv_url": "https://arxiv.org/abs/2612.26037v1",
     "source": "arxiv",
-    "abstract_cn": "硬件预选器通过在需要前获取数据来改进CPU性能,减少内存档. 设计有效的预选器需要在模式学习,元数据管理和请求生成方面做出谨慎的选择. 传统的人工设计依赖于广泛的专家努力,而现有的智能体式方法为预发器进化提供了有限的指导,或者依赖于不切实际的添加预发引擎. 我们提议SEED,一个智能体式框架,利用可解释的执行证据来演化现有的最先进的硬件预选器. SEED 将每个指令的执行度量衡与内存访问模式相结合,并使用集群来选择具有代表性的指令和痕迹. 在这种证据和设计历史的指导下,代理商按照四个预先确定的方向提出修改:模式、触发器、元数据和反馈。 SEED通过模拟每个迭代来评价四个候选人,如果性能改善,保留最佳设计. 我们从五个SOTA的预选手上对六个系统进行SEED的评价:Triangel,Berti,BertiGO,Alecto,和Pythia. SEED仅使用SPECCPU2006来演化预触器,由此而来的设计实现4.15%-16.75%的几何表示IPC在初始设计上加速,跨越SPECCPU2006,SPECCPU2017,以及GAP,显示通缩到看不见的工作负载.",
-    "takeaway": "SEED通过模拟每个迭代来评价四个候选人,如果性能改善,保留最佳设计. SEED仅使用SPECCPU2006来演化预触器,由此而来的设计实现4.15%-16.75%的几何表示IPC在初始设计上加速,跨越SPECCPU2006,SPECCPU2017,以及GAP,显示通缩到看不见的工作负载.",
-    "innovation": "1. 我们提议SEED,一个智能体式框架,利用可解释的执行证据来演化现有的最先进的硬件预选器.；2. SEED 将每个指令的执行度量衡与内存访问模式相结合,并使用集群来选择具有代表性的指令和痕迹.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "SEED evaluates four candidates through simulation in each iteration and retains the best design if performance improves.",
-      "SEED evolves prefetchers using only SPEC CPU2006, and the resulting designs achieve 4.15%--16.75% geometric mean IPC speedups over their initial designs across SPEC CPU2006, SPEC CPU2017, and GAP, demonstrating generalization to unseen workloads."
-    ],
-    "innovation_source": [
-      "We propose SEED, an agentic framework that evolves the existing state-of-the-art hardware prefetchers using interpretable execution evidence.",
-      "SEED combines per-instruction execution metrics with memory access patterns and uses clustering to select representative instructions and traces."
-    ]
+    "abstract_cn": "硬件预取器通过在数据被需要之前提前获取数据来减少访存停顿，从而提高 CPU 性能。设计高效的预取器，需要在模式学习、元数据管理和请求生成方面仔细权衡。传统的手工设计需要专家投入大量精力，而现有的智能体方法对预取器演化提供的指导有限，或依赖于额外引入预取引擎这一不切实际的做法。\n\n我们提出 SEED，这是一种利用可解释的执行证据来演化现有先进硬件预取器的智能体框架。SEED 将逐指令执行指标与访存模式相结合，并通过聚类选取有代表性的指令和执行轨迹。智能体根据这些证据和设计历史，沿着模式、触发、元数据和反馈 4 个预定义方向提出修改方案。SEED 在每轮迭代中通过仿真评估 4 个候选方案，若性能有所提升，则保留其中最优的设计。我们在由 Triangel、Berti、BertiGO、Alecto 和 Pythia 这 5 种先进预取器构建的 6 个系统上评估了 SEED。SEED 仅使用 SPEC CPU2006 演化预取器，所得设计在 SPEC CPU2006、SPEC CPU2017 和 GAP 上相对初始设计的每周期指令数（IPC）加速比的几何平均值对应 4.15% 至 16.75% 的性能提升，表明这些设计能够泛化到未见过的工作负载。",
+    "takeaway": "SEED 仅使用 SPEC CPU2006 演化预取器，所得设计在 SPEC CPU2006、SPEC CPU2017 和 GAP 上相对初始设计的 IPC 几何平均提升幅度为 4.15% 至 16.75%，并能泛化到未见过的工作负载。",
+    "innovation": "1. 提出 SEED 智能体框架，结合逐指令执行指标与访存模式，利用聚类选取代表性指令和执行轨迹，为预取器演化提供可解释的证据；2. 根据执行证据和设计历史，引导智能体沿模式、触发、元数据和反馈 4 个方向修改现有预取器；3. 每轮通过仿真评估 4 个候选方案，仅在性能提升时保留最优设计。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25931",
@@ -213,14 +201,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.25931v1",
     "arxiv_url": "https://arxiv.org/abs/2612.25931v1",
     "source": "arxiv",
-    "abstract_cn": "互动世界模型在玩家或代理人在游戏中行事时,以视频的形式生成一个世界,这些模型正在进入游戏,代理训练,以及机器人. 其服务由吞吐量来判断,开发者通过每期增加GPUs来提高. 然而,一个按其视频的原生帧率的会话仍然可以缓慢地响应,因为模型只在它所产生的块之间的边界上应用新的动作. 【该句原文】This paper characterizes the action-to-frame latency and throughput of four open models on NVIDIA H100 GPUs, from the kernels of one chunk to sessions driven by recorded user input. 块设置了两个度量衡。 更细的块会缩短等待边界的时间和渲染时间,但会降低吞吐量,因为其每圆柱高空经常发生。 这种权衡很重要,因为用户改变动作的速度快于释放的块大小应用它们的速度. 添加 GPUs 提供了一个更细块所花费的吞吐量,但它们帮助了不同的术语:一个单独的解码器 GPU 主要是去除等待器的解码,而分割基因网络也加速了渲染时间. 对于一个支持几个块大小的模型,选择大小和GPUs一起满足一个耐久目标,比保留释放的大小要少GPUs.",
-    "takeaway": "添加 GPUs 提供了一个更细块所花费的吞吐量,但它们帮助了不同的术语:一个单独的解码器 GPU 主要是去除等待器的解码,而分割基因网络也加速了渲染时间.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Added GPUs supply the throughput that a finer chunk spends, but they help different terms: a separate decoder GPU mainly removes decoding from the wait, whereas splitting the generative network also speeds up the render time."
-    ],
-    "innovation_source": []
+    "abstract_cn": "交互式世界模型在玩家或智能体采取行动的同时，以视频形式生成其所处的世界。这类模型正逐步应用于游戏、智能体训练和机器人领域。目前，人们用吞吐量衡量这类模型的推理服务性能，开发者则通过增加每个会话使用的 GPU 数量来提高吞吐量。然而，即使会话达到了视频的原生帧率，响应仍可能很慢，因为模型只在生成的视频块之间的边界处才会应用新动作。本文在 NVIDIA H100 GPU 上分析了 4 个开放模型从动作输入到画面呈现的延迟以及吞吐量，分析范围从生成单个视频块所涉及的内核到由录制的用户输入驱动的会话。视频块的大小决定了这两项指标。减小视频块既能缩短等待下一个块边界的时间，也能缩短渲染时间，但由于每个块的固定开销出现得更频繁，吞吐量会下降。这一权衡十分重要，因为用户改变动作的频率高于模型按发布时设定的块大小应用动作的频率。增加 GPU 可以弥补减小视频块造成的吞吐量损失，但不同的 GPU 分配方式改善的是不同的延迟分量。为解码器单独分配一块 GPU，主要能消除等待时间中的解码耗时，而将生成网络拆分到多块 GPU 上还能缩短渲染时间。对于支持多种块大小的模型，联合选择块大小和 GPU 配置，比固定使用发布时的块大小能以更少的 GPU 满足延迟目标。",
+    "takeaway": "交互式世界模型即使达到视频原生帧率，仍可能因等待视频块边界而响应迟缓。对支持多种块大小的模型，联合选择块大小和 GPU 配置，比固定使用发布时的块大小能以更少的 GPU 达到延迟目标。",
+    "innovation": "1. 在 H100 上对 4 个开放世界模型开展从单个视频块的内核到录制用户输入驱动的会话的跨层分析，刻画动作到画面的延迟与吞吐量；2. 分析视频块大小对边界等待时间、渲染时间和吞吐量的影响，并区分独立解码 GPU 与跨 GPU 拆分生成网络对各延迟分量的作用；3. 评估联合选择视频块大小与 GPU 配置以满足延迟目标的方法。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25480",
@@ -243,18 +227,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.25480v1",
     "arxiv_url": "https://arxiv.org/abs/2612.25480v1",
     "source": "arxiv",
-    "abstract_cn": "型号检查可以提供设计正确性的正式保证,但不会规模化为大乱序(OoO)核. 组成证明可以解决这个可伸缩性问题,但需要乏味和容易出错的人工努力. 本文提出Dovetail,一个框架,将OoO核心等大型硬件设计的构件证明自动化,使用LLMs. 出现了两个挑战:健全性,因为LLMs可以产生假的lemma的幻觉,产生不健全的推理;以及证据搜索的效率. Dovetail 应对这两项挑战。 为了确保声音,我们引入了证明图,一个数据结构,节点将lemma和边缘编码为在给定的构成证明中lemma之间的假设-担保关系. 将证据与这个证明图所施加的策略结合,使得它们可以被一个小的可信赖的计算基础(TCB)机械地核查,这个基础检测并消除了不合理的推理. 为了便于高效的证明搜索,我们扩展了证明图,以支持多周期的偏差和关于设计和证明中循环依赖性的合理推理. 此外,Dovetail的搜索算法指导LLM代理以渐进方式构建图,使用频繁的模型检查反馈来及早检测不正确的候选lemmas并重定向搜索. 进一步的优化和CEGAR-inspired剂牵引设计导致一种在实际操作中高效的算法. 【该句原文】We evaluate Dovetail on MegaBOOM, a state-of-the-art OoO RISC-V core with 1.3 million bits of state. 在25项选定的设计师断言中,Dovetail通过一个2,048循环混凝土反实例程序,充分证明和证明10项断言和反驳1项断言,表现优于单体IC3,这证明只有4项断言。",
-    "takeaway": "在25项选定的设计师断言中,Dovetail通过一个2,048循环混凝土反实例程序,充分证明和证明10项断言和反驳1项断言,表现优于单体IC3,这证明只有4项断言。",
-    "innovation": "1. 本文提出Dovetail,一个框架,将OoO核心等大型硬件设计的构件证明自动化,使用LLMs.；2. 为了确保声音,我们引入了证明图,一个数据结构,节点将lemma和边缘编码为在给定的构成证明中lemma之间的假设-担保关系.；3. 为了便于高效的证明搜索,我们扩展了证明图,以支持多周期的偏差和关于设计和证明中循环依赖性的合理推理.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across 25 selected designer assertions, Dovetail fully proves and certifies 10 assertions and refutes 1 via a 2,048-cycle concrete counterexample program, outperforming monolithic IC3, which proved only 4."
-    ],
-    "innovation_source": [
-      "This paper presents Dovetail, a framework that automates compositional proofs on large hardware designs such as OoO cores using LLMs.",
-      "To ensure soundness, we introduce the proof graph, a data structure where nodes encode lemmas and edges encode the assume-guarantee relationships between lemmas in a given compositional proof.",
-      "To facilitate efficient proof search, we extend the proof graph to support multi-cycle invariants and sound reasoning about circular dependencies in the design and proof."
-    ]
+    "abstract_cn": "模型检测可以为设计的正确性提供形式化保证，但难以扩展到大型乱序执行（OoO）处理器核。组合式证明可以解决这一可扩展性问题，却需要繁琐且容易出错的手工操作。本文提出 Dovetail，一种利用大语言模型（LLM）自动完成乱序核等大型硬件设计组合式证明的框架。这一方法面临两项挑战。其一是健全性，因为 LLM 可能凭空生成错误的引理，并给出不健全的推理。其二是证明搜索的效率。Dovetail 同时应对了这两项挑战。为确保健全性，我们引入了证明图这一数据结构，其中的节点编码引理，边编码给定组合式证明中引理之间的假设－保证关系。将证明限定在证明图所规定的策略内，就可以由一个小型可信计算基（TCB）对证明进行机械化检查，从而检测并排除不健全的推理。为提高证明搜索效率，我们扩展了证明图，使其支持多周期不变式，并能对设计和证明中的循环依赖进行健全推理。此外，Dovetail 的搜索算法引导 LLM 智能体逐步构建证明图，频繁利用模型检测反馈，尽早发现错误的候选引理并调整搜索方向。进一步的优化以及受反例引导的抽象精化（CEGAR）启发的智能体运行框架设计，使该算法在实践中具备较高效率。我们在 MegaBOOM 上评估了 Dovetail。MegaBOOM 是一款先进的乱序 RISC-V 处理器核，具有 130 万比特的状态。在选取的 25 条设计者断言中，Dovetail 完整证明了 10 条并为其提供了证明证书，还通过一个运行 2,048 个周期的具体反例程序证伪了 1 条，优于仅证明了 4 条断言的整体式 IC3。",
+    "takeaway": "在具有 130 万比特状态的 MegaBOOM 乱序核上，Dovetail 对 25 条选定断言中的 10 条完成了证明和认证，并用一个运行 2,048 个周期的具体反例程序证伪了 1 条。整体式 IC3 仅证明了 4 条。",
+    "innovation": "1. 提出 Dovetail 框架，利用 LLM 自动构建大型硬件设计的组合式证明；2. 引入证明图，编码引理及其假设－保证关系，约束证明策略，使小型可信计算基能够机械化检查证明并排除不健全推理；3. 扩展证明图以支持多周期不变式以及对设计和证明中循环依赖的健全推理；4. 设计增量式证明图搜索算法，利用频繁的模型检测反馈尽早排除错误候选引理并调整搜索方向，结合受 CEGAR 启发的智能体运行框架提高搜索效率。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.25381",
@@ -276,15 +252,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.25381v1",
     "arxiv_url": "https://arxiv.org/abs/2612.25381v1",
     "source": "arxiv",
-    "abstract_cn": "支持机器学习(ML)关于可配置开放式GPUs的框架需要大量的编译器开发和维护费用,因为硬件特定执行决定跨越多个抽象层次. 重用现有的ML编译器管道可以降低这些成本,但其商业GPUs的决定对于给定的开放GPU配置可能无效或不理想. 我们提出Tailor,一个扩展VOLT的编译框架,支持未经修改的Triton和在Vortex上的PyTorch. 关键问题是,在何地以及如何修改现有的降低特定硬件配置的决定。 我们的洞察力是,许多针对硬件的决定可以通过改写生成的代码来修改,同时保留现有的降低阶段及其优化. 以这种洞察力为指导,Tailor有选择地调整四层的下调,并决定何时应用依赖配置的优化. 【该句原文】Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x. Tailor计算是否应用优化时,其选择在最佳测量选项的4.2%以内.",
-    "takeaway": "【该句原文】Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x.",
-    "innovation": "1. 我们提出Tailor,一个扩展VOLT的编译框架,支持未经修改的Triton和在Vortex上的PyTorch.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x."
-    ],
-    "innovation_source": [
-      "We present Tailor, a compilation framework that extends VOLT to support unmodified Triton and PyTorch on Vortex."
-    ]
+    "abstract_cn": "在可配置的开放式 GPU 上支持机器学习（ML）框架，需要投入高昂的编译器开发与维护成本，因为与硬件相关的实现决策横跨多个抽象层次。复用现有机器学习编译器流水线可以降低这些成本，但其中针对商用 GPU 作出的决策，对于某一具体的开放式 GPU 配置可能无效或并非最优。我们提出 Tailor，这一编译框架扩展了 VOLT，使 Vortex 能够支持未经修改的 Triton 和 PyTorch。关键问题在于，针对给定的硬件配置，应在哪些位置、以何种方式修正现有的降级转换（lowering）决策。我们发现，通过重写生成的代码，可以在保留现有降级转换阶段及其优化的同时，修正许多与硬件相关的决策。基于这一发现，Tailor 在 4 个层次上选择性地调整降级转换过程，并确定何时应用依赖于硬件配置的优化。Tailor 无需回退到 CPU 即可运行 KernelBench 和 5 个大语言模型。在周期级仿真器上，相对于仅进行合法化转换的方案，Tailor 在 Triton 内核上实现了 3.7 倍的几何平均加速比，并将大语言模型的解码速度提升至原来的 1.19 至 1.34 倍。在由 Tailor 计算决定是否应用某项优化的情况下，其所选方案与实测最优方案的性能差距在 4.2% 以内。",
+    "takeaway": "Tailor 使 Vortex 无需回退到 CPU 即可运行 KernelBench 和 5 个大语言模型。在周期级仿真器上，相对于仅进行合法化转换的方案，Triton 内核的几何平均加速比为 3.7 倍，大语言模型解码的加速比为 1.19 至 1.34 倍。",
+    "innovation": "1. 提出扩展 VOLT 的 Tailor 编译框架，使 Vortex 支持未经修改的 Triton 和 PyTorch；2. 通过重写生成的代码，在保留现有降级转换阶段及其优化的同时，选择性地调整 4 个层次上的硬件相关决策；3. 根据硬件配置判断何时应用相应的优化。",
+    "enrichment_method": "codex"
   }
 ]
