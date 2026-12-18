@@ -20,18 +20,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.29235v1",
     "arxiv_url": "https://arxiv.org/abs/2612.29235v1",
     "source": "arxiv",
-    "abstract_cn": "热过热是现代超计算系统中的严重关切. 高温水平降低了基础硬件的可靠性和寿命,并增加了其功耗. 以前关于减轻硬件和运行时系统温度的热点的研究,通常都采用以降低操作温度为交换性能的方法。 在本文中,我们首先表明在一个大规模系统中,物理属性造成温度分布不均匀. 然后我们开发一个模型来描述一个复杂的系统的热行为,使用各种机器学习方法. 我们建议通过将热能意识纳入决策进程来改进应用定位。 具体而言,我们的系统根据应用绘图预测系统的热条件,并利用这些预测来减轻热热点,而不会造成任何性能损失。 我们提供了两个版本的预测机制。 在两个节点配置上,这些模型在预测中分别取得了72.5%和78.8%的成功率. 换句话说,我们模型的排期决定导致任务布置,最高平均温度较低。 【该句原文】Overall, the more aggressive scheme reduces the average peak temperature by up to 11.9 degrees Celcius (2.3 degrees Celcius on average) without any performance degradation.",
-    "takeaway": "在两个节点配置上,这些模型在预测中分别取得了72.5%和78.8%的成功率. 【该句原文】Overall, the more aggressive scheme reduces the average peak temperature by up to 11.9 degrees Celcius (2.3 degrees Celcius on average) without any performance degradation.",
-    "innovation": "1. 我们建议通过将热能意识纳入决策进程来改进应用定位。；2. 具体而言,我们的系统根据应用绘图预测系统的热条件,并利用这些预测来减轻热热点,而不会造成任何性能损失。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On a two node configuration, these models achieve 72.5% and 78.8% success rates in their predictions, respectively.",
-      "Overall, the more aggressive scheme reduces the average peak temperature by up to 11.9 degrees Celcius (2.3 degrees Celcius on average) without any performance degradation."
-    ],
-    "innovation_source": [
-      "We propose to improve application placement by incorporating thermal awareness into the decision making process.",
-      "Specifically, our system predicts the thermal condition of the system based on application mapping and uses these predictions to mitigate thermal hotspots without any performance loss."
-    ]
+    "abstract_cn": "过热是现代超级计算系统面临的严重问题。温度升高会降低底层硬件的可靠性、缩短其使用寿命，并增加其功耗。以往在硬件和运行时系统层面缓解热热点的研究通常采用牺牲性能来降低运行温度的方法。本文首先表明，在大规模系统中，物理特性会导致温度分布不均。随后，我们采用多种机器学习方法建立模型，刻画复杂系统的热行为。我们提出在决策过程中引入热感知机制，以改进应用程序的放置方案。具体而言，我们的系统根据应用程序的映射方案预测系统的热状态，并利用预测结果在不损失性能的情况下缓解热热点。我们提供了2个版本的预测机制。在双节点配置下，这2个模型的预测成功率分别为72.5%和78.8%。换言之，模型在上述比例的调度决策中选择了平均温度最大值更低的任务放置方案。总体而言，较激进的方案在不降低性能的情况下，使平均峰值温度最多降低11.9 °C，平均降低2.3 °C。",
+    "takeaway": "在双节点配置下，2种热感知调度模型选出平均温度最大值更低的任务放置方案的成功率分别为72.5%和78.8%。较激进的方案在不损失性能的情况下，使平均峰值温度最多降低11.9 °C，平均降低2.3 °C。",
+    "innovation": "1. 采用多种机器学习方法对复杂系统的热行为建模，根据应用程序映射方案预测系统热状态；2. 将热状态预测纳入应用程序放置决策，设计2种预测机制，以在不损失性能的情况下缓解热热点。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.29033",
@@ -54,18 +46,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.29033v1",
     "arxiv_url": "https://arxiv.org/abs/2612.29033v1",
     "source": "arxiv",
-    "abstract_cn": "Beamforming是NextG陆地和非地球网络中的关键控制功能,但由于边缘平台和机上平台的耐久性,内存流量,以及推论能量需求,现有的神经束管理方法可能代价高昂. 本文介绍HyperBeam,一个基于数字编码本的光束造型的超维电子计算(HDC)框架. HyperBeam将雷达,信道,或通信特征编码成高维向量,使用傅里叶特征编码,学习光谱级原型,并通过对所学代码表征的关联搜索来进行光谱选择. 我们对地面6G和卫星束数据集进行HyperBeam评价,并将其与MLP、CNN、LSTM和变压器基线进行比较。 三个数据集的实验结果显示,HyperBeam在最强深层学习基线的2%内达到平均最高-1的精度,同时将平均最高-5的精度提高1%以上,只需要132KB,并将CPU/GPU光束决定延迟度提高28-2,465x. 尽管偶尔发生束-索引错误,HyperBeam按照最强的神经基线,只发生0.097 b/s/Hz平均速率损失. 我们进一步展示HyperBeam的加速兼容性,将它的完整推理图映射到Qualcomm SnapdragonX Elite Hexagon NPU 至 ONNX/QNN,实现53 us 推理 的空闲,而不出现CPU倒置. 这些结果表明, HDC 背后的常规矢量操作非常适合以商业推论为导向的加速器进行实时边缘束成型.",
-    "takeaway": "三个数据集的实验结果显示,HyperBeam在最强深层学习基线的2%内达到平均最高-1的精度,同时将平均最高-5的精度提高1%以上,只需要132KB,并将CPU/GPU光束决定延迟度提高28-2,465x. 我们进一步展示HyperBeam的加速兼容性,将它的完整推理图映射到Qualcomm SnapdragonX Elite Hexagon NPU 至 ONNX/QNN,实现53 us 推理 的空闲,而不出现CPU倒置.",
-    "innovation": "1. 本文介绍HyperBeam,一个基于数字编码本的光束造型的超维电子计算(HDC)框架.；2. HyperBeam将雷达,信道,或通信特征编码成高维向量,使用傅里叶特征编码,学习光谱级原型,并通过对所学代码表征的关联搜索来进行光谱选择.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Experimental results on three datasets show that HyperBeam achieves an average top-1 accuracy within 2% of the strongest deep-learning baseline while improving average top-5 accuracy by more than 1%, requiring only 132 KB and improving CPU/GPU beam-decision latency by 28-2,465x.",
-      "We further demonstrate the accelerator compatibility of HyperBeam by mapping its complete inference graph to the Qualcomm Snapdragon X Elite Hexagon NPU through ONNX/QNN, achieving 53 us inference latency without CPU fallback."
-    ],
-    "innovation_source": [
-      "This paper presents HyperBeam, a Hyperdimensional Computing (HDC) framework for digital codebook-based beamforming.",
-      "HyperBeam encodes radar, channel, or communication features into high-dimensional vectors using Fourier feature encoding, learns beam-class prototypes, and performs beam selection through associative search over the learned codebook representations."
-    ]
+    "abstract_cn": "波束成形是下一代（NextG）地面和非地面网络中的关键控制功能，但现有的神经网络波束管理方法在时延、内存访问流量和推理能耗方面的开销可能使边缘和星载平台难以承受。本文提出HyperBeam，一种用于基于数字码本的波束成形的超维计算（HDC）框架。HyperBeam采用傅里叶特征编码，将雷达、信道或通信特征编码为高维向量，学习各波束类别的原型，并通过对学得的码本表示进行联想搜索来选择波束。我们在地面6G和卫星波束成形数据集上评估HyperBeam，并将其与基于MLP、CNN、LSTM和Transformer的基线方法进行比较。在3个数据集上的实验结果表明，HyperBeam的平均Top-1准确率与表现最好的深度学习基线相差不超过2%，平均Top-5准确率则提高了1%以上，同时仅需132 KB的存储空间，在CPU/GPU上的波束决策加速比达到28–2,465倍。尽管偶尔会出现波束索引错误，HyperBeam的平均速率损失仅为0.097 b/s/Hz，与表现最好的神经网络基线相当。我们进一步通过ONNX/QNN将HyperBeam的完整推理图映射到Qualcomm Snapdragon X Elite的Hexagon NPU上，验证了其与加速器的兼容性。在无需回退到CPU执行的情况下，推理时延达到53 μs。这些结果表明，HDC所依赖的规则向量运算非常适合在面向推理的商用加速器上执行，可用于边缘端实时波束成形。",
+    "takeaway": "在3个数据集上，HyperBeam的平均Top-1准确率与最强深度学习基线相差不超过2%，平均Top-5准确率提高了1%以上，仅需132 KB存储空间，CPU/GPU波束决策加速比达28–2,465倍。在Hexagon NPU上，完整推理无需回退到CPU，时延为53 μs。",
+    "innovation": "1. 提出基于超维计算的数字码本波束成形框架HyperBeam，利用傅里叶特征编码将雷达、信道或通信特征映射为高维向量；2. 学习波束类别原型，通过对码本表示进行联想搜索来选择波束；3. 通过ONNX/QNN将完整推理图映射到Hexagon NPU，实现无需CPU回退的推理。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.28755",
@@ -91,14 +75,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.28755v1",
     "arxiv_url": "https://arxiv.org/abs/2612.28755v1",
     "source": "arxiv",
-    "abstract_cn": "GPU基于图表的ANNS在邻居扩展和距离计算中暴露出丰富的平行主义,但其每流搜索循环经常受到状态候选人管理的限制. 创造出来的候选人必须要求查询——当地访问的国家,有希望的候选人必须更新控制未来扩张的有秩序边界。 这两条路径引入了常规的以距离为中心的GPU平行主义无法解决的频繁序列化瓶颈. 我们提出FlowShard,一个CTA-local 扭曲的候选流架构,在访问之前应用流量控制,在曲幅硬盘和车道拥有的独立的国家道路上主张和分配幸存的工作。 FlowShard在一个查询 CTA 内进行曲速平行流控测试,均衡的精确距离评价,以及硬度-局部边疆维护. 活动窗口和延后窗口将一个集中命令的边框变成多个短的、分阶段的插入路径。 【该句原文】Across eight datasets on the RTX PRO 6000, FlowShard is up to 6.6x faster than the better of CAGRA and Jasper at 0.98 recall, and 2.7x faster in geometric mean for both k = 10 and k = 100 over the datasets on which FlowShard and a baseline both reach this recall. A100重现高召收益,以2.5x的几何平均值表示k=100.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出FlowShard,一个CTA-local 扭曲的候选流架构,在访问之前应用流量控制,在曲幅硬盘和车道拥有的独立的国家道路上主张和分配幸存的工作。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present FlowShard, a CTA-local warp-sharded candidate-flow architecture that applies flow control before visited claiming and distributes the surviving work across independent state paths owned by warp shards and lanes."
-    ]
+    "abstract_cn": "GPU上的图近似最近邻搜索（ANNS）在邻居扩展和距离计算中具有丰富的并行性，但单个查询的搜索循环往往受限于有状态的候选项管理。新生成的候选项必须在当前查询的局部访问状态中抢占相应的访问标记，而有潜力的候选项还必须更新决定后续扩展顺序的有序搜索前沿。这2条处理路径频繁出现串行化瓶颈，传统的以距离计算为中心的GPU并行方法无法解决这一问题。我们提出FlowShard，这是一种在协作线程数组（CTA）内部按线程束（warp）分片的候选项处理架构。它在抢占访问标记之前实施流量控制，并将筛选后保留的工作分配到由各线程束分片和线程通道独立管理的状态处理路径上。FlowShard在处理单个查询的CTA内执行线程束并行的流量控制检查、负载均衡的精确距离计算，以及各分片局部的搜索前沿维护。通过引入活跃窗口和延迟窗口，FlowShard将单个集中式有序搜索前沿的插入操作拆分为多条较短的分阶段插入路径。在RTX PRO 6000上对8个数据集进行的评估表明，在召回率为0.98时，FlowShard相对于CAGRA和Jasper中表现更好的方法最高可加速6.6倍。在FlowShard与至少一种基线均达到该召回率的数据集上，k = 10和k = 100时的几何平均加速比均为2.7倍。在A100上也观察到了高召回率下的性能提升，k = 100时的几何平均加速比为2.5倍。",
+    "takeaway": "在RTX PRO 6000上，召回率为0.98时，FlowShard相对CAGRA和Jasper中较快者最高可加速6.6倍。在双方均达到该召回率的数据集上，k = 10和k = 100时的几何平均加速比均为2.7倍，在A100上k = 100时为2.5倍。",
+    "innovation": "1. 提出CTA内按线程束分片的候选项处理架构，在抢占访问标记前并行执行流量控制检查；2. 将筛选后的工作分配到由线程束分片和线程通道独立管理的状态处理路径，实现负载均衡的精确距离计算与分片局部的搜索前沿维护；3. 利用活跃窗口和延迟窗口，将集中式有序搜索前沿的插入操作拆分为多条较短的分阶段插入路径。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.28716",
@@ -123,16 +103,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.28716v1",
     "arxiv_url": "https://arxiv.org/abs/2612.28716v1",
     "source": "arxiv",
-    "abstract_cn": "卸载 Mixture-of-Experts (MoE) 型号的冷专家到 CPU 避免了 PCIe在紧 VRAM 预算下转移,然而标准 CPU 内核与 GPU tensor Core 数学有亚性区别,改变了贪婪的轨迹,并取消了缓存 GPU前缀. 我们询问一个 CPU在匹配一个已部署的 GPU 预抽样日志位元时,是否能够以服务速度运行冷专家 。 我们提出TwinCore,将输出通道映射到AVX2车道上,以映射原生的Tensor Core和引信激活算术,与GPU共用一个主机重量布局,以避免重复和重新包装,并在VRAM上限下将一个合格闸门与位置GPU回收组合在一起。 在 Qwen4-35B-A3B-FP8 和 BF16 Qwen3-Omni-30B-A3B-Instruct 的文本思维器上, TwinCore 匹配每个合格步骤上的本地登录位元 。 在第16批(15 GiB,FP8)中,它达到156.1吨/秒(2.10x比GPU中转),保留了97.8%的常规混合吞吐量(159.7吨/秒),并改进了在线服务吞吐量(+45.78%中位数);在BF16(23GiB)上,它超过中转量达到2.34x。 在共享集合上vLLM多回合聊天(BF16,第8批),TwinCore将前缀复用从114个符/请求提升到272个符/请求,将时间缩短到第一个可见符41.81%(1.72x第一符吞吐量). 端到端缓存收益依赖于共享的本地前缀池和决定性的参考执行.",
-    "takeaway": "在第16批(15 GiB,FP8)中,它达到156.1吨/秒(2.10x比GPU中转),保留了97.8%的常规混合吞吐量(159.7吨/秒),并改进了在线服务吞吐量(+45.78%中位数);在BF16(23GiB)上,它超过中转量达到2.34x。",
-    "innovation": "1. 我们提出TwinCore,将输出通道映射到AVX2车道上,以映射原生的Tensor Core和引信激活算术,与GPU共用一个主机重量布局,以避免重复和重新包装,并在VRAM上限下将一个合格闸门与位置GPU回收组合在一起。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "At batch 16 (15 GiB, FP8), it reaches 156.1 tok/s (2.10x over GPU staging), retains 97.8% of conventional hybrid throughput (159.7 tok/s), and improves online serving throughput (+45.78% median); on BF16 (23 GiB), it reaches 2.34x over staging."
-    ],
-    "innovation_source": [
-      "We present TwinCore, which maps output channels onto AVX2 lanes to mirror native Tensor Core and fused-activation arithmetic, shares one host weight layout with the GPU to avoid duplication and repacking, and pairs an eligibility gate with in-place GPU recovery under the VRAM cap."
-    ]
+    "abstract_cn": "在显存预算紧张时，将混合专家（MoE）模型中不常使用的冷专家卸载到CPU执行，可以避免通过PCIe传输这些专家的权重。然而，标准CPU内核与GPU Tensor Core的算术运算存在细微差异，会改变贪心解码轨迹，使已缓存的GPU前缀失效。我们探讨CPU能否以满足推理服务需求的速度运行冷专家，同时使采样前的logits与已部署GPU的输出逐比特一致。\n\n我们提出TwinCore，将输出通道映射到AVX2向量通道，以复现原生Tensor Core和融合激活算术运算。CPU与GPU共享同一份主机端权重布局，以避免重复存储和重新打包权重。TwinCore还将适用条件检查机制与显存上限约束下的GPU原地恢复机制相结合。\n\n在Qwen4-35B-A3B-FP8和Qwen3-Omni-30B-A3B-Instruct的BF16文本推理模块（thinker）上，TwinCore在每个满足适用条件的步骤中都能生成与原生GPU逐比特一致的logits。当批大小为16时（15 GiB，FP8），其吞吐量达到156.1 tok/s，为GPU分阶段加载方案的2.10倍，达到传统混合执行方案吞吐量（159.7 tok/s）的97.8%，在线服务吞吐量的提升幅度中位数为45.78%。在BF16配置下（23 GiB），其吞吐量达到分阶段加载方案的2.34倍。在使用共享缓存池的vLLM多轮对话场景中（BF16，批大小为8），TwinCore将每个请求复用的前缀从114个token增加到272个token，使首个可见token的生成时延缩短41.81%，首token吞吐量达到原来的1.72倍。端到端缓存收益依赖于共享的原生前缀缓存池以及确定性的参考执行。",
+    "takeaway": "TwinCore在2个受测模型的所有适用步骤中均实现了与原生GPU逐比特一致的采样前logits。在FP8、15 GiB显存、批大小为16时，吞吐量为GPU分阶段加载方案的2.10倍，在采用共享缓存池的vLLM多轮对话中（BF16，批大小为8），首个可见token时延缩短41.81%，端到端缓存收益依赖共享原生前缀缓存池和确定性的参考执行。",
+    "innovation": "1. 将输出通道映射到AVX2向量通道，在CPU上复现原生Tensor Core及融合激活的算术运算，使适用步骤的采样前logits与GPU逐比特一致；2. 让CPU和GPU共享同一份主机端权重布局，避免重复存储和重新打包；3. 将适用条件检查与显存上限约束下的GPU原地恢复机制相结合。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.28436",
@@ -157,18 +131,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.28436v1",
     "arxiv_url": "https://arxiv.org/abs/2612.28436v1",
     "source": "arxiv",
-    "abstract_cn": "生成寄存器-传输级(RTL)代码需要的不仅仅是综合正确性:电路必须保留其接口,并满足宽度和签名,重置,周期级计时,协议,以及存储语义. EDA-grounded剂使用模拟,合成,和正式反馈来修复RTL,但可靠性也取决于确定电路表达,证据获取,语义修复目标的工作流程. 任务要求和预定义的工作流程之间的错配,可以产生非诊断性证据,冗余工具引用,或者错误定向的修复行动. 我们提出RTLStrategist,这使得工作流程设计能够适应任务,并可针对执行反馈进行修改. 一个紧凑的《战略规划》预测和修订一个打 RTL 战略Sketch编码语义风险、证据效用、资源、制约和工作流程家族。 一种能力更高的工作流程实现器将每项战略都映射到一种类型WorkflowSpec,在预算限制下,这种类型可以协调专门代理人和EDA工具。 执行失败时,EDA 证据可以指导当前工作流程下对内调 RTL 的修补,也可以指导修改策略并重生WorkflowSpec的外调规划. 监督的微调(SFT)学习了有计划有效的初始策略和有反馈条件的修订,而分组相对政策优化与可控域分配(GRPO-CFA)结合了组合相对草图信用与来自匹配的单场处决的场域本地化优势. 纵观三个RTL基准,RTLStrategist在被评价的智能体式RTL系统中确立了新的技术水平,实现了宏平均通量@1的84.11%,并且比业绩最好的外部MAS基线高出10.16个百分点。 在 VerilogEval-v2-ext 上, RTLStrategist 实现94.58% pass@1,同时使用比该基准少60.4%的原始模型符号.",
-    "takeaway": "纵观三个RTL基准,RTLStrategist在被评价的智能体式RTL系统中确立了新的技术水平,实现了宏平均通量@1的84.11%,并且比业绩最好的外部MAS基线高出10.16个百分点。 在 VerilogEval-v2-ext 上, RTLStrategist 实现94.58% pass@1,同时使用比该基准少60.4%的原始模型符号.",
-    "innovation": "1. 我们提出RTLStrategist,这使得工作流程设计能够适应任务,并可针对执行反馈进行修改.；2. 一种能力更高的工作流程实现器将每项战略都映射到一种类型WorkflowSpec,在预算限制下,这种类型可以协调专门代理人和EDA工具。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of 84.11% and outperforming the best-performing external MAS baseline by 10.16 percentage points.",
-      "On VerilogEval-v2-ext, RTLStrategist achieves 94.58% Pass@1 while using 60.4% fewer raw model tokens than that baseline."
-    ],
-    "innovation_source": [
-      "We present RTLStrategist, which makes workflow design task-adaptive and revisable in response to execution feedback.",
-      "A higher-capacity Workflow Realizer maps each strategy to a typed WorkflowSpec that orchestrates specialized agents and EDA tools under budget constraints."
-    ]
+    "abstract_cn": "生成寄存器传输级（RTL）代码除了要求语法正确，还要求电路保持接口不变，并满足位宽与符号属性、复位、周期级时序、协议和存储等方面的语义要求。借助电子设计自动化（EDA）工具的智能体利用仿真、综合和形式验证反馈修复RTL，但其可靠性还取决于工作流如何确定电路表示、获取证据和选择语义修复目标。任务要求与预定义工作流不匹配，可能导致所获证据缺乏诊断价值、工具调用冗余或修复方向错误。我们提出RTLStrategist，使工作流设计能够适应任务，并可根据执行反馈进行修订。轻量级策略规划器（Strategy Planner）负责预测和修订带类型的RTL策略草图（RTL Strategy Sketch），其中编码了语义风险、证据效用、资源、约束和工作流类别。容量更大的工作流实现器（Workflow Realizer）将每个策略映射为带类型的工作流规范（WorkflowSpec），在预算约束下协调专用智能体和EDA工具。执行失败时，系统根据EDA证据选择在当前工作流下进行次数受限的内循环RTL修复，或通过外循环重新规划，修订策略并重新生成WorkflowSpec。监督微调（SFT）用于学习生成符合模式定义的初始策略，并根据反馈修订策略。采用受控字段归因的组相对策略优化（GRPO-CFA）将草图层面的组相对信用分配与字段级优势相结合，后者通过仅改变单个字段的配对执行结果计算得出。在3个RTL基准测试中，RTLStrategist在受评估的智能体式RTL系统中取得了迄今最佳的成绩，Pass@1宏平均值达到84.11%，比表现最好的外部多智能体系统（MAS）基线高10.16个百分点。在VerilogEval-v2-ext上，RTLStrategist的Pass@1达到94.58%，同时原始模型token用量比该基线少60.4%。",
+    "takeaway": "在3个RTL基准测试中，RTLStrategist的Pass@1宏平均值为84.11%，比最强外部多智能体系统基线高10.16个百分点。在VerilogEval-v2-ext上，其Pass@1达到94.58%，原始模型token用量比该基线少60.4%。",
+    "innovation": "1. 采用轻量级策略规划器生成和修订带类型的RTL策略草图，显式表示语义风险、证据效用、资源、约束和工作流类别；2. 通过容量更大的工作流实现器将策略转换为带类型的WorkflowSpec，在预算约束下协调专用智能体和EDA工具；3. 根据EDA执行证据选择有界的内循环RTL修复或外循环策略重规划与工作流再生成；4. 采用监督微调学习生成符合模式定义的初始策略及基于反馈的策略修订；5. 提出GRPO-CFA，将草图层面的组相对信用分配与通过单字段配对执行得到的字段级优势相结合。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.27978",
@@ -194,17 +160,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27978v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27978v1",
     "source": "arxiv",
-    "abstract_cn": "随着大语言模型(LLMs)向长文本应用和边缘推进推理,线性关注通过线性复杂和固定大小的经常状态,减少了完全关注的计算和KV-cache的间接费用. Delta基于规则的线性关注,以GatedDeltaNet(GDN)为例,已经成为领先LLMs的重要组成部分,占据了关注层的很大一部分,激发了高效加速. 然而,尽管其线性复杂,GDN在每一个字节上更新了它的反复状态,引入了阻碍平行执行的顺序依赖. 虽然大块算法和现有的GPU/NPU优化改进了GDN并行性,但cunk内预计算中的局部依赖性和对cunk间状态传播的顺序限制仍然引入了执行摊位和未充分利用的硬件资源,特别是在资源约束的边缘设备上. 为了应对这些挑战,我们提出了BLoCS-GDN,一个高效的ASIC加速器,用于GDN及其变体。 它结合了块-角流,使得跨级的管道线和跨圆堆计算重叠,合作多组执行以缓解工作负载的不平衡,以及DFG-guided离线调度以优化任务执行. 与领先的GPU执行相比,BLoCS-GDN实现了最高4.33x核心加速,18.59x能量延迟产品(EDP)改进,以及1.80x模型级跨GDN,KDA,GDN2加速.",
-    "takeaway": "与领先的GPU执行相比,BLoCS-GDN实现了最高4.33x核心加速,18.59x能量延迟产品(EDP)改进,以及1.80x模型级跨GDN,KDA,GDN2加速.",
-    "innovation": "1. 为了应对这些挑战,我们提出了BLoCS-GDN,一个高效的ASIC加速器,用于GDN及其变体。；2. 它结合了块-角流,使得跨级的管道线和跨圆堆计算重叠,合作多组执行以缓解工作负载的不平衡,以及DFG-guided离线调度以优化任务执行.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Compared with a leading GPU implementation, BLoCS-GDN achieves up to 4.33x core speedup, 18.59x energy-delay product (EDP) improvement, and 1.80x model-level speedup across GDN, KDA, and GDN2."
-    ],
-    "innovation_source": [
-      "To address these challenges, we present BLoCS-GDN, an efficient ASIC accelerator for GDN and its variants.",
-      "It combines block-granular streaming to enable cross-stage pipelining and cross-chunk computation overlap, cooperative multi-group execution to mitigate workload imbalance, and DFG-guided offline scheduling to optimize task execution."
-    ]
+    "abstract_cn": "随着大语言模型（LLM）向长上下文应用和边缘推理发展，线性注意力凭借线性计算复杂度和固定大小的循环状态，降低了全注意力的计算开销和 KV 缓存开销。以 Gated DeltaNet（GDN）为代表的基于 Delta 规则的线性注意力已成为领先大语言模型的重要组成部分，在注意力层中占据相当大的比例，因此亟需高效的加速方案。然而，尽管 GDN 具有线性计算复杂度，但它需要在处理每个词元时更新循环状态，由此产生的顺序依赖阻碍了并行执行。尽管分块算法和现有的 GPU/NPU 优化提高了 GDN 的并行度，但块内预计算中的局部依赖以及块间状态传播的顺序约束仍会导致执行停顿和硬件资源利用率不足，在资源受限的边缘设备上尤为明显。为应对这些挑战，我们提出了 BLoCS-GDN，一款面向 GDN 及其变体的高效 ASIC 加速器。该加速器采用以数据块（block）为粒度的流式处理，实现跨阶段流水执行和跨分块（chunk）计算重叠，采用多组协同执行缓解工作负载不均衡，并利用数据流图（DFG）指导离线调度，优化任务执行。与一种领先的 GPU 实现相比，在 GDN、KDA 和 GDN2 上，BLoCS-GDN 的核心计算加速比最高达 4.33 倍，能量延迟积（EDP）最高改善 18.59 倍，模型级加速比最高达 1.80 倍。",
+    "takeaway": "在 GDN、KDA 和 GDN2 上，相较于领先的 GPU 实现，BLoCS-GDN 的核心计算加速比最高达 4.33 倍，能量延迟积最高改善 18.59 倍，模型级加速比最高达 1.80 倍。",
+    "innovation": "1. 提出面向 GDN 及其变体的专用 ASIC 加速器 BLoCS-GDN；2. 采用块粒度流式处理，实现跨阶段流水执行和跨分块计算重叠；3. 采用多组协同执行缓解工作负载不均衡；4. 利用数据流图指导离线调度，优化任务执行。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.27976",
@@ -224,15 +183,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27976v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27976v1",
     "source": "arxiv",
-    "abstract_cn": "持续查封需要从多通道EEG中每秒做出一个决定,因此数据移动和值班周期与算术吞吐量一样重要. 我们提出NeuroEdgeSoC,一个在18频道EEG上运行17,814个参数的挤压和引用CNN的斯巴达7 XC7S50(Real Digital Urbana board)上的MicroBlaze-based系统,并用它来描述硬件/软件(HW/SW)边界如何利用资源进行长期交易。 由于短时间的傅里叶变换是串联的转录,因此在SystemVerilog中一个16通道共享的转录引擎(SCE)既服务于光谱前端,也服务于CNN. 【该句原文】Four partitions (C0-C3) run on one bitstream at 100 MHz. 【该句原文】On the board, the median decision latency falls from 1,218.0 ms (all software) to 540.8 ms (2.25x), with alarms identical to the software reference on all 448 decisions over four CHB-MIT recordings. 循环级的归属显示SCE每个决定只繁忙2.97ms:AXI4-Lite程序化的I/O(~57 CPU每个单词的周期),其余的软件将空闲度设定,并将这个分区绑定在3.2x.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们提出NeuroEdgeSoC,一个在18频道EEG上运行17,814个参数的挤压和引用CNN的斯巴达7 XC7S50(Real Digital Urbana board)上的MicroBlaze-based系统,并用它来描述硬件/软件(HW/SW)边界如何利用资源进行长期交易。；2. 由于短时间的傅里叶变换是串联的转录,因此在SystemVerilog中一个16通道共享的转录引擎(SCE)既服务于光谱前端,也服务于CNN.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We present NeuroEdge SoC, a MicroBlaze-based system on a Spartan-7 XC7S50 (Real Digital Urbana board) that runs a 17,814-parameter squeeze-and-excitation CNN on 18-channel EEG, and use it to characterize how the hardware/software (HW/SW) boundary trades latency against resources.",
-      "Because the short-time Fourier transform is a strided convolution, one 16-lane shared convolution engine (SCE) in SystemVerilog serves both the spectral front end and the CNN."
-    ]
+    "abstract_cn": "连续癫痫发作检测需要根据多通道脑电图（EEG）每秒作出 1 次判定，因此数据搬移和占空比与算术吞吐量同等重要。我们提出了 NeuroEdge SoC，这是一个基于 MicroBlaze 的系统，部署在 Real Digital Urbana 开发板的 Spartan-7 XC7S50 上，运行一个具有 17,814 个参数、采用压缩与激励（Squeeze-and-Excitation）机制的卷积神经网络（CNN），处理 18 通道脑电信号。我们利用该系统研究软硬件（HW/SW）划分边界如何影响延迟与资源之间的权衡。由于短时傅里叶变换可表示为带步幅的卷积，因此一个用 SystemVerilog 实现的 16 路并行共享卷积引擎（SCE）即可同时服务于频谱处理前端和 CNN。4 种划分方案（C0–C3）使用同一份比特流，均以 100 MHz 运行。板上测试表明，判定延迟中位数从纯软件方案的 1,218.0 ms 降至 540.8 ms（加速 2.25 倍）。在 4 段 CHB-MIT 记录的全部 448 次判定中，报警结果均与软件参考实现完全一致。周期级耗时归因分析显示，每次判定中 SCE 的忙碌时间仅为 2.97 ms。AXI4-Lite 程序控制 I/O（每个数据字约需 57 个 CPU 周期）和其余软件处理决定了整体延迟，并将该划分方案的加速比上限限制在 3.2 倍。",
+    "takeaway": "在 100 MHz 的板上测试中，NeuroEdge SoC 将判定延迟中位数从纯软件方案的 1,218.0 ms 降至 540.8 ms，加速 2.25 倍，全部 448 次判定的报警结果均与软件参考实现一致。每次判定中 SCE 仅忙碌 2.97 ms，程序控制 I/O 和剩余软件处理将加速比上限限制在 3.2 倍。",
+    "innovation": "1. 构建基于 MicroBlaze 的 NeuroEdge SoC，用于研究脑电癫痫发作检测中的软硬件划分与延迟、资源之间的权衡；2. 利用短时傅里叶变换与带步幅卷积的等价关系，让频谱处理前端和 CNN 共用一个 16 路并行卷积引擎；3. 在同一份比特流上运行 4 种软硬件划分方案，并通过周期级耗时归因分析定位性能瓶颈。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.27919",
@@ -251,17 +205,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27919v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27919v1",
     "source": "arxiv",
-    "abstract_cn": "模拟超时是现代SoC核查中反复出现的回归失败类,然而,现有的工具并没有提供机制来分类其根源:每次超时都显示为无声终止,症状相同,掩盖了根本不同的根本失败类. 我们提出了一个基于进度的超时调试框架,将模拟超时重新设定为前期进度的违规情况:可观察、可分类和可诊断的初现,而不重新开始模拟。 该框架引入了一种仅指定在情景层的轻量级独有识别器(UID)机制,三个协议不可知进展显示器,以及一个子系统遥测剂,将每个通道RTL状态与交易身份联系起来,生成跨越序列的三级诊断报告RTL,以及总线层. 我们验证横跨三个AMBA协议DUTs(AHB-LiteDMA,AXI-LiteDMA,AHB2APB桥的框架,涵盖三个不同的故障类别中九个注入断层的情况. 【该句原文】The framework detects all nine faults at first occurrence with zero re-runs, identifies failures invisible to conventional scoreboards, and ports across protocols with a shared monitor core requiring zero modification. 这种方法一般适用于任何能够对请求至完成生命周期进行仪器处理的交易导向区块(DMA 引擎、桥梁、连接和一致性代理)。",
-    "takeaway": "这种方法一般适用于任何能够对请求至完成生命周期进行仪器处理的交易导向区块(DMA 引擎、桥梁、连接和一致性代理)。",
-    "innovation": "1. 我们提出了一个基于进度的超时调试框架,将模拟超时重新设定为前期进度的违规情况:可观察、可分类和可诊断的初现,而不重新开始模拟。；2. 该框架引入了一种仅指定在情景层的轻量级独有识别器(UID)机制,三个协议不可知进展显示器,以及一个子系统遥测剂,将每个通道RTL状态与交易身份联系起来,生成跨越序列的三级诊断报告RTL,以及总线层.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "The approach generalises to any transaction-oriented block (DMA engines, bridges, interconnects, and coherency agents) where a request-to-completion lifecycle can be instrumented."
-    ],
-    "innovation_source": [
-      "We present a progress-based timeout debug framework that reframes simulation timeouts as forward-progress violations: observable, classifiable, and diagnosable at first occurrence without simulation restart.",
-      "The framework introduces a lightweight unique-identifier (UID) mechanism assigned exclusively at the scenario layer, three protocol-agnostic progress monitors, and a subsystem telemetry agent that correlates per-channel RTL state with transaction identity to produce three-layer diagnostic reports spanning sequence, RTL, and bus layers."
-    ]
+    "abstract_cn": "在现代 SoC 验证中，仿真超时是回归测试中反复出现的一类失败，但现有工具缺乏对其根因进行分类的机制。每次超时都表现为仿真静默终止，症状完全相同，掩盖了本质上不同的底层故障类别。我们提出了一种基于进展的超时调试框架，将仿真超时重新定义为违反前向进展要求的事件，使其在首次发生时即可被观测、分类和诊断，无需重新启动仿真。该框架引入了仅在场景层分配的轻量级唯一标识符（UID）机制、3 个与协议无关的进展监视器，以及一个子系统遥测代理。该代理将各通道的 RTL 状态与事务标识关联起来，生成涵盖序列层、RTL 层和总线层的三层诊断报告。我们在 3 个采用 AMBA 协议的被测设计（DUT）上验证了该框架，分别为 AHB-Lite DMA、AXI-Lite DMA 和 AHB2APB 桥，覆盖 3 类不同故障的 9 种故障注入场景。该框架在全部 9 个故障首次发生时均成功检测到故障，无需重新运行仿真，还能识别传统记分板无法发现的故障。该框架可跨协议移植，共用的监视器核心无需任何修改。该方法可推广至任何能够对从请求到完成的整个生命周期进行插桩的面向事务的模块，包括 DMA 引擎、桥接器、互连和一致性代理。",
+    "takeaway": "在 3 个 AMBA 被测设计、3 类故障的 9 种注入场景中，该框架均在故障首次发生时完成检测，无需重跑仿真，并能识别传统记分板无法发现的故障。跨协议移植时，共用监视器核心无需修改。",
+    "innovation": "1. 将仿真超时建模为违反前向进展要求的事件，支持首次发生时的观测、分类和诊断；2. 引入仅在场景层分配的轻量级事务唯一标识符机制；3. 设计 3 个与协议无关的进展监视器；4. 通过子系统遥测代理关联各通道的 RTL 状态与事务标识，生成覆盖序列层、RTL 层和总线层的诊断报告。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.27735",
@@ -279,14 +226,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27735v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27735v1",
     "source": "arxiv",
-    "abstract_cn": "【该句原文】Digital design and Design Verification (DV) engineers routinely build high-throughput on-chip links using two established bounded-buffer flow-control protocols: traditional Credit-Based Flow Control (CBFC) and Windowed Bulk-Commit Flow Control (implemented over random-offset circular receiver SRAMs). 虽然这两种协议都防止缓冲在重复的生产者-消费者界面中溢出,但教科书和访谈指南几乎总是孤立地教授CBFC,很少直接将其与WindowsedBulk-Commit流量控制进行比较. 为学生,实习生,新大学毕业生,面试准备阅读器,以及练习RTL/DV工程师编写,本指南从第一原理走过两个既定的协议——使用循环计时痕迹,混凝土指针走过,一个\"四个锁定的桶\"缓冲尺寸模型,一个建筑对比矩阵,以及包式安全SystemVerilog Assertions (SVA).",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 为学生,实习生,新大学毕业生,面试准备阅读器,以及练习RTL/DV工程师编写,本指南从第一原理走过两个既定的协议——使用循环计时痕迹,混凝土指针走过,一个\"四个锁定的桶\"缓冲尺寸模型,一个建筑对比矩阵,以及包式安全SystemVerilog Assertions (SVA).",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "Written for students, interns, new college graduates, interview-prep readers, and practicing RTL/DV engineers, this guide walks through both established protocols from first principles -- using cycle-by-cycle timing traces, concrete pointer walkthroughs, a \"four locked buckets\" buffer-sizing model, an architectural comparison matrix, and wrap-safe SystemVerilog Assertions (SVA)."
-    ]
+    "abstract_cn": "数字设计和设计验证（DV）工程师经常采用两种成熟的有限缓冲区流量控制协议构建高吞吐量片上链路，即传统的基于信用的流量控制（CBFC）和窗口式批量提交流量控制（基于支持随机偏移访问的接收端环形 SRAM 实现）。尽管这两种协议都能防止经过重定时的生产者与消费者接口发生缓冲区溢出，但教科书和面试指南几乎总是单独讲解 CBFC，很少将其与窗口式批量提交流量控制直接比较。本指南面向学生、实习生、应届大学毕业生、面试备考者以及在职 RTL/DV 工程师，从基本原理出发，借助逐周期时序跟踪、具体的指针变化示例、“4 个锁定桶”缓冲区容量估算模型、体系结构对比矩阵，以及能够正确处理指针回绕的 SystemVerilog 断言（SVA），逐步讲解这两种成熟的协议。",
+    "takeaway": "两种流量控制协议均可防止经过重定时的生产者与消费者接口发生缓冲区溢出。本指南从微体系结构、逐周期时序、指针操作、缓冲区容量估算和断言验证等方面直接比较两种协议，摘要未报告定量性能对比结果。",
+    "innovation": "1. 从基本原理出发，结合逐周期时序跟踪、指针变化示例和体系结构对比矩阵，系统比较两种既有流量控制协议；2. 使用“4 个锁定桶”模型讲解缓冲区容量估算；3. 提供能够正确处理指针回绕的 SystemVerilog 断言。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.27662",
@@ -306,13 +249,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.27662v1",
     "arxiv_url": "https://arxiv.org/abs/2612.27662v1",
     "source": "arxiv",
-    "abstract_cn": "图形处理单元(GPUs)是当今人工智能(AI)培训最受欢迎的硬件加速器. 由于AI型号及其培训数据集规模大幅增长,不再适合单一GPU型号的培训,分布式培训成为标准. 在分布式训练中,一个模型在多个GPUs之间被磨碎,使用一个或多个平行主义范式,如数据,拉伸,管道,以及序列平行主义. 在分布式培训期间,GPUs定期沟通和同步其执行状态和数据. 混合拉伸法和顺序平行法需要多种集体通信操作,如AllReduce(AR),ReduceScatter(RS),以及AllGather(AG). 由于有效的带宽往往是最优先的,因此带宽-优化环算法被广泛用于这些操作. 然而,在横冲直撞者面前,对称和同步的集体沟通方式变得效率低下,浪费了GPU资源和执行时间,因为其他人在忙于等待横冲直撞者的同时,却在闲置而不产生有用的产出. 此外,当有散射者出现时,某些通信优化技术会加剧散射者造成的瓶颈,从而产生适得其反的效果. 我们建议改用不对称和半同步的通信方法,以减轻散射效应,提高整体培训绩效。",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们建议改用不对称和半同步的通信方法,以减轻散射效应,提高整体培训绩效。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We propose switching to an asymmetric and semi-asynchronous communication approach to mitigate straggler effects and improve overall training performance."
-    ]
+    "abstract_cn": "图形处理器（GPU）是当前人工智能（AI）训练中最常用的硬件加速器。随着 AI 模型及其训练数据集的规模显著增长，单个 GPU 已不再适合承担训练任务，分布式训练因而成为标准做法。在分布式训练中，模型通过一种或多种并行方式划分到多个 GPU 上，例如数据并行、张量并行、流水线并行和序列并行。分布式训练期间，各 GPU 会周期性地通信，并同步执行状态和数据。混合使用张量并行与序列并行需要执行多种集合通信操作，例如 AllReduce（AR）、ReduceScatter（RS）和 AllGather（AG）。由于有效带宽通常是首要考虑因素，这些操作广泛采用带宽最优的环形算法。然而，当存在慢进程（straggler）时，对称且同步的集合通信方式会变得低效。其他进程（rank）在忙等慢进程时持续占用 GPU，却不产生有效输出，浪费了 GPU 资源和执行时间。此外，当存在慢进程时，某些通信优化技术可能会加剧慢进程造成的瓶颈，反而产生负面效果。我们提出改用非对称、半异步的通信方式，以减轻慢进程的影响并提升整体训练性能。",
+    "takeaway": "在张量并行与序列并行相结合的训练中，慢进程会使对称同步的集合通信产生忙等开销，某些通信优化还可能加剧瓶颈。作者提出采用非对称、半异步通信来缓解这一问题，摘要未报告定量性能结果。",
+    "innovation": "1. 针对混合并行大语言模型训练中的慢进程问题，提出采用非对称、半异步的集合通信方式，以减少慢进程对整体训练性能的影响。",
+    "enrichment_method": "codex"
   }
 ]
