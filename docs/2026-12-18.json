@@ -1,0 +1,268 @@
+[
+  {
+    "id": "2612.27817",
+    "title": "BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints",
+    "authors": [
+      "Nitin Mathai",
+      "Talia Q. Chen",
+      "David J. Wu",
+      "Vijay Chidambaram"
+    ],
+    "abstract": "Private information retrieval (PIR) allows clients to retrieve records without revealing which records they access. However, achieving both low latency and communication at multi-terabyte scale remains challenging. Existing approaches either incur substantial computation or communication costs, or require client-side hints, specialized hardware, or external non-colluding servers.\n  We present BevoDB, a distributed PIR system for commodity CPUs. Its novel protocol, BevoPIR, combines bandwidth-efficient database scanning, ciphertext packing, and logarithmic-depth folding to achieve low communication without excessive cryptographic computation or noise growth. BevoDB distributes the database across CPU workers, which fold intermediate results locally before encrypted aggregation, preserving privacy across the entire database.\n  On a 16 TB database distributed across 32 CPU servers, BevoDB achieves 952 ms end-to-end latency with 914 KB of client-server communication, without client-side hints or non-collusion assumptions. We also demonstrate a practical application: browsers can privately check whether a website's TLS certificate appears in a public security log (256 GB), completing two such lookups in under 120 ms.",
+    "published_date": "2026-12-17T03:15:20Z",
+    "updated_date": "2026-12-17T03:15:20Z",
+    "categories": [
+      "cs.DC",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.27817v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.27817v1",
+    "source": "arxiv",
+    "score": 0.3589992213249207,
+    "reasons": [
+      "直接涉及 GPU 加速数据库操作"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、扫描、聚合、通信优化、带宽优化相关技术。\n\n核心内容：Private information retrieval (PIR) allows clients to retrieve records without revealing which records they access. However, achieving both low latency and communication at multi-terabyte scale remains challenging。",
+    "takeaway": "本文聚焦隐私信息检索、扫描、聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.27673",
+    "title": "Reducing Communication and Comparisons in Block Nested-Loop Join",
+    "authors": [
+      "Arian Dehnavizadeh Zardoshti",
+      "Shiva Jahangiri"
+    ],
+    "abstract": "Database management systems (DBMSs) use block nested-loop join (BNLJ) as a general fallback for arbitrary predicates when a specialized join algorithm or suitable index is unavailable. Although BNLJ is commonly modeled by its I/O cost, its runtime can be dominated by the product of the input cardinalities. This paper studies two complementary optimizations. At the cluster level, matrix distribution partially replicates both inputs and is compared with broadcasting the outer relation. At the worker level, Sorted-BNLJ sorts each resident outer block and independently sorts each inner frame during its first scan. For predicates that define monotone key ranges, it uses the ordered inner tuples to search for candidate ranges in the outer block, avoiding an exhaustive Cartesian sweep. Frame-local sorting requires no external merge pass, and the conventional sweep remains available for unsupported predicates. At the base input ratio, the best matrix reduces logical input delivery over broadcast by 24% on 16 workers and 56% on 64. In our synthetic equality workload on 16 workers, conventional BNLJ performs 670 to 911 times as many comparison-oriented operations as the Sorted-BNLJ estimate, while counted points are 9% to 12% below that estimate. We validate the models with counted simulation and separate reference implementations.",
+    "published_date": "2026-12-17T00:13:26Z",
+    "updated_date": "2026-12-17T00:13:26Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.27673v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.27673v1",
+    "source": "arxiv",
+    "score": 0.31475776314735415,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究连接算法、扫描、排序、通信优化相关技术。\n\n核心内容：Database management systems (DBMSs) use block nested-loop join (BNLJ) as a general fallback for arbitrary predicates when a specialized join algorithm or suitable index is unavailable. Although BNLJ is commonly modeled by its I/O cost, its runtime can be dominated by the product of the input cardina...。",
+    "takeaway": "本文聚焦连接算法、扫描、排序，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.27524",
+    "title": "Optimal Optimization of Optimal Joins",
+    "authors": [
+      "Zheng Luo",
+      "Wim Van den Broeck",
+      "Sean Hoffmeister",
+      "Yisu Remy Wang"
+    ],
+    "abstract": "There has been renewed interest in instance-optimal join algorithms for acyclic queries, as well as efforts to make them more practical. Execution of these algorithms is typically guided by a join tree. A query may have many different join trees, and any of them guarantees the optimal asymptotic complexity, yet choosing a good tree remains crucial for practical performance. In this paper, we present $O_3$, a linear-time algorithm that constructs an optimal join tree for any $α$-acyclic query. We implement $O_3$, its helper algorithms and the techniques to handle outer joins as the Efficient Semi-join Planner (ESP) in DuckDB while keeping the downstream executors as-is. Our experiments compare ESP and standalone $O_3$ with prior algorithms on standard benchmarks containing small queries, as well as synthetic ones spanning millions of relations. ESP speeds up query optimization by orders of magnitude on the large queries, and standalone $O_3$ plans million-relation queries within one second. On the small queries, ESP shows no regression against the baselines in the end-to-end time comprising optimization and execution.",
+    "published_date": "2026-12-16T20:55:20Z",
+    "updated_date": "2026-12-16T20:55:20Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.27524v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.27524v1",
+    "source": "arxiv",
+    "score": 0.3121729636192322,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询优化、连接算法相关技术。\n\n核心内容：There has been renewed interest in instance-optimal join algorithms for acyclic queries, as well as efforts to make them more practical. Execution of these algorithms is typically guided by a join tree。",
+    "takeaway": "本文聚焦查询优化、连接算法，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.28399",
+    "title": "Expressiveness Limits of GQL Path Patterns",
+    "authors": [
+      "Itay Schechner",
+      "Liat Peterfreund"
+    ],
+    "abstract": "Path patterns are the basic building blocks of GQL, the new ISO standard for querying property graphs. As the standard evolves, it is important to understand which path properties its patterns can express and which language-design choices dictate their limits. Earlier inexpressibility results use a pumping argument for one-way patterns that traverse edges only forward and share no variables across concatenation. We extend these results to all path patterns of Core GQL over graphs with one data value per node and edge, including those with backward traversals and shared variables. We translate patterns into symbolic register automata whose registers are their variables. This yields a memory lower bound: the values that every accepting run must retain lower-bound the registers of an automaton, and hence the variables of a normal-form pattern. We also analyze what iterations can communicate through a seam. We compare concatenation that shares nothing, the boundary node as in GQL, or a node, an edge, or nothing. Every sufficiently long match splits into pieces whose shared information is limited to what their seams supply, ruling out properties that require consecutive iterations to share more than their seam. Hence, no Core GQL path pattern matches exactly the paths whose node or edge values are pairwise distinct, or whose edge values are all equal or increase. Allowing an edge at a seam expresses the latter two properties and, with equality and order tests, makes the three semantics strictly ordered; it still does not express alternating node or edge values, despite their memory being only 2. The memory lower bound applies to every extension of GQL whose patterns compile into such automata.",
+    "published_date": "2026-12-17T11:04:00Z",
+    "updated_date": "2026-12-17T11:04:00Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.28399v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.28399v1",
+    "source": "arxiv",
+    "score": 0.2924899160861969,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Path patterns are the basic building blocks of GQL, the new ISO standard for querying property graphs. As the standard evolves, it is important to understand which path properties its patterns can express and which language-design choices dictate their limits。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.29270",
+    "title": "Privacy-Preserving Stream Joins",
+    "authors": [
+      "Kajetan Maliszewski",
+      "Ioannis Demertzis",
+      "Volker Markl"
+    ],
+    "abstract": "A growing number of cloud applications process sensitive streaming data. Yet, the existing stream processing systems lack privacy-preserving operators, particularly joins. Despite using trusted hardware, these systems are vulnerable to access pattern attacks when executing on cloud infrastructure. We formally define the unexplored problem of oblivious stream joins in secure environments and introduce the first configurable leakage framework for such operators over encrypted data. Our framework defines five leakage functions that enable new privacy-performance tradeoffs in unbounded environments. We address the lack of support for secure stream join queries and propose two families of oblivious algorithms for non-foreign key and foreign-key joins: index-based, using ORAM indices, and computation-based, using oblivious primitives. Our solutions achieve this with new oblivious constructions for the streaming setting: OBLIWIND, a B-Tree-based doubly-oblivious window management data structure, and OAPPEND, an append construction that maintains item order without revealing access patterns. We demonstrate empirically that our fastest foreign-key stream join achieves performance within an order of magnitude of insecure baselines while offering strong protection against data-dependent leakage. Compared to an ORAM-based instantiation of our framework, we achieve a significant performance improvement.",
+    "published_date": "2026-12-17T17:58:13Z",
+    "updated_date": "2026-12-17T17:58:13Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.29270v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.29270v1",
+    "source": "arxiv",
+    "score": 0.2859363102912903,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、B 树索引相关技术。\n\n核心内容：A growing number of cloud applications process sensitive streaming data. Yet, the existing stream processing systems lack privacy-preserving operators, particularly joins。",
+    "takeaway": "本文聚焦隐私信息检索、B 树索引，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.28376",
+    "title": "AI-Powered Text-to-SQL System for Large Databases",
+    "authors": [
+      "Mukesh Kumar Singh"
+    ],
+    "abstract": "Enterprise Resource Planning (ERP) databases are large, highly interconnected, and encoded with domain-specific terminology, making them challenging for conventional Text-to-SQL approaches. This paper presents an end-to-end AI-powered Text-to-SQL system for a real enterprise ERP application spanning 68 tables and 1,078 columns across two functional modules.\n  The system comprises four phases: (1) ingestion of ERP design documents into an SME-reviewed schema and business-vocabulary store; (2) hybrid retrieval combining BM25 and a dense embedding model (BAAI/bge-m3) through Reciprocal Rank Fusion (RRF); (3) runtime inference covering module detection, ambiguity resolution, structured intent generation, deterministic SQL compilation, and validation; and (4) local Small Language Model (SLM) training using Qwen2.5-3B-Instruct with LoRA supervised fine-tuning followed by RLVR using Group Relative Policy Optimization (GRPO).\n  Deterministic SQL compilation enforces critical, non-derivable business rules such as a default revision-sequence filter. On a 50-question held-out evaluation set, the trained SLM achieved 92% table-selection accuracy and 98% rule compliance, matching the key production metrics of a hosted frontier-LLM baseline across two independent RLVR runs. RLVR increased the training reward from approximately 1.27 after SFT to above 2.2, at a total training cost of approximately USD 1-2 using free-tier GPU credits.\n  The results demonstrate that schema grounding, hybrid retrieval, deterministic SQL generation, and verifiable reinforcement learning can enable a small, locally deployable model to provide an accurate and cost-effective alternative to hosted LLMs for well-scoped enterprise Text-to-SQL tasks, while keeping proprietary schema and query data entirely within the deploying organization's own environment.",
+    "published_date": "2026-12-17T10:48:15Z",
+    "updated_date": "2026-12-17T10:48:15Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.28376v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.28376v1",
+    "source": "arxiv",
+    "score": 0.22048143923282623,
+    "reasons": [
+      "直接涉及 GPU 加速数据库操作"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Enterprise Resource Planning (ERP) databases are large, highly interconnected, and encoded with domain-specific terminology, making them challenging for conventional Text-to-SQL approaches. This paper presents an end-to-end AI-powered Text-to-SQL system for a real enterprise ERP application spanning...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 利用 GPU 并行计算能力加速数据处理；2. 优化查询处理流程"
+  },
+  {
+    "id": "2612.24178",
+    "title": "When Successful Reads Fall Behind: Evaluating Budgeted Feed Ingestion",
+    "authors": [
+      "Jinyu Lu"
+    ],
+    "abstract": "A feed reader can complete every scheduled read and still accumulate a backlog. We study how to evaluate ingestion under a shared request budget when sources reject reads, limit page size, or expire records. We separate attempted requests, successful reads, and records delivered by a deadline. We reproduce 150 paired simulations, evaluate four policies and four ablations on additional synthetic traces, and run 3,000 SQLite replays with explicit cursors and retention windows. On burst traces with one rate-limited feed, an equal schedule with a waiting rule retrieves 98.90% of relevant records both with unrestricted reads and with eight rows per read. Yet the fraction delivered within 60 seconds falls from 99.83% to 53.68%. At four rows per read, shortening retention to 60 seconds improves the adaptive policy's on-time fraction by 37.19 percentage points while reducing coverage by 18.84 points. Expiration frees capacity for recent arrivals but discards older records. These results show why an ingestion benchmark should account for outstanding and expired records alongside successful reads and delay percentiles.",
+    "published_date": "2026-12-15T10:30:43Z",
+    "updated_date": "2026-12-15T10:30:43Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.24178v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.24178v1",
+    "source": "arxiv",
+    "score": 0.18564605712890625,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：A feed reader can complete every scheduled read and still accumulate a backlog. We study how to evaluate ingestion under a shared request budget when sources reject reads, limit page size, or expire records。",
+    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.22355",
+    "title": "Verifiable Data Readiness: A Zero-Knowledge Approach to Privacy-Preserving Dataset Auditing",
+    "authors": [
+      "Filippo Scaramuzza",
+      "Roya Nasiri",
+      "Cristoffer Leite",
+      "Damian A. Tamburri"
+    ],
+    "abstract": "Auditing the quality of datasets used to train Artificial Intelligence (AI) systems is essential to ensure fairness, reliability, and regulatory compliance. Conversely, existing data readiness frameworks universally assume unrestricted access to raw data, creating a fundamental tension with privacy regulations and intellectual property constraints that prevent data providers from exposing sensitive records to external auditors. We present ZKData, a system that resolves this tension by enabling third-party verification of dataset quality properties without ever revealing the underlying data. ZKData leverages Zero-Knowledge Proofs, a cryptographic technique that allows one party to prove the truth of a statement to another without revealing any information beyond the validity of the statement itself. ZKData implements eight data readiness metrics (sample size, completeness, balance, outliers, relevancy, separability, discrimination, and uniqueness) encoded as zk-SNARK circuits, and is extensible to additional metrics. To handle datasets of arbitrary size, which cannot be directly encoded in a fixed-size circuit, the system partitions the data into fixed-size chunks, proves each chunk independently in parallel, and recursively aggregates the resulting proofs via a binary Incrementally Verifiable Computation tree into a single succinct root proof. Regardless of dataset cardinality, the final proof occupies 10,944 bytes and can be verified by any third party in under 60 milliseconds. Experiments on real-world fairness datasets and a scalability benchmark show that proving time scales sub-linearly with dataset size, owing to parallel chunk proving and a logarithmically growing merge phase. To the best of our knowledge, ZKData is the first implementation of privacy-preserving data readiness auditing, and provides a practical foundation for trustworthy, regulation-compliant AI data governance.",
+    "published_date": "2026-12-14T14:34:12Z",
+    "updated_date": "2026-12-14T14:34:12Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.22355v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.22355v1",
+    "source": "arxiv",
+    "score": 0.17917315661907196,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Auditing the quality of datasets used to train Artificial Intelligence (AI) systems is essential to ensure fairness, reliability, and regulatory compliance. Conversely, existing data readiness frameworks universally assume unrestricted access to raw data, creating a fundamental tension with privacy ...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.28825",
+    "title": "Statistical constraints, probabilistic repairs and non worst-case approximations",
+    "authors": [
+      "Richard Lassaigne",
+      "Michel de Rougemont"
+    ],
+    "abstract": "We study data warehouses as relational structures with functional dependencies and introduce statistical constraints that require the distribution defined by an OLAP query to be close to a fixed distribution ${\\mathsf d}_r$. With key errors in the auxiliary tables, these constraints induce a probabilistic space $μ$ on the set of repairs where the probability of a repair follows a Gibbs law which depends on the $L_1$ distance between the statistical query evaluated on that repair and the fixed ${\\mathsf d}_r$. We investigate how counting queries that are hard to approximate in the worst case can be approximated in expectation under $μ$.\n  We first consider the worst-case approximations based on Hoeffding's inequality and discuss their limitations when several auxiliary tables are involved, in the absence of statistical constraints. We then show that, under any statistical constraint, the resulting probability distribution $μ$ over repairs is non-uniform. The {\\em weights} associated with key errors quantify their impact on a counting query. When these weights follow a {\\em Power Law} ($\\PLW$) which generalizes the Power Law degree distribution on graphs or satisfy a weaker {\\em Law of Decreasing Weights} ($\\LDW$), we show that counting queries can be approximated in expectation under $μ$ using a union of intervals thereby avoiding the exponential dependence on the number of errors.",
+    "published_date": "2026-12-17T14:44:15Z",
+    "updated_date": "2026-12-17T14:44:15Z",
+    "categories": [
+      "cs.DB",
+      "cs.CC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.28825v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.28825v1",
+    "source": "arxiv",
+    "score": 0.16924615144729616,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究OLAP相关技术。\n\n核心内容：We study data warehouses as relational structures with functional dependencies and introduce statistical constraints that require the distribution defined by an OLAP query to be close to a fixed distribution ${\\mathsf d}_r$. With key errors in the auxiliary tables, these constraints induce a probabi...。",
+    "takeaway": "本文聚焦OLAP，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.19953",
+    "title": "In-Place Weight-Space Surgery for Learned Cardinality Estimators Under Long-Tail Errors and Data Drift",
+    "authors": [
+      "Kaixin Zhang",
+      "Songyang Xu",
+      "Jiejun Sheng",
+      "Yingze Li",
+      "Yu Yan",
+      "Qiushi Zhang",
+      "Hongzhi Wang"
+    ],
+    "abstract": "Deployed learned cardinality estimators suffer from severe static long-tail Q-errors and distribution shift under data updates. Gradient-based continual learning perturbs shared representations and triggers costly join-order regressions, whereas full retraining is slow and language-model editors break causal masks and multi-table joins. We propose an in-place weight-space surgery framework that repairs query-driven (QD) and star-join autoregressive data-driven (DD) estimators with zero gradient-descent iterations, zero added parameters, and no inference overhead. The framework combines automatic computational-graph introspection with a memory-bounded differentiable star-join contraction (1.44 GiB vs. over 73.1 GiB for naive autograd), solves mask-preserving multi-layer updates in the dual tangent space via re-linearized functional Schur-complement generalized cross-validation, and enforces physical plan safety through a four-gate sandbox with validation ray calibration. Across 7 architectures and 23 static and multi-ratio drift snapshots on STATS and 36.2M-row IMDB, our method wins or ties on 93.5% of tasks against warm baselines (89.5% to 98.0% against continual-learning and model-editing baselines), achieves the fastest DuckDB 2.0.1 SQL execution time, and runs 15.4x to 49.5x faster than QD retraining (17.9x warm and 10.7x cold-start faster than IMDB DD retraining) while supporting zero-API cached replay.",
+    "published_date": "2026-12-12T13:22:23Z",
+    "updated_date": "2026-12-12T13:22:23Z",
+    "categories": [
+      "cs.DB",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.19953v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.19953v1",
+    "source": "arxiv",
+    "score": 0.14071208238601685,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Deployed learned cardinality estimators suffer from severe static long-tail Q-errors and distribution shift under data updates. Gradient-based continual learning perturbs shared representations and triggers costly join-order regressions, whereas full retraining is slow and language-model editors bre...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 智能缓存与数据放置优化"
+  }
+]
