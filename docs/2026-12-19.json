@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2612.27553",
+    "title": "Who Leads Next, and When? Adaptive Leader Management in BFT Data Management Systems",
+    "authors": [
+      "Muhammad Hamza Khawaja",
+      "Arman Babaei",
+      "Gautam Sardana",
+      "Chenyuan Wu",
+      "Mohammad Javad Amiri"
+    ],
+    "abstract": "Distributed data management systems deployed in untrusted environments rely on Byzantine fault-tolerant (BFT) consensus protocols to order transactions. Most of these protocols are leader-based, so their performance depends on two decisions: when to replace the leader, and which replica leads next. Our experiments show that no fixed combination of these decisions performs best across fault conditions and deployments. We present Taj, a system that adapts both decisions at run time. Taj separates leader management from replication behind a narrow interface, so it runs unchanged on different replication protocols. Each replica runs a learning agent, based on a contextual multi-armed bandit, that chooses the next combination from measurements the replicas agree on. Correct replicas thus choose the same combination without a central coordinator, even when Byzantine replicas report false measurements, and switching never compromises safety. In a local-area network, Taj commits 21% to 288% more transactions than fixed combinations. In a wide-area network, where all combinations achieve comparable throughput, Taj reduces the latency of the best fixed combination by 50%.",
+    "published_date": "2026-12-16T21:32:14Z",
+    "updated_date": "2026-12-16T21:32:14Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.27553v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.27553v1",
+    "source": "arxiv",
+    "score": 0.11969757825136185,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究网络、延迟优化、吞吐量相关技术。\n\n核心内容：Distributed data management systems deployed in untrusted environments rely on Byzantine fault-tolerant (BFT) consensus protocols to order transactions. Most of these protocols are leader-based, so their performance depends on two decisions: when to replace the leader, and which replica leads next。",
+    "takeaway": "本文聚焦网络、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.21995",
+    "title": "From OWL to Wikibase: Remodelling, Migration and Rule-Based Validation of a Knowledge Graph for Mathematical Models",
+    "authors": [
+      "Aurela Shehu",
+      "Eloi Ferrer",
+      "Thomas Koprucki",
+      "Daniel Mietchen",
+      "Björn Schembera",
+      "Burkhard Schmidt",
+      "Karsten Tabelow"
+    ],
+    "abstract": "Migrating a formally modelled OWL ontology into Wikidata or another Wikibase instance is often treated as a structural mapping problem: finding Wikibase items and properties, ideally aligned with Wikidata, that correspond to OWL classes and properties. This view overlooks harder challenges that determine whether the migration succeeds: deciding when a relation should become a qualifier rather than a separate statement, remodelling boolean properties as instances of specialized items, and preserving the ontology's semantic rigor once it is no longer enforced by OWL but maintained within an open, community-editable knowledge graph. We present a case study of such a migration for MathModDB, a research knowledge graph of mathematical models, into the MaRDI portal, a Wikibase instance for mathematical research data. We describe a general three-pass import strategy that reuses existing Wikidata items and properties wherever possible: first, creating one Wikibase item per OWL individual; second, attaching statements, reconstructing role-bearing relations via qualifiers; and third, normalizing inverse relations. Since Wikibase imposes no ontological constraints by default, and its standard property constraints apply to all uses of a property rather than to a class within a subgraph, we first expressed the constraints of the original ontology as ShEx-based EntitySchemas, then translated them into SPARQL-based validation rules, and extended these with rules mined from the knowledge graph, each effective only after approval by a domain expert. Applied to MathModDB, this raised the share of statements checked by at least one rule from 54% to 84%, and all reported violations were confirmed as errors in the data. The import strategy and validation framework are general and apply to any domain-specific ontology to be integrated into Wikidata or another Wikibase instance.",
+    "published_date": "2026-12-14T11:10:04Z",
+    "updated_date": "2026-12-14T11:10:04Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.DL"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.21995v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.21995v1",
+    "source": "arxiv",
+    "score": 0.1102970764040947,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Migrating a formally modelled OWL ontology into Wikidata or another Wikibase instance is often treated as a structural mapping problem: finding Wikibase items and properties, ideally aligned with Wikidata, that correspond to OWL classes and properties. This view overlooks harder challenges that dete...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.23486",
+    "title": "From No Resource to Low Resource: Benchmarking Machine Translation on Oinam-English CONversational (ONE-CON) Dataset",
+    "authors": [
+      "Sahiinii Lemaina Veikho",
+      "Ajeet Kumar Singh",
+      "Rajsabi Surya",
+      "Gyandeep Chetia"
+    ],
+    "abstract": "The paper introduces the first dataset for the Oinam language, an endangered language spoken by approximately 3,000 people in Oinam Village, part of the Poumai Naga community in Manipur, Northeast India. This dataset, named ONE-CON (Oinam-English CONversational Dataset), comprises parallel sentences in Oinam and English. It has been benchmarked for machine translation using three approaches: fine-tuning a pretrained model (NLLB), a vanilla Transformer with Byte-Pair Encoding (BPE), and In-Context Learning (ICL) with large language models. The best result was achieved by fine-tuning NLLB, with a BLEU score of 5.79.",
+    "published_date": "2026-12-15T00:15:28Z",
+    "updated_date": "2026-12-15T00:15:28Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.23486v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23486v1",
+    "source": "arxiv",
+    "score": 0.022149302065372467,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The paper introduces the first dataset for the Oinam language, an endangered language spoken by approximately 3,000 people in Oinam Village, part of the Poumai Naga community in Manipur, Northeast India. This dataset, named ONE-CON (Oinam-English CONversational Dataset), comprises parallel sentences...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
