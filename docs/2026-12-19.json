@@ -24,9 +24,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究网络、延迟优化、吞吐量相关技术。\n\n核心内容：Distributed data management systems deployed in untrusted environments rely on Byzantine fault-tolerant (BFT) consensus protocols to order transactions. Most of these protocols are leader-based, so their performance depends on two decisions: when to replace the leader, and which replica leads next。",
-    "takeaway": "本文聚焦网络、延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "部署在不可信环境中的分布式数据管理系统依赖拜占庭容错（BFT）共识协议对事务进行排序。这些协议大多采用领导者机制，因此其性能取决于两项决策，即何时更换领导者，以及接下来由哪个副本担任领导者。实验表明，在不同的故障条件和部署环境下，没有一种固定的决策组合始终表现最佳。我们提出了 Taj，一个在运行时自适应调整这两项决策的系统。Taj 通过一个精简的接口将领导者管理与复制机制分离，因此无需修改即可运行于不同的复制协议之上。每个副本都运行一个基于上下文多臂老虎机的学习智能体，根据各副本达成共识的测量结果选择下一组决策。这样，即使拜占庭副本上报虚假的测量结果，正确副本也能在没有中央协调器的情况下选出相同的决策组合，且切换决策组合始终不会损害安全性。在局域网中，Taj 提交的事务数比采用固定决策组合时多 21% 至 288%。在广域网中，各种决策组合的吞吐量相近，而 Taj 的延迟比表现最佳的固定决策组合低 50%。",
+    "takeaway": "没有一种固定的领导者更换时机与继任副本选择策略组合能在所有故障条件和部署环境下表现最佳。在局域网中，Taj 比固定决策组合多提交 21% 至 288% 的事务，在各组合吞吐量相近的广域网中，其延迟比最佳固定组合低 50%。",
+    "innovation": "1. 提出 Taj，在运行时联合调整领导者更换时机和继任副本选择策略；2. 通过精简接口将领导者管理与复制机制解耦，使 Taj 无需修改即可适配不同的复制协议；3. 在每个副本上运行基于上下文多臂老虎机的学习智能体，依据各副本达成共识的测量结果选择决策组合，使正确副本即使面对虚假测量报告也能在无中央协调器的情况下做出一致选择，并保证切换过程的安全性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.21995",
@@ -56,9 +57,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Migrating a formally modelled OWL ontology into Wikidata or another Wikibase instance is often treated as a structural mapping problem: finding Wikibase items and properties, ideally aligned with Wikidata, that correspond to OWL classes and properties. This view overlooks harder challenges that dete...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "将采用形式化方法建模的 OWL 本体迁移到 Wikidata 或其他 Wikibase 实例中，通常被视为一个结构映射问题，即寻找与 OWL 类和属性相对应的 Wikibase 条目和属性，并尽可能使其与 Wikidata 对齐。这种观点忽略了决定迁移成败的几个更棘手的问题，包括判断何时应将某个关系表示为限定符而非独立陈述，将布尔属性重新建模为专门条目的实例，以及在不再由 OWL 强制实施本体语义约束、转由开放且允许社区编辑的知识图谱维护本体时，如何保持其语义严谨性。我们以 MathModDB 的迁移为例开展了案例研究。MathModDB 是面向数学模型的科研知识图谱，迁移目标 MaRDI 门户是面向数学研究数据的 Wikibase 实例。我们介绍了一种通用的三遍导入策略，尽可能复用 Wikidata 中已有的条目和属性。第一遍为每个 OWL 个体创建一个 Wikibase 条目，第二遍添加陈述并通过限定符重建含有角色信息的关系，第三遍对逆关系进行规范化。Wikibase 默认不施加本体约束，其标准属性约束适用于某个属性的所有用法，无法限定于某个子图中的特定类。因此，我们先将原本体的约束表示为基于 ShEx 的 EntitySchemas，再将其转换为基于 SPARQL 的验证规则，随后使用从知识图谱中挖掘出的规则加以扩充。每条挖掘出的规则均须经领域专家批准后方可生效。将这一方法应用于 MathModDB 后，至少由一条规则检查的陈述占比从 54% 提高到 84%，所有报告的违规情况均经确认属于数据错误。该导入策略和验证框架具有通用性，适用于任何需要集成到 Wikidata 或其他 Wikibase 实例中的领域本体。",
+    "takeaway": "在 MathModDB 迁移至 MaRDI 门户的案例中，结合原本体约束与经领域专家批准的挖掘规则后，至少由一条规则检查的陈述占比从 54% 提高到 84%，所有报告的违规情况均确认为数据错误。",
+    "innovation": "1. 提出通用的三遍导入策略，尽可能复用 Wikidata 的现有条目和属性，依次创建个体条目、添加陈述并利用限定符重建含角色信息的关系、规范化逆关系；2. 构建本体约束验证框架，先将原 OWL 本体的约束表示为基于 ShEx 的 EntitySchemas，再转换为基于 SPARQL 的验证规则；3. 从知识图谱中挖掘补充规则，并引入逐条领域专家审批机制。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.23486",
@@ -83,8 +85,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The paper introduces the first dataset for the Oinam language, an endangered language spoken by approximately 3,000 people in Oinam Village, part of the Poumai Naga community in Manipur, Northeast India. This dataset, named ONE-CON (Oinam-English CONversational Dataset), comprises parallel sentences...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "本文推出了首个奥伊纳姆语（Oinam）数据集。奥伊纳姆语是一种濒危语言，约有 3,000 人使用，他们居住在印度东北部曼尼普尔邦的奥伊纳姆村，属于普迈纳加（Poumai Naga）社群。该数据集名为 ONE-CON（奥伊纳姆语—英语会话数据集），由奥伊纳姆语和英语的平行句对组成。我们采用 3 种方法在该数据集上进行了机器翻译基准评测，分别为微调预训练模型 NLLB、使用字节对编码（BPE）的标准 Transformer，以及利用大语言模型进行上下文学习（ICL）。微调 NLLB 取得了最佳结果，BLEU 得分为 5.79。",
+    "takeaway": "在首个奥伊纳姆语—英语会话数据集 ONE-CON 上，微调 NLLB 在 3 种机器翻译方法中表现最佳，BLEU 得分为 5.79，优于使用 BPE 的标准 Transformer 和基于大语言模型的上下文学习。",
+    "innovation": "1. 构建首个奥伊纳姆语数据集 ONE-CON，提供奥伊纳姆语与英语的会话平行句对；2. 在 ONE-CON 上开展机器翻译基准评测，比较微调 NLLB、使用 BPE 的标准 Transformer 和基于大语言模型的上下文学习 3 种方法。",
+    "enrichment_method": "codex"
   }
 ]
