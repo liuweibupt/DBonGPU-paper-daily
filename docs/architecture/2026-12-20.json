@@ -1,0 +1,243 @@
+[
+  {
+    "id": "2612.23665",
+    "title": "ConformalEDA: Coverage-Guaranteed ML Predictors and Risk-Controlled Decisions in the Physical Design Flow",
+    "authors": [
+      "Jeffery Wu"
+    ],
+    "abstract": "Learned physical-design predictors are scored by accuracy, but flows act on them through decisions with error rates to budget. Conformal prediction and risk control bound such rates in finite samples, but only over exchangeable units, which in physical-design data are neither samples nor tool runs. Samples form exact-duplicate clusters: on CircuitNet-N14, sample-level calibration of a high-capacity regressor covers new placements at 0.505 instead of 0.90, near the leakage lower bound (0.480). Design families are few: a family-max rule over K exchangeable families unseen in training certifies a new family with confidence at most K/(K+1), and on held-out designs only in-design recalibration restored the interval coverage of trained predictors. A label is a distribution: under +/-0.5% clock-period perturbations of fourteen OpenROAD designs, the standard deviation of worst negative slack is 1.1-9.2 times that of the period. We define (tau, alpha) label-distribution coverage and a multi-draw calibration that certifies it. Calibrated on these designs, 16 perturbed runs each, with two parameter-free predictors, it certifies (0.75,0.1) for a new design exchangeable with them (threshold: the largest of 14 unit scores), whereas calibration on run averages reaches content 0.75 for slack on only 7 of 14 held-out designs. On 43,200 seed-randomized routing runs that emulate the effect, it meets its target on every counting basis, while single-draw calibration falls below it when units hold one input and draw-averaged calibration on every basis. ConformalEDA holds the per-design false-negative rate of congestion hotspots at 0.091 on CircuitNet-N14 and the false-abort rate at 0.088 in a research flow, against 0.1 budgets.",
+    "published_date": "2026-12-15T03:41:51Z",
+    "updated_date": "2026-12-15T03:41:51Z",
+    "categories": [
+      "cs.AR",
+      "cs.LG",
+      "stat.ML"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23665v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23665v1",
+    "source": "arxiv",
+    "abstract_cn": "所学的实物设计者通过准确性得到分数,但流动通过预算错误率的决定来进行。 正式的预测和风险控制将这种速率约束在有限的样品中,但仅限于可交换的单位,而在物理设计数据中,这些单位既不是样品,也不是工具运行。 【该句原文】Samples form exact-duplicate clusters: on CircuitNet-N14, sample-level calibration of a high-capacity regressor covers new placements at 0.505 instead of 0.90, near the leakage lower bound (0.480). 设计族是为数不多的:在培训中看不到的对K可交换家庭的家庭最大规则证明一个信心最大的新家庭K/(K+1),在被搁置的设计上只恢复了训练有素的预测器的间隔范围。 【该句原文】A label is a distribution: under +/-0.5% clock-period perturbations of fourteen OpenROAD designs, the standard deviation of worst negative slack is 1.1-9.2 times that of the period. 我们定义了(tau, alpha)标签分布覆盖度,并定义了验证其的多绘制校准度. 对这些设计进行校准,每套16个扰动运行,带有两个无参数的预测器,可以证明(0.75,0.1)与它们交换新的设计(阈值:14个单位分数中的最大值),而运行中平均校准则在14个搁置设计中只有7个故障时达到0.75含量。 在43,200个种子随机径向运行中,模拟效应时,每计数就达到目标,单径校准则低于目标,当单位持有一个输入量,每计数时,均需绘制平均校准值. 【该句原文】ConformalEDA holds the per-design false-negative rate of congestion hotspots at 0.091 on CircuitNet-N14 and the false-abort rate at 0.088 in a research flow, against 0.1 budgets.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们定义了(tau, alpha)标签分布覆盖度,并定义了验证其的多绘制校准度.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We define (tau, alpha) label-distribution coverage and a multi-draw calibration that certifies it."
+    ]
+  },
+  {
+    "id": "2612.23576",
+    "title": "Information geometry for training-free screening and retraining-free pruning of optical neural networks",
+    "authors": [
+      "Jingkai Song",
+      "Yichi Zhang",
+      "Qisheng Yang",
+      "Guochang Lin",
+      "Xiaoxuan Wu",
+      "Mingyuan Li",
+      "Qianqian Zhang",
+      "Yang Xu",
+      "Yi Yang",
+      "Tian-Ling Ren"
+    ],
+    "abstract": "The performance of an optical neural network (ONN) is set not only by its trained parameters but also by its physical configuration-the number, size, and arrangement of its optical elements. Because the capacity of a configuration becomes known only after costly full-wave training, configurations are still chosen largely by trial and error. Here, we present Information-geometric Design Exploration and Assessment (IDEA), a framework that uses the Fisher information of the ONN output distribution to guide design both before and after training. Before training, the effective dimension of the Fisher spectrum quantifies how many distinguishable output responses a configuration supports, so that candidate configurations can be ranked without being trained. After training, pixel-level Fisher scores locate redundant elements that can be physically removed without retraining. In metasurface-based scattering ONNs, effective dimension anticipates how trained accuracy depends on pixel size and parameter count, including the onset of diminishing returns, at less than 5% of the runtime of one training epoch. At a 30% pruning ratio, Fisher-guided pruning retains 90% Iris classification accuracy, compared with 55% for random pruning. Fabricated silicon photonic classifiers, including pruned devices, validate both stages experimentally. IDEA thus shifts ONN design from train-and-compare toward assess-then-train.",
+    "published_date": "2026-12-15T02:09:17Z",
+    "updated_date": "2026-12-15T02:09:17Z",
+    "categories": [
+      "cs.AR",
+      "physics.optics"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23576v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23576v1",
+    "source": "arxiv",
+    "abstract_cn": "光学神经网络(ONN)的性能不仅由它训练有素的参数来设定,而且还由它的物理配置——其光学元件的数量,大小和安排来设定. 由于一个配置的能力只有在经过昂贵的全波训练后才能得知,所以配置仍然主要通过试验和错误来选择. 在此,我们介绍Information-geometric设计勘探和评估(IDEA),这个框架利用ONN产出分配的费舍尔信息指导培训前后的设计。 在培训前,费舍尔频谱的有效维度将组合支持的可区分输出响应数量量化,这样可以不经过培训就对候选配置进行排名. 训练后,像素级的费舍尔分数确定冗余元素,无需再培训即可实际移除. 在基于元的散射ONNs中,有效维度预计训练精度如何取决于像素大小和参数计数,包括收益下降的开始,低于一个训练时代的运行时间的5%。 在30%的普鲁因比中,费舍尔制导普鲁因保留了90%的爱里斯分类精度,而随机普鲁因的分类精度为55%. 制成的硅光子分级器,包括穿孔装置,实验地验证了两个阶段. IDEA因此,ONN设计从火车和比较转向评估当时的火车。",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 在此,我们介绍Information-geometric设计勘探和评估(IDEA),这个框架利用ONN产出分配的费舍尔信息指导培训前后的设计。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "Here, we present Information-geometric Design Exploration and Assessment (IDEA), a framework that uses the Fisher information of the ONN output distribution to guide design both before and after training."
+    ]
+  },
+  {
+    "id": "2612.23559",
+    "title": "Differential Architecture: A Workload Characterization-Driven Approach to GPU Product Differentiation",
+    "authors": [
+      "Haiyue Ma",
+      "August Ning",
+      "David Wentzlaff"
+    ],
+    "abstract": "GPU developments have seen a trend of adding more resources each generation, with recent designs leaning heavily toward AI-specific features. However, the same chip still serves diverse workloads including scientific computing, finance, graphics, and other domains with very different hardware demands, bringing severe market contention as AI buyers exhaust the supply. While product differentiation attempts to address this tension, current industry practices are mostly ad-hoc or rely on features targeting specific workloads.\n  Our key insight is that GPU workloads have distinct demands on generic hardware resources, making product differentiation generalizable without tuning workload-specific features. We characterize representative GPU workloads on three resources: compute capability, DRAM bandwidth, and cache bandwidth, and search for each workload's triple point, the minimal hardware configuration that preserves close-to-original performance, visualized as a 3D vector. Triple points show workloads' distinct bottlenecks and are consistent across input variations. We further propose an extended-roofline analytical performance model for regular throughput workloads, validated against simulation, which directly derives triple points and enables large-scale, cross-workload analyses that are infeasible to simulate.\n  Building on the characterization, we present Differential Architecture, a bottom-up GPU design methodology for tuning the mix of generic resources for product differentiation. We formulate the problem as a constrained optimization on the 3D bottleneck space, with case studies on compute- vs. memory-bound workloads, and show how the implications can improve manufacturing yield with defect-aware floor planning.",
+    "published_date": "2026-12-15T01:49:23Z",
+    "updated_date": "2026-12-15T01:49:23Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23559v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23559v1",
+    "source": "arxiv",
+    "abstract_cn": "GPU 发展趋势是每代人都增加更多的资源,最近的设计在很大程度上倾向于AI-specific的特点。 然而,同一芯片仍然服务于不同的工作负载,包括科学计算,金融,图形,以及硬件需求非常不同的其它域,带来了严重的市场争用,因为AI买家已经用尽了供应. 虽然产品差异试图解决这种紧张关系,但目前的工业做法大多是临时性的,或依赖针对特定工作负载的特征。 我们的主要见解是,GPU 工作负载对通用硬件资源有不同的要求,使得产品区分可以普遍,而不调整工作量的具体特点。 我们在三个资源上定性代表GPU工作负载:计算能力,DRAM带宽,以及缓存带宽,并搜索每个工作负载的三点,即保持近原性能的最小硬件配置,可视化为3D向量. 三分点显示工作负载的显著瓶颈,并贯穿于各种输入变量之间. 我们进一步提出一个用于常规吞吐量工作负载的延伸rofline分析性能模型,通过模拟验证,直接得出三点,使大规模跨工作负荷分析无法模拟. 基于特性,我们提出了Differential架构,一种自下而上GPU的设计方法,用于调整产品差异化的通用资源组合。 我们把这个问题说成是3D瓶颈空间的有限优化,同时进行关于计算- vs 内存绑 工作负载 的个案研究,并表明这些影响如何通过了解缺陷的地板规划来提高制造产量.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们进一步提出一个用于常规吞吐量工作负载的延伸rofline分析性能模型,通过模拟验证,直接得出三点,使大规模跨工作负荷分析无法模拟.；2. 基于特性,我们提出了Differential架构,一种自下而上GPU的设计方法,用于调整产品差异化的通用资源组合。；3. 我们把这个问题说成是3D瓶颈空间的有限优化,同时进行关于计算- vs 内存绑 工作负载 的个案研究,并表明这些影响如何通过了解缺陷的地板规划来提高制造产量.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We further propose an extended-roofline analytical performance model for regular throughput workloads, validated against simulation, which directly derives triple points and enables large-scale, cross-workload analyses that are infeasible to simulate.",
+      "Building on the characterization, we present Differential Architecture, a bottom-up GPU design methodology for tuning the mix of generic resources for product differentiation.",
+      "We formulate the problem as a constrained optimization on the 3D bottleneck space, with case studies on compute- vs. memory-bound workloads, and show how the implications can improve manufacturing yield with defect-aware floor planning."
+    ]
+  },
+  {
+    "id": "2612.23366",
+    "title": "relSpatz: A Low-Cost End-to-End Fault-Tolerant RISC-V Vector Cluster for AI in Space",
+    "authors": [
+      "Maoyuan Cai",
+      "Amirhossein Kiamarzi",
+      "Danilo Cammarata",
+      "Luca Benini",
+      "Davide Rossi",
+      "Angelo Garofalo"
+    ],
+    "abstract": "Vector processors with reduced-precision floating-point support are a promising architectural paradigm to accelerate modern AI workloads on board autonomous space systems, due to their favorable balance between programmability, performance, and energy efficiency. However, radiation-induced single-event effects (SEEs) challenge reliable AI execution on such processors. Applying conventional component-wise or coarse-grained fault-tolerance techniques based on Error Correcting Code (ECC) and Dual/Triple Modular Redundancy (DMR/TMR) incur substantial area and power overhead. We present relSpatz, a low-cost end-to-end fault-tolerant RISC-V vector cluster based on three techniques. First, we introduce end-to-end protection of the vector memory-access path, combining ECC-protected payload and transaction fields, without per-component re-encoding or re-voting, and applying TMR only to handshakes. Second, we introduce a reduced-precision FPU shadow checker that computes and checks floating-point operations at lower precision, while retaining the original dynamic range. This reduces FPU-protection area overhead by 64% compared with bit-exact full DMR, while tolerating small numerical deviations absorbed by AI algorithms. Third, we protect the low-footprint scalar core with TMR and the instruction-cache hierarchy with parity. relSpatz reduces dangerous fault outcomes by 99.9% over the unprotected Spatz baseline, introducing only 33.3% area overhead with a maximum-frequency degradation of only 8% and less than 10% throughput degradation on fault-free MatMul execution. Compared to a conventional component-wise protection design with full FPU duplication, ECC protection on memory elements, and TMR on control blocks, relSpatz reduces area by 16.1% and reduces power consumption on dense AI kernels by up to 31.5%.",
+    "published_date": "2026-12-14T21:58:36Z",
+    "updated_date": "2026-12-14T21:58:36Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23366v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23366v1",
+    "source": "arxiv",
+    "abstract_cn": "具有降低精度浮点支持的矢量处理器是一种有希望的建筑范式,可以加速在机载自主空间系统中的现代AI工作负载,因为它们在可编程性,性能和能源效率之间是有利的平衡. 然而,辐射引起的单一事件效应(SEEs)对此类处理器的可靠执行AI提出了挑战. 基于错误校正码(ECC)和双重/三重模式冗余(DMR/TMR)采用常规组件或粗重的断层容忍技术,会产生很大的面积和功率。 我们提出relSpatz,一个基于三种技术的低成本端对端容断层RISC-V矢量群. 首先,我们引入对矢量内存-访问路径的端到端保护,结合ECC-protected有效载荷和交易字段,不每个组件重新编码或重新投票,并且将TMR只应用于握手. 第二,我们采用减精 FPU 阴影检查器,以较低的精度计算和检查浮点操作,同时保留原 动态范围. 这与位精确全 DMR 相比,将FPU-protection 区域间接费用减少了64%,同时容忍AI 算法吸收的小数值偏差. 第三,我们用 TMR 保护低脚印滑板核, 并用等效的指令- cache 等级。 relSpatz 将危险断层结果比无保护的 Spatz 基线减少99.9%, 仅引入33.3% 的区域俯冲, 最大频率的降解率只有8%, 低于10% 的吞吐量在无断层执行中下降 MatMul 。 与常规的元件相适应的保护设计完全FPU重复,内存元素的ECC保护,以及控制块的TMR相比,relSpatz将面积减少了16.1%,将密集AI内核的功耗减少了31.5%.",
+    "takeaway": "这与位精确全 DMR 相比,将FPU-protection 区域间接费用减少了64%,同时容忍AI 算法吸收的小数值偏差. 与常规的元件相适应的保护设计完全FPU重复,内存元素的ECC保护,以及控制块的TMR相比,relSpatz将面积减少了16.1%,将密集AI内核的功耗减少了31.5%.",
+    "innovation": "1. 我们提出relSpatz,一个基于三种技术的低成本端对端容断层RISC-V矢量群.；2. 首先,我们引入对矢量内存-访问路径的端到端保护,结合ECC-protected有效载荷和交易字段,不每个组件重新编码或重新投票,并且将TMR只应用于握手.；3. 第二,我们采用减精 FPU 阴影检查器,以较低的精度计算和检查浮点操作,同时保留原 动态范围.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "This reduces FPU-protection area overhead by 64% compared with bit-exact full DMR, while tolerating small numerical deviations absorbed by AI algorithms.",
+      "Compared to a conventional component-wise protection design with full FPU duplication, ECC protection on memory elements, and TMR on control blocks, relSpatz reduces area by 16.1% and reduces power consumption on dense AI kernels by up to 31.5%."
+    ],
+    "innovation_source": [
+      "We present relSpatz, a low-cost end-to-end fault-tolerant RISC-V vector cluster based on three techniques.",
+      "First, we introduce end-to-end protection of the vector memory-access path, combining ECC-protected payload and transaction fields, without per-component re-encoding or re-voting, and applying TMR only to handshakes.",
+      "Second, we introduce a reduced-precision FPU shadow checker that computes and checks floating-point operations at lower precision, while retaining the original dynamic range."
+    ]
+  },
+  {
+    "id": "2612.23110",
+    "title": "EDMA: An On-device Dynamic Neural Network Mapping Engine for Extreme-edge Accelerators",
+    "authors": [
+      "Davide Nadalini",
+      "Manuele Rusci"
+    ],
+    "abstract": "Current deployment frameworks for extreme-edge hardware accelerators generate mapping schedules tailored to fixed Deep Neural Network (DNN) architectures and input dimensions. Unfortunately, these approaches cannot support the runtime computational variability of emerging adaptive AI applications, where tensor shapes and operator parameters change dynamically. To address this challenge, we present Edge Dynamic Mapper (EDMA), a lightweight on-device mapping engine that generates execution schedules for dynamic DNN operators on extreme-edge accelerators. Given runtime tensor dimensions, EDMA first determines a memory-feasible main tile with a throughput-driven greedy search guided by a learned cost model, occupying only \\SI{116}{\\byte} of memory. In a second stage, the engine optimizes tile order to maximize data reuse and minimize memory transfers. We evaluate EDMA on an extreme-edge platform comprising an 8-core RISC-V accelerator with \\SI{256}{\\kilo \\byte} of scratchpad memory. Across convolutional workloads, EDMA identifies schedules with throughput comparable to exhaustive and state-of-the-art search methods while requiring $6$--$12\\times$ fewer schedule evaluations. On end-to-end dynamic DNN inference, it outperforms state-of-the-art dynamic mappers by $1.65$--$5.81\\times$ while remaining within $10.9\\%$ of static deployments, incurring only $4.3\\%$ runtime overhead.",
+    "published_date": "2026-12-14T17:24:04Z",
+    "updated_date": "2026-12-14T17:24:04Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23110v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23110v1",
+    "source": "arxiv",
+    "abstract_cn": "目前用于极前沿硬件加速器的部署框架生成适合固定深神经网络(DNN)架构和输入维度的绘图时间表. 不幸的是,这些方法不能支持新兴适应性AI应用的运行时间计算变异性,其中的拉伸形状和操作参数发生动态变化. 为了应对这一挑战,我们提出了Edge动态映射器(EDMA),这是一台轻量级的安装在设备上的映射引擎,它为极前沿加速器上的动态DNN操作员生成执行时间表. 鉴于runtime lator 维度,EDMA首先确定一个内存可行的主瓷砖,其通过一个学习成本模型引导的吞吐量驱动的贪婪搜索,只占用了\\SI{116\\byte}的内存. 在第二阶段中,引擎优化了瓦片顺序,以最大限度地重用数据,并最大限度地减少内存转移. 我们评价EDMA在一个由8个核心RISC-V的加速器组成的极前沿平台上,该加速器带有\\SI{256\\byte}的刮伤记忆. 纵观整个过程工作负载,EDMA确定了与详尽和最新搜索方法相当的吞吐量的时间表,同时要求减少6-12x时间表评价。 在端到端动态DNN推理上,它的表现超过最先进的动态映射器1.65-5.81×,而保持在静态部署的10.9%以内,只产生4.3%,运行时间超常.",
+    "takeaway": "在端到端动态DNN推理上,它的表现超过最先进的动态映射器1.65-5.81×,而保持在静态部署的10.9%以内,只产生4.3%,运行时间超常.",
+    "innovation": "1. 为了应对这一挑战,我们提出了Edge动态映射器(EDMA),这是一台轻量级的安装在设备上的映射引擎,它为极前沿加速器上的动态DNN操作员生成执行时间表.；2. 纵观整个过程工作负载,EDMA确定了与详尽和最新搜索方法相当的吞吐量的时间表,同时要求减少6-12x时间表评价。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "On end-to-end dynamic DNN inference, it outperforms state-of-the-art dynamic mappers by 1.65--5.81× while remaining within 10.9% of static deployments, incurring only 4.3% runtime overhead."
+    ],
+    "innovation_source": [
+      "To address this challenge, we present Edge Dynamic Mapper (EDMA), a lightweight on-device mapping engine that generates execution schedules for dynamic DNN operators on extreme-edge accelerators.",
+      "Across convolutional workloads, EDMA identifies schedules with throughput comparable to exhaustive and state-of-the-art search methods while requiring 6--12× fewer schedule evaluations."
+    ]
+  },
+  {
+    "id": "2612.23101",
+    "title": "A Memory-efficient Representation of the Quantum State Vector",
+    "authors": [
+      "Suhas N Bharadwaj",
+      "Jeevan R Segu",
+      "Kottu Sai Vasistha",
+      "Kaustav Bhowmick"
+    ],
+    "abstract": "This work shows the type of geometric representations that can be used for quantum circuit simulators, and also proposes a quantised state vector to minimise the memory requirements of a quantum circuit simulator, and to develop an FPGA-based hardware accelerator. The proposed approach utilises non-linear quantisation which reduces the memory requirements by 8x when using 8 bits for quantisation, compared against a state vector using double precision floating point numbers. The developed hardware accelerator achieves a reduction in the number of cycles of 76-87x, or a 5.7x wall-clock speedup at 50 MHz vs. 667 MHz for 10 qubits, when performing a QFT over the same representation in software. It remains slower than optimised software simulators running on a desktop CPU, e.g., by 7-25x for the QFT at 10 qubits. Its magnitude estimator also inflates the state norm as the number of gates requiring conversion grows, so the b = 8 hardware results are exact for permutation and phase gates but degrade with depth for superposition and rotation gates.",
+    "published_date": "2026-12-14T13:58:13Z",
+    "updated_date": "2026-12-14T13:58:13Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23101v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23101v1",
+    "source": "arxiv",
+    "abstract_cn": "这部作品展示了可用于量子电路模拟器的几何表示器类型,还提出了量化态矢量,以尽量减少量子电路模拟器的内存要求,并开发出FPGA-based硬件加速器. 与使用双精度浮点数的状态矢量相比,拟议方法采用非线性量化法,在使用8位值进行量化时将内存要求减少8x。 【该句原文】The developed hardware accelerator achieves a reduction in the number of cycles of 76-87x, or a 5.7x wall-clock speedup at 50 MHz vs. 667 MHz for 10 qubits, when performing a QFT over the same representation in software. 它仍然比在桌面CPU上运行的优化软件模拟器要慢,比如在10qubits上为QFT的7-25x. 随着需要转换的门数的增加,其规模估计器还夸大了状态规范,因此b = 8 的硬件结果精确地用于演化和相位门,但随着深度而降解,用于叠加和旋转门.",
+    "takeaway": "与使用双精度浮点数的状态矢量相比,拟议方法采用非线性量化法,在使用8位值进行量化时将内存要求减少8x。 【该句原文】The developed hardware accelerator achieves a reduction in the number of cycles of 76-87x, or a 5.7x wall-clock speedup at 50 MHz vs. 667 MHz for 10 qubits, when performing a QFT over the same representation in software.",
+    "innovation": "摘要未明确列出可提取的方法贡献。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "The proposed approach utilises non-linear quantisation which reduces the memory requirements by 8x when using 8 bits for quantisation, compared against a state vector using double precision floating point numbers.",
+      "The developed hardware accelerator achieves a reduction in the number of cycles of 76-87x, or a 5.7x wall-clock speedup at 50 MHz vs. 667 MHz for 10 qubits, when performing a QFT over the same representation in software."
+    ],
+    "innovation_source": []
+  },
+  {
+    "id": "2612.23095",
+    "title": "Zonal Decomposition and Polynomial-Time Algorithms for Size--Delay Fronts of Prefix Networks with Real Arrival Times",
+    "authors": [
+      "Sergei Romanov",
+      "Dmitrii Kaplun"
+    ],
+    "abstract": "Designing parallel prefix circuits with nonuniform input arrival times requires trading off circuit size against delay. We study exact-delay and budget fronts, which give minimum circuit size at an achievable delay and under a delay bound, respectively. We decompose the delay spectrum into a deficiency band, an equality interval, and a strict tail, and develop specialized algorithms for each zone. For fixed or logarithmic arrival-time span, and under an explicit exactness premise for the integer dynamic program, this zonal approach yields polynomial-time computation of the complete exact-delay and budget fronts for integer profiles and of the complete budget front for real profiles. The algorithms also recover optimal attaining networks, allowing the computed fronts to be used directly for prefix-network synthesis.",
+    "published_date": "2026-12-14T08:49:10Z",
+    "updated_date": "2026-12-14T08:49:10Z",
+    "categories": [
+      "cs.AR",
+      "cs.DS"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23095v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23095v1",
+    "source": "arxiv",
+    "abstract_cn": "设计具有非统一输入到达时间的平行前缀电路,需要用电路大小与延迟进行交换. 我们研究确切的拖延和预算战线,这些战线分别以可实现的拖延和有限制的拖延给最小的线路尺寸。 我们把延迟频谱分解成一个缺陷波段,一个平等间隔,一个严格的尾巴,并为每个区开发专门的算法. 对于固定的或对数的到达时间跨度,在整数动态方案明确准确的前提下,这种分区办法产生对整数剖面图的完整准确延迟和预算前沿以及真实剖面图的完整预算前沿的多时计算。 算法还恢复了最优化的实现网络,使得计算出的前沿能够直接用于前缀-网络合成.",
+    "takeaway": "我们研究确切的拖延和预算战线,这些战线分别以可实现的拖延和有限制的拖延给最小的线路尺寸。 对于固定的或对数的到达时间跨度,在整数动态方案明确准确的前提下,这种分区办法产生对整数剖面图的完整准确延迟和预算前沿以及真实剖面图的完整预算前沿的多时计算。",
+    "innovation": "1. 我们把延迟频谱分解成一个缺陷波段,一个平等间隔,一个严格的尾巴,并为每个区开发专门的算法.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "We study exact-delay and budget fronts, which give minimum circuit size at an achievable delay and under a delay bound, respectively.",
+      "For fixed or logarithmic arrival-time span, and under an explicit exactness premise for the integer dynamic program, this zonal approach yields polynomial-time computation of the complete exact-delay and budget fronts for integer profiles and of the complete budget front for real profiles."
+    ],
+    "innovation_source": [
+      "We decompose the delay spectrum into a deficiency band, an equality interval, and a strict tail, and develop specialized algorithms for each zone."
+    ]
+  },
+  {
+    "id": "2612.23092",
+    "title": "BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End",
+    "authors": [
+      "Sangram Rout"
+    ],
+    "abstract": "Vision-language-action (VLA) models turn camera images and an instruction into robot actions, and are usually served on GPUs. Ternary (1.58-bit) weights make edge FPGAs a plausible target. We run BitVLA, a 2.82-billion-parameter ternary VLA, end to end on an AMD Kria KV260 board. Four fabric engines stream the ternary matrices from DDR, and an integer attention unit of our own serves both the language model and the vision encoder. The method rests on three rules. Every build must return its baseline's output bytes on the board. Every change of arithmetic becomes a new baseline, tied through a PC model and a GPU emulator to closed-loop task success. Every board run is preceded by a frozen prediction of its speed. One 8-action chunk takes 15.24 s and 96 J (module power), 51$\\times$ faster than the board's CPU cores alone, and the deployed arithmetic solves 488 of 500 LIBERO-Spatial episodes in emulation, against the float reference's 483. To our knowledge this is the first ternary VLA run end to end on an FPGA.",
+    "published_date": "2026-12-14T07:41:21Z",
+    "updated_date": "2026-12-14T07:41:21Z",
+    "categories": [
+      "cs.AR",
+      "cs.RO"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.23092v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.23092v1",
+    "source": "arxiv",
+    "abstract_cn": "视觉-语言-动作(VLA)模型将相机图像和指令转化为机器人动作,通常服务于GPUs. 特长(1.58位)重量使边缘FPGAs成为可信的目标. 【该句原文】We run BitVLA, a 2.82-billion-parameter ternary VLA, end to end on an AMD Kria KV260 board. 四个织物引擎从DDR流出三元矩阵,我们自己的整数关注单元既服务语言模型,也服务视觉编码器. 方法基于三条规则。 每个建筑必须在板上返回其基线输出字节. 算术的每一个变化都成为一个新的基线,通过PC模型和GPU模拟器来捆绑到闭路任务的成功. 每次棋盘运行前都要对其速度进行冷冻预测. 【该句原文】One 8-action chunk takes 15.24 s and 96 J (module power), 51× faster than the board's CPU cores alone, and the deployed arithmetic solves 488 of 500 LIBERO-Spatial episodes in emulation, against the float reference's 483. 据我们所知,这是第一个 VLA 运行结束到 FPGA 结束。",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 据我们所知,这是第一个 VLA 运行结束到 FPGA 结束。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "To our knowledge this is the first ternary VLA run end to end on an FPGA."
+    ]
+  }
+]
