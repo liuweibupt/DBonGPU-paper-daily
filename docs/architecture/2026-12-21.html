@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-21</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-21</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-21" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 28 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-21.html" aria-current="page">2026-12-21</a></li>
+<li><a href="2026-12-20.html">2026-12-20</a></li>
+<li><a href="2026-12-19.html">2026-12-19</a></li>
+<li><a href="2026-12-18.html">2026-12-18</a></li>
+<li><a href="2026-12-17.html">2026-12-17</a></li>
+<li><a href="2026-12-16.html">2026-12-16</a></li>
+<li><a href="2026-12-15.html">2026-12-15</a></li>
+<li><a href="2026-12-14.html">2026-12-14</a></li>
+<li><a href="2026-12-13.html">2026-12-13</a></li>
+<li><a href="2026-12-12.html">2026-12-12</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.31236v1" target="_blank" rel="noopener">SURE-AI: Single-pass Uncertainty Estimation for Reliable Edge AI Accelerators</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.ET</span></div>
+            <p class="paper-authors">Shanmukha Mangadahalli Siddaramu, Johannes Reibold, Kamel-Eddine Sadadou, Jonathan Miquel 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>边缘人工智能系统既需要高效的推理,也需要可靠的预测. 现有的贝叶斯不确定性方法提供了可靠的预测,但它们经常依赖于重复的推理通过或模型组合,使其不适用于实时安全临界边缘推理. 这项工作提出了SURE-AI,一个单通自旋轨磁随机存取内存计算(CiM)加速器上单通不确定性估计的硬件-意识定量框架. 框架使用克罗内克系数(KFAC)Laplace近似值估算上层重量不确定性,并通过线性化预测得到预测不确定性推理. 网络权重和KFAC因子被量化到导电状态,并在估算时包含由过程和电压引起的导电变化. 拟议的框架由一个CiM-based边系统与一个ARM主机处理器进行评价,在设备变异下保持稳定的不确定性校正,并实现与深聚物相仿的不确定性质量,同时将蒙特卡洛Dropout上的区域延迟能产品减少14.6×,深聚能上减少9.1×. ResNet-56.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Edge artificial intelligence systems require both efficient inference and reliable prediction. Existing Bayesian uncertainty methods provide reliable predictions, but they often rely on repeated inference passes or model ensembles, making them inapplicable for real-time safety-critical edge inference. This work proposes SURE-AI, a hardware-aware quantized framework for single-pass uncertainty estimation on multi-pillar spin-orbit torque magnetic random-access memory-based compute-in-memory (CiM) accelerators. The framework estimates last-layer weight uncertainty using a Kronecker-factored (KFAC) Laplace approximation and obtains predictive uncertainty through linearized predictive inference. Network weights and KFAC factors are quantized to the conductance states and incorporate process- and voltage-induced conductance variation during estimation. The proposed framework is evaluated on a CiM-based edge system with an ARM host processor, where it maintains stable uncertainty calibration under device variation and achieves uncertainty quality comparable to Deep Ensembles, while reducing area-delay-energy product by 14.6$\times$ over Monte Carlo Dropout and 9.1$\times$ over Deep Ensemble on ResNet-56.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>拟议的框架由一个CiM-based边系统与一个ARM主机处理器进行评价,在设备变异下保持稳定的不确定性校正,并实现与深聚物相仿的不确定性质量,同时将蒙特卡洛Dropout上的区域延迟能产品减少14.6×,深聚能上减少9.1×. ResNet-56.</dd></div><div><dt>创新点</dt><dd>1. 这项工作提出了SURE-AI,一个单通自旋轨磁随机存取内存计算(CiM)加速器上单通不确定性估计的硬件-意识定量框架.；2. 框架使用克罗内克系数(KFAC)Laplace近似值估算上层重量不确定性,并通过线性化预测得到预测不确定性推理.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.31236v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.31236v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.30879v1" target="_blank" rel="noopener">Machine-Checked Polynomial Formal Verification: Tighter Adder Bounds with AI-Written Lean Proofs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.LO</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Luca Müller, Rolf Drechsler</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>形式验证是电路设计的一个标准部分,但其运行时间在一般情况下是不可预测的. Polynomial 形式验证 (PFV)通过证明对一整类电路的校验需要多诺米时间来解决该问题,例如用二进制决定图(BDDs). 然而,这些界限依赖于长度超过BDD大小的长笔和相纸案例分析,而且没有一台机器能够证明所有输入宽度。 在这部作品中,我们将先前PFV在Lean 4和Mathlib的作品的附加结果正式化. 在一个BDD大小和If-Then-Else(ITE)通话成本的语义模型上,我们验证了Riple Carry Adder(RCA),有条件的Sum Adder(CoSA)和Carry Lookahead Adder(CLA)在任何前缀网络上的精确BDD尺寸,功能正确和多名验证费用,每个宽度. 一个大语言模型(LLM)代理在人的指导下写出证明,而利恩内核检查了所有的证据. 形式化产生更紧的上限,O(n^3)而不是O(n^4),用于Kogge-Stone和Ladner-Fischer网络,并且用于CoSA的领先常数约为8.5x更小. 它还确定并关闭了以前公布的证明留下的隐含步骤,例如约束程度所依赖的XOR操作顺序. 在CUDD上对宽至1024比特的测量与所有被证明的界限一致. 取精证皆可公开取出.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Formal verification is a standard part of circuit design, but its runtime is unpredictable in the general case. Polynomial Formal Verification (PFV) addresses this problem by proving that the verification of a whole class of circuits takes polynomial time, e.g., with Binary Decision Diagrams (BDDs). However, these bounds rest on long pen-and-paper case analyses over BDD sizes, and none of them has been proved by machine for all input widths. In this work, we formalize the adder results of previous PFV work in Lean 4 and Mathlib. On a semantic model of BDD size and of the cost of If-Then-Else (ITE) calls, we prove exact BDD sizes, functional correctness and polynomial verification cost for the Ripple Carry Adder (RCA), the Conditional Sum Adder (CoSA) and the Carry Lookahead Adder (CLA) over any prefix network, for every width. A Large Language Model (LLM) agent writes the proofs under human guidance, and the Lean kernel checks all of them. The formalization yields tighter upper bounds, $O(n^3)$ instead of $O(n^4)$ for the Kogge-Stone and Ladner-Fischer networks and a leading constant about 8.5x smaller for the CoSA. It also identifies and closes steps that previously published proofs leave implicit, such as an XOR operand order on which the degree of the bound depends. Measurements on CUDD for widths up to 1024 bits are consistent with all proved bounds. All Lean proofs are made publicly available.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>摘要未明确列出可提取的方法贡献。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.30879v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.30879v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.30649v1" target="_blank" rel="noopener">Compile-Time Loading Calibration for Tall ReRAM Crossbars with 2-Bit Block-Scaled Weights</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.ET</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Shaivi Nandi, Madhav Rao</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Analog compute-in-memory (CIM) 加速器需要具有侵略性的重量量子化来适应芯片上的神经网络. 【该句原文】The five signed levels of 2-bit block-floating-point FP2-E1M0, \{0, \pm 0.5, \pm 1\}, map directly onto a differential 2T2R Resistive RAM (ReRAM) pair using only three physical conductance states. 由于每个横栏会产生一整流相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相 虽然模拟到数字转换器(ADC)的间接费用偏好高平平面(M\ge 128),但较大的M暴露出严重的确定性高平面上载:跨感应电阻器R_s,比特线电流被1/(1+R_s G ?? text{col ?? )所削弱. 【该句原文】Driving both cells of each weight on one bitline with opposite polarities lets a single ADC convert the signed sum, but at M=128 loading collapses raw CIFAR-10 ResNet-18 accuracy to 24.2% across three seeds. 由于GQQQtext{col ?? 在编程后是固定的,因此每位行一个单一编译时间为4-bit的代码在没有校正数据或再培训的情况下会以数字方式取消这种衰减. 在B=M,4-bit活化和6-bit ADC的分量-认识训练中,128行的平板达到91.96\pm0.19%的精度-在数字天花板的0.25分以108.1 TOPS/W平板效率(2.8×一分校正的32行平板)以内. 利用分布式电线阻抗和高阻克电池,将比特线常数接入编译-时阻网将精度控制在整分模型的0.14分以至M=256. 最后,从过去时间算起的更新常数和名义漂移指数保持了在上限0.75点之内的准确性,为期一年,没有数组回放。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Analog compute-in-memory (CIM) accelerators require aggressive weight quantization to fit neural networks on chip. The five signed levels of 2-bit block-floating-point FP2-E1M0, $\{0, \pm 0.5, \pm 1\}$, map directly onto a differential 2T2R Resistive RAM (ReRAM) pair using only three physical conductance states. Because each crossbar column yields one summed current, it carries a single shared scale factor, locking block size $B$ to tile height $M$. While amortising analog-to-digital converter (ADC) overheads favours tall tiles ($M \ge 128$), larger $M$ exposes severe deterministic ohmic loading: across sense resistor $R_s$, bitline current is attenuated by $1/(1 + R_s G_{\text{col}})$. Driving both cells of each weight on one bitline with opposite polarities lets a single ADC convert the signed sum, but at $M=128$ loading collapses raw CIFAR-10 ResNet-18 accuracy to 24.2% across three seeds. Since $G_{\text{col}}$ is fixed after programming, a single compile-time 4-bit code per bitline cancels this attenuation digitally without calibration data or retraining. Paired with quantization-aware training at $B=M$, 4-bit activations, and a 6-bit ADC, a 128-row tile reaches $91.96 \pm 0.19\%$ accuracy--within 0.25 points of its digital ceiling--at 108.1 TOPS/W tile efficiency ($2.8\times$ a calibrated 32-row tile). With distributed wire resistance and high-resistance cells, fitting the bitline constant to the compile-time resistive mesh keeps accuracy within 0.14 points of the lumped model up to $M=256$. Finally, updating constants from elapsed time and a nominal drift exponent maintains accuracy within 0.75 points of the ceiling for one year without array read-back.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 最后,从过去时间算起的更新常数和名义漂移指数保持了在上限0.75点之内的准确性,为期一年,没有数组回放。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.30649v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.30649v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.30573v1" target="_blank" rel="noopener">DYNAMO: An Elastic Architecture for Acceleration of Emerging AI Workloads</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Zhi Yue, Umut Baser, Yonggon Park, Tianlang Zhao 等 14 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>新兴的AI 工作负载表现出了高度动态的操作强度,交替计算和内存约束阶段. 【该句原文】Prior heterogeneous architectures, such as systems combining GPUs with processing-in-memory (PIM) units, attempt to accommodate this phase variability. 然而,这种异质性会诱发不同硬件单元之间的数据过度移动,对不同操作强度的适应性有限,导致严重的资源利用不足. 为了应对这些挑战,我们引入了弹性计算-波段width架构(ECBA),这种架构可以在统一的架构中将内存带宽动态地转换为计算能力,从而将异构组件之间的数据移动降到最低. 我们提议DYNAMO,一种在3DDRAM上实现的ECBA,利用密集的杂交-捆绑相通和大规模银行平行主义. DYNAMO根据工作负载特性在存储和计算角色之间动态地切换上上千个DRAM个银行. 我们评估不同的AI工作负载,分析热能、机械能和电能限制下的实用性。 【该句原文】DYNAMO achieves average throughput improvements of 4.3x over PIM, 4.5x over GPU, 3.1x over GPU-PIM, and 1.9-2.3x over hybrid-bonding accelerators, while improving energy efficiency by 5.4x, 6.4x, 3.5x, and 1.4-1.8x, respectively. 弹性效益可提供1.3x更高的吞吐量,重组成本低于银行接入量的0.01%.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Emerging AI workloads exhibit highly dynamic operational intensities, with alternating compute- and memory-bound phases. Prior heterogeneous architectures, such as systems combining GPUs with processing-in-memory (PIM) units, attempt to accommodate this phase variability. However, this heterogeneity induces excessive data movement between different hardware units and provides limited adaptability to varying operational intensities, causing severe resource underutilization. To address these challenges, we introduce elastic compute-bandwidth architecture (ECBA), which can dynamically convert memory bandwidth into compute capability within a unified architecture, thereby minimizing data movement between heterogeneous components. We propose DYNAMO, an ECBA realized on 3D DRAM, leveraging dense hybrid-bonding interconnects and massive bank parallelism. DYNAMO dynamically switches thousands of DRAM banks between storage and compute roles based on workload characteristics. We evaluate diverse AI workloads and analyze practicality under thermal, mechanical, and electrical constraints. DYNAMO achieves average throughput improvements of 4.3x over PIM, 4.5x over GPU, 3.1x over GPU-PIM, and 1.9-2.3x over hybrid-bonding accelerators, while improving energy efficiency by 5.4x, 6.4x, 3.5x, and 1.4-1.8x, respectively. The elasticity benefit delivers 1.3x higher throughput at a reconfiguration cost below 0.01% of bank accesses.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】DYNAMO achieves average throughput improvements of 4.3x over PIM, 4.5x over GPU, 3.1x over GPU-PIM, and 1.9-2.3x over hybrid-bonding accelerators, while improving energy efficiency by 5.4x, 6.4x, 3.5x, and 1.4-1.8x, respectively.</dd></div><div><dt>创新点</dt><dd>1. 为了应对这些挑战,我们引入了弹性计算-波段width架构(ECBA),这种架构可以在统一的架构中将内存带宽动态地转换为计算能力,从而将异构组件之间的数据移动降到最低.；2. 我们提议DYNAMO,一种在3DDRAM上实现的ECBA,利用密集的杂交-捆绑相通和大规模银行平行主义.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.30573v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.30573v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.30449v1" target="_blank" rel="noopener">Enrichment of the HEPscore Benchmark by Energy Consumption Assessment</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.ET</span> <span class="tag">cs.PF</span></div>
+            <p class="paper-authors">Taras V. Panchenko, Nikita D. Piatygorskiy</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>HEPscore基准被广泛用于评价高能物理中的计算性能,被确定为需要能源消耗量度,以解决能源效率在大规模计算基础设施中日益重要的问题。 本研究引入了HEPscore的能量测量扩展,被取消签名,可以在各种硬件平台之间运行,而不需要行政特权或物理修改. 扩展使用现代处理器中可用的运行平均功率限制(RAPL)接口,并动态地根据系统能力选择最合适的测量方法. 当RAPL无法访问时,系统会自动切换到替代的测量方法. 为了验证软件测量的准确性,使用了外部硬件监测设备,直接从供电电路收集参考数据。 获得的结果表明,在运行标准HEP 工作负载的多个测试平台之间有着显著的关联. 所开发的扩展将能耗数据纳入标准HEPscore报告,从而能够计算出HEPscore/Watt等能耗指标. 这一实施符合HEPiX座席标记工作组的要求,为量化能源效率和计算性能提供了可靠和可移植的解决办法。 拟议方法支持为HEP计算环境在资源规划和硬件购置方面作出知情决策.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>The HEPscore benchmark, widely used for evaluating computational performance in high-energy physics, has been identified as requiring energy consumption metrics to address the increasing importance of energy efficiency in large-scale computing infra-structures. This study introduces an energy measurement extension for HEPscore, de-signed to operate across diverse hardware platforms without requiring administrative privileges or physical modifications. The extension utilizes the Running Average Power Limit (RAPL) interface available in modern processors and dynamically selects the most suitable measurement method based on system capabilities. When RAPL access is un-available, the system automatically switches to alternative measurement approaches. To validate the accuracy of the software-based measurements, external hardware monitoring devices were used to collect reference data directly from the power supply circuit. Ob-tained results demonstrate a significant correlation across multiple test platforms running standard HEP workloads. The developed extension integrates energy consumption data into standard HEPscore reports, enabling the calculation of energy efficiency metrics such as HEPscore/Watt. This implementation meets the requirements of the HEPiX Bench-marking Working Group, providing a reliable and portable solution for quantifying energy efficiency alongside computational performance. The proposed method supports informed decision making in resource planning and hardware acquisition for HEP computing environments.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 本研究引入了HEPscore的能量测量扩展,被取消签名,可以在各种硬件平台之间运行,而不需要行政特权或物理修改.；2. 所开发的扩展将能耗数据纳入标准HEPscore报告,从而能够计算出HEPscore/Watt等能耗指标.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.30449v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.30449v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.30219v1" target="_blank" rel="noopener">Post-Synthesis Clock-Constraint Repair Using an LLM Agent</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Geuna Chang, Sohee Son, Min Kim, Youngsoo Shin</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>在整个实施过程中,时钟限制不断被修改,不正确或缺失的限制可能导致不正确的时间分析. STA 理智检查是报告从 SDC 输入中产生的许多制约错误的工具. 然而,修复这些错误是一个挑战,因为所报告的错误很少能识别出根源;设计者往往手动追踪时钟路径. 此外,修理应符合设计规格。 我们提议一个LLM代理 自动控制时钟的修复。 该代理包括一个开源LLM,我们的目标是对其进行训练,以及一些用于规格搜索的自定义工具,运行STA功能,以及SDC更新. 为了训练代理LLM,我们从网名列表中准备一个初始的无出错 SDC,并从这种SDC中生成自然语言的规格. 我们有意在SDC中注入一些缺陷,这些缺陷连同网状清单和规格成为修理的目标。 然后,我们用GPT-5.4 驱动拟议制剂生成黄金修理历史,用于对开源LLM进行有监督的微调(SFT)。 SFT后,再用加固学习(RL)来进一步训练出LLM型,以增加既无出错又符合规格的修复次数. 在99个有缺陷的SDCs中,代理修理84个,通过SDC疗养检查,72个,也满足规格要求.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Clock constraints are repeatedly revised throughout the implementation flow, and incorrect or missing constraints can cause incorrect timing analysis. STA sanity check is a tool to report many of the constraint errors from SDC input. However, repairing these errors is a challenge because the reported errors rarely identify the root cause; designers often trace the clock paths manually. Moreover, repairs should be consistent with the design specification.
+  We propose an LLM agent for automatic clock-constraint repair. The agent consists of an open-source LLM, which we target to train, and a number of custom tools for specification search, running STA functions, and SDC update. To train the agent LLM, we prepare an initial error-free SDC from a netlist and generate the natural language specification from such SDC. We intentionally inject some defects into the SDC, which, together with the netlist and specification, becomes a target for repair. We then drive the proposed agent with GPT-5.4 to generate golden repair histories for supervised fine-tuning (SFT) of the open-source LLM. After SFT, we further train the LLM with reinforcement learning (RL) to increase the number of repairs that are both error-free and consistent with the specification. Across 99 defective SDCs, the agent repairs 84 to pass the SDC sanity check and 72 to also satisfy the specification.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>SFT后,再用加固学习(RL)来进一步训练出LLM型,以增加既无出错又符合规格的修复次数.</dd></div><div><dt>创新点</dt><dd>1. 我们提议一个LLM代理 自动控制时钟的修复。；2. 为了训练代理LLM,我们从网名列表中准备一个初始的无出错 SDC,并从这种SDC中生成自然语言的规格.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.30219v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.30219v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.30101v1" target="_blank" rel="noopener">LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Miao Sun, Umit Yusuf Ogras, Partha Pratim Pande</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Long-context LLM 推理 被KV缓存移动所日益限制. GPU-based量化降低了数据移动成本,但也引入了大量的处理间接费用. 在本文中,我们介绍了LLM-Codec的设计和性能评价,一个硬件IP,将随机化的哈达马尔德变换与异构原生-余量分解数据路径相结合来减少KV缓存流量. 我们通过考虑哈达马德自转回合、算术精确度和密码簿参数来进行能感设计 -- -- 空间探索,将量化错误与RTL-level的功率、性能和面积(PPA)进行权衡。 端到端评价显示,在所选配置下,LLM-Codec提供可达3.23x和2.46x的快速解码,同时在NVIDIAH100 SXM和TPUv4上分别将能耗比BF16基线降低55.0%和46.6%,准确性降解可忽略不计.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Long-context LLM inference is increasingly constrained by KV cache movement. GPU-based quantization reduces the data movement cost, but it also introduces substantial processing overhead. In this paper, we present the design and performance evaluation of LLM-Codec, a hardware IP that combines randomized Hadamard transformation with a heterogeneous primary-residual quantization datapath to reduce KV cache traffic. We conduct an energy-aware design- space exploration by considering Hadamard rotation rounds, arithmetic precision, and codebook parameters to trade off quantization error against RTL-level power, performance and area (PPA). End-to-end evaluation shows that, under the selected configuration, LLM-Codec delivers up to 3.23x and 2.46x faster decoding while reducing energy consumption by up to 55.0% and 46.6% over the BF16 baseline on NVIDIA H100 SXM and TPU v4, respectively, with negligible accuracy degradations.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>端到端评价显示,在所选配置下,LLM-Codec提供可达3.23x和2.46x的快速解码,同时在NVIDIAH100 SXM和TPUv4上分别将能耗比BF16基线降低55.0%和46.6%,准确性降解可忽略不计.</dd></div><div><dt>创新点</dt><dd>1. 在本文中,我们介绍了LLM-Codec的设计和性能评价,一个硬件IP,将随机化的哈达马尔德变换与异构原生-余量分解数据路径相结合来减少KV缓存流量.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.30101v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.30101v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.29913v1" target="_blank" rel="noopener">AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.PL</span></div>
+            <p class="paper-authors">Zhouhua Xie, Jeffrey Yu, Steve Dai, Ben Keller 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>自定义加速器能提供神经网络推理所要求的性能,但每个都需要一个能高效地将工作负载映射到它的编译器,而一手建造则需要大量的专家努力. LLM代理可以为加速器写出高效的内核,但每当工作负载外形,量化方案,或硬件改变时,它们都会重复他们的搜索和验证. 我们提出AGEN-Compiler,一个元编译器,其中代理为一个新的加速器构建一个优化编译器:代理编写其硬件特定组件和性能模型,共享分析核心然后为后续的工作负载生成绘图,因此代理努力每个加速器花费一次,而不是每个内核花费一次. 在Gemmini上,一个自主运行中生成的编译器执行 ResNet-18 1.40×比直接代理写入代码快. 在Trainium2上,为14个内核所建造的一款由专家指导的编译器会编译出所有28个新形状而无需调和,并以0.90-1.13×供应商-图书馆速度运行了Llama-3.1-8B和Qwen3-8B. 与AGEN-Compiler共同设计物剂的加速器平均比同一地区预算下有物剂书面绘图的加速器快1.4-1.9×.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Custom accelerators deliver the performance that neural network inference demands, but each needs a compiler that maps workloads onto it efficiently, and building one by hand takes substantial expert effort. LLM agents can write efficient kernels for accelerators, but they repeat their search and validation whenever the workload shape, quantization scheme, or hardware changes. We present AGEN-Compiler, a meta-compiler with which agents build an optimizing compiler for a new accelerator: agents write its hardware-specific components and performance models, and a shared analytical core then derives mappings for subsequent workloads, so agent effort is spent once per accelerator and not once per kernel. On Gemmini, compilers generated in one autonomous run execute ResNet-18 $1.40\times$ faster than directly agent-written code. On Trainium2, an expert-guided compiler built for 14 kernels compiles all 28 new shapes without tuning and runs Llama-3.1-8B and Qwen3-8B at $0.90$-$1.13\times$ vendor-library speed. Accelerators that agents co-design with AGEN-Compiler are $1.4$-$1.9\times$ faster on average than those with agent-written mapping under the same area budget.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们提出AGEN-Compiler,一个元编译器,其中代理为一个新的加速器构建一个优化编译器:代理编写其硬件特定组件和性能模型,共享分析核心然后为后续的工作负载生成绘图,因此代理努力每个加速器花费一次,而不是每个内核花费一次.；2. 与AGEN-Compiler共同设计物剂的加速器平均比同一地区预算下有物剂书面绘图的加速器快1.4-1.9×.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.29913v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.29913v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.29893v1" target="_blank" rel="noopener">PIMeval-Area: Compositional Area Modeling for DRAM-Based Processing-in-Memory</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Deyuan Guo, Ashish Venkat, Kevin Skadron</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>已发布 DRAM 存内计算 (PIM) 设计添加了不同的硬件,从被修改的感应放大器到比特级逻辑和比特级ALUs,并在不同的DRAM设置,估计方法和假设下报告其区域,因此其数值无法被直接比较. 我们提出PIMeval-Area,一个一阶成本模型框架,根据一致的假设来估计这种硬件的面积. PIMeval-Area计算所添加的 PIM 组件的晶体管,通过跨比特线,子阵列和银行复制来作曲,并将总数转换为正态区域,并带有明确的逻辑晶体管到内存细胞区因子. 估计数支持相对比较,而不是预测死亡地区。 应用于代表性设计,PIMeval-Area显示所添加的硬件的子阵列形状和复制水平会强烈地影响其面积成本. 使用单独的INT8延迟模型,PIMeval-Area可以使区域-性能设计空间探索跨亚阵列级平行和向量长度.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Published DRAM processing-in-memory (PIM) designs add different hardware, from modified sense amplifiers to bit-level logic and bit-parallel ALUs, and report its area under different DRAM setups, estimation methods, and assumptions, so their values cannot be compared directly. We present PIMeval-Area, a first-order cost-modeling framework that estimates the area of this hardware under consistent assumptions. PIMeval-Area counts the transistors of the added PIM components, composes them by replication across bitlines, subarrays, and banks, and converts the total to normalized area with an explicit logic transistor to memory cell area factor. The estimates support relative comparison rather than prediction of die area. Applied to representative designs, PIMeval-Area shows that the subarray shape and the replication level of the added hardware strongly affect its area cost. With a separate INT8 latency model, PIMeval-Area enables area--performance design space exploration across subarray-level parallelism and vector length.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们提出PIMeval-Area,一个一阶成本模型框架,根据一致的假设来估计这种硬件的面积.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.29893v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.29893v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.29818v1" target="_blank" rel="noopener">Limits of Architecture-Level Metrics for Characterizing OS Behavior in SPEC CPU2026 and CPU2017</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.AR</span> <span class="tag">cs.OS</span> <span class="tag">cs.PF</span></div>
+            <p class="paper-authors">Shafayat Mowla Anik, Dazhi Yang, Jeeho Ryoo, Byeong Kil Lee</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>SPEC CPU2026取代了SPEC CPU2017作为处理器和系统评价的标准基准套件,而迄今为止的CPU2026研究将其特征化为架构级的度量衡,如缓存和翻译外观缓冲 (TLB) 漏出,分支行为,和内存流量,但没有报告每个基准的操作系统(OS)事件. 我们确定52 CPU2026 和43 CPU2017两个级别的基准在同一跑道上,收集33个核心,无核心,和OS事件,在一个生产集群的Intel Skylake节点上与Linux perf,没有根接通,每跑道有一个对接组. 【该句原文】Of the eight OS events available without root, page faults vary with the workload by more than four orders of magnitude per instruction, scheduling events occur at near-constant background rates, and alignment and emulation faults do not occur. 建筑层面的度量衡为页面断层强度提供了有限的预测力(有斯皮尔曼在页面断层强度和单个架构度量衡之间的相关性,rho → 0.61对CPU2017和QQ 0.67对CPU2026),在架构度量衡中作为最接近的相邻方的基准在每个指令的页面断层中差异可达101x. 在架构度量衡上所选择的子集,包括像前作 CPU2026 中那样用主组件分析(PCA)所选择的子集,复制架构度量的套接字平均值比随机分集要好得多,但页面故障强度不比随机分集好得多. 贡献是这种跨层分析,对两个套房的架构和OS-level特性,以及CPU2017和CPU2026的套房水平比较.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>SPEC CPU2026 replaces SPEC CPU2017 as the standard benchmark suite for processor and system evaluation, and the CPU2026 studies to date characterize it with architecture-level metrics such as cache and translation lookaside buffer (TLB) misses, branch behavior, and memory traffic, but none reports operating system (OS) events per benchmark. We characterize 52 CPU2026 and 43 CPU2017 benchmarks at both levels on the same runs, collecting 33 core, uncore, and OS events with Linux perf on Intel Skylake nodes of a production cluster, without root access and with one counter group per run. Of the eight OS events available without root, page faults vary with the workload by more than four orders of magnitude per instruction, scheduling events occur at near-constant background rates, and alignment and emulation faults do not occur. Architecture-level metrics provide limited predictive power for page-fault intensity (with Spearman correlations between page-fault intensity and individual architecture metrics of rho &lt;= 0.61 for CPU2017 and &lt;= 0.67 for CPU2026), and benchmarks that are nearest neighbors in architecture metrics differ by up to 101x in page faults per instruction. Subsets selected on architecture metrics, including subsets selected with principal component analysis (PCA) as in prior CPU2026 work, reproduce the suite mean of the architecture metrics considerably better than random subsets but that of page-fault intensity no better than random subsets. The contributions are this cross-layer analysis, an architecture- and OS-level characterization of both suites, and a suite-level comparison of CPU2017 and CPU2026.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>摘要未明确列出可提取的方法贡献。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.29818v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.29818v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-21T15:13+08:00">2026-12-21 15:13</time>（北京时间）</span>
+    </footer>
+</body>
+</html>

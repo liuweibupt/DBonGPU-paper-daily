@@ -1,0 +1,190 @@
+[
+  {
+    "id": "2612.30531",
+    "title": "Matrix query languages for graph analytics",
+    "authors": [
+      "Ashkey Elizabeth Bince",
+      "Robert Brijder"
+    ],
+    "abstract": "Data scientists often rely on operations from linear algebra to analyze large graphs. In order to provide scalable and principled data management systems that natively support linear algebra, a theory is needed that does the heavy lifting under the hood, akin to what relational algebra does for SQL in relational databases. The formal language for-MATLANG, which is an extension of a basic formal language MATLANG has been proposed as a candidate for such a theory. The expressive power of for-MATLANG is significant, mainly because the order of the rows and columns of matrices is exposed. For graph analytics, however, this order is irrelevant since queries should not depend on the ordering of the vertices used in constructing the adjacency matrix.\n  We instead extend MATLANG with an order-independent looping construct that is directly inspired by Chandra's looping, and show that this language can express matrix inversion, determinant, and rank---resolving in this way a question from the literature. We next carry over the nondeterministic witness operator introduced by Vianu and Abiteboul in first-order logic to the setting of matrices. We show that this further increases the expressive power while still being both order-independent and less expressive than for-MATLANG. Finally, we provide empirical evidence that this gap in expressive power can be leveraged for query optimization, supporting in this way another conjecture from the literature.",
+    "published_date": "2026-12-18T11:18:59Z",
+    "updated_date": "2026-12-18T11:18:59Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.30531v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.30531v1",
+    "source": "arxiv",
+    "score": 0.35023887395858766,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、查询优化相关技术。\n\n核心内容：Data scientists often rely on operations from linear algebra to analyze large graphs. In order to provide scalable and principled data management systems that natively support linear algebra, a theory is needed that does the heavy lifting under the hood, akin to what relational algebra does for SQL ...。",
+    "takeaway": "本文聚焦隐私信息检索、查询优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.30466",
+    "title": "Tell me about your data Data profiling with EDaM",
+    "authors": [
+      "Lina Razouk",
+      "Valerie Restat",
+      "Kevin Kramer",
+      "Uta Störl",
+      "Meike Klettke"
+    ],
+    "abstract": "Data profiles have been developed to provide an abstract overview of the characteristics of datasets. In our tool EDaM (Extracting Data Metadata), we combine the calculation of statistical metrics, data type information, syntactical patterns, and semantic information. By integrating these aspects, we can not only uncover the data characteristics of specific single datasets but also pairwise compare two different datasets. Our tool has a wide variety of applications: the profiles for single datasets can be used for data exploration and to detect hidden patterns in the data. The pairwise data profile comparison can be used in data matching to find similar data and to monitor data changes in data engineering workflows.",
+    "published_date": "2026-12-18T10:29:32Z",
+    "updated_date": "2026-12-18T10:29:32Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.30466v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.30466v1",
+    "source": "arxiv",
+    "score": 0.27151885628700256,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Data profiles have been developed to provide an abstract overview of the characteristics of datasets. In our tool EDaM (Extracting Data Metadata), we combine the calculation of statistical metrics, data type information, syntactical patterns, and semantic information。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.30514",
+    "title": "Fitting Conjunctive Queries under Bag Semantics",
+    "authors": [
+      "Pablo Barceló",
+      "Matthias Lanzinger",
+      "Miguel Romero"
+    ],
+    "abstract": "The fitting problem for database queries is a fundamental reverse engineering task: it asks whether given data examples can be explained by a query. This problem has been studied extensively for conjunctive queries (CQs) under set semantics, whereas the case of bag semantics remains much less understood. In this paper, we systematically study CQ-fitting under bag semantics, where examples specify the desired output multiplicities. We show that CQ-fitting is coNEXPTIME-complete when output multiplicities are encoded in unary and coN2EXPTIME-complete when they are encoded in binary. Thus, unary encoding preserves the complexity of the problem under set semantics, whereas binary encoding incurs an additional exponential. These results hold regardless of whether the input relations are sets (bag-set semantics) or bags (bag-bag semantics). We also study the size of fitting CQs when one exists. Finally, we consider the fitting problem for unions of CQs (UCQs) and show that its complexity remains the same as in the CQ case.\n  Central to our approach is the homomorphism-count realizability problem: given relational structures $B_1,\\dots,B_n$ and counts $k_1,\\dots,k_n$, decide whether there exists a relational structure $A$ such that the number of homomorphisms from $A$ to $B_i$ is exactly $k_i$ for every $i$. We characterize realizability in terms of induced substructures of suitable direct products and establish tight complexity bounds for both unary and binary encodings of the counts.",
+    "published_date": "2026-12-18T11:03:47Z",
+    "updated_date": "2026-12-18T11:03:47Z",
+    "categories": [
+      "cs.DB",
+      "cs.LO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.30514v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.30514v1",
+    "source": "arxiv",
+    "score": 0.2436515086889267,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The fitting problem for database queries is a fundamental reverse engineering task: it asks whether given data examples can be explained by a query. This problem has been studied extensively for conjunctive queries (CQs) under set semantics, whereas the case of bag semantics remains much less unders...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.31027",
+    "title": "PG-SB: Benchmarking Schema Discovery for Property Graphs",
+    "authors": [
+      "Sophia Sideri",
+      "Georgia Troullinou",
+      "Elisjana Ymeralli",
+      "Vasilis Efthymiou",
+      "Themis Palpanas",
+      "Dimitris Plexousakis",
+      "Haridimos Kondylakis"
+    ],
+    "abstract": "Property Graphs (PGs) enable flexible and evolving data modeling, but the absence of explicit schemas hinders data management. Despite recent advances, the field lacks a shared evaluation target and a standardized benchmark for reproducible evaluation. Primarily targeting GQL graph types with key-label-set typing, we introduce PG-SB, a benchmark-oriented specification of the discovery task: a fixed target language, input-relative validity conditions, and an explicit convention that selects one reference among the many valid schemas of a graph. PG-SB unifies ten heterogeneous real and synthetic datasets with systematically constructed reference schemas, a configurable perturbation framework, and a multi-metric evaluation suite, enabling controlled stress-testing across nine structural and semantic choke points. Our study reveals that no method is universally best: label-driven approaches excel on clean, fully labeled graphs but degrade sharply under missing labels and synonymy, whereas structure-aware methods remain more robust yet underperform on edge-type inference. Moreover, high F1 scores can coexist with inaccurate schemas, underlining the need for schema-level metrics. By relating failures to the conditions that cause them, PG-SB helps explain why methods fail and establishes a reproducible foundation for systematic progress in PG schema discovery.",
+    "published_date": "2026-12-18T15:56:28Z",
+    "updated_date": "2026-12-18T15:56:28Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.31027v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.31027v1",
+    "source": "arxiv",
+    "score": 0.2037147730588913,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究异构计算、SHARP 集合计算相关技术。\n\n核心内容：Property Graphs (PGs) enable flexible and evolving data modeling, but the absence of explicit schemas hinders data management. Despite recent advances, the field lacks a shared evaluation target and a standardized benchmark for reproducible evaluation。",
+    "takeaway": "本文聚焦异构计算、SHARP 集合计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 异构 CPU-GPU 协同执行策略"
+  },
+  {
+    "id": "2612.29570",
+    "title": "AVMS-Bench: A Dataset and Benchmark for Dispatching Autonomous EV Fleets as Mobile Storage under Lossy Telemetry",
+    "authors": [
+      "Taoyuan Yu",
+      "Kui Wang",
+      "Jian Zhong",
+      "Zongdian Li",
+      "Tao Yu"
+    ],
+    "abstract": "Fleets of autonomous electric vehicles (AVs) could carry energy to hospitals, water facilities and shelters during distribution outages. Studying this idea needs data that couple the feeder, the road network and the fleet, and that reflect what a dispatcher actually observes when communication is degraded. We are not aware of a public dataset of this kind. This paper releases AVMS-Bench, a dataset and benchmark built on two coupled systems, an IEEE 33-bus feeder with the Sioux Falls road network and an IEEE 69-bus feeder with the Eastern Massachusetts road network. It contains 301{,}800 outage scenarios with all hidden parameters, logged trajectories with hidden-state labels for 300{,}000 training episodes and every evaluation scenario, trained baseline checkpoints and per-scenario reference results. Repair times follow a lognormal fit to 1.71 million EAGLE-I outage events. Every evaluation scenario stores its random streams, so methods are compared on common random numbers. Two tasks are defined. Task~1 asks for the hidden grid, road and repair state from lossy and delayed telemetry. Task~2 asks for a closed-loop dispatch policy that minimises the weighted energy not served. The reference results show that a recurrent filter recovers bus and link states far better than the last received report on System~1 but not the link states on System~2, that no baseline predicts remaining repair time better than assuming the outage persists, and that the learned filter needs about a quarter of the training data before its dispatch beats an optimiser on stale telemetry. A clean-room regeneration reproduces every scenario file bit for bit and the published baseline results.",
+    "published_date": "2026-12-17T19:26:06Z",
+    "updated_date": "2026-12-17T19:26:06Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.29570v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.29570v1",
+    "source": "arxiv",
+    "score": 0.14034008979797363,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究网络、通信优化相关技术。\n\n核心内容：Fleets of autonomous electric vehicles (AVs) could carry energy to hospitals, water facilities and shelters during distribution outages. Studying this idea needs data that couple the feeder, the road network and the fleet, and that reflect what a dispatcher actually observes when communication is de...。",
+    "takeaway": "本文聚焦网络、通信优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.30078",
+    "title": "From Search Knobs to Workload Depth: Workload-Calibrated ANNS Evaluation for Cross-Modal Retrieval",
+    "authors": [
+      "Hyojeong Yun",
+      "Hyunjoon Kim",
+      "Wook-Shin Han"
+    ],
+    "abstract": "Approximate Nearest Neighbor Search (ANNS) benchmarks commonly compare indexes at fixed small retrieval depths such as K=10 or K=100. This convention can misrepresent cross-modal candidate generation, where the first-stage index must retrieve a candidate pool large enough to include task positives for a downstream reranker. We show that this depth is a workload property rather than a benchmark constant: on image-text workloads, the exact embedding depth needed for semantic coverage can range from hundreds to hundreds of thousands of candidates. We present a workload-calibrated experimental analysis of ANNS indexes in this large-K regime. We distinguish semantic coverage depth, which measures how deep exact embedding search must retrieve to include task positives at a target coverage level, from reranker-effective depths, which identify representative measured depths with near-optimal downstream utility. Using these depths, we re-evaluate representative raw-distance graph, out-of-distribution (OOD)-specialized graph, graph-quantization hybrid, partition-based, and scan-like methods under both KNN-Recall@K and task-level Target-Hit@K. Our results show that ANNS leaderboards are depth-dependent. Graph-quantization hybrids such as SymphonyQG are strong at shallow and moderate depths, but workload-calibrated depths expose different winners depending on the dataset, depth, and accuracy objective. Representative latency breakdowns explain this shift: raw graph search increasingly exposes frontier and visited-state costs, compressed graph search reduces scoring cost while retaining traversal overhead, and partition-based methods can benefit from contiguous scoring over selected partitions. These findings support depth-aware ANNS evaluation: measure semantic coverage and reranker utility, specify the accuracy objective, and compare routing and scoring implementations at the resulting depths.",
+    "published_date": "2026-12-18T05:33:29Z",
+    "updated_date": "2026-12-18T05:33:29Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.30078v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.30078v1",
+    "source": "arxiv",
+    "score": 0.10388858616352081,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、扫描、延迟优化相关技术。\n\n核心内容：Approximate Nearest Neighbor Search (ANNS) benchmarks commonly compare indexes at fixed small retrieval depths such as K=10 or K=100. This convention can misrepresent cross-modal candidate generation, where the first-stage index must retrieve a candidate pool large enough to include task positives f...。",
+    "takeaway": "本文聚焦近邻搜索、扫描、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.31350",
+    "title": "Tracing Semantic Table Annotations at Scale with MammoTab 2026",
+    "authors": [
+      "Marco Cremaschi"
+    ],
+    "abstract": "We present MammoTab 2026 (v3.0 alpha), a dataset of 1,640,075 English Wikipedia tables for semantic table interpretation. Its annotations link 43,244,466 cells to Wikidata entities, assign classes to 1,903,853 columns and specify Wikidata properties for 524,932 ordered pairs of columns. The dataset contains 1.67 times as many tables as the 2022 edition and 1.95 times as many as the 2025 edition. Earlier editions relied on Wikipedia links spanning entire cells to identify entities. The 2026 edition also uses repeated mentions and column context to resolve unlinked or ambiguous names. Each table record includes the cell text, retained links, entity resolution decisions and direct type information. We used these records to examine whether agreement with Wikipedia and Wikidata is sufficient to establish semantic correctness. In a retrospective experiment, we masked Wikipedia links on validation pages. Using other occurrences of the same name, we predicted entities for 34.83% of eligible repeated mentions. Of these predictions, 99.94% matched the hidden entities and all coincided with direct title lookup. In a separate AI-assisted review, we judged 46 of 301 previously flagged property assignments incompatible with the roles of the columns, even though Wikidata supported each property for a majority of eligible entity pairs. MammoTab thus enables researchers to examine where annotations agree with the source data yet misrepresent the table's meaning. Estimating accuracy across the dataset requires independent human assessment.",
+    "published_date": "2026-12-18T18:55:17Z",
+    "updated_date": "2026-12-18T18:55:17Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.31350v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.31350v1",
+    "source": "arxiv",
+    "score": 0.09759798645973206,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：We present MammoTab 2026 (v3.0 alpha), a dataset of 1,640,075 English Wikipedia tables for semantic table interpretation. Its annotations link 43,244,466 cells to Wikidata entities, assign classes to 1,903,853 columns and specify Wikidata properties for 524,932 ordered pairs of columns。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
