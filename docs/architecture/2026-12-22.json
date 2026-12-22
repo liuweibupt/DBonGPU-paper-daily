@@ -20,16 +20,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.34744v1",
     "arxiv_url": "https://arxiv.org/abs/2612.34744v1",
     "source": "arxiv",
-    "abstract_cn": "Top-k选择在工作负载中是一个关键的瓶颈,比如取回-增强生成和长文本很少注意,其中AI加速器必须卸下比较-和分取操作到比矩阵单位慢的量级向量单位. 先前的两阶段近似方法通过将输入物分入桶中来缓解这一瓶颈,每桶保留几个候选者,并在减少的池子上应用精确的上-克. 然而,在向量处理器上部署两相近的顶-克,暴露出三个局限性:由慢而精确的第二阶段造成的陡峭的回溯-相关性取舍,低效的硬件映射使得道道被闲置并给中间候选人写入内存,以及参数选择缺乏一般的硬件精确模型. 以Google TPU v6e 的剖析为动机,我们提出了一个硬件意识框架,用于对矢量处理器进行近似上克选择. 首先,我们提出一个多阶段的算法,逐步缩小候选人的池子,使其跨出廉价的桶装阶段,使最后的确切阶段可以忽略不计。 第二,我们设计了一个有引信的矢量数据流,在通过登记册流出中间值的同时,将水桶上和桶内的矢量都向上传出。 第三,我们开发出一种联合算法-硬件模型和优化器,为给定的矢量处理器和召回目标自动选择近乎最优化的配置. 【该句原文】On the open-source Ara2 vector processor, our design runs 2.4-30× faster than exact and 1.1-6.1× faster than two-stage approximate top-k across 80-99% recall. 【该句原文】On the TPU v6e at 90% recall, it runs 8.1-125× faster than exact and 2.7-8.8× faster than two-stage approximate top-k.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 以Google TPU v6e 的剖析为动机,我们提出了一个硬件意识框架,用于对矢量处理器进行近似上克选择.；2. 首先,我们提出一个多阶段的算法,逐步缩小候选人的池子,使其跨出廉价的桶装阶段,使最后的确切阶段可以忽略不计。；3. 第二,我们设计了一个有引信的矢量数据流,在通过登记册流出中间值的同时,将水桶上和桶内的矢量都向上传出。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "Motivated by profiling on a Google TPU v6e, we present a hardware-aware framework for approximate top-k selection on vector processors.",
-      "First, we propose a multi-stage algorithm that progressively narrows the candidate pool across inexpensive bucketing stages, making the final exact phase negligible.",
-      "Second, we design a fused vector dataflow that vectorizes both across and within buckets while streaming intermediate values through registers."
-    ]
+    "abstract_cn": "在检索增强生成、长上下文稀疏注意力等工作负载中，Top-k 选择是关键性能瓶颈，因为 AI 加速器必须将比较交换操作交由速度比矩阵单元慢数个数量级的向量单元执行。已有的两阶段近似方法将输入划分为多个桶，每个桶保留少量候选元素，再对缩小后的候选集执行精确 Top-k 选择，从而缓解这一瓶颈。然而，在向量处理器上部署两阶段近似 Top-k 算法时，会暴露出 3 个局限。首先，第二阶段的精确选择速度较慢，导致提高召回率需要付出较大的延迟代价。其次，硬件映射效率低，部分向量通道处于空闲状态，且中间候选元素需要写入内存。最后，缺少能够准确反映硬件特性的通用参数选择模型。受 Google TPU v6e 上性能剖析结果的启发，我们提出了一个面向向量处理器的硬件感知近似 Top-k 选择框架。首先，我们提出一种多阶段算法，通过多个低开销的分桶阶段逐步缩小候选集，使最终精确选择阶段的开销可以忽略不计。其次，我们设计了一种融合式向量数据流，同时实现桶间和桶内向量化，并通过寄存器流式传递中间值。最后，我们开发了算法与硬件联合模型及优化器，可针对给定的向量处理器和召回率目标自动选择接近最优的配置。在开源向量处理器 Ara2 上，召回率为 80%–99% 时，本设计相对于精确 Top-k 和两阶段近似 Top-k 的加速比分别为 2.4–30 倍和 1.1–6.1 倍。在 TPU v6e 上，召回率为 90% 时，相对于这两种基线的加速比分别为 8.1–125 倍和 2.7–8.8 倍。",
+    "takeaway": "多阶段分桶与融合式向量数据流显著降低了近似 Top-k 选择的延迟。在 TPU v6e 上达到 90% 召回率时，该设计相对于精确 Top-k 和两阶段近似 Top-k 的加速比分别为 8.1–125 倍和 2.7–8.8 倍。",
+    "innovation": "1. 提出多阶段近似 Top-k 算法，通过低开销分桶逐步缩小候选集，使最终精确选择的开销可忽略不计；2. 设计融合式向量数据流，同时实现桶间和桶内向量化，并通过寄存器流式传递中间值；3. 构建算法与硬件联合模型及优化器，根据向量处理器特性和召回率目标自动选择接近最优的配置。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34404",
@@ -52,17 +46,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.34404v1",
     "arxiv_url": "https://arxiv.org/abs/2612.34404v1",
     "source": "arxiv",
-    "abstract_cn": "LLMs日益成为代理商,每个任务多次调用模型,每一次调用都会重现不断增长的历史. 服务引擎重用此历史的密钥值 (KV) 缓存,当 GPU 内存耗尽时, 将缓存扩展为主机内存 。 然而,东道主记忆越来越稀少,费用也越来越高. 重放一个智能体式SWE-bench追踪,我们发现两个政权. 在重算制度下,活动会话的工作组合超过了GPU级和主机级所持有的,重算严重地降低服务性能. 在再利用制度下,工作套件合用,仅保留储存和装载的费用。 我们显示,通过写入,即大多数引擎的默认,使得主机级包含GPU级,因此它以更小的工作设置进入重算系统,并且需要高达两倍的回写主机内存来达到相同的服务级目标(SLO). 在再利用制度下,这两项政策的成本大致相同. 然后我们呈现 ZipBack,一个主机 KV 级,将无损失压缩整合到回写中. ZipBack用固定长度代码对GPU进行压缩并解压,在每次驱逐时使用GPU闲置时间并限定去压取的GPU资源. 即使经过压缩,其存储和负载也快于本土SGLang,而其固定大小的槽让主机级持有1.4x等多个令牌. ZipBack与SLO相会相会,主机内存比写入通量少出2-2.9x,同时匹配或超过再利用制度中回回回回回的吞吐量.",
-    "takeaway": "我们显示,通过写入,即大多数引擎的默认,使得主机级包含GPU级,因此它以更小的工作设置进入重算系统,并且需要高达两倍的回写主机内存来达到相同的服务级目标(SLO).",
-    "innovation": "1. 在再利用制度下,工作套件合用,仅保留储存和装载的费用。；2. 然后我们呈现 ZipBack,一个主机 KV 级,将无损失压缩整合到回写中.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We show that write-through, the default of most engines, makes the host tier inclusive of the GPU tier, so it enters the recompute regime with a smaller working set and needs up to twice the host memory of write-back to meet the same service-level objective (SLO)."
-    ],
-    "innovation_source": [
-      "In the reuse regime, the working set fits, and only the cost of stores and loads remains.",
-      "We then present ZipBack, a host KV tier that integrates lossless compression into write-back."
-    ]
+    "abstract_cn": "大语言模型（LLM）越来越多地用作智能体，每项任务都需要多次调用模型，且每次调用都会重新发送不断增长的历史记录。推理服务引擎会复用这些历史记录的 KV 缓存，并在 GPU 显存耗尽时将缓存扩展到主机内存。然而，主机内存正变得日益紧缺且昂贵。通过回放一条智能体执行 SWE-bench 任务的运行轨迹，我们发现了 2 种运行状态。在重计算状态下，活跃会话的工作集超过 GPU 与主机两级缓存的总容量，重计算会严重降低推理服务性能。在复用状态下，两级缓存能够容纳工作集，仅剩存储和加载开销。我们发现，大多数引擎默认采用的写直达策略使主机级缓存包含 GPU 级缓存中的全部内容，因此工作集较小时就会进入重计算状态。为满足相同的服务级别目标（SLO），写直达策略所需的主机内存最多可达写回策略的 2 倍。在复用状态下，两种策略的开销大致相同。随后，我们提出 ZipBack，这是一种将无损压缩融入写回策略的主机端 KV 缓存层。ZipBack 使用定长编码在 GPU 上执行压缩和解压缩，利用每次缓存驱逐时 GPU 的空闲时间，并限制解压缩所占用的 GPU 资源。即使引入压缩，其存储和加载速度仍快于原生 SGLang，且其固定大小的槽位使主机级缓存可容纳的词元数达到原来的 1.4 倍。为满足相同的 SLO，ZipBack 所需的主机内存仅为写直达策略的 1/2 至 1/2.9，同时在复用状态下的吞吐量达到或超过写回策略。",
+    "takeaway": "写直达策略使主机端重复缓存 GPU 中的数据，导致系统在工作集较小时就进入重计算状态。ZipBack 将无损压缩与写回策略结合，满足相同 SLO 所需的主机内存仅为写直达策略的约 34.5%–50%，且在复用状态下的吞吐量达到或超过写回策略。",
+    "innovation": "1. 通过回放智能体任务轨迹，区分重计算与复用两种运行状态，分析写直达和写回策略对缓存容量需求及服务性能的影响；2. 提出将无损压缩融入写回策略的主机端 KV 缓存层 ZipBack；3. 采用 GPU 定长编解码，利用缓存驱逐时的 GPU 空闲时间并限制解压缩的资源占用，结合固定大小的槽位提高主机缓存容量。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34402",
@@ -82,17 +69,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.34402v1",
     "arxiv_url": "https://arxiv.org/abs/2612.34402v1",
     "source": "arxiv",
-    "abstract_cn": "系统级加速器比较很难解释,因为影响执行的设计接子是紧密相联的. 我们介绍 System-Level 已打入的加速器图形环境(STAGE),这是一个用于建模和评价异构加速器的系统级框架. 它的组件接口描述信号域,数据格式和通信协议,允许在模拟之前拒绝不相容的连接. 有效的设计是决定性地执行的,所报告的结果仍然与其源组件和通信路径相联。 在整个47个配置中,STAGE复制了符合Timeloop计算和访问计数以及加速能量估计. 它的网络模式在被测试的病例中也符合BookSim2周期时间. 在一项使用相同包放出痕迹的光电子研究中,STAGE显示,更快的本地数据路径在计算转换、排队和接口费用后,并不一定会减少运输完成时间或互联能源。 我们的结果显示,STAGE可以复制既定的分析结果,同时解释为什么地方改进并不总是转化为系统层面的成果。",
-    "takeaway": "在一项使用相同包放出痕迹的光电子研究中,STAGE显示,更快的本地数据路径在计算转换、排队和接口费用后,并不一定会减少运输完成时间或互联能源。 我们的结果显示,STAGE可以复制既定的分析结果,同时解释为什么地方改进并不总是转化为系统层面的成果。",
-    "innovation": "1. 我们介绍 System-Level 已打入的加速器图形环境(STAGE),这是一个用于建模和评价异构加速器的系统级框架.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "In an optoelectronic study using identical packet-release traces across designs, STAGE shows that faster local datapaths do not necessarily reduce transport-completion time or interconnect energy after accounting for conversion, queueing, and interface costs.",
-      "Our results show that STAGE can reproduce established analytical results while explaining why local improvements do not always translate into system-level gains."
-    ],
-    "innovation_source": [
-      "We present the System-Level Typed Accelerator Graph Environment (STAGE), a system-level framework for modeling and evaluating heterogeneous accelerators."
-    ]
+    "abstract_cn": "影响执行过程的设计参数之间存在很强的相关性，因此系统级加速器比较结果难以解读。我们提出系统级类型化加速器图环境（System-Level Typed Accelerator Graph Environment，STAGE），这是一个用于异构加速器建模与评估的系统级框架。其组件接口描述信号域、数据格式和通信协议，使系统能够在仿真前排除不兼容的连接。有效设计以确定性方式执行，报告的结果可追溯至对应的源组件和通信路径。在 47 种配置下，STAGE 复现了对应配置下 Timeloop 的计算次数和访问次数，以及 Accelergy 的能耗估计结果。在所测试的案例中，其网络模型的周期时序也与 BookSim2 一致。在一项光电系统研究中，我们对不同设计使用了相同的数据包释放轨迹。STAGE 的结果表明，计入信号转换、排队和接口开销后，速度更快的局部数据通路未必能缩短传输完成时间或降低互连能耗。研究结果表明，STAGE 既能复现已有的分析结果，也能解释局部改进为何并不总能带来系统级收益。",
+    "takeaway": "STAGE 在 47 种配置下复现了 Timeloop 的计算与访问计数以及 Accelergy 的能耗估计，其网络模型的周期时序在测试案例中也与 BookSim2 一致。光电系统研究表明，计入转换、排队和接口开销后，局部数据通路提速未必能缩短传输完成时间或降低互连能耗。",
+    "innovation": "1. 提出基于类型化图的异构加速器系统级建模与评估框架 STAGE；2. 在组件接口中描述信号域、数据格式和通信协议，以便在仿真前排除不兼容的连接；3. 实现确定性执行，并建立评估结果与源组件及通信路径之间的可追溯关联。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34230",
@@ -117,18 +97,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.34230v1",
     "arxiv_url": "https://arxiv.org/abs/2612.34230v1",
     "source": "arxiv",
-    "abstract_cn": "Vision-Language-Action (VLA)模型是体现AI的核心,但在资源受限的边缘平台上严格实时推理仍然是挑战. 一个典型的VLA型号级联是一个相对计算密集的Vision-Language型号(VLM)和一个有内存约束的动作专家(AE). 虽然VLM和AE在算法上支持同步并行主义,但通过双流在单 GPU 上同时运行它们产生可忽略不计的速度,激发出异构硬件. 【该句原文】In this work, we propose VLA-PIM, a heterogeneous architecture-dataflow co-design that pairs a GPU with LPDDR5X Processing-in-Memory (PIM) for edge VLA inference. 【该句原文】VLA-PIM uses rank-level partitioning to co-execute the VLM on the GPU and the AE on LPDDR-PIM. 然而,共享-bus 争用 限制 GPU-PIM 货币,因为常规 PIM 执行使得数据总线(DQ)上零碎的闲置窗口被打乱了,并大量占用了频繁的分级数据传输. 为了解决这个问题,我们共同设计了输入预装 微体系结构 和 DQ-aware 数据流,使GPU 可用的总线周期增加了34%. 结合基于Ramator的周期精确模拟和NVIDIAThor测量进行的评价显示,比起一个序列GPU基线,1.82x加速并减少2.52x的能量。 我们的代码发布后将开放源码.",
-    "takeaway": "为了解决这个问题,我们共同设计了输入预装 微体系结构 和 DQ-aware 数据流,使GPU 可用的总线周期增加了34%. 结合基于Ramator的周期精确模拟和NVIDIAThor测量进行的评价显示,比起一个序列GPU基线,1.82x加速并减少2.52x的能量。",
-    "innovation": "1. 【该句原文】In this work, we propose VLA-PIM, a heterogeneous architecture-dataflow co-design that pairs a GPU with LPDDR5X Processing-in-Memory (PIM) for edge VLA inference.；2. 【该句原文】VLA-PIM uses rank-level partitioning to co-execute the VLM on the GPU and the AE on LPDDR-PIM.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "To resolve this, we co-design an input-preloading microarchitecture and a DQ-aware dataflow, increasing the bus cycles available to the GPU by 34%.",
-      "Evaluation combining Ramulator-based cycle-accurate simulation and NVIDIA Thor measurements demonstrates a 1.82x speedup and a 2.52x energy reduction over a serial GPU baseline."
-    ],
-    "innovation_source": [
-      "In this work, we propose VLA-PIM, a heterogeneous architecture-dataflow co-design that pairs a GPU with LPDDR5X Processing-in-Memory (PIM) for edge VLA inference.",
-      "VLA-PIM uses rank-level partitioning to co-execute the VLM on the GPU and the AE on LPDDR-PIM."
-    ]
+    "abstract_cn": "视觉-语言-动作（VLA）模型是具身智能的核心，但在资源受限的边缘平台上满足严格的实时推理要求仍具挑战性。典型的 VLA 模型由计算相对密集的视觉语言模型（VLM）和受内存性能制约的动作专家（AE）级联而成。尽管 VLM 和 AE 在算法层面支持异步并行，但在单个 GPU 上通过双流并发执行二者所获得的加速几乎可以忽略不计，这促使我们探索异构硬件。\n\n本文提出 VLA-PIM，这是一种面向边缘端 VLA 推理的异构架构与数据流协同设计方案，将 GPU 与 LPDDR5X 存内计算（PIM）相结合。VLA-PIM 采用内存秩（rank）级划分，使 GPU 上的 VLM 与 LPDDR-PIM 上的 AE 并发执行。然而，传统 PIM 执行方式会在数据（DQ）总线上留下零散的空闲时间窗口，频繁的跨秩数据传输也会大量占用该总线，因此共享总线争用限制了 GPU 与 PIM 的并发执行。为解决这一问题，我们协同设计了输入预加载微架构和感知 DQ 总线使用情况的数据流，使 GPU 可用的总线周期数增加了 34%。结合基于 Ramulator 的周期精确仿真和 NVIDIA Thor 实测结果进行的评估表明，相对于 GPU 串行执行基线，该方案实现了 1.82 倍加速，能耗降至基线的 1/2.52。代码将在论文发表时开源。",
+    "takeaway": "VLA-PIM 将 VLM 和 AE 分别部署在 GPU 与 LPDDR-PIM 上并发执行，并通过微架构与数据流协同设计使 GPU 可用的总线周期数增加 34%。结合 Ramulator 周期精确仿真与 NVIDIA Thor 实测的评估显示，相对于 GPU 串行执行基线，该方案实现了 1.82 倍加速，能耗降至基线的约 39.7%。",
+    "innovation": "1. 提出面向边缘端 VLA 推理的 GPU 与 LPDDR5X-PIM 异构架构及数据流协同设计方案，采用秩级划分实现 VLM 与 AE 的异构并发执行；2. 协同设计输入预加载微架构和感知 DQ 总线使用情况的数据流，缓解共享总线争用，增加 GPU 可用的总线周期数。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34201",
@@ -150,17 +122,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.34201v1",
     "arxiv_url": "https://arxiv.org/abs/2612.34201v1",
     "source": "arxiv",
-    "abstract_cn": "设计-技术协同优化(DTCO)可以提高系统功率和性能,但每个技术设置都需要昂贵的细胞对系统EDA评价. 已存在的搜索选择候选人并按预设规则分配预算,并推迟阈值电压(V ?? -mathrm{t ?? - ?? -)分配,直到技术搜索之后,因此他们无法随结果而来. 因此,我们提出AgenticDTCO,其中一个大型语言模型控制器在每个回合中决定哪些候选者可以探索,哪些细胞库可以完成,哪些设计可以进行评估. 它结合了部分细胞特征描述和在loop实例级的V ?? mathrm{t ?? (iVt)分配. 部分细胞特征在完成库前校正候选人的预测,将功率和周期预测误差从1.60%和1.14%降低到0.2%以下. In-loop iVt任务允许被评价的设计的变体与新技术设置相竞争,这样混合-V ?? -mathrm{t ?? -结果在搜索过程中指导候选人选择. 【该句原文】On an ASAP7 multiply-accumulate array, AgenticDTCO with 30 system evaluations nearly matches the hypervolume that the same loop with preset rules reaches with 90, with 71.4% less total time, and exceeds a sequential flow with post-search V_{\\mathrm{t}} assignment by 28.2%.",
-    "takeaway": "部分细胞特征在完成库前校正候选人的预测,将功率和周期预测误差从1.60%和1.14%降低到0.2%以下.",
-    "innovation": "1. 因此,我们提出AgenticDTCO,其中一个大型语言模型控制器在每个回合中决定哪些候选者可以探索,哪些细胞库可以完成,哪些设计可以进行评估.；2. 它结合了部分细胞特征描述和在loop实例级的V ?? mathrm{t ?? (iVt)分配.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Partial cell characterization corrects the predictions of a candidate before its library is completed, reducing the power and period prediction errors from 1.60% and 1.14% to below 0.2%."
-    ],
-    "innovation_source": [
-      "We therefore present AgenticDTCO, in which a large language model controller decides in every round which candidates to probe, which cell libraries to complete, and which designs to evaluate.",
-      "It combines partial cell characterization with in-loop instance-level V_{\\mathrm{t}} (iVt) assignment."
-    ]
+    "abstract_cn": "设计与工艺协同优化（DTCO）能够改善系统功耗和性能，但每种工艺配置都需要进行成本高昂的、从标准单元到系统级的电子设计自动化（EDA）评估。现有搜索方法按预设规则选择候选配置并分配预算，将阈值电压（Vt）分配推迟到工艺搜索结束后进行，因此无法根据陆续获得的结果动态调整搜索。为此，我们提出 AgenticDTCO，由大语言模型控制器在每轮决定探测哪些候选配置、完成哪些标准单元库的表征，以及评估哪些设计。该方法将部分标准单元表征与搜索循环内的实例级 Vt（iVt）分配相结合。部分标准单元表征可在候选配置的单元库完成表征前修正其预测结果，将功耗和时钟周期的预测误差分别从 1.60% 和 1.14% 降至 0.2% 以下。循环内 iVt 分配使已评估设计的变体能够与新工艺配置竞争，从而让混合 Vt 设计的评估结果在搜索过程中指导候选配置选择。在采用 ASAP7 工艺的乘加阵列上，AgenticDTCO 仅用 30 次系统级评估，所达到的超体积就接近同一搜索循环采用预设规则进行 90 次评估时的结果，总耗时减少了 71.4%。与搜索结束后再分配 Vt 的顺序流程相比，AgenticDTCO 的超体积高出 28.2%。",
+    "takeaway": "在 ASAP7 乘加阵列上，AgenticDTCO 以 30 次系统级评估达到接近预设规则搜索 90 次评估的超体积，总耗时减少 71.4%。其超体积比搜索结束后再分配 Vt 的顺序流程高 28.2%。",
+    "innovation": "1. 引入大语言模型控制器，逐轮决定候选配置探测、标准单元库表征补全和设计评估任务；2. 利用部分标准单元表征，在单元库完成表征前修正候选配置的功耗和时钟周期预测；3. 将实例级 Vt 分配纳入搜索循环，使已评估设计的变体与新工艺配置竞争，并利用混合 Vt 设计的评估结果指导后续候选配置选择。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34098",

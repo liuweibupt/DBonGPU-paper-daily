@@ -20,9 +20,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Analytical SQL over cloud object storage runs on a cluster of virtual machines, billed even when idle, or on Amazon Athena, billed for the bytes that each query reads. Serverless functions, such as AWS Lambda, bill only while running, but each stops after 15 minutes and is killed when it exceeds its...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "针对云对象存储的分析型 SQL 查询通常在虚拟机集群或 Amazon Athena 上运行。虚拟机集群即使空闲也会计费，而 Amazon Athena 则按每条查询读取的字节数计费。AWS Lambda 等无服务器函数仅在运行期间计费，但每个函数运行 15 分钟后就会停止，内存用量超出限额时也会被终止。在 1 TB 及以上的数据规模下，已发表的基于无服务器函数的引擎只能运行 22 条 TPC-H 查询中的一部分。本文提出 QuickQuery，这是一款基于 AWS Lambda 的 SQL 引擎，能够在 1 TB 和 10 TB 数据规模下运行全部 22 条查询。在我们调研的已发表的基于无服务器函数的引擎中，QuickQuery 是首个报告这一结果的引擎。协调器函数将每条查询拆分为多个任务，交由工作函数执行。工作函数通过按请求计费的 Amazon S3 交换数据，因此每个任务将其输出写成一个对象。任务内存耗尽时，只有该任务会失败，随后系统会在内存配置更大的函数上重试该任务。协调器将执行进度记录在 S3 中，以便新的协调器在达到运行时限前接管。在 1 TB 数据规模下，QuickQuery 运行全部 22 条查询的成本为 Athena 的 44%，耗时为 Athena 的 29%。在 Athena 耗时不足 30 秒的查询中，大多数由 Athena 执行得更快，而在耗时更长的 9 条查询中，有 8 条由 QuickQuery 执行得更快。在 10 TB 数据规模下，QuickQuery 运行全部 22 条查询的费用为 Athena 执行相同工作负载时的 45%，耗时为 Athena 的 13%。QuickQuery 已部署于云备份公司 Eon（eon.io），用于对数据库备份和托管数据湖执行 SQL 查询。",
+    "takeaway": "QuickQuery 在 AWS Lambda 上运行了全部 22 条 TPC-H 查询，在 1 TB 和 10 TB 数据规模下，成本分别为 Athena 的 44% 和 45%，耗时分别为其 29% 和 13%。在 1 TB 规模下，Athena 在自身耗时不足 30 秒的大多数查询上仍然更快。",
+    "innovation": "1. 设计基于 AWS Lambda 的分布式 SQL 引擎，由协调器函数拆分查询并分配给工作函数执行；2. 通过 Amazon S3 交换数据，每个任务将输出写成单个对象，以减少按请求计费的开销；3. 将内存耗尽导致的失败隔离在单个任务内，并在内存配置更大的函数上重试；4. 将协调器进度保存在 S3 中，支持新协调器在函数运行时限到达前接管。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.31443",
@@ -45,9 +46,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究隐私信息检索、聚合、网络、延迟优化相关技术。\n\n核心内容：Edge databases must coordinate replica freshness, consistency requirements, and governance restrictions despite intermittent connectivity. This study specifies an Edge-Aware Database Management System (EA-DBMS) architecture centered on the Policy-Aware Distributed Edge Catalog (PADEC)。",
-    "takeaway": "本文聚焦隐私信息检索、聚合、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+    "abstract_cn": "在网络连接时断时续的情况下，边缘数据库必须协调副本新鲜度、一致性要求和治理限制。本研究提出一种以策略感知分布式边缘目录（PADEC）为核心的边缘感知数据库管理系统（EA-DBMS）架构。在所评述的文献范围内，该架构的新颖之处在于采用共享元数据接口，将这些约束与算子放置、本地事务准入和重新集成关联起来。该设计为断网期间在本地继续执行获准操作，以及依据明确的约定跨站点合并获授权的结果提供了基础。一个详细示例展示了联合过滤如何排除策略禁止或数据已过期的候选项。研究对受策略约束的算子放置问题进行了形式化分析，区分了具有 NP 难度的一般情形和可在多项式时间内精确求解的 3 个子类。研究通过可复现的分析性评估，依据已发表的测量结果、有文档依据的替代估计值和明确的假设，推导出不同条件下的延迟权衡。当目录访问开销的替代估计值为 10 ms，且执行时间取已发表范围的低端值时，在 4 个配对网络场景中，仅有 1 个场景的本地读取具有延迟优势。在基线假设下，当缩减因子为 0.189 时，每个窗口的数据量超过约 401 kB 后，缩减数据量的聚合操作才开始带来收益。在模型设定的混合场景中，全局协调会削弱平均延迟优势。该设计面向工业遥测、断网时的本地处理以及受数据驻留要求约束的分析，后续实证评估应优先考察目录查找开销，以及在匹配条件下边缘端与云端的执行时间。",
+    "takeaway": "受策略约束的算子放置在一般情形下是 NP 难问题，但有 3 个子类可在多项式时间内精确求解。分析模型显示，当目录开销估计为 10 ms 且执行时间取已发表范围的低端值时，4 个配对网络场景中仅有 1 个场景的本地读取具有延迟优势。",
+    "innovation": "1. 提出以 PADEC 为核心的 EA-DBMS 架构，通过共享元数据接口将副本新鲜度、一致性和治理约束与算子放置、本地事务准入及重新集成关联起来；2. 形式化受策略约束的算子放置问题，识别出 3 个可在多项式时间内精确求解的子类；3. 基于已发表的测量结果、有文档依据的替代估计值和明确假设，建立可复现的分析性评估方法，推导不同条件下的延迟权衡。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.31738",
@@ -72,9 +74,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo dat...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "pricu 基于 Polars 数据框库，使用 Python 独立实现了 R 包 ricu 的概念引擎。它移植了 ricu 的概念定义，并将统一定义的临床概念从 121 个扩展至 208 个，覆盖 6 个重症监护病房数据库和 3 个公开可用的演示数据集，支持数据导入、队列筛选以及按每次入住重症监护病房的记录导出时间序列和事件。我们在相同的原始数据上，以 ricu 0.6.3 为参照验证了 pricu。验证过程中发现了 ricu 的缺陷，我们在参考实现中修正了这些缺陷。与修正后的参考实现相比，1,882 个临床概念与数据源组合中有 1,878 个满足预先定义的一致性标准，其余差异均得到了解释。使用 8 个线程时，pricu 的运行速度为 ricu 的 1.9 至 20 倍。\n\npricu 使用 Python（3.11 或更高版本）编写，依据 GNU 通用公共许可证第 3 版发布。源代码见 https://github.com/ratschlab/pricu，归档版本见 https://doi.org/10.5281/zenodo.24970393，安装命令为 pip install pricu，文档见 https://pricu.readthedocs.io。",
+    "takeaway": "与修正后的 ricu 0.6.3 参考实现相比，pricu 在 1,882 个临床概念与数据源组合中有 1,878 个满足预设的一致性标准，其余差异均得到解释。使用 8 个线程时，pricu 的运行速度为 ricu 的 1.9 至 20 倍。",
+    "innovation": "1. 基于 Polars 使用 Python 独立实现 ricu 的概念引擎，支持数据导入、队列筛选以及按入住记录导出时间序列和事件；2. 移植 ricu 的概念定义，将统一定义的临床概念从 121 个扩展至 208 个，覆盖 6 个重症监护病房数据库和 3 个公开演示数据集；3. 在相同原始数据上开展跨实现验证，发现并修正参考实现中的缺陷。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33121",
@@ -98,9 +101,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Under bag semantics, a conjunctive query (CQ) is contained in another if, on every finite database instance, each answer occurs at least as many times in the containing query as in the containee. We prove that bag containment of CQs is undecidable under both bag-set and bag-bag semantics。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "在多重集语义下，如果对于每个有限数据库实例，每个答案在包含方查询中出现的次数都不少于其在被包含方查询中出现的次数，则称一个合取查询（CQ）被另一个合取查询包含。我们证明，在多重集-集合（bag-set）和多重集-多重集（bag-bag）两种语义下，合取查询的多重集包含问题均不可判定。事实上，即使限于不含常量的无环布尔合取查询，该问题对余可计算枚举集类也是完备的。如果允许存在环，则仅需一个二元关系即可得到这一结果。\n\n尽管若干可判定情形可以归约为单项式与多项式的比较，我们仍展示了即使两边都是单项式，也可能出现不可判定性。我们的构造从一个合取式出发，其中一个原子使用互不相同的变量，其余原子分别使用这些变量的子集。被包含方查询取该合取式的多个副本，各副本的变量互不相交。包含方查询则在选定的变量集上将这些副本连接成星形，并为其余每个原子各添加一个使用全新变量的实例。通过取直幂，我们证明，这类查询对之间的包含关系成立，当且仅当对于每个满足以下条件的非空有限关系，一个投影大小的乘积都不小于另一个乘积。该条件要求每个投影中的所有元组具有相同的度，即每个元组都能扩展为同样多的完整行。尽管在任意关系上可以利用分数边覆盖在多项式时间内判定这一比较问题，但等度限制使该问题变得不可判定。对这两个单项式取对数，可以得到一个关于均匀随机选取的一行数据的各联合熵的无条件线性不等式。每个具有整数系数的此类不等式都可以通过选择投影和连接得到，而且只要该不等式在满足等度条件的关系上成立，就足以保证它在所有有限联合分布上成立。由此，我们也解决了信息不等式问题（IIP），证明它对余可计算枚举集类是完备的。",
+    "takeaway": "在 bag-set 和 bag-bag 两种语义下，合取查询的多重集包含问题均不可判定，即使限于不含常量的无环布尔合取查询，该问题对余可计算枚举集类仍是完备的。研究还证明了信息不等式问题具有相同的完备性。",
+    "innovation": "1. 构造由变量互不相交的合取式副本及其星形连接形成的查询对，证明多重集包含问题在受限查询类别下仍不可判定；2. 利用直幂将查询包含关系刻画为等度关系上两个投影大小乘积之间的比较，揭示等度限制带来的不可判定性；3. 通过对单项式取对数，将投影与连接构造对应到任意整数系数的无条件线性信息不等式，并证明在等度关系上验证其有效性足以覆盖所有有限联合分布，进而证明 IIP 对余可计算枚举集类的完备性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33105",
@@ -129,9 +133,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究隐私信息检索、查询处理、聚合、吞吐量相关技术。\n\n核心内容：Real-time stream processing demands tracking the distinct cardinality of events across complex, time-weighted profiles, including sliding windows. However, standard approximate query processing methods for cardinality estimation cannot natively expire historical data, forcing systems to rely on orch...。",
-    "takeaway": "本文聚焦隐私信息检索、查询处理、聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+    "abstract_cn": "实时流处理需要在包括滑动窗口在内的各种复杂时间加权模式下跟踪事件的去重基数。然而，用于基数估计的标准近似查询处理方法无法原生支持历史数据过期，迫使系统依靠额外的协调机制来处理时间查询。这些方法包括保留显式时间戳的稠密数组、部署后台清扫线程，或并行维护多个冗余的概要数据结构（sketch）。本文提出一种连续流式优先级概要结构，能够原生跟踪广泛一类时间核下的去重基数。与以往模型不同，我们将数据结构的内部管理机制与目标聚合操作解耦，从而实现误差有界的时间相关估计。具体而言，系统将不同的数据项映射到由哈希协调的优先级空间，该空间由指数衰减的基础测度驱动。由此得到的统一状态可通过单个 Horvitz-Thompson 估计量对不同的时间核加权模式进行估计。为提高硬件执行效率，我们引入具有对数间距保证的随机量化方法，以极小的开销将时间动态信息压缩为小数形式的状态。通过消除显式时间戳、指针追逐和异步清扫机制，我们的数据结构在吞吐量和内存占用方面达到了当前领先水平，同时提供误差有界保证。在数据到达稠密、稀疏和剧烈波动的情形下，实证评估表明，即使仅考察常用基线方法原生支持的有限时间查询子集，该结构的吞吐量也显著高于这些基线，内存消耗则显著更低。",
+    "takeaway": "该连续流式优先级概要结构以统一状态支持多种时间核下的去重基数估计，并提供误差有界保证。在稠密、稀疏和剧烈波动的到达模式下，即使仅考察常用基线原生支持的时间查询，该结构的吞吐量也显著更高，内存消耗显著更低。",
+    "innovation": "1. 提出连续流式优先级概要结构，将内部状态管理与目标聚合解耦，原生支持广泛一类时间核下的去重基数估计；2. 利用指数衰减的基础测度驱动哈希协调的优先级空间，以统一状态和单个 Horvitz-Thompson 估计量处理不同的时间核加权模式；3. 引入具有对数间距保证的随机量化方法，将时间动态信息压缩为小数形式的状态，无需显式时间戳、指针追逐或异步清扫机制。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34638",
@@ -157,9 +162,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Database schema evolution may require corresponding changes to application code. Identifying the affected code constructs remains challenging, particularly when different database paradigms and persistence technologies are involved。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "数据库模式演化可能需要对应用程序代码进行相应修改。识别受影响的代码结构仍然颇具挑战性，尤其是在涉及不同数据库范式和持久化技术时。本文提出 OrionFlow，一种采用生成式方法、面向持续集成（CI）的数据库模式变更对应用程序代码的影响分析方案。OrionFlow 以 Orion 为基础，提出了一种系统推导模式感知代码影响规则的方法。Orion 是一种用于描述平台无关的模式变更操作（SCO）的语言。这些规则将 SCO 与可能受影响的源代码结构以及开发人员可能需要采取的操作关联起来。模块化生成器将这些模式变更操作转换为针对特定持久化技术的 CodeQL 查询，并在 GitHub Actions 工作流中自动执行这些查询，在模式变更获准之前报告潜在影响。本文针对 Java/Spring 应用程序实现了该方案，分别使用 JPA 访问关系数据库、使用 Spring Data MongoDB 访问文档数据库。\n我们在涵盖这两种持久化技术的 4 个应用程序上评估了 OrionFlow。最终的主要评估包含 15 个模式变更案例。在运行检测器之前，我们已冻结实现，并确定相应的案例、源代码范围和真值。在受影响的源代码结构这一粒度上，OrionFlow 的精确率为 0.912，召回率为 0.872，F1 分数为 0.892。总体而言，结果支持 OrionFlow 在所评估的不同持久化技术下识别代码影响的有效性，以及将其集成到持续集成工作流中的可行性，同时也揭示了它在处理间接依赖和以字符串编码的模式引用方面的局限性。",
+    "takeaway": "在涵盖 JPA 和 Spring Data MongoDB 的 4 个应用程序、15 个模式变更案例中，OrionFlow 识别受影响源代码结构的精确率为 0.912，召回率为 0.872，F1 分数为 0.892。该方法可集成到持续集成工作流中，但在处理间接依赖和字符串形式的模式引用时仍有局限。",
+    "innovation": "1. 基于平台无关的 Orion 模式变更操作，系统推导模式感知代码影响规则，建立变更操作、潜在受影响代码结构与开发人员所需操作之间的关联；2. 通过模块化生成器生成针对不同持久化技术的 CodeQL 查询，并在 GitHub Actions 工作流中自动执行，在模式变更获准前报告潜在影响；3. 针对 Java/Spring 应用实现覆盖 JPA 关系数据库访问和 Spring Data MongoDB 文档数据库访问的分析方案。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.31669",
@@ -185,9 +191,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Complex decision support queries compare multiple aggregate statistics over sensitive data against thresholds using AND/OR operators. Accuracy-first differential privacy provides a framework that offers provable accuracy guarantees for these complex queries, such as bounds on false negative or false...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程；2. 智能缓存与数据放置优化"
+    "abstract_cn": "复杂的决策支持查询将敏感数据上的多项聚合统计量分别与阈值比较，并通过 AND/OR 运算符组合比较结果。准确性优先的差分隐私为此提供了一种框架，既能为这些复杂查询提供可证明的准确性保证，例如假阴性率或假阳性率的上界，又能保护数据中各个个体的隐私。然而，现有工作将每条查询独立处理。在实践中，分析人员以交互方式工作，逐步调整一系列相关查询。如果独立回答每条查询，每次调整都要付出全部隐私成本，仅执行几条查询就会耗尽预算。我们提出 ReFine 框架，使准确性优先的决策支持能够以交互方式进行。该框架复用先前查询的缓存结果，以较低甚至为零的额外隐私成本回答相关查询，并通过形式化证明说明假阴性率和假阳性率保证如何在每类查询调整中传递。当请求超出剩余预算时，ReFine 会协商最接近请求目标且能够实现的界限，而非拒绝查询。在 3 个真实世界数据集上，ReFine 将累计隐私成本降低了 64% 至 83%，每次会话完成的查询数最高增至原来的 3.6 倍，额外开销低于 1 毫秒，且所有获准执行的查询均未违反相应保证。",
+    "takeaway": "在 3 个真实世界数据集上，ReFine 通过复用先前查询的缓存结果，将累计隐私成本降低了 64% 至 83%，每次会话完成的查询数最高增至原来的 3.6 倍。额外开销低于 1 毫秒，获准执行的查询均未违反准确性保证。",
+    "innovation": "1. 提出面向交互式决策支持的准确性优先差分隐私框架，复用相关查询的缓存结果，降低或消除查询调整带来的额外隐私成本；2. 形式化证明假阴性率和假阳性率保证在各类查询调整中的传递性质；3. 在请求超出剩余隐私预算时，协商最接近请求目标且可实现的准确性界限。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33805",
@@ -209,9 +216,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：SQL was designed for people, but much of it is now written by language models, which rarely make syntax errors yet often write queries that run and return plausible wrong answers. We ask whether a query language designed for model authors can be more accurate than SQL。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "SQL 最初是为人类设计的，但如今大量 SQL 代码由语言模型编写。这些模型很少犯语法错误，却经常写出能够运行、返回结果看似合理但实际有误的查询。我们研究的问题是，专为语言模型编写查询而设计的查询语言，能否比 SQL 获得更高的准确率。Pipette 是一种可编译为 PostgreSQL SQL 的管道式语言。它从已声明的外键中获取关系，将 SQL 中隐含的默认行为（结果数量达到上限时如何处理并列项、比较和排序时如何处理空值、如何确定窗口帧）转化为显式策略，并在返回答案之前，在该查询使用的数据快照中执行依赖数据的检查。仅提供一份 750 词的参考说明时，3 个 Claude 模型（Fable 5.2、Sonnet 5.5、Haiku 5.5）在我们自建的 122 题测试集和 BIRD Mini-Dev 上编写 Pipette 查询的准确率与编写 SQL 查询大致相当，但没有更高。以经过盲审的 BIRD 答案为准，Pipette 和 SQL 的得分分别为 97.3% 和 96.9%（Fable）、92.2% 和 92.0%（Sonnet）、83.1% 和 84.0%（Haiku），配对差异均无统计显著性，而 Pipette 使用的提示词元数约为 SQL 的 1.5 倍。作为一项附带发现，2 名独立进行盲审的评审者一致认为，我们保留的 495 个 BIRD Mini-Dev 标准答案中有 63 个是错误的。这意味着按照该基准自身的标准答案评分，即使系统完全正确，得分上限也仅约为 87%。随后，我们使用前沿教师模型生成并经验证的答案，分别用 Pipette 和 SQL 在相同问题上训练 Qwen3.5-4B。未经上述训练时，这个 4B 模型使用 Pipette 的表现较差（在训练时留出的 BIRD 问题上，Pipette 的准确率为 38.0%，SQL 为 59.0%）。修复编译器并开展第 2 轮训练后，两者在提示中不包含参考说明的情况下表现持平（分别为 66.3% 和 66.5%）。第 2 轮训练加入了对模型自身生成但被拒绝的程序的修复样例。Pipette 从修复轮次中获得的提升更大（提高 3.7 个百分点，SQL 提高 2.2 个百分点），在自建测试集上出现未报错却给出错误答案的情况也更少（12 题，SQL 为 18 题），不过第 2 轮的各项差异均无统计显著性。代码见 https://github.com/genezhang/pipette",
+    "takeaway": "仅提供 750 词的参考说明时，3 个 Claude 模型使用 Pipette 与 SQL 的查询准确率无统计显著差异，但 Pipette 所需的提示词元数约为 SQL 的 1.5 倍。修复编译器并完成第 2 轮训练后，Qwen3.5-4B 在留出的 BIRD 问题上使用 Pipette 和 SQL 的准确率分别为 66.3% 和 66.5%，第 2 轮各项差异均无统计显著性。",
+    "innovation": "1. 设计面向语言模型的管道式查询语言 Pipette，将其编译为 PostgreSQL SQL，并从已声明的外键中获取关系；2. 将结果截断时的并列项处理、空值比较与排序、窗口帧等 SQL 隐含默认行为转化为显式策略，并在查询快照中执行依赖数据的返回前检查；3. 使用前沿教师模型经验证的答案，在相同问题上分别训练 Qwen3.5-4B 编写 Pipette 和 SQL 查询，并在第 2 轮训练中加入模型自身被拒程序的修复样例。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.32258",
@@ -236,9 +244,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：A statistics advisor chooses which multivariate statistics to maintain. When statistics overlap, the order in which the estimator uses them can change cardinality estimates even for a fixed selection。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "统计信息推荐器负责选择需要维护的多元统计信息。当统计信息存在重叠时，即使选定的统计信息集合不变，估计器使用这些统计信息的顺序也可能改变基数估计结果。本文研究所有查询均受同一未知优先顺序支配时，考虑统计信息利用方式的统计信息选择问题（ESS）。Global 以所有查询共享同一优先顺序时可能出现的最坏总损失为选定集合评分。PESS 放宽了共享优先顺序的约束，通过对各条查询的最大损失求和得到上界。我们将这两种方法与已知或能够控制优先顺序的推荐器进行比较。我们使用极大匹配对 PostgreSQL 16.14 利用双列最常见值（MCV）统计信息的方式建模。在该模型中，即使每个任务只有 2 个符合条件的对象，评估共享优先顺序下的风险仍是 NP 难问题。枚举冲突图的无环定向可以保留精确的风险值，与枚举排列相比，贪心选择的加速比最高可达 15.42 倍。在 4 个 AreCEL 数据集和 2 种预算下进行的比较中，有 7 次比较表明，针对已知优先顺序调优统计信息选择后，在该优先顺序下得到的测试集平均绝对对数 Q 误差（MALE）低于 Global。在这 7 次比较中，综合不同顺序来看，Global 的平均 MALE 和观测到的最大 MALE 均更低。剩余 1 次比较中，两种方法选用了相同的集合。PESS 在全部 8 种情况下均给出了不随顺序变化的估计结果。它给出的上界在每个选定集合上都是紧的，但在每个数据集上，它都会对某个能够降低风险的新增统计信息项施加惩罚。",
+    "takeaway": "在 4 个 AreCEL 数据集和 2 种预算下的 8 次比较中，有 7 次显示，针对已知优先顺序调优的方案在该顺序下优于 Global，但 Global 在不同顺序下的平均 MALE 和观测到的最大 MALE 均更低。PESS 在全部 8 种情况下的估计均不受顺序影响，但其上界在每个数据集上都会惩罚某个能降低风险的新增统计信息项。",
+    "innovation": "1. 提出考虑统计信息利用方式的选择问题 ESS，用 Global 衡量共享未知优先顺序下的最坏总损失，并用 PESS 放宽共享约束、对逐查询最大损失求和以获得上界；2. 使用极大匹配刻画 PostgreSQL 16.14 对双列 MCV 统计信息的利用方式，证明即使每个任务仅有 2 个符合条件的对象，共享优先顺序下的风险评估仍为 NP 难问题；3. 通过枚举冲突图的无环定向精确计算风险，相较排列枚举，贪心选择的加速比最高达 15.42 倍。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.34453",
@@ -264,8 +273,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Climate services turn climate data into information for decisions on adaptation and risk management. This requires connecting kinds of knowledge that data portals, metadata standards and domain vocabularies keep apart: the datasets produced by chains of simulations, downscalings and statistical tran...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "气候服务将气候数据转化为支持气候适应和风险管理决策的信息。为此，需要将数据门户、元数据标准和领域词表分别处理的多类知识关联起来，包括通过一系列模拟、降尺度和统计变换产生的数据集，这些数据集提供的变量和指数，这些变量和指数量化的气候现象与致灾因子，以及风险评估所考虑的资产、脆弱性和影响。我们提出气候服务本体（CliSO），这是一个与 DOLCE+DnS Ultralite 对齐的 OWL 本体，在统一模型中涵盖了上述各方面。CliSO 通过产生气候预估数据集和观测数据集的过程来描述它们。对于气候预估，描述所使用的模型及其对应的排放情景或全球变暖水平。对于观测，描述所记录的现象，以及观测数据作为基准和用于偏差订正的方式。CliSO 将气候现象和致灾因子类型与表征它们的指标关联起来，结合资产的脆弱性表示致灾因子对资产的潜在影响，并对气候服务涉及的风险、请求和评估进行建模。CliSO 建立在 VDS（Variables and Dimensional Spaces，变量与维度空间）之上，后者是一个与 CliSO 共同演化的变量与数据集本体。我们介绍了 VDS 的演化过程及其与标准词表的对齐关系。这两个本体均采用 eXtreme Design 方法与气候服务专家共同开发，其能力问题在气候变化知识图谱（Climate Change Knowledge Graph）和示例数据上得到了验证。该知识图谱描述了约 616,000 个来自 CMIP5、CORDEX 和 UKCP18 的气候预估数据集。两个本体均以 CC BY 4.0 许可协议发布，具有持久性国际化资源标识符（IRI），并在 Zenodo 上发布了相应版本。",
+    "takeaway": "CliSO 在统一的 OWL 本体中关联气候数据的生成过程、变量与指标、气候现象、致灾因子、资产脆弱性及风险评估。CliSO 和 VDS 的能力问题已在涵盖约 616,000 个气候预估数据集的气候变化知识图谱及示例数据上得到验证。",
+    "innovation": "1. 提出与 DOLCE+DnS Ultralite 对齐的气候服务本体 CliSO，统一表示从气候数据到致灾因子、影响和风险评估的知识；2. 按数据生成过程描述气候预估和观测数据集，关联模型、排放情景、全球变暖水平、观测现象及基准和偏差订正用途；3. 将气候现象与致灾因子类型关联到表征指标，结合资产脆弱性表示潜在影响，并对气候服务的风险、请求和评估建模；4. 与 CliSO 协同演化变量与数据集本体 VDS，建立其与标准词表的对齐关系，并利用气候变化知识图谱和示例数据验证两个本体的能力问题。",
+    "enrichment_method": "codex"
   }
 ]
