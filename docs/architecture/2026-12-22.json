@@ -143,15 +143,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.34098v1",
     "arxiv_url": "https://arxiv.org/abs/2612.34098v1",
     "source": "arxiv",
-    "abstract_cn": "现代计算硬件支付复合精度-异相税,跨越了刚性IEEE-754浮点岛(FP64,FP32,TF32,FP16,BF16,FP8,FP4,同时使中间精度无法处理并继承了非关联浮点漂移. 【该句原文】Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent. 我们把具有完整证明和明确有效性界限的正式定理与硬件测量分别放在NVIDIA H20,昆仑信 P800,x86_64 AVX-512,和苹果硅上. 【该句原文】Open-source reproduction code and an interactive demonstration are available at https://github.com/z2512690268/allint4_kit and archived at Zenodo DOI 10.5281/zenodo.25429718.",
-    "takeaway": "【该句原文】Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent. 我们把具有完整证明和明确有效性界限的正式定理与硬件测量分别放在NVIDIA H20,昆仑信 P800,x86_64 AVX-512,和苹果硅上.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent.",
-      "We separate formal theorems with complete proofs and explicit validity boundaries from hardware measurements on NVIDIA H20, Kunlunxin P800, x86_64 AVX-512, and Apple Silicon."
-    ],
-    "innovation_source": []
+    "abstract_cn": "现代计算硬件采用彼此割裂、规格固定的 IEEE-754 浮点格式（FP64、FP32、TF32、FP16、BF16、FP8、FP4），由此产生的精度异构开销不断累积，同时无法直接指定介于这些格式之间的精度，还承受着浮点运算不满足结合律所导致的数值漂移。本书工作稿从对 4B–704GB 大语言模型（LLM）的第一性原理研究出发，论证了单一、同构的有符号 4 位整数基本单元（INT4，取值范围为 [−8, +7]）配合带进位舍入的基 16 位权位平面切分、精确的定点整数超累加、可扩展的可寻址存储器及一条 1 位反馈线，可以作为可组合的通用算术构件，适用于 LLM 推理、归约为整数运算的训练与零漂移 RLVR/GRPO、任意精度的超 FP64/FP128 科学计算、初等超越函数运算、通用函数逼近、位平面网络通信（BP-Net/PET-BP-Net）、零状态暗硅资源分配、耦合强度位平面解耦、超越 Softmax 的稀疏变分注意力以及图灵完备的控制流。不过，最优位宽、端到端吞吐量和系统能耗仍取决于工作负载及具体实现。我们将具有完整证明和明确适用边界的形式化定理与在 NVIDIA H20、昆仑芯 P800、x86_64 AVX-512 和 Apple Silicon 上获得的硬件实测结果分开呈现。开源复现代码及交互式演示可在 https://github.com/z2512690268/allint4_kit 获取，并已存档于 Zenodo，DOI 为 10.5281/zenodo.25429718。",
+    "takeaway": "该工作论证了 INT4 基本单元配合位平面切分、精确超累加、可扩展存储及 1 位反馈，可构成覆盖 LLM、任意精度科学计算和图灵完备控制流等场景的通用算术构件。最优位宽、端到端吞吐量及系统能耗仍取决于工作负载和实现。",
+    "innovation": "1. 提出以同构有符号 INT4 为基本单元的统一算术构造，结合带进位舍入的基 16 位权位平面切分、精确定点整数超累加、可扩展的可寻址存储器和 1 位反馈线；2. 将该构造扩展至整数化训练、零漂移 RLVR/GRPO、任意精度科学计算、位平面网络通信、暗硅资源分配、稀疏变分注意力及图灵完备控制流等场景；3. 给出具有完整证明和明确适用边界的形式化定理，并将其与多种硬件平台上的实测结果分开呈现",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33878",
@@ -173,18 +168,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.33878v1",
     "arxiv_url": "https://arxiv.org/abs/2612.33878v1",
     "source": "arxiv",
-    "abstract_cn": "由现代深层学习的计算需求所驱动的Systolic数组获得了新的相关性工作负载,其中矩阵操作代表了主导瓶颈. 这项工作提议在一个AMD克里亚 KV260 FPGA平台上评价的同位素阵列的基础上,设计和优化矩阵乘法加速器. 这部作品使用High-Level与Vitis HLS 2023.2的合成来进行寄存器传输级的快速建筑探索. 【该句原文】Starting from an open-source baseline design, four incremental optimizations are systematically evaluated: matrix tiling for scalability, array partitioning for memory hierarchy control, shift-register memory bindings to remove BRAM-induced pipeline stalls, and transfer-loop restructuring with direct accumulation to achieve single-cycle initiation intervals. 最终设计目标为32-QQ32矩阵瓦片并实现6.9-9.7-X的耐久性,使用率为83%DSP和33%LUT. 在通过产出计数实现正常化后,优化后的架构可以使吞吐量超过基线1.5--2.1-X,同时在芯片资源限度内维持更大的32-X32个问题大小.",
-    "takeaway": "最终设计目标为32-QQ32矩阵瓦片并实现6.9-9.7-X的耐久性,使用率为83%DSP和33%LUT. 在通过产出计数实现正常化后,优化后的架构可以使吞吐量超过基线1.5--2.1-X,同时在芯片资源限度内维持更大的32-X32个问题大小.",
-    "innovation": "1. 这项工作提议在一个AMD克里亚 KV260 FPGA平台上评价的同位素阵列的基础上,设计和优化矩阵乘法加速器.；2. 这部作品使用High-Level与Vitis HLS 2023.2的合成来进行寄存器传输级的快速建筑探索.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "The final design targets 32{×}32 matrix tiles and achieves a latency of 6.9--9.7~μs at 83% DSP and 33% LUT utilization.",
-      "When normalized by output count, the optimized architecture delivers a 1.5{×}--2.1{×} improvement in throughput over the baseline, while sustaining the larger 32{×}32 problem size within on-chip resource limits."
-    ],
-    "innovation_source": [
-      "This work proposes the design and optimization of a matrix multiplication accelerator based on a systolic array, evaluated on an AMD Kria KV260 FPGA platform.",
-      "This work uses High-Level Synthesis with Vitis HLS 2023.2 for rapid architectural exploration at the Register-Transfer Level."
-    ]
+    "abstract_cn": "现代深度学习工作负载对计算能力的需求使脉动阵列重新受到关注，其中矩阵运算是主要瓶颈。本文提出一种基于脉动阵列的矩阵乘法加速器设计及其优化方法，并在 AMD Kria KV260 FPGA 平台上进行评估。本文使用 Vitis HLS 2023.2 进行高层次综合，以快速探索寄存器传输级（RTL）架构。从一个开源基线设计出发，我们系统评估了 4 项逐步引入的优化措施，包括通过矩阵分块提高可扩展性，通过数组分区控制存储层次结构，将存储映射到移位寄存器以消除块 RAM（BRAM）引起的流水线停顿，以及重构数据传输循环并直接累加，使流水线启动间隔达到 1 个时钟周期。最终设计面向 32×32 矩阵分块，在 DSP 利用率为 83%、LUT 利用率为 33% 时，延迟为 6.9–9.7 μs。按输出数量归一化后，优化架构的吞吐量达到基线的 1.5–2.1 倍，同时能够在片上资源限制内处理规模更大的 32×32 矩阵问题。",
+    "takeaway": "在 AMD Kria KV260 FPGA 上，优化设计处理 32×32 矩阵分块的延迟为 6.9–9.7 μs，DSP 和 LUT 利用率分别为 83% 和 33%。按输出数量归一化后，吞吐量达到开源基线的 1.5–2.1 倍。",
+    "innovation": "1. 采用矩阵分块提高脉动阵列的可扩展性；2. 通过数组分区控制存储层次结构；3. 将存储映射到移位寄存器，消除 BRAM 引起的流水线停顿；4. 重构数据传输循环并直接累加，将流水线启动间隔缩短至 1 个时钟周期",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33741",
@@ -205,14 +192,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.33741v1",
     "arxiv_url": "https://arxiv.org/abs/2612.33741v1",
     "source": "arxiv",
-    "abstract_cn": "虽然矩阵-乘以单位规定了其投入和产出的浮动点格式,但其内部算术通常不披露。 这种算术在积分宽度,积分顺序和部分结果四舍五入的阶段可能有所不同,这影响了输出比特并进而会影响模型训练和推理. 以前的工作研究了GPU张量核心的内部算术,而常用的以音节-阵列为基础的AI加速器的算术仍然不清楚. 这项工作通过描述代表性的,GoogleTPU系列(v5e,v6e和v7)和AWSTrainium3的特征来填补空白. 从设备上的数值探测器中,我们回收其处理元素的算术微体系结构,并在BF16和FP8格式的指令一级进行比特精确的模型化. 和GPU 张量核心一样,TPU加工元素是点产品单元,但产品较少. 对于BF16,TPU加工元素已经从TPUv5e上的两个四产点产品演化为TPUv6e上的两个四产点产品并演化为TPUv7上的两个八产点产品,而Trainium3一次添加出一个产品,就像被熔化的相乘-相加. 【该句原文】In our evaluation, their BF16 layer error is five to six times lower than that of a Blackwell-style tensor-core unit, mostly because they round to nearest, but no BF16 arithmetic meaningfully changes language-model perplexity (within 0.05%), and their area per FLOP is 1.6x to 3.1x that of the Blackwell-style unit. 【该句原文】For FP8, a TPU v7 processing element adds up to eight products to a running sum of only nine significant bits, while a Trainium3 processing element adds two products to one of 24 bits. TPU v7 算法在模拟 推理时将 GPT-2 的复杂度提高2.2%,而Trainium3 算法则将其保存在面积为 2.1x,每 FLOP 能量为 1.7x.",
-    "takeaway": "【该句原文】In our evaluation, their BF16 layer error is five to six times lower than that of a Blackwell-style tensor-core unit, mostly because they round to nearest, but no BF16 arithmetic meaningfully changes language-model perplexity (within 0.05%), and their area per FLOP is 1.6x to 3.1x that of the Blackwell-style unit.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "In our evaluation, their BF16 layer error is five to six times lower than that of a Blackwell-style tensor-core unit, mostly because they round to nearest, but no BF16 arithmetic meaningfully changes language-model perplexity (within 0.05%), and their area per FLOP is 1.6x to 3.1x that of the Blackwell-style unit."
-    ],
-    "innovation_source": []
+    "abstract_cn": "矩阵乘法单元虽然会明确规定输入和输出的浮点格式，但其内部算术实现通常并不公开。不同实现的累加位宽、累加顺序以及对部分结果进行舍入的阶段可能存在差异，这些差异会影响输出的比特值，进而可能影响模型训练和推理。已有工作研究了 GPU 张量核心的内部算术实现，而常用的基于脉动阵列的 AI 加速器如何实现内部算术运算仍不清楚。本文选取其中具有代表性的 Google TPU 系列（v5e、v6e 和 v7）及 AWS Trainium3 进行表征，填补这一空白。通过在设备上进行数值探测，我们还原了其处理单元的算术微架构，并针对 BF16 和 FP8 格式建立了指令级逐位精确模型。与 GPU 张量核心类似，TPU 处理单元也是点积单元，但每次点积包含的乘积项更少。对于 BF16，TPU v5e 的每个处理单元执行 2 组各含 4 个乘积项的点积，TPU v6e 增至 4 组，TPU v7 则改为 2 组各含 8 个乘积项的点积。Trainium3 与融合乘加运算类似，每次累加 1 个乘积。在我们的评估中，这些设备的 BF16 层级误差为 Blackwell 风格张量核心单元的 1/5 至 1/6，主要原因是采用了舍入到最近值的方式。不过，各种 BF16 算术实现均未对语言模型困惑度产生实质影响（变化在 0.05% 以内），且这些设备每 FLOP 所需的面积为 Blackwell 风格单元的 1.6–3.1 倍。对于 FP8，TPU v7 处理单元一次将至多 8 个乘积累加到仅有 9 位有效位的运行累加和中，而 Trainium3 处理单元一次将 2 个乘积累加到具有 24 位有效位的运行累加和中。在仿真推理中，TPU v7 的算术实现使 GPT-2 的困惑度上升 2.2%，而 Trainium3 的算术实现保持了原有困惑度，其每 FLOP 所需的面积和能耗分别为 TPU v7 的 2.1 倍和 1.7 倍。",
+    "takeaway": "在 BF16 评估中，所测 TPU 和 Trainium3 的层级误差为 Blackwell 风格张量核心单元的 1/5 至 1/6，但每 FLOP 面积为其 1.6–3.1 倍，各种实现的语言模型困惑度变化均在 0.05% 以内。在 FP8 仿真推理中，TPU v7 的算术实现使 GPT-2 困惑度上升 2.2%，Trainium3 则保持原有困惑度，代价是每 FLOP 面积和能耗分别为 TPU v7 的 2.1 倍和 1.7 倍。",
+    "innovation": "1. 通过设备上的数值探测，还原 Google TPU v5e、v6e、v7 和 AWS Trainium3 处理单元的算术微架构；2. 针对 BF16 和 FP8 建立指令级逐位精确模型，刻画乘积项分组、累加精度和舍入方式等差异；3. 结合层级误差、语言模型困惑度以及每 FLOP 面积和能耗，评估不同算术实现的精度与硬件开销权衡",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33737",
@@ -244,18 +227,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.33737v1",
     "arxiv_url": "https://arxiv.org/abs/2612.33737v1",
     "source": "arxiv",
-    "abstract_cn": "我们引入FlowFloor,为受制约的VLSI底板规划的流量匹配框架,共同生成块位置和形状. 通过构建一个能直接编码设计限制和连接的实例信息源分布,FlowFloor学习了更直的运输轨迹,需要比非信息前作更少的集成步骤. 关键的是,由于这种直率在培训期间一直存在,对最终布局的单步估计仍然可靠,使得一个阶段课程能够直接优化不同的物理设计目标. 差额证实,这在事先得到的信息大大超过高斯和统一的基线。 将快速候选流模型的生成与基于优化的法师的精度对等,FlowFloor在FloorSet-Lite上与英特尔的参考解决方案紧密相匹配,平均总增长只有0.81% HPWL,而地区平均增长为0.08%,同时消除了所有硬约束违规. 最后,我们采用了一个地形多样性衡量标准,以量化结构变化和在HPWL-area帕雷托前沿的候选人才库中保留多样性。 代码和模型权重是公开的.",
-    "takeaway": "差额证实,这在事先得到的信息大大超过高斯和统一的基线。 将快速候选流模型的生成与基于优化的法师的精度对等,FlowFloor在FloorSet-Lite上与英特尔的参考解决方案紧密相匹配,平均总增长只有0.81% HPWL,而地区平均增长为0.08%,同时消除了所有硬约束违规.",
-    "innovation": "1. 我们引入FlowFloor,为受制约的VLSI底板规划的流量匹配框架,共同生成块位置和形状.；2. 最后,我们采用了一个地形多样性衡量标准,以量化结构变化和在HPWL-area帕雷托前沿的候选人才库中保留多样性。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Ablations confirm that this informed prior substantially outperforms Gaussian and uniform baselines.",
-      "Pairing the rapid candidate generation of flow models with the accuracy of an optimization-based legalizer, FlowFloor closely matches Intel's reference solutions on FloorSet-Lite, with average increases of only 0.81% in total HPWL and 0.08% in area while eliminating all hard constraint violations."
-    ],
-    "innovation_source": [
-      "We introduce FlowFloor, a flow matching framework for constrained VLSI floorplanning that jointly generates block positions and shapes.",
-      "Finally, we introduce a topological diversity metric to quantify structural variation and diversity retention across generated candidate pools spanning HPWL-area Pareto fronts."
-    ]
+    "abstract_cn": "我们提出 FlowFloor，一种面向受约束超大规模集成电路（VLSI）布图规划的流匹配框架，可联合生成模块的位置和形状。FlowFloor 根据具体设计实例构造源分布，将设计约束和连接关系直接编码到其中。与无信息先验相比，FlowFloor 学到的输运轨迹更接近直线，所需的积分步数也更少。关键在于，轨迹在训练过程中始终保持这一特性，因此仅用 1 步估计最终布局仍然可靠，从而可以采用分阶段课程学习策略，直接优化可微的物理设计目标。消融实验表明，这种引入实例信息的先验显著优于高斯分布和均匀分布基线。FlowFloor 将流模型快速生成候选方案的能力与基于优化的合法化器的精确性相结合，在 FloorSet-Lite 上取得了与 Intel 参考方案非常接近的结果，总半周长线长（HPWL）和面积平均仅分别增加 0.81% 和 0.08%，同时消除了所有硬约束违例。最后，我们提出一种拓扑多样性指标，用以量化覆盖 HPWL–面积帕累托前沿的各组生成候选方案之间的结构变化及多样性保留程度。代码和模型权重均已公开。",
+    "takeaway": "在 FloorSet-Lite 上，FlowFloor 消除了所有硬约束违例，相比 Intel 参考方案，总 HPWL 和面积平均仅分别增加 0.81% 和 0.08%。引入设计实例信息的先验显著优于高斯分布和均匀分布基线，并减少了所需的积分步数。",
+    "innovation": "1. 提出联合生成模块位置和形状的受约束布图规划流匹配框架；2. 构造直接编码设计约束和连接关系的实例相关源分布，使输运轨迹更接近直线；3. 利用训练过程中可靠的单步最终布局估计，实施直接优化可微物理设计目标的分阶段课程学习；4. 将流模型的快速候选方案生成与基于优化的合法化器相结合；5. 提出拓扑多样性指标，量化覆盖 HPWL–面积帕累托前沿的候选方案集合之间的结构变化和多样性保留程度",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33582",
@@ -276,17 +251,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.33582v1",
     "arxiv_url": "https://arxiv.org/abs/2612.33582v1",
     "source": "arxiv",
-    "abstract_cn": "人类设计师通常先优化一个芯片用于性能,再增加安全性,同时限制性能影响. 我们引入了BRACE,它使用\"蓝色\"特工(Blue Agent)实现设计和核查自动化,并将保密执法与\"红色\"特工(Red Agent)相结合. BRACE通过反复改进智能体式流程,将性能和安全方面的限制纳入其中,该流程将改进设计与安全评价相替代。 我们的流量通过渗漏合同采用正式的规格,允许在设计者与攻击者之间严格区分设计考虑. 渗漏合同可从现有合同的储存库中选择,或利用LLM工具产生出新的合同。 一名红代理对每个蓝团队的设计候选人进行合同衍生的受害人和被试者差异快速测试,并报告确认有违规情况需要修订。 候选人设计在通过快速检查时被接受,如果存在则接受自我组合的边框模型检查,以及性能衡量标准. 我们通过合成一个RISC-V处理器设计来证明BRACE与一个恒定时间合同. 蓝队的分队预测器通过所有功能测试 尚未被红色特工标记为泄露分队结果. BRACE 将\"蓝队\"提升到一个在间接费用上低于1%CPI的过路预测器. 作为多循环指令的代用,BRACE在固定的四循环乘数设计中没有发现违反,但会捕获出两个故意出漏的变体来确认检查. 对于指令缓存,它发现在被错误预测的分支后丢弃的获取会改变缓存时间,并在改进性能的同时进行修复. 这些结果显示,将安全纳入设计过程的自发 智能体式 流能设计,核实并修复保密泄漏,同时能达到安全目标和性能限制.",
-    "takeaway": "对于指令缓存,它发现在被错误预测的分支后丢弃的获取会改变缓存时间,并在改进性能的同时进行修复. 这些结果显示,将安全纳入设计过程的自发 智能体式 流能设计,核实并修复保密泄漏,同时能达到安全目标和性能限制.",
-    "innovation": "1. 人类设计师通常先优化一个芯片用于性能,再增加安全性,同时限制性能影响.；2. 我们引入了BRACE,它使用\"蓝色\"特工(Blue Agent)实现设计和核查自动化,并将保密执法与\"红色\"特工(Red Agent)相结合.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "For the instruction cache, it finds that a fetch discarded after a mispredicted branch changes cache timing, and repairs it while improving performance.",
-      "These results show that an autonomous Agentic flow that integrates security into the design process can design, verify, and fix confidentiality leaks, while meeting security goals and performance constraints."
-    ],
-    "innovation_source": [
-      "Human designers typically optimize a chip for performance first, then add security while limiting the performance impact.",
-      "We introduce BRACE, which automates design and verification using Blue Agents and integrates confidentiality enforcement with a Red Agent."
-    ]
+    "abstract_cn": "芯片设计人员通常先优化性能，再添加安全机制，并尽量限制其对性能的影响。我们提出 BRACE，利用蓝方智能体自动完成设计和验证，并引入红方智能体来落实保密性要求。BRACE 在智能体工作流中交替进行设计改进和安全评估，通过迭代优化将性能约束与安全约束结合起来。该流程采用泄漏契约作为形式化规约，使设计者和攻击者各自关注的设计问题得以严格分离。泄漏契约既可从已有契约库中选取，也可借助大语言模型工具生成。红方智能体针对蓝方团队提出的每个候选设计，执行由契约导出的受害程序与探测程序差分快速测试，并报告已确认的违例，供蓝方修订设计。候选设计须通过快速检查、在具备相应检查时通过自组合有界模型检查，并满足性能指标，方可被接受。\n\n我们以遵循恒定时间契约的 RISC-V 处理器设计综合为例，展示 BRACE 的能力。蓝方团队设计的分支预测器通过了所有功能测试，但红方智能体发现它会泄漏分支结果。BRACE 引导蓝方团队反复迭代，最终得到通过检查的预测器，每条指令平均周期数（CPI）的开销低于 1%。对于用来代表多周期指令的固定 4 周期乘法器设计，BRACE 未发现违例，但成功检出了 2 个刻意引入泄漏的变体，验证了检查的有效性。对于指令缓存，BRACE 发现分支预测错误后被丢弃的取指操作会改变缓存访问时序，并在修复这一问题的同时提升了性能。这些结果表明，将安全性融入设计过程的自主智能体工作流能够完成设计和验证、修复保密性泄漏，同时满足安全目标和性能约束。",
+    "takeaway": "在采用恒定时间契约的 RISC-V 处理器设计中，BRACE 发现了通过全部功能测试的分支预测器仍会泄漏分支结果，并通过迭代修复使其通过检查，CPI 开销低于 1%。BRACE 还检出了 2 个刻意引入泄漏的乘法器变体，并在修复指令缓存时序泄漏的同时提升了性能。",
+    "innovation": "1. 提出红蓝双方智能体协作的 EDA 工作流，由蓝方自动设计和验证、红方评估保密性，交替迭代以同时满足性能和安全约束；2. 使用泄漏契约形式化描述保密性要求，严格分离设计者与攻击者各自关注的问题，支持从契约库选取契约或借助大语言模型生成契约；3. 由红方智能体执行从契约导出的受害程序与探测程序差分快速测试，并将已确认的违例反馈给蓝方修订；4. 将快速检查、可用时的自组合有界模型检查及性能指标共同作为候选设计的验收条件",
+    "enrichment_method": "codex"
   }
 ]
