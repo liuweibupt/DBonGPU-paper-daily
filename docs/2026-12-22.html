@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GPU 数据库论文日报 - 2026-12-22</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/daily-archive.css">
+    <script src="assets/daily-archive.js" defer></script>
+</head>
+<body class="db">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="index.html" aria-current="true">GPU 数据库</a>
+                <a href="architecture/index.html">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="GPU 数据库栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>GPU 数据库论文日报</h1>
+                <p>最近 7 天的 arXiv 新论文，按 GPU 加速数据库主题相关度排序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-22</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-22" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 210 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-22.html" aria-current="page">2026-12-22</a></li>
+<li><a href="2026-12-21.html">2026-12-21</a></li>
+<li><a href="2026-12-20.html">2026-12-20</a></li>
+<li><a href="2026-12-19.html">2026-12-19</a></li>
+<li><a href="2026-12-18.html">2026-12-18</a></li>
+<li><a href="2026-12-17.html">2026-12-17</a></li>
+<li><a href="2026-12-16.html">2026-12-16</a></li>
+<li><a href="2026-12-15.html">2026-12-15</a></li>
+<li><a href="2026-12-14.html">2026-12-14</a></li>
+<li><a href="2026-12-13.html">2026-12-13</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li><li><a href="2026-11-22.html">2026-11-22</a></li><li><a href="2026-11-21.html">2026-11-21</a></li><li><a href="2026-11-20.html">2026-11-20</a></li><li><a href="2026-11-19.html">2026-11-19</a></li><li><a href="2026-11-18.html">2026-11-18</a></li><li><a href="2026-11-17.html">2026-11-17</a></li><li><a href="2026-11-16.html">2026-11-16</a></li><li><a href="2026-11-15.html">2026-11-15</a></li><li><a href="2026-11-14.html">2026-11-14</a></li><li><a href="2026-11-13.html">2026-11-13</a></li><li><a href="2026-11-12.html">2026-11-12</a></li><li><a href="2026-11-11.html">2026-11-11</a></li><li><a href="2026-11-10.html">2026-11-10</a></li><li><a href="2026-11-09.html">2026-11-09</a></li><li><a href="2026-11-08.html">2026-11-08</a></li><li><a href="2026-11-07.html">2026-11-07</a></li><li><a href="2026-11-06.html">2026-11-06</a></li><li><a href="2026-11-05.html">2026-11-05</a></li><li><a href="2026-11-04.html">2026-11-04</a></li><li><a href="2026-11-03.html">2026-11-03</a></li><li><a href="2026-11-02.html">2026-11-02</a></li><li><a href="2026-11-01.html">2026-11-01</a></li><li><a href="2026-10-31.html">2026-10-31</a></li><li><a href="2026-10-30.html">2026-10-30</a></li><li><a href="2026-10-29.html">2026-10-29</a></li><li><a href="2026-10-28.html">2026-10-28</a></li><li><a href="2026-10-27.html">2026-10-27</a></li><li><a href="2026-10-26.html">2026-10-26</a></li><li><a href="2026-10-25.html">2026-10-25</a></li><li><a href="2026-10-24.html">2026-10-24</a></li><li><a href="2026-10-23.html">2026-10-23</a></li><li><a href="2026-10-22.html">2026-10-22</a></li><li><a href="2026-10-21.html">2026-10-21</a></li><li><a href="2026-10-20.html">2026-10-20</a></li><li><a href="2026-10-19.html">2026-10-19</a></li><li><a href="2026-10-18.html">2026-10-18</a></li><li><a href="2026-10-17.html">2026-10-17</a></li><li><a href="2026-10-16.html">2026-10-16</a></li><li><a href="2026-10-15.html">2026-10-15</a></li><li><a href="2026-10-14.html">2026-10-14</a></li><li><a href="2026-10-13.html">2026-10-13</a></li><li><a href="2026-10-12.html">2026-10-12</a></li><li><a href="2026-10-11.html">2026-10-11</a></li><li><a href="2026-10-10.html">2026-10-10</a></li><li><a href="2026-10-09.html">2026-10-09</a></li><li><a href="2026-10-08.html">2026-10-08</a></li><li><a href="2026-10-07.html">2026-10-07</a></li><li><a href="2026-10-06.html">2026-10-06</a></li><li><a href="2026-10-05.html">2026-10-05</a></li><li><a href="2026-10-04.html">2026-10-04</a></li><li><a href="2026-10-03.html">2026-10-03</a></li><li><a href="2026-10-02.html">2026-10-02</a></li><li><a href="2026-10-01.html">2026-10-01</a></li><li><a href="2026-09-30.html">2026-09-30</a></li><li><a href="2026-09-29.html">2026-09-29</a></li><li><a href="2026-09-28.html">2026-09-28</a></li><li><a href="2026-09-27.html">2026-09-27</a></li><li><a href="2026-09-26.html">2026-09-26</a></li><li><a href="2026-09-25.html">2026-09-25</a></li><li><a href="2026-09-24.html">2026-09-24</a></li><li><a href="2026-09-23.html">2026-09-23</a></li><li><a href="2026-09-22.html">2026-09-22</a></li><li><a href="2026-09-21.html">2026-09-21</a></li><li><a href="2026-09-20.html">2026-09-20</a></li><li><a href="2026-09-19.html">2026-09-19</a></li><li><a href="2026-09-18.html">2026-09-18</a></li><li><a href="2026-09-17.html">2026-09-17</a></li><li><a href="2026-09-16.html">2026-09-16</a></li><li><a href="2026-09-15.html">2026-09-15</a></li><li><a href="2026-09-14.html">2026-09-14</a></li><li><a href="2026-09-13.html">2026-09-13</a></li><li><a href="2026-09-12.html">2026-09-12</a></li><li><a href="2026-09-11.html">2026-09-11</a></li><li><a href="2026-09-10.html">2026-09-10</a></li><li><a href="2026-09-09.html">2026-09-09</a></li><li><a href="2026-09-08.html">2026-09-08</a></li><li><a href="2026-09-07.html">2026-09-07</a></li><li><a href="2026-09-06.html">2026-09-06</a></li><li><a href="2026-09-05.html">2026-09-05</a></li><li><a href="2026-09-04.html">2026-09-04</a></li><li><a href="2026-09-03.html">2026-09-03</a></li><li><a href="2026-09-02.html">2026-09-02</a></li><li><a href="2026-09-01.html">2026-09-01</a></li><li><a href="2026-08-31.html">2026-08-31</a></li><li><a href="2026-08-30.html">2026-08-30</a></li><li><a href="2026-08-29.html">2026-08-29</a></li><li><a href="2026-08-28.html">2026-08-28</a></li><li><a href="2026-08-27.html">2026-08-27</a></li><li><a href="2026-08-26.html">2026-08-26</a></li><li><a href="2026-08-25.html">2026-08-25</a></li><li><a href="2026-08-24.html">2026-08-24</a></li><li><a href="2026-08-23.html">2026-08-23</a></li><li><a href="2026-08-22.html">2026-08-22</a></li><li><a href="2026-08-21.html">2026-08-21</a></li><li><a href="2026-08-20.html">2026-08-20</a></li><li><a href="2026-08-19.html">2026-08-19</a></li><li><a href="2026-08-18.html">2026-08-18</a></li><li><a href="2026-08-17.html">2026-08-17</a></li><li><a href="2026-08-16.html">2026-08-16</a></li><li><a href="2026-08-15.html">2026-08-15</a></li><li><a href="2026-08-14.html">2026-08-14</a></li><li><a href="2026-08-13.html">2026-08-13</a></li><li><a href="2026-08-12.html">2026-08-12</a></li><li><a href="2026-08-11.html">2026-08-11</a></li><li><a href="2026-08-10.html">2026-08-10</a></li><li><a href="2026-08-09.html">2026-08-09</a></li><li><a href="2026-08-08.html">2026-08-08</a></li><li><a href="2026-08-07.html">2026-08-07</a></li><li><a href="2026-08-06.html">2026-08-06</a></li><li><a href="2026-08-05.html">2026-08-05</a></li><li><a href="2026-08-04.html">2026-08-04</a></li><li><a href="2026-08-03.html">2026-08-03</a></li><li><a href="2026-08-02.html">2026-08-02</a></li><li><a href="2026-08-01.html">2026-08-01</a></li><li><a href="2026-07-31.html">2026-07-31</a></li><li><a href="2026-07-30.html">2026-07-30</a></li><li><a href="2026-07-29.html">2026-07-29</a></li><li><a href="2026-07-28.html">2026-07-28</a></li><li><a href="2026-07-27.html">2026-07-27</a></li><li><a href="2026-07-26.html">2026-07-26</a></li><li><a href="2026-07-25.html">2026-07-25</a></li><li><a href="2026-07-24.html">2026-07-24</a></li><li><a href="2026-07-23.html">2026-07-23</a></li><li><a href="2026-07-22.html">2026-07-22</a></li><li><a href="2026-07-21.html">2026-07-21</a></li><li><a href="2026-07-20.html">2026-07-20</a></li><li><a href="2026-07-19.html">2026-07-19</a></li><li><a href="2026-07-18.html">2026-07-18</a></li><li><a href="2026-07-17.html">2026-07-17</a></li><li><a href="2026-07-16.html">2026-07-16</a></li><li><a href="2026-07-15.html">2026-07-15</a></li><li><a href="2026-07-14.html">2026-07-14</a></li><li><a href="2026-07-13.html">2026-07-13</a></li><li><a href="2026-07-12.html">2026-07-12</a></li><li><a href="2026-07-11.html">2026-07-11</a></li><li><a href="2026-07-10.html">2026-07-10</a></li><li><a href="2026-07-09.html">2026-07-09</a></li><li><a href="2026-07-08.html">2026-07-08</a></li><li><a href="2026-07-07.html">2026-07-07</a></li><li><a href="2026-07-06.html">2026-07-06</a></li><li><a href="2026-07-05.html">2026-07-05</a></li><li><a href="2026-07-04.html">2026-07-04</a></li><li><a href="2026-07-03.html">2026-07-03</a></li><li><a href="2026-07-02.html">2026-07-02</a></li><li><a href="2026-07-01.html">2026-07-01</a></li><li><a href="2026-06-30.html">2026-06-30</a></li><li><a href="2026-06-29.html">2026-06-29</a></li><li><a href="2026-06-28.html">2026-06-28</a></li><li><a href="2026-06-27.html">2026-06-27</a></li><li><a href="2026-06-26.html">2026-06-26</a></li><li><a href="2026-06-25.html">2026-06-25</a></li><li><a href="2026-06-24.html">2026-06-24</a></li><li><a href="2026-06-23.html">2026-06-23</a></li><li><a href="2026-06-22.html">2026-06-22</a></li><li><a href="2026-06-21.html">2026-06-21</a></li><li><a href="2026-06-20.html">2026-06-20</a></li><li><a href="2026-06-19.html">2026-06-19</a></li><li><a href="2026-06-18.html">2026-06-18</a></li><li><a href="2026-06-17.html">2026-06-17</a></li><li><a href="2026-06-16.html">2026-06-16</a></li><li><a href="2026-06-15.html">2026-06-15</a></li><li><a href="2026-06-14.html">2026-06-14</a></li><li><a href="2026-06-13.html">2026-06-13</a></li><li><a href="2026-06-12.html">2026-06-12</a></li><li><a href="2026-06-11.html">2026-06-11</a></li><li><a href="2026-06-10.html">2026-06-10</a></li><li><a href="2026-06-09.html">2026-06-09</a></li><li><a href="2026-06-08.html">2026-06-08</a></li><li><a href="2026-06-07.html">2026-06-07</a></li><li><a href="2026-06-06.html">2026-06-06</a></li><li><a href="2026-06-05.html">2026-06-05</a></li><li><a href="2026-06-04.html">2026-06-04</a></li><li><a href="2026-06-03.html">2026-06-03</a></li><li><a href="2026-06-02.html">2026-06-02</a></li><li><a href="2026-06-01.html">2026-06-01</a></li><li><a href="2026-05-31.html">2026-05-31</a></li><li><a href="2026-05-30.html">2026-05-30</a></li><li><a href="2026-05-29.html">2026-05-29</a></li><li><a href="2026-05-28.html">2026-05-28</a></li><li><a href="2026-05-27.html">2026-05-27</a></li><li><a href="2026-05-26.html">2026-05-26</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34652v1" target="_blank" rel="noopener">QuickQuery: A Distributed SQL Engine on Serverless Functions</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.414</span></div>
+            <p class="paper-authors">Dmitry Kuznetsov, Assaf Natanzon</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Analytical SQL over cloud object storage runs on a cluster of virtual machines, billed even when idle, or on Amazon Athena, billed for the bytes that each query reads. Serverless functions, such as AWS Lambda, bill only while running, but each stops after 15 minutes and is killed when it exceeds its memory. Published engines on functions run only some of the 22 TPC-H queries at 1 TB and above. We present QuickQuery, a SQL engine on AWS Lambda that runs all 22 queries at 1 TB and at 10 TB. Among the published engines on functions that we surveyed, it is the first to report this. A coordinator function splits each query into tasks for worker functions. Workers exchange data through Amazon S3, which charges per request, so each task writes its output as one object. A task that runs out of memory fails alone and is retried on a larger function. The coordinator records its progress in S3, so a new coordinator can take over before the time limit. At 1 TB, QuickQuery ran all 22 queries at 44% of Athena&#x27;s cost, in 29% of its time. Athena was faster on most queries that took it under 30 seconds, and QuickQuery was faster on 8 of the 9 longer ones. At 10 TB, QuickQuery ran all 22 queries at 45% of Athena&#x27;s price for the same workload, in 13% of its time. QuickQuery is deployed at Eon (eon.io), a cloud backup company, where it runs SQL over database backups and over a managed data lake.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 改进内存管理策略；3. 支持分布式/多 GPU 扩展</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34652v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34652v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.31443v1" target="_blank" rel="noopener">Policy-Constrained Query Placement at the Edge: A Catalog Architecture, Complexity Analysis, and Latency Trade-Offs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.323</span></div>
+            <p class="paper-authors">Denys Tsomenko, Taras Panchenko</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究隐私信息检索、聚合、网络、延迟优化相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Edge databases must coordinate replica freshness, consistency requirements, and governance restrictions despite intermittent connectivity. This study specifies an Edge-Aware Database Management System (EA-DBMS) architecture centered on the Policy-Aware Distributed Edge Catalog (PADEC). Its architectural novelty within the reviewed literature is a shared metadata interface connecting these constraints to operator placement, local transaction admission, and reintegration. This design provides a basis for keeping permitted operations local during outages and combining authorized results across sites under explicit contracts. A worked example demonstrates how joint filtering rejects prohibited and stale candidates. The analysis formalizes policy-constrained operator placement and distinguishes NP-hard general cases from three subclasses admitting polynomial-time exact solutions. A reproducible analytical evaluation derives conditional latency trade-offs from published measurements, documented proxies, and explicit assumptions. At a 10 ms proxy catalog cost, local reads benefit in one of four paired network scenarios at the low end of the published execution-time range. Under baseline assumptions, reductive aggregation becomes beneficial above approximately 401 kB per window at a reduction factor of 0.189. In the modeled mixture, global coordination reduces the mean-latency advantage. The design targets industrial telemetry, disconnected local processing, and data-residency-constrained analytics, with catalog lookup cost and matched edge-cloud execution times as priorities for empirical evaluation.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦隐私信息检索、聚合、网络，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.31443v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.31443v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.31738v1" target="_blank" rel="noopener">pricu: a Python interface to harmonized intensive care data</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.DB</span> <span class="tag">cs.LG</span> <span class="tag">q-bio.QM</span> <span class="score-badge">主题相关度 0.279</span></div>
+            <p class="paper-authors">Manuel Burger, Gunnar Rätsch</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo datasets, with data import, cohort filtering, per-stay time series and event export. We validated pricu against ricu 0.6.3 on the same raw data. The validation revealed defects in ricu, which we corrected in the reference. Against the corrected reference, 1,878 of 1,882 pairs of concept and data source met the predefined agreement criteria, with the remaining differences explained. With eight threads, pricu ran 1.9 to 20 times faster.
+  pricu is written in Python (version 3.11 or later) and released under the GNU General Public License, version 3. Source code: https://github.com/ratschlab/pricu; archived release: https://doi.org/10.5281/zenodo.24970393; installation: pip install pricu; documentation: https://pricu.readthedocs.io.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 针对特定场景提出优化方案</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.31738v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.31738v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33121v1" target="_blank" rel="noopener">Diophantus Strikes Back: Undecidability of Bag Containment</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-20</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.253</span></div>
+            <p class="paper-authors">George Konstantinidis, Xinzhuo Li, Fabio Mogavero</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Under bag semantics, a conjunctive query (CQ) is contained in another if, on every finite database instance, each answer occurs at least as many times in the containing query as in the containee. We prove that bag containment of CQs is undecidable under both bag-set and bag-bag semantics. In fact, it is complete for the co-computably enumerable sets even for acyclic Boolean CQs without constants. If cycles are allowed, a single binary relation suffices.
+  While several decidable cases reduce to comparing a monomial with a polynomial, we show how undecidability can arise even when both sides are monomials. Our construction starts from a conjunction of one atom on distinct variables and further atoms on subsets of these variables. The containee takes variable-disjoint copies of the conjunction, whereas the containing query joins the copies in a star on chosen sets of variables and adds one occurrence of each further atom on fresh variables. By taking direct powers we show that containment for these pairs holds exactly when one product of projection sizes is at least another on every non-empty finite relation in which the tuples of each projection have equal degree, i.e., equally many extensions to full rows. Although fractional edge covers decide this comparison in polynomial time over arbitrary relations, the restriction to equal degrees makes the problem undecidable. Taking logarithms of the two monomials yields a single unconditional linear inequality in the joint entropies of a uniformly chosen row. Every such inequality with integer coefficients arises from a choice of projections and joins, and validity on relations with equal degrees suffices for validity on all finite joint distributions. We thus also settle the information inequality problem (IIP), proving it complete for the co-computably enumerable sets.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33121v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33121v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33105v1" target="_blank" rel="noopener">Many Cardinalities, One Sketch: Continuous Estimation for Temporal Kernels</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-20</span> <span class="tag">cs.DB</span> <span class="tag">cs.DS</span> <span class="score-badge">主题相关度 0.249</span></div>
+            <p class="paper-authors">Alberto Ferreira, Augusto Peres, Iker Perez, Guilherme Jardim 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究隐私信息检索、查询处理、聚合、吞吐量相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Real-time stream processing demands tracking the distinct cardinality of events across complex, time-weighted profiles, including sliding windows. However, standard approximate query processing methods for cardinality estimation cannot natively expire historical data, forcing systems to rely on orchestrated workarounds. These include retaining dense arrays of explicit timestamps, deploying background sweeping threads, or maintaining redundant parallel sketches to answer temporal queries. In this paper, we introduce a continuous streaming priority sketch capable of natively tracking distinct cardinality over a broad class of temporal kernels. Unlike prior models, we achieve bounded temporal estimations by decoupling the data structure&#x27;s internal orchestration from the target aggregation: distinct items are projected into a hash-coordinated priority space driven by an exponentially decayed base measure. This yields a unified state that evaluates temporal kernel profiles via a single Horvitz-Thompson estimator. To ensure hardware efficiency, we integrate stochastic quantization with logarithmic spacing guarantees, compressing temporal dynamics into a fractional state with minimal overhead. By eliminating explicit timestamps, pointer-chasing, and asynchronous sweepers, our data structure delivers state-of-the-art throughput and memory footprint, with bounded error guarantees. Empirical evaluations across dense, sparse and volatile arrival regimes demonstrate significantly higher throughput and lower memory consumption than popular baselines, even on the restricted subset of temporal queries they natively support.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦隐私信息检索、查询处理、聚合，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 改进内存管理策略</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33105v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33105v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34638v1" target="_blank" rel="noopener">A Generative and CI-Oriented Approach to Code Impact Analysis for Database Schema Evolution</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.SE</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.245</span></div>
+            <p class="paper-authors">Jesus García-Molina, María José Ortín Ibañez, José Ramón Hoyos Barcelo, Antonio Perez Serrano</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Database schema evolution may require corresponding changes to application code. Identifying the affected code constructs remains challenging, particularly when different database paradigms and persistence technologies are involved. This paper presents OrionFlow, a generative and continuous-integration-oriented approach to analysing the impact of database schema changes on application code. Building on Orion, a language for specifying platform-independent schema change operations (SCOs), OrionFlow introduces a systematic method for deriving schema-aware code-impact rules. These rules relate SCOs to potentially affected source-code constructs and the developer actions that may be required. A modular generator translates these operations into persistence-specific CodeQL queries, which are automatically executed within a GitHub Actions workflow to report potential impacts before schema changes are accepted. The approach is instantiated for Java/Spring applications using JPA for relational databases and Spring Data MongoDB for document databases.
+  We evaluate OrionFlow on four applications across both persistence technologies. The primary final evaluation comprises 15 schema-change cases, with the implementation frozen and the corresponding cases, source-code scopes, and ground truth established before executing the detector. OrionFlow achieves a precision of 0.912, a recall of 0.872, and an F1 score of 0.892 at the level of affected source-code constructs. Overall, the results support the effectiveness of OrionFlow in identifying code impacts across the evaluated persistence technologies and its feasibility for integration into continuous integration workflows, while highlighting limitations involving indirect dependencies and string-encoded schema references.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 针对特定场景提出优化方案</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34638v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34638v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.31669v1" target="_blank" rel="noopener">ReFine: Reuse Framework for Private Interactive Decision Support Exploration</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-18</span> <span class="tag">cs.DB</span> <span class="tag">cs.CR</span> <span class="score-badge">主题相关度 0.235</span></div>
+            <p class="paper-authors">Nada Lahjouji, Shufan Zhang, Xi He, Sharad Mehrotra</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Complex decision support queries compare multiple aggregate statistics over sensitive data against thresholds using AND/OR operators. Accuracy-first differential privacy provides a framework that offers provable accuracy guarantees for these complex queries, such as bounds on false negative or false positive rates, while ensuring data privacy of individuals in the data. However, existing work treats each query independently. In practice, analysts work interactively, refining a sequence of related queries; answered independently, each refinement pays its full privacy cost, and the budget is exhausted after only a few queries. We present ReFine, a framework that makes accuracy-first decision support interactive: it reuses cached results from prior queries to answer related ones at reduced or zero additional privacy cost, with formal proofs that the false negative and false positive guarantees propagate under each type of refinement. When a request exceeds the remaining budget, ReFine negotiates the closest achievable bounds rather than denying the query. On three real-world datasets, ReFine reduces cumulative privacy cost by 64% to 83% and completes up to 3.6x more queries per session, with sub-millisecond overhead and no guarantee violations on admitted queries.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程；2. 智能缓存与数据放置优化</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.31669v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.31669v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33805v1" target="_blank" rel="noopener">Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.205</span></div>
+            <p class="paper-authors">Gene Zhang</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>SQL was designed for people, but much of it is now written by language models, which rarely make syntax errors yet often write queries that run and return plausible wrong answers. We ask whether a query language designed for model authors can be more accurate than SQL. Pipette is a pipeline language compiled to PostgreSQL SQL: relationships come from declared foreign keys, SQL&#x27;s silent defaults (ties at a limit, nulls in comparisons and sorts, window frames) become explicit policies, and data-dependent checks run in the query&#x27;s snapshot before an answer is returned. Given only a 750-word reference, three Claude models (Fable 5.2, Sonnet 5.5, Haiku 5.5) wrote Pipette about as accurately as SQL on a 122-question suite of our own and on BIRD Mini-Dev, but not more accurately: against blind-audited BIRD answers, Pipette and SQL score 97.3% and 96.9% (Fable), 92.2% and 92.0% (Sonnet), and 83.1% and 84.0% (Haiku), with no statistically significant paired difference, at about 1.5 times the prompt tokens. As a by-product, two blind readers agree that 63 of the 495 BIRD Mini-Dev gold answers we kept are wrong, capping a fully correct system at about 87% against the benchmark&#x27;s own gold. We then trained Qwen3.5-4B on Pipette and, on the same questions, on SQL, from a frontier teacher&#x27;s verified answers. Untrained, the 4B model used Pipette poorly (38.0% on BIRD questions held out from training, against 59.0% in SQL); after compiler fixes and a second round that added repairs of its own refused programs, the two tie (66.3% and 66.5%) with no reference in the prompt. Pipette gained more from repair turns (+3.7 against +2.2 points) and was silently wrong less often on our suite (12 questions against 18), though no second-round difference is statistically significant. Code: https://github.com/genezhang/pipette</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33805v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33805v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.32258v1" target="_blank" rel="noopener">Exploitation-Aware Statistics Selection for Cardinality Estimation</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-19</span> <span class="tag">cs.DB</span> <span class="score-badge">主题相关度 0.189</span></div>
+            <p class="paper-authors">Huiju Wang, Jiacheng Lou, Xiao Yue, Yuanfei Sun</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>A statistics advisor chooses which multivariate statistics to maintain. When statistics overlap, the order in which the estimator uses them can change cardinality estimates even for a fixed selection. We study exploitation-aware statistics selection (ESS) when one unknown priority governs all queries. Global scores a selection by its worst aggregate loss over shared priorities. PESS relaxes the shared constraint to obtain an upper bound by summing per-query maxima. We compare both with advisors that know or control the priority. We model PostgreSQL 16.14 two-column MCV exploitation by maximal matchings. In this model, evaluating shared risk is NP-hard even with two eligible objects per task. Enumerating acyclic conflict orientations preserves exact risk and speeds up greedy selection by up to 15.42 times over permutation enumeration. On four AreCEL datasets at two budgets, tuning selection to a known priority yields lower Test mean absolute log Q-error (MALE) than Global under that priority in seven comparisons. Global has both lower mean and lower maximum observed MALE across orders in those seven. The remaining comparison uses the same set. PESS yields order?invariant estimates in all eight cases. Its bound is tight at each selected set, yet penalizes a risk-reducing addition on every dataset.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 优化查询处理流程</dd></div></dl>
+            <p class="paper-reasons">与数据库系统和查询处理相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.32258v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.32258v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34453v1" target="_blank" rel="noopener">CliSO: An Ontology for Climate Services, from Climate Data to Hazards, Impacts and Risk</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.DB</span> <span class="tag">cs.AI</span> <span class="tag">cs.CY</span> <span class="score-badge">主题相关度 0.168</span></div>
+            <p class="paper-authors">Miguel Ceriani, Andrea Giovanni Nuzzolese, Vito Trianni</p>
+            <div class="paper-abstract-cn"><h3>主题提示</h3><p>本文研究硬件架构或数据系统相关技术。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Climate services turn climate data into information for decisions on adaptation and risk management. This requires connecting kinds of knowledge that data portals, metadata standards and domain vocabularies keep apart: the datasets produced by chains of simulations, downscalings and statistical transformations; the variables and indices they provide; the climate phenomena and hazards that these quantify; and the assets, vulnerabilities and impacts that a risk assessment considers. We present the Climate Services Ontology (CliSO), an OWL ontology aligned with DOLCE+DnS Ultralite that covers these aspects in one model. CliSO describes climate projections and observational datasets through the processes that produce them: projections with the models they use and the emission scenarios or global warming levels they refer to; observations with the phenomena they record and their use as baselines and for bias correction. It relates climate phenomena and hazard types to the indicators that characterise them, represents the potential impacts of hazards on assets, given their vulnerabilities, and models the risks, requests and assessments of a climate service. CliSO builds on VDS (Variables and Dimensional Spaces), an ontology of variables and datasets that co-evolved with it. We describe the evolution of VDS and its alignments with standard vocabularies. Both ontologies were developed with the eXtreme Design methodology together with climate service experts, and their competency questions are verified on the Climate Change Knowledge Graph, which describes about 616,000 datasets of CMIP5, CORDEX and UKCP18 projections, and on example data. Both are published under CC BY 4.0 with persistent IRIs and Zenodo releases.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。</dd></div><div><dt>创新点</dt><dd>1. 针对特定场景提出优化方案</dd></div></dl>
+            <p class="paper-reasons">与硬件架构或数据系统相关</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34453v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34453v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-22T15:32+08:00">2026-12-22 15:32</time>（北京时间）</span>
+    </footer>
+</body>
+</html>

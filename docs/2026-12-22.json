@@ -1,0 +1,271 @@
+[
+  {
+    "id": "2612.34652",
+    "title": "QuickQuery: A Distributed SQL Engine on Serverless Functions",
+    "authors": [
+      "Dmitry Kuznetsov",
+      "Assaf Natanzon"
+    ],
+    "abstract": "Analytical SQL over cloud object storage runs on a cluster of virtual machines, billed even when idle, or on Amazon Athena, billed for the bytes that each query reads. Serverless functions, such as AWS Lambda, bill only while running, but each stops after 15 minutes and is killed when it exceeds its memory. Published engines on functions run only some of the 22 TPC-H queries at 1 TB and above. We present QuickQuery, a SQL engine on AWS Lambda that runs all 22 queries at 1 TB and at 10 TB. Among the published engines on functions that we surveyed, it is the first to report this. A coordinator function splits each query into tasks for worker functions. Workers exchange data through Amazon S3, which charges per request, so each task writes its output as one object. A task that runs out of memory fails alone and is retried on a larger function. The coordinator records its progress in S3, so a new coordinator can take over before the time limit. At 1 TB, QuickQuery ran all 22 queries at 44% of Athena's cost, in 29% of its time. Athena was faster on most queries that took it under 30 seconds, and QuickQuery was faster on 8 of the 9 longer ones. At 10 TB, QuickQuery ran all 22 queries at 45% of Athena's price for the same workload, in 13% of its time. QuickQuery is deployed at Eon (eon.io), a cloud backup company, where it runs SQL over database backups and over a managed data lake.",
+    "published_date": "2026-12-21T12:24:21Z",
+    "updated_date": "2026-12-21T12:24:21Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.34652v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.34652v1",
+    "source": "arxiv",
+    "score": 0.41379441261291505,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Analytical SQL over cloud object storage runs on a cluster of virtual machines, billed even when idle, or on Amazon Athena, billed for the bytes that each query reads. Serverless functions, such as AWS Lambda, bill only while running, but each stops after 15 minutes and is killed when it exceeds its...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.31443",
+    "title": "Policy-Constrained Query Placement at the Edge: A Catalog Architecture, Complexity Analysis, and Latency Trade-Offs",
+    "authors": [
+      "Denys Tsomenko",
+      "Taras Panchenko"
+    ],
+    "abstract": "Edge databases must coordinate replica freshness, consistency requirements, and governance restrictions despite intermittent connectivity. This study specifies an Edge-Aware Database Management System (EA-DBMS) architecture centered on the Policy-Aware Distributed Edge Catalog (PADEC). Its architectural novelty within the reviewed literature is a shared metadata interface connecting these constraints to operator placement, local transaction admission, and reintegration. This design provides a basis for keeping permitted operations local during outages and combining authorized results across sites under explicit contracts. A worked example demonstrates how joint filtering rejects prohibited and stale candidates. The analysis formalizes policy-constrained operator placement and distinguishes NP-hard general cases from three subclasses admitting polynomial-time exact solutions. A reproducible analytical evaluation derives conditional latency trade-offs from published measurements, documented proxies, and explicit assumptions. At a 10 ms proxy catalog cost, local reads benefit in one of four paired network scenarios at the low end of the published execution-time range. Under baseline assumptions, reductive aggregation becomes beneficial above approximately 401 kB per window at a reduction factor of 0.189. In the modeled mixture, global coordination reduces the mean-latency advantage. The design targets industrial telemetry, disconnected local processing, and data-residency-constrained analytics, with catalog lookup cost and matched edge-cloud execution times as priorities for empirical evaluation.",
+    "published_date": "2026-12-18T14:26:06Z",
+    "updated_date": "2026-12-18T14:26:06Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.31443v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.31443v1",
+    "source": "arxiv",
+    "score": 0.32324148654937745,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、聚合、网络、延迟优化相关技术。\n\n核心内容：Edge databases must coordinate replica freshness, consistency requirements, and governance restrictions despite intermittent connectivity. This study specifies an Edge-Aware Database Management System (EA-DBMS) architecture centered on the Policy-Aware Distributed Edge Catalog (PADEC)。",
+    "takeaway": "本文聚焦隐私信息检索、聚合、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.31738",
+    "title": "pricu: a Python interface to harmonized intensive care data",
+    "authors": [
+      "Manuel Burger",
+      "Gunnar Rätsch"
+    ],
+    "abstract": "pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo datasets, with data import, cohort filtering, per-stay time series and event export. We validated pricu against ricu 0.6.3 on the same raw data. The validation revealed defects in ricu, which we corrected in the reference. Against the corrected reference, 1,878 of 1,882 pairs of concept and data source met the predefined agreement criteria, with the remaining differences explained. With eight threads, pricu ran 1.9 to 20 times faster.\n  pricu is written in Python (version 3.11 or later) and released under the GNU General Public License, version 3. Source code: https://github.com/ratschlab/pricu; archived release: https://doi.org/10.5281/zenodo.24970393; installation: pip install pricu; documentation: https://pricu.readthedocs.io.",
+    "published_date": "2026-12-18T23:10:08Z",
+    "updated_date": "2026-12-18T23:10:08Z",
+    "categories": [
+      "cs.DB",
+      "cs.LG",
+      "q-bio.QM"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.31738v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.31738v1",
+    "source": "arxiv",
+    "score": 0.2791376554965973,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo dat...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.33121",
+    "title": "Diophantus Strikes Back: Undecidability of Bag Containment",
+    "authors": [
+      "George Konstantinidis",
+      "Xinzhuo Li",
+      "Fabio Mogavero"
+    ],
+    "abstract": "Under bag semantics, a conjunctive query (CQ) is contained in another if, on every finite database instance, each answer occurs at least as many times in the containing query as in the containee. We prove that bag containment of CQs is undecidable under both bag-set and bag-bag semantics. In fact, it is complete for the co-computably enumerable sets even for acyclic Boolean CQs without constants. If cycles are allowed, a single binary relation suffices.\n  While several decidable cases reduce to comparing a monomial with a polynomial, we show how undecidability can arise even when both sides are monomials. Our construction starts from a conjunction of one atom on distinct variables and further atoms on subsets of these variables. The containee takes variable-disjoint copies of the conjunction, whereas the containing query joins the copies in a star on chosen sets of variables and adds one occurrence of each further atom on fresh variables. By taking direct powers we show that containment for these pairs holds exactly when one product of projection sizes is at least another on every non-empty finite relation in which the tuples of each projection have equal degree, i.e., equally many extensions to full rows. Although fractional edge covers decide this comparison in polynomial time over arbitrary relations, the restriction to equal degrees makes the problem undecidable. Taking logarithms of the two monomials yields a single unconditional linear inequality in the joint entropies of a uniformly chosen row. Every such inequality with integer coefficients arises from a choice of projections and joins, and validity on relations with equal degrees suffices for validity on all finite joint distributions. We thus also settle the information inequality problem (IIP), proving it complete for the co-computably enumerable sets.",
+    "published_date": "2026-12-20T10:46:56Z",
+    "updated_date": "2026-12-20T10:46:56Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.33121v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.33121v1",
+    "source": "arxiv",
+    "score": 0.25339014768600465,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Under bag semantics, a conjunctive query (CQ) is contained in another if, on every finite database instance, each answer occurs at least as many times in the containing query as in the containee. We prove that bag containment of CQs is undecidable under both bag-set and bag-bag semantics。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.33105",
+    "title": "Many Cardinalities, One Sketch: Continuous Estimation for Temporal Kernels",
+    "authors": [
+      "Alberto Ferreira",
+      "Augusto Peres",
+      "Iker Perez",
+      "Guilherme Jardim",
+      "Ana Sofia Gomes",
+      "Hugo Ferreira",
+      "Pedro Bizarro"
+    ],
+    "abstract": "Real-time stream processing demands tracking the distinct cardinality of events across complex, time-weighted profiles, including sliding windows. However, standard approximate query processing methods for cardinality estimation cannot natively expire historical data, forcing systems to rely on orchestrated workarounds. These include retaining dense arrays of explicit timestamps, deploying background sweeping threads, or maintaining redundant parallel sketches to answer temporal queries. In this paper, we introduce a continuous streaming priority sketch capable of natively tracking distinct cardinality over a broad class of temporal kernels. Unlike prior models, we achieve bounded temporal estimations by decoupling the data structure's internal orchestration from the target aggregation: distinct items are projected into a hash-coordinated priority space driven by an exponentially decayed base measure. This yields a unified state that evaluates temporal kernel profiles via a single Horvitz-Thompson estimator. To ensure hardware efficiency, we integrate stochastic quantization with logarithmic spacing guarantees, compressing temporal dynamics into a fractional state with minimal overhead. By eliminating explicit timestamps, pointer-chasing, and asynchronous sweepers, our data structure delivers state-of-the-art throughput and memory footprint, with bounded error guarantees. Empirical evaluations across dense, sparse and volatile arrival regimes demonstrate significantly higher throughput and lower memory consumption than popular baselines, even on the restricted subset of temporal queries they natively support.",
+    "published_date": "2026-12-20T10:28:12Z",
+    "updated_date": "2026-12-20T10:28:12Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.33105v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.33105v1",
+    "source": "arxiv",
+    "score": 0.2489946472644806,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、查询处理、聚合、吞吐量相关技术。\n\n核心内容：Real-time stream processing demands tracking the distinct cardinality of events across complex, time-weighted profiles, including sliding windows. However, standard approximate query processing methods for cardinality estimation cannot natively expire historical data, forcing systems to rely on orch...。",
+    "takeaway": "本文聚焦隐私信息检索、查询处理、聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.34638",
+    "title": "A Generative and CI-Oriented Approach to Code Impact Analysis for Database Schema Evolution",
+    "authors": [
+      "Jesus García-Molina",
+      "María José Ortín Ibañez",
+      "José Ramón Hoyos Barcelo",
+      "Antonio Perez Serrano"
+    ],
+    "abstract": "Database schema evolution may require corresponding changes to application code. Identifying the affected code constructs remains challenging, particularly when different database paradigms and persistence technologies are involved. This paper presents OrionFlow, a generative and continuous-integration-oriented approach to analysing the impact of database schema changes on application code. Building on Orion, a language for specifying platform-independent schema change operations (SCOs), OrionFlow introduces a systematic method for deriving schema-aware code-impact rules. These rules relate SCOs to potentially affected source-code constructs and the developer actions that may be required. A modular generator translates these operations into persistence-specific CodeQL queries, which are automatically executed within a GitHub Actions workflow to report potential impacts before schema changes are accepted. The approach is instantiated for Java/Spring applications using JPA for relational databases and Spring Data MongoDB for document databases.\n  We evaluate OrionFlow on four applications across both persistence technologies. The primary final evaluation comprises 15 schema-change cases, with the implementation frozen and the corresponding cases, source-code scopes, and ground truth established before executing the detector. OrionFlow achieves a precision of 0.912, a recall of 0.872, and an F1 score of 0.892 at the level of affected source-code constructs. Overall, the results support the effectiveness of OrionFlow in identifying code impacts across the evaluated persistence technologies and its feasibility for integration into continuous integration workflows, while highlighting limitations involving indirect dependencies and string-encoded schema references.",
+    "published_date": "2026-12-21T12:17:28Z",
+    "updated_date": "2026-12-21T12:17:28Z",
+    "categories": [
+      "cs.SE",
+      "cs.DB"
+    ],
+    "primary_category": "cs.SE",
+    "pdf_url": "https://arxiv.org/pdf/2612.34638v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.34638v1",
+    "source": "arxiv",
+    "score": 0.2448497259616852,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Database schema evolution may require corresponding changes to application code. Identifying the affected code constructs remains challenging, particularly when different database paradigms and persistence technologies are involved。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.31669",
+    "title": "ReFine: Reuse Framework for Private Interactive Decision Support Exploration",
+    "authors": [
+      "Nada Lahjouji",
+      "Shufan Zhang",
+      "Xi He",
+      "Sharad Mehrotra"
+    ],
+    "abstract": "Complex decision support queries compare multiple aggregate statistics over sensitive data against thresholds using AND/OR operators. Accuracy-first differential privacy provides a framework that offers provable accuracy guarantees for these complex queries, such as bounds on false negative or false positive rates, while ensuring data privacy of individuals in the data. However, existing work treats each query independently. In practice, analysts work interactively, refining a sequence of related queries; answered independently, each refinement pays its full privacy cost, and the budget is exhausted after only a few queries. We present ReFine, a framework that makes accuracy-first decision support interactive: it reuses cached results from prior queries to answer related ones at reduced or zero additional privacy cost, with formal proofs that the false negative and false positive guarantees propagate under each type of refinement. When a request exceeds the remaining budget, ReFine negotiates the closest achievable bounds rather than denying the query. On three real-world datasets, ReFine reduces cumulative privacy cost by 64% to 83% and completes up to 3.6x more queries per session, with sub-millisecond overhead and no guarantee violations on admitted queries.",
+    "published_date": "2026-12-18T21:25:04Z",
+    "updated_date": "2026-12-18T21:25:04Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.31669v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.31669v1",
+    "source": "arxiv",
+    "score": 0.23469974100589752,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Complex decision support queries compare multiple aggregate statistics over sensitive data against thresholds using AND/OR operators. Accuracy-first differential privacy provides a framework that offers provable accuracy guarantees for these complex queries, such as bounds on false negative or false...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.33805",
+    "title": "Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model",
+    "authors": [
+      "Gene Zhang"
+    ],
+    "abstract": "SQL was designed for people, but much of it is now written by language models, which rarely make syntax errors yet often write queries that run and return plausible wrong answers. We ask whether a query language designed for model authors can be more accurate than SQL. Pipette is a pipeline language compiled to PostgreSQL SQL: relationships come from declared foreign keys, SQL's silent defaults (ties at a limit, nulls in comparisons and sorts, window frames) become explicit policies, and data-dependent checks run in the query's snapshot before an answer is returned. Given only a 750-word reference, three Claude models (Fable 5.2, Sonnet 5.5, Haiku 5.5) wrote Pipette about as accurately as SQL on a 122-question suite of our own and on BIRD Mini-Dev, but not more accurately: against blind-audited BIRD answers, Pipette and SQL score 97.3% and 96.9% (Fable), 92.2% and 92.0% (Sonnet), and 83.1% and 84.0% (Haiku), with no statistically significant paired difference, at about 1.5 times the prompt tokens. As a by-product, two blind readers agree that 63 of the 495 BIRD Mini-Dev gold answers we kept are wrong, capping a fully correct system at about 87% against the benchmark's own gold. We then trained Qwen3.5-4B on Pipette and, on the same questions, on SQL, from a frontier teacher's verified answers. Untrained, the 4B model used Pipette poorly (38.0% on BIRD questions held out from training, against 59.0% in SQL); after compiler fixes and a second round that added repairs of its own refused programs, the two tie (66.3% and 66.5%) with no reference in the prompt. Pipette gained more from repair turns (+3.7 against +2.2 points) and was silently wrong less often on our suite (12 questions against 18), though no second-round difference is statistically significant. Code: https://github.com/genezhang/pipette",
+    "published_date": "2026-12-21T01:13:14Z",
+    "updated_date": "2026-12-21T01:13:14Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.33805v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.33805v1",
+    "source": "arxiv",
+    "score": 0.20493939518928528,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：SQL was designed for people, but much of it is now written by language models, which rarely make syntax errors yet often write queries that run and return plausible wrong answers. We ask whether a query language designed for model authors can be more accurate than SQL。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.32258",
+    "title": "Exploitation-Aware Statistics Selection for Cardinality Estimation",
+    "authors": [
+      "Huiju Wang",
+      "Jiacheng Lou",
+      "Xiao Yue",
+      "Yuanfei Sun"
+    ],
+    "abstract": "A statistics advisor chooses which multivariate statistics to maintain. When statistics overlap, the order in which the estimator uses them can change cardinality estimates even for a fixed selection. We study exploitation-aware statistics selection (ESS) when one unknown priority governs all queries. Global scores a selection by its worst aggregate loss over shared priorities. PESS relaxes the shared constraint to obtain an upper bound by summing per-query maxima. We compare both with advisors that know or control the priority. We model PostgreSQL 16.14 two-column MCV exploitation by maximal matchings. In this model, evaluating shared risk is NP-hard even with two eligible objects per task. Enumerating acyclic conflict orientations preserves exact risk and speeds up greedy selection by up to 15.42 times over permutation enumeration. On four AreCEL datasets at two budgets, tuning selection to a known priority yields lower Test mean absolute log Q-error (MALE) than Global under that priority in seven comparisons. Global has both lower mean and lower maximum observed MALE across orders in those seven. The remaining comparison uses the same set. PESS yields order?invariant estimates in all eight cases. Its bound is tight at each selected set, yet penalizes a risk-reducing addition on every dataset.",
+    "published_date": "2026-12-19T15:09:30Z",
+    "updated_date": "2026-12-19T15:09:30Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.32258v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.32258v1",
+    "source": "arxiv",
+    "score": 0.18889254331588745,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：A statistics advisor chooses which multivariate statistics to maintain. When statistics overlap, the order in which the estimator uses them can change cardinality estimates even for a fixed selection。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.34453",
+    "title": "CliSO: An Ontology for Climate Services, from Climate Data to Hazards, Impacts and Risk",
+    "authors": [
+      "Miguel Ceriani",
+      "Andrea Giovanni Nuzzolese",
+      "Vito Trianni"
+    ],
+    "abstract": "Climate services turn climate data into information for decisions on adaptation and risk management. This requires connecting kinds of knowledge that data portals, metadata standards and domain vocabularies keep apart: the datasets produced by chains of simulations, downscalings and statistical transformations; the variables and indices they provide; the climate phenomena and hazards that these quantify; and the assets, vulnerabilities and impacts that a risk assessment considers. We present the Climate Services Ontology (CliSO), an OWL ontology aligned with DOLCE+DnS Ultralite that covers these aspects in one model. CliSO describes climate projections and observational datasets through the processes that produce them: projections with the models they use and the emission scenarios or global warming levels they refer to; observations with the phenomena they record and their use as baselines and for bias correction. It relates climate phenomena and hazard types to the indicators that characterise them, represents the potential impacts of hazards on assets, given their vulnerabilities, and models the risks, requests and assessments of a climate service. CliSO builds on VDS (Variables and Dimensional Spaces), an ontology of variables and datasets that co-evolved with it. We describe the evolution of VDS and its alignments with standard vocabularies. Both ontologies were developed with the eXtreme Design methodology together with climate service experts, and their competency questions are verified on the Climate Change Knowledge Graph, which describes about 616,000 datasets of CMIP5, CORDEX and UKCP18 projections, and on example data. Both are published under CC BY 4.0 with persistent IRIs and Zenodo releases.",
+    "published_date": "2026-12-21T10:11:42Z",
+    "updated_date": "2026-12-21T10:11:42Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.CY"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.34453v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.34453v1",
+    "source": "arxiv",
+    "score": 0.16763897240161896,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Climate services turn climate data into information for decisions on adaptation and risk management. This requires connecting kinds of knowledge that data portals, metadata standards and domain vocabularies keep apart: the datasets produced by chains of simulations, downscalings and statistical tran...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]

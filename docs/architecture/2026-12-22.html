@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-22</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-22</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-22" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 29 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-22.html" aria-current="page">2026-12-22</a></li>
+<li><a href="2026-12-21.html">2026-12-21</a></li>
+<li><a href="2026-12-20.html">2026-12-20</a></li>
+<li><a href="2026-12-19.html">2026-12-19</a></li>
+<li><a href="2026-12-18.html">2026-12-18</a></li>
+<li><a href="2026-12-17.html">2026-12-17</a></li>
+<li><a href="2026-12-16.html">2026-12-16</a></li>
+<li><a href="2026-12-15.html">2026-12-15</a></li>
+<li><a href="2026-12-14.html">2026-12-14</a></li>
+<li><a href="2026-12-13.html">2026-12-13</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34744v1" target="_blank" rel="noopener">Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span> <span class="tag">cs.PF</span></div>
+            <p class="paper-authors">Simon Haepers, Robin Geens, Chao Fang, Marian Verhelst</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Top-k选择在工作负载中是一个关键的瓶颈,比如取回-增强生成和长文本很少注意,其中AI加速器必须卸下比较-和分取操作到比矩阵单位慢的量级向量单位. 先前的两阶段近似方法通过将输入物分入桶中来缓解这一瓶颈,每桶保留几个候选者,并在减少的池子上应用精确的上-克. 然而,在向量处理器上部署两相近的顶-克,暴露出三个局限性:由慢而精确的第二阶段造成的陡峭的回溯-相关性取舍,低效的硬件映射使得道道被闲置并给中间候选人写入内存,以及参数选择缺乏一般的硬件精确模型. 以Google TPU v6e 的剖析为动机,我们提出了一个硬件意识框架,用于对矢量处理器进行近似上克选择. 首先,我们提出一个多阶段的算法,逐步缩小候选人的池子,使其跨出廉价的桶装阶段,使最后的确切阶段可以忽略不计。 第二,我们设计了一个有引信的矢量数据流,在通过登记册流出中间值的同时,将水桶上和桶内的矢量都向上传出。 第三,我们开发出一种联合算法-硬件模型和优化器,为给定的矢量处理器和召回目标自动选择近乎最优化的配置. 【该句原文】On the open-source Ara2 vector processor, our design runs 2.4-30× faster than exact and 1.1-6.1× faster than two-stage approximate top-k across 80-99% recall. 【该句原文】On the TPU v6e at 90% recall, it runs 8.1-125× faster than exact and 2.7-8.8× faster than two-stage approximate top-k.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Top-k selection is a critical bottleneck in workloads such as retrieval-augmented generation and long-context sparse attention, where AI accelerators must offload compare-and-swap operations to vector units that are orders of magnitude slower than matrix units. Prior two-stage approximate methods alleviate this bottleneck by partitioning the input into buckets, retaining a few candidates per bucket, and applying an exact top-k over the reduced pool. However, deploying two-stage approximate top-k on vector processors exposes three limitations: a steep recall-latency trade-off caused by the slow exact second stage, inefficient hardware mapping that leaves lanes idle and writes intermediate candidates to memory, and the lack of a general hardware-accurate model for parameter selection. Motivated by profiling on a Google TPU v6e, we present a hardware-aware framework for approximate top-k selection on vector processors. First, we propose a multi-stage algorithm that progressively narrows the candidate pool across inexpensive bucketing stages, making the final exact phase negligible. Second, we design a fused vector dataflow that vectorizes both across and within buckets while streaming intermediate values through registers. Third, we develop a joint algorithm-hardware model and optimizer to automatically select near-optimal configurations for a given vector processor and recall target. On the open-source Ara2 vector processor, our design runs 2.4-30$\times$ faster than exact and 1.1-6.1$\times$ faster than two-stage approximate top-k across 80-99% recall. On the TPU v6e at 90% recall, it runs 8.1-125$\times$ faster than exact and 2.7-8.8$\times$ faster than two-stage approximate top-k.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 以Google TPU v6e 的剖析为动机,我们提出了一个硬件意识框架,用于对矢量处理器进行近似上克选择.；2. 首先,我们提出一个多阶段的算法,逐步缩小候选人的池子,使其跨出廉价的桶装阶段,使最后的确切阶段可以忽略不计。；3. 第二,我们设计了一个有引信的矢量数据流,在通过登记册流出中间值的同时,将水桶上和桶内的矢量都向上传出。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34744v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34744v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34404v1" target="_blank" rel="noopener">ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Chanyoung Moon, Jinwoo Jeong, Jeongseob Ahn</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>LLMs日益成为代理商,每个任务多次调用模型,每一次调用都会重现不断增长的历史. 服务引擎重用此历史的密钥值 (KV) 缓存,当 GPU 内存耗尽时, 将缓存扩展为主机内存 。 然而,东道主记忆越来越稀少,费用也越来越高. 重放一个智能体式SWE-bench追踪,我们发现两个政权. 在重算制度下,活动会话的工作组合超过了GPU级和主机级所持有的,重算严重地降低服务性能. 在再利用制度下,工作套件合用,仅保留储存和装载的费用。 我们显示,通过写入,即大多数引擎的默认,使得主机级包含GPU级,因此它以更小的工作设置进入重算系统,并且需要高达两倍的回写主机内存来达到相同的服务级目标(SLO). 在再利用制度下,这两项政策的成本大致相同. 然后我们呈现 ZipBack,一个主机 KV 级,将无损失压缩整合到回写中. ZipBack用固定长度代码对GPU进行压缩并解压,在每次驱逐时使用GPU闲置时间并限定去压取的GPU资源. 即使经过压缩,其存储和负载也快于本土SGLang,而其固定大小的槽让主机级持有1.4x等多个令牌. ZipBack与SLO相会相会,主机内存比写入通量少出2-2.9x,同时匹配或超过再利用制度中回回回回回的吞吐量.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>LLMs increasingly work as agents that call the model many times per task, and every call resends a growing history. Serving engines reuse the key-value (KV) cache of this history and extend the cache into host memory when GPU memory runs out. However, host memory is becoming scarce and costly. Replaying an agentic SWE-bench trace, we find two regimes. In the recompute regime, the working set of active sessions exceeds what the GPU and host tiers hold together, and recomputation severely degrades serving performance. In the reuse regime, the working set fits, and only the cost of stores and loads remains. We show that write-through, the default of most engines, makes the host tier inclusive of the GPU tier, so it enters the recompute regime with a smaller working set and needs up to twice the host memory of write-back to meet the same service-level objective (SLO). In the reuse regime, the two policies cost about the same. We then present ZipBack, a host KV tier that integrates lossless compression into write-back. ZipBack compresses and decompresses on the GPU with a fixed-length code, using the GPU idle time at each eviction and bounding the GPU resources that decompression takes. Even with compression, its stores and loads are faster than those of native SGLang, and its fixed-size slots let the host tier hold 1.4x as many tokens. ZipBack meets the SLO with 2-2.9x less host memory than write-through, while matching or exceeding the throughput of write-back in the reuse regime.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>我们显示,通过写入,即大多数引擎的默认,使得主机级包含GPU级,因此它以更小的工作设置进入重算系统,并且需要高达两倍的回写主机内存来达到相同的服务级目标(SLO).</dd></div><div><dt>创新点</dt><dd>1. 在再利用制度下,工作套件合用,仅保留储存和装载的费用。；2. 然后我们呈现 ZipBack,一个主机 KV 级,将无损失压缩整合到回写中.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34404v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34404v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34402v1" target="_blank" rel="noopener">A System-Level Typed-Graph Environment for Traceable Cycle-Level Co-Design of Heterogeneous AI Accelerators</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Zhen Wu, Yue Jiet Chong, Xuanyao Fong</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>系统级加速器比较很难解释,因为影响执行的设计接子是紧密相联的. 我们介绍 System-Level 已打入的加速器图形环境(STAGE),这是一个用于建模和评价异构加速器的系统级框架. 它的组件接口描述信号域,数据格式和通信协议,允许在模拟之前拒绝不相容的连接. 有效的设计是决定性地执行的,所报告的结果仍然与其源组件和通信路径相联。 在整个47个配置中,STAGE复制了符合Timeloop计算和访问计数以及加速能量估计. 它的网络模式在被测试的病例中也符合BookSim2周期时间. 在一项使用相同包放出痕迹的光电子研究中,STAGE显示,更快的本地数据路径在计算转换、排队和接口费用后,并不一定会减少运输完成时间或互联能源。 我们的结果显示,STAGE可以复制既定的分析结果,同时解释为什么地方改进并不总是转化为系统层面的成果。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>System-level accelerator comparisons are difficult to interpret because design knobs that affect execution are strongly correlated. We present the System-Level Typed Accelerator Graph Environment (STAGE), a system-level framework for modeling and evaluating heterogeneous accelerators. Its component interfaces describe signal domains, data formats, and communication protocols, allowing incompatible connections to be rejected before simulation. Valid designs execute deterministically, and reported results remain linked to their source components and communication paths. Across 47 configurations, STAGE reproduces matched Timeloop compute and access counts and Accelergy energy estimates. Its network model also matches BookSim2 cycle timing in the tested cases. In an optoelectronic study using identical packet-release traces across designs, STAGE shows that faster local datapaths do not necessarily reduce transport-completion time or interconnect energy after accounting for conversion, queueing, and interface costs. Our results show that STAGE can reproduce established analytical results while explaining why local improvements do not always translate into system-level gains.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在一项使用相同包放出痕迹的光电子研究中,STAGE显示,更快的本地数据路径在计算转换、排队和接口费用后,并不一定会减少运输完成时间或互联能源。 我们的结果显示,STAGE可以复制既定的分析结果,同时解释为什么地方改进并不总是转化为系统层面的成果。</dd></div><div><dt>创新点</dt><dd>1. 我们介绍 System-Level 已打入的加速器图形环境(STAGE),这是一个用于建模和评价异构加速器的系统级框架.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34402v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34402v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34230v1" target="_blank" rel="noopener">VLA-PIM: LPDDR-PIM Architecture-Dataflow Co-Design for Heterogeneous Acceleration of Edge VLA Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span> <span class="tag">cs.RO</span></div>
+            <p class="paper-authors">Xinyao Wang, Shiyu Huang, Xueqi Li, Qi Liu 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Vision-Language-Action (VLA)模型是体现AI的核心,但在资源受限的边缘平台上严格实时推理仍然是挑战. 一个典型的VLA型号级联是一个相对计算密集的Vision-Language型号(VLM)和一个有内存约束的动作专家(AE). 虽然VLM和AE在算法上支持同步并行主义,但通过双流在单 GPU 上同时运行它们产生可忽略不计的速度,激发出异构硬件. 【该句原文】In this work, we propose VLA-PIM, a heterogeneous architecture-dataflow co-design that pairs a GPU with LPDDR5X Processing-in-Memory (PIM) for edge VLA inference. 【该句原文】VLA-PIM uses rank-level partitioning to co-execute the VLM on the GPU and the AE on LPDDR-PIM. 然而,共享-bus 争用 限制 GPU-PIM 货币,因为常规 PIM 执行使得数据总线(DQ)上零碎的闲置窗口被打乱了,并大量占用了频繁的分级数据传输. 为了解决这个问题,我们共同设计了输入预装 微体系结构 和 DQ-aware 数据流,使GPU 可用的总线周期增加了34%. 结合基于Ramator的周期精确模拟和NVIDIAThor测量进行的评价显示,比起一个序列GPU基线,1.82x加速并减少2.52x的能量。 我们的代码发布后将开放源码.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Vision-Language-Action (VLA) models are central to embodied AI, but strict real-time inference on resource-constrained edge platforms remains challenging. A typical VLA model cascades a relatively compute-intensive Vision-Language Model (VLM) and a memory-bound Action Expert (AE). While VLM and AE support asynchronous parallelism algorithmically, running them concurrently via dual streams on a single GPU yields negligible speedup, motivating heterogeneous hardware.
+  In this work, we propose VLA-PIM, a heterogeneous architecture-dataflow co-design that pairs a GPU with LPDDR5X Processing-in-Memory (PIM) for edge VLA inference. VLA-PIM uses rank-level partitioning to co-execute the VLM on the GPU and the AE on LPDDR-PIM. However, shared-bus contention limits GPU-PIM concurrency, as conventional PIM execution leaves fragmented idle windows on the data (DQ) bus and heavily occupies it with frequent inter-rank data transfers. To resolve this, we co-design an input-preloading microarchitecture and a DQ-aware dataflow, increasing the bus cycles available to the GPU by 34%. Evaluation combining Ramulator-based cycle-accurate simulation and NVIDIA Thor measurements demonstrates a 1.82x speedup and a 2.52x energy reduction over a serial GPU baseline. Our code will be open-sourced upon publication.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>为了解决这个问题,我们共同设计了输入预装 微体系结构 和 DQ-aware 数据流,使GPU 可用的总线周期增加了34%. 结合基于Ramator的周期精确模拟和NVIDIAThor测量进行的评价显示,比起一个序列GPU基线,1.82x加速并减少2.52x的能量。</dd></div><div><dt>创新点</dt><dd>1. 【该句原文】In this work, we propose VLA-PIM, a heterogeneous architecture-dataflow co-design that pairs a GPU with LPDDR5X Processing-in-Memory (PIM) for edge VLA inference.；2. 【该句原文】VLA-PIM uses rank-level partitioning to co-execute the VLM on the GPU and the AE on LPDDR-PIM.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34230v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34230v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34201v1" target="_blank" rel="noopener">AgenticDTCO: LLM-Guided Design-Technology Co-Optimization with Partial Cell Characterization and In-Loop Instance-Level Vt Assignment</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Guoyao Cheng, Baokang Peng, Lining Zhang, Runsheng Wang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>设计-技术协同优化(DTCO)可以提高系统功率和性能,但每个技术设置都需要昂贵的细胞对系统EDA评价. 已存在的搜索选择候选人并按预设规则分配预算,并推迟阈值电压(V ?? -mathrm{t ?? - ?? -)分配,直到技术搜索之后,因此他们无法随结果而来. 因此,我们提出AgenticDTCO,其中一个大型语言模型控制器在每个回合中决定哪些候选者可以探索,哪些细胞库可以完成,哪些设计可以进行评估. 它结合了部分细胞特征描述和在loop实例级的V ?? mathrm{t ?? (iVt)分配. 部分细胞特征在完成库前校正候选人的预测,将功率和周期预测误差从1.60%和1.14%降低到0.2%以下. In-loop iVt任务允许被评价的设计的变体与新技术设置相竞争,这样混合-V ?? -mathrm{t ?? -结果在搜索过程中指导候选人选择. 【该句原文】On an ASAP7 multiply-accumulate array, AgenticDTCO with 30 system evaluations nearly matches the hypervolume that the same loop with preset rules reaches with 90, with 71.4% less total time, and exceeds a sequential flow with post-search V_{\mathrm{t}} assignment by 28.2%.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Design-technology co-optimization (DTCO) improves system power and performance, but each technology setting requires a costly cell-to-system EDA evaluation. Existing searches select candidates and allocate budgets by preset rules and defer threshold voltage ($V_{\mathrm{t}}$) assignment until after the technology search, so they cannot follow the results as they arrive. We therefore present AgenticDTCO, in which a large language model controller decides in every round which candidates to probe, which cell libraries to complete, and which designs to evaluate. It combines partial cell characterization with in-loop instance-level $V_{\mathrm{t}}$ (iVt) assignment. Partial cell characterization corrects the predictions of a candidate before its library is completed, reducing the power and period prediction errors from 1.60% and 1.14% to below 0.2%. In-loop iVt assignment lets variants of evaluated designs compete with new technology settings, so that mixed-$V_{\mathrm{t}}$ results guide candidate selection during the search. On an ASAP7 multiply-accumulate array, AgenticDTCO with 30 system evaluations nearly matches the hypervolume that the same loop with preset rules reaches with 90, with 71.4% less total time, and exceeds a sequential flow with post-search $V_{\mathrm{t}}$ assignment by 28.2%.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>部分细胞特征在完成库前校正候选人的预测,将功率和周期预测误差从1.60%和1.14%降低到0.2%以下.</dd></div><div><dt>创新点</dt><dd>1. 因此,我们提出AgenticDTCO,其中一个大型语言模型控制器在每个回合中决定哪些候选者可以探索,哪些细胞库可以完成,哪些设计可以进行评估.；2. 它结合了部分细胞特征描述和在loop实例级的V ?? mathrm{t ?? (iVt)分配.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34201v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34201v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.34098v1" target="_blank" rel="noopener">INT4 Is All You Need: A Unified Theory of Computing</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Keyao Zhang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>现代计算硬件支付复合精度-异相税,跨越了刚性IEEE-754浮点岛(FP64,FP32,TF32,FP16,BF16,FP8,FP4,同时使中间精度无法处理并继承了非关联浮点漂移. 【该句原文】Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent. 我们把具有完整证明和明确有效性界限的正式定理与硬件测量分别放在NVIDIA H20,昆仑信 P800,x86_64 AVX-512,和苹果硅上. 【该句原文】Open-source reproduction code and an interactive demonstration are available at https://github.com/z2512690268/allint4_kit and archived at Zenodo DOI 10.5281/zenodo.25429718.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Modern computing hardware pays a compounding precision-heterogeneity tax across rigid IEEE-754 floating-point islands (FP64, FP32, TF32, FP16, BF16, FP8, FP4) while leaving intermediate precisions unaddressable and inheriting non-associative floating-point drift. Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent. We separate formal theorems with complete proofs and explicit validity boundaries from hardware measurements on NVIDIA H20, Kunlunxin P800, x86_64 AVX-512, and Apple Silicon. Open-source reproduction code and an interactive demonstration are available at https://github.com/z2512690268/allint4_kit and archived at Zenodo DOI 10.5281/zenodo.25429718.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Starting from a first-principles study of 4B-704GB large language models (LLMs), this working monograph establishes that a single homogeneous signed 4-bit integer atom (INT4 in [-8,+7]), paired with carry-rounded Radix-16 positional bit-plane slicing, exact fixed-point integer superaccumulation, scalable addressable memory, and a 1-bit feedback wire, serves as a composable universal arithmetic building block across LLM inference, integer-reduced training and zero-drift RLVR/GRPO, arbitrary-precision super-FP64/FP128 scientific computing, elementary transcendental arithmetic, universal function approximation, bit-plane networking (BP-Net/PET-BP-Net), zero-state dark-silicon allocation, coupling-strength bit-plane decoupling, beyond-Softmax sparse variational attention, and Turing-complete control flow -- while optimal bit-width, end-to-end throughput, and system energy remain workload- and implementation-dependent. 我们把具有完整证明和明确有效性界限的正式定理与硬件测量分别放在NVIDIA H20,昆仑信 P800,x86_64 AVX-512,和苹果硅上.</dd></div><div><dt>创新点</dt><dd>摘要未明确列出可提取的方法贡献。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.34098v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.34098v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33878v1" target="_blank" rel="noopener">Matrix Multiplier Unit Based on LUTRAM Memory-Distributed Systolic Arrays on FPGAs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-21</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Jhon Gaitán Aguilar, Paulo C. Cordero Villalobos, Fabián A. Picado García, Luis G. León-Vega 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>由现代深层学习的计算需求所驱动的Systolic数组获得了新的相关性工作负载,其中矩阵操作代表了主导瓶颈. 这项工作提议在一个AMD克里亚 KV260 FPGA平台上评价的同位素阵列的基础上,设计和优化矩阵乘法加速器. 这部作品使用High-Level与Vitis HLS 2023.2的合成来进行寄存器传输级的快速建筑探索. 【该句原文】Starting from an open-source baseline design, four incremental optimizations are systematically evaluated: matrix tiling for scalability, array partitioning for memory hierarchy control, shift-register memory bindings to remove BRAM-induced pipeline stalls, and transfer-loop restructuring with direct accumulation to achieve single-cycle initiation intervals. 最终设计目标为32-QQ32矩阵瓦片并实现6.9-9.7-X的耐久性,使用率为83%DSP和33%LUT. 在通过产出计数实现正常化后,优化后的架构可以使吞吐量超过基线1.5--2.1-X,同时在芯片资源限度内维持更大的32-X32个问题大小.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Systolic arrays have gained renewed relevance driven by the computational demands of modern deep learning workloads, where matrix operations represent a dominant bottleneck. This work proposes the design and optimization of a matrix multiplication accelerator based on a systolic array, evaluated on an AMD Kria KV260 FPGA platform. This work uses High-Level Synthesis with Vitis HLS 2023.2 for rapid architectural exploration at the Register-Transfer Level. Starting from an open-source baseline design, four incremental optimizations are systematically evaluated: matrix tiling for scalability, array partitioning for memory hierarchy control, shift-register memory bindings to remove BRAM-induced pipeline stalls, and transfer-loop restructuring with direct accumulation to achieve single-cycle initiation intervals. The final design targets $32{\times}32$ matrix tiles and achieves a latency of 6.9--9.7~$μ$s at 83\% DSP and 33\% LUT utilization. When normalized by output count, the optimized architecture delivers a $1.5{\times}$--$2.1{\times}$ improvement in throughput over the baseline, while sustaining the larger $32{\times}32$ problem size within on-chip resource limits.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>最终设计目标为32-QQ32矩阵瓦片并实现6.9-9.7-X的耐久性,使用率为83%DSP和33%LUT. 在通过产出计数实现正常化后,优化后的架构可以使吞吐量超过基线1.5--2.1-X,同时在芯片资源限度内维持更大的32-X32个问题大小.</dd></div><div><dt>创新点</dt><dd>1. 这项工作提议在一个AMD克里亚 KV260 FPGA平台上评价的同位素阵列的基础上,设计和优化矩阵乘法加速器.；2. 这部作品使用High-Level与Vitis HLS 2023.2的合成来进行寄存器传输级的快速建筑探索.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33878v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33878v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33741v1" target="_blank" rel="noopener">Bit-Level Characterization of Matrix Arithmetic in Google TPUs and AWS Trainium3</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-20</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Jiayi Wang, Zhichen Zeng, Jingqun Zhang, Ang Li</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>虽然矩阵-乘以单位规定了其投入和产出的浮动点格式,但其内部算术通常不披露。 这种算术在积分宽度,积分顺序和部分结果四舍五入的阶段可能有所不同,这影响了输出比特并进而会影响模型训练和推理. 以前的工作研究了GPU张量核心的内部算术,而常用的以音节-阵列为基础的AI加速器的算术仍然不清楚. 这项工作通过描述代表性的,GoogleTPU系列(v5e,v6e和v7)和AWSTrainium3的特征来填补空白. 从设备上的数值探测器中,我们回收其处理元素的算术微体系结构,并在BF16和FP8格式的指令一级进行比特精确的模型化. 和GPU 张量核心一样,TPU加工元素是点产品单元,但产品较少. 对于BF16,TPU加工元素已经从TPUv5e上的两个四产点产品演化为TPUv6e上的两个四产点产品并演化为TPUv7上的两个八产点产品,而Trainium3一次添加出一个产品,就像被熔化的相乘-相加. 【该句原文】In our evaluation, their BF16 layer error is five to six times lower than that of a Blackwell-style tensor-core unit, mostly because they round to nearest, but no BF16 arithmetic meaningfully changes language-model perplexity (within 0.05%), and their area per FLOP is 1.6x to 3.1x that of the Blackwell-style unit. 【该句原文】For FP8, a TPU v7 processing element adds up to eight products to a running sum of only nine significant bits, while a Trainium3 processing element adds two products to one of 24 bits. TPU v7 算法在模拟 推理时将 GPT-2 的复杂度提高2.2%,而Trainium3 算法则将其保存在面积为 2.1x,每 FLOP 能量为 1.7x.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>While a matrix-multiply unit specifies the floating-point formats of its inputs and outputs, its internal arithmetic is typically not disclosed. This arithmetic can differ in the accumulation width, in the order of accumulation and in the stages at which partial results are rounded, which affects the output bits and can in turn affect model training and inference. Previous work has studied the internal arithmetic of GPU tensor cores, while that of commonly used systolic-array-based AI accelerators remains unclear. This work fills the gap by characterizing representative ones, the Google TPU series (v5e, v6e and v7) and AWS Trainium3. From numerical probes on the devices, we recover the arithmetic microarchitecture of their processing elements and model it bit-exactly at the instruction level for the BF16 and FP8 formats. Like GPU tensor cores, the TPU processing elements are dot-product units, but with fewer products. For BF16, the TPU processing element has evolved from two four-product dot products on TPU v5e to four on TPU v6e and to two eight-product dot products on TPU v7, while Trainium3 adds one product at a time like a fused multiply-add. In our evaluation, their BF16 layer error is five to six times lower than that of a Blackwell-style tensor-core unit, mostly because they round to nearest, but no BF16 arithmetic meaningfully changes language-model perplexity (within 0.05%), and their area per FLOP is 1.6x to 3.1x that of the Blackwell-style unit. For FP8, a TPU v7 processing element adds up to eight products to a running sum of only nine significant bits, while a Trainium3 processing element adds two products to one of 24 bits. The TPU v7 arithmetic raises the perplexity of GPT-2 by 2.2% in emulated inference, while the Trainium3 arithmetic preserves it at 2.1x the area and 1.7x the energy per FLOP.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】In our evaluation, their BF16 layer error is five to six times lower than that of a Blackwell-style tensor-core unit, mostly because they round to nearest, but no BF16 arithmetic meaningfully changes language-model perplexity (within 0.05%), and their area per FLOP is 1.6x to 3.1x that of the Blackwell-style unit.</dd></div><div><dt>创新点</dt><dd>摘要未明确列出可提取的方法贡献。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33741v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33741v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33737v1" target="_blank" rel="noopener">FlowFloor: Flow Matching with Informed Initial Distribution and Curriculum Learning for VLSI Floorplanning</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-20</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Miquel Alberti-Binimelis, Pablo Agustin Martin-Torres, Yilihamujiang Yimamu, Emanuele Parisi 等 14 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>我们引入FlowFloor,为受制约的VLSI底板规划的流量匹配框架,共同生成块位置和形状. 通过构建一个能直接编码设计限制和连接的实例信息源分布,FlowFloor学习了更直的运输轨迹,需要比非信息前作更少的集成步骤. 关键的是,由于这种直率在培训期间一直存在,对最终布局的单步估计仍然可靠,使得一个阶段课程能够直接优化不同的物理设计目标. 差额证实,这在事先得到的信息大大超过高斯和统一的基线。 将快速候选流模型的生成与基于优化的法师的精度对等,FlowFloor在FloorSet-Lite上与英特尔的参考解决方案紧密相匹配,平均总增长只有0.81% HPWL,而地区平均增长为0.08%,同时消除了所有硬约束违规. 最后,我们采用了一个地形多样性衡量标准,以量化结构变化和在HPWL-area帕雷托前沿的候选人才库中保留多样性。 代码和模型权重是公开的.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>We introduce FlowFloor, a flow matching framework for constrained VLSI floorplanning that jointly generates block positions and shapes. By constructing an instance-informed source distribution that directly encodes design constraints and connectivity, FlowFloor learns straighter transport trajectories and requires fewer integration steps than uninformative priors. Crucially, since this straightness persists during training, single-step estimates of the final layout remain reliable, enabling a staged curriculum that directly optimizes differentiable physical-design objectives. Ablations confirm that this informed prior substantially outperforms Gaussian and uniform baselines. Pairing the rapid candidate generation of flow models with the accuracy of an optimization-based legalizer, FlowFloor closely matches Intel&#x27;s reference solutions on FloorSet-Lite, with average increases of only 0.81% in total HPWL and 0.08% in area while eliminating all hard constraint violations. Finally, we introduce a topological diversity metric to quantify structural variation and diversity retention across generated candidate pools spanning HPWL-area Pareto fronts. Code and model weights are publicly available.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>差额证实,这在事先得到的信息大大超过高斯和统一的基线。 将快速候选流模型的生成与基于优化的法师的精度对等,FlowFloor在FloorSet-Lite上与英特尔的参考解决方案紧密相匹配,平均总增长只有0.81% HPWL,而地区平均增长为0.08%,同时消除了所有硬约束违规.</dd></div><div><dt>创新点</dt><dd>1. 我们引入FlowFloor,为受制约的VLSI底板规划的流量匹配框架,共同生成块位置和形状.；2. 最后,我们采用了一个地形多样性衡量标准,以量化结构变化和在HPWL-area帕雷托前沿的候选人才库中保留多样性。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33737v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33737v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.33582v1" target="_blank" rel="noopener">BRACE: Blue/Red Agentic Confidentiality-Enforcing EDA Flow</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-20</span> <span class="tag">cs.AR</span> <span class="tag">cs.CR</span></div>
+            <p class="paper-authors">Kathryn Adiletta, Berk Sunar, Patrick Schaumont</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>人类设计师通常先优化一个芯片用于性能,再增加安全性,同时限制性能影响. 我们引入了BRACE,它使用&quot;蓝色&quot;特工(Blue Agent)实现设计和核查自动化,并将保密执法与&quot;红色&quot;特工(Red Agent)相结合. BRACE通过反复改进智能体式流程,将性能和安全方面的限制纳入其中,该流程将改进设计与安全评价相替代。 我们的流量通过渗漏合同采用正式的规格,允许在设计者与攻击者之间严格区分设计考虑. 渗漏合同可从现有合同的储存库中选择,或利用LLM工具产生出新的合同。 一名红代理对每个蓝团队的设计候选人进行合同衍生的受害人和被试者差异快速测试,并报告确认有违规情况需要修订。 候选人设计在通过快速检查时被接受,如果存在则接受自我组合的边框模型检查,以及性能衡量标准. 我们通过合成一个RISC-V处理器设计来证明BRACE与一个恒定时间合同. 蓝队的分队预测器通过所有功能测试 尚未被红色特工标记为泄露分队结果. BRACE 将&quot;蓝队&quot;提升到一个在间接费用上低于1%CPI的过路预测器. 作为多循环指令的代用,BRACE在固定的四循环乘数设计中没有发现违反,但会捕获出两个故意出漏的变体来确认检查. 对于指令缓存,它发现在被错误预测的分支后丢弃的获取会改变缓存时间,并在改进性能的同时进行修复. 这些结果显示,将安全纳入设计过程的自发 智能体式 流能设计,核实并修复保密泄漏,同时能达到安全目标和性能限制.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Human designers typically optimize a chip for performance first, then add security while limiting the performance impact. We introduce BRACE, which automates design and verification using Blue Agents and integrates confidentiality enforcement with a Red Agent. BRACE integrates performance and security constraints through iterative refinement in an agentic flow that alternates design improvement with security evaluation. Our flow adopts a formal specification through leakage contracts, which allows a strict separation of design concerns between the designer and attacker. The leakage contracts can be chosen from a repository of existing contracts or new ones can be generated using LLM tools. A Red Agent challenges each Blue Team design candidate with a contract-derived victim-and-probe differential fast test and reports confirmed violations for revision. A candidate design is accepted when it passes the fast check, a self-composition bounded model check if it exists, and the performance metrics.
+  We demonstrate BRACE by synthesizing a RISC-V processor design against a constant-time contract. The Blue Team&#x27;s branch predictor passes all functional tests yet is flagged by the Red Agent to leak branch outcomes. BRACE iterates the Blue Team to a passing predictor with less than 1\% CPI overhead. As a proxy for a multi-cycle instruction, BRACE finds no violation in a fixed four-cycle multiplier design, but catches two deliberately leaky variants to confirm the check. For the instruction cache, it finds that a fetch discarded after a mispredicted branch changes cache timing, and repairs it while improving performance. These results show that an autonomous Agentic flow that integrates security into the design process can design, verify, and fix confidentiality leaks, while meeting security goals and performance constraints.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对于指令缓存,它发现在被错误预测的分支后丢弃的获取会改变缓存时间,并在改进性能的同时进行修复. 这些结果显示,将安全纳入设计过程的自发 智能体式 流能设计,核实并修复保密泄漏,同时能达到安全目标和性能限制.</dd></div><div><dt>创新点</dt><dd>1. 人类设计师通常先优化一个芯片用于性能,再增加安全性,同时限制性能影响.；2. 我们引入了BRACE,它使用&quot;蓝色&quot;特工(Blue Agent)实现设计和核查自动化,并将保密执法与&quot;红色&quot;特工(Red Agent)相结合.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.33582v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.33582v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-22T15:33+08:00">2026-12-22 15:33</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
