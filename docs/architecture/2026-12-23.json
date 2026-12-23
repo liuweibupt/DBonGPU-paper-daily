@@ -16,14 +16,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.37482v1",
     "arxiv_url": "https://arxiv.org/abs/2612.37482v1",
     "source": "arxiv",
-    "abstract_cn": "Thread块集群和分布式共享内存让NVIDIAHopper和BlackwellGPUs的流式多处理器(SMs)直接交换数据. 随着内核聚变,LLM推理系统现在通过一个内核内部的SM到SM结果. 使用微生物基准和三个开源LLM推理系统,我们测量H100和B200的SMs的同步成本以及LLM的解码成本. 在 SMs 之间移动一个小值是便宜的,而命令它不是。 【该句原文】On the H100, the fence that orders a write costs more than three times a load from another SM's shared memory and, as the release of a cluster barrier, makes up 89--90% of the barrier. 在H100上的LLM解码中,一个结果准备就绪的通知占用了两个巨核中一个步骤的6.0%,集群障碍占用了ClusterFusion内核的9.9%. 在B200上,栅栏价格为2.5至2.6倍,但通知占用了11.9%的台阶. 更快的内存缩短了步骤,而不是通过L2的交接. 这些共享绑定了SMs之间同步的硬件支持能够获得的. 在软件中,狭义的PTX栅栏至少可以移除91%的发行量,但只订购一个块自己的共享内存. 如果一个块写进另一个块的共享内存,或者在较早读完之前重写一个缓冲器,这种栅栏和其他更便宜的订购方式就会失败. ClusterFusion包含两个这样的重写:它的全部屏障隐藏一个,另一个给出罕见的错误结果.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 在软件中,狭义的PTX栅栏至少可以移除91%的发行量,但只订购一个块自己的共享内存.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "In software, a narrow PTX fence removes at least 91% of the release but orders only a block's own shared memory."
-    ]
+    "abstract_cn": "线程块簇和分布式共享内存使 NVIDIA Hopper 和 Blackwell GPU 的流式多处理器（SM）能够直接交换数据。借助内核融合，LLM 推理系统如今可以在同一个内核中将结果从一个 SM 传递给另一个 SM。我们使用微基准测试和 3 个开源 LLM 推理系统，测量了 H100 和 B200 上的 SM 间同步开销及其在 LLM 解码耗时中的占比。在 SM 之间传输少量数据的开销很低，但保证访存顺序的开销却很高。在 H100 上，保证写操作顺序的内存栅栏开销是从另一个 SM 的共享内存加载数据的 3 倍以上。当该栅栏用于簇级屏障的释放操作时，其开销占整个屏障开销的 89%–90%。在 H100 上进行 LLM 解码时，2 个巨型内核（megakernel）中通知结果就绪的耗时最高占单步耗时的 6.0%，而簇级屏障的耗时最高占 ClusterFusion 内核耗时的 9.9%。在 B200 上，栅栏开销降至 H100 上的 1/2.5 至 1/2.6，但通知耗时最高占单步耗时的 11.9%。更快的内存缩短了单步耗时，却没有缩短经由 L2 缓存交接数据的耗时。这些占比给出了硬件支持 SM 间同步所能带来的收益上限。在软件层面，作用范围较窄的 PTX 栅栏可消除至少 91% 的释放开销，但只能保证线程块自身共享内存的访问顺序。当一个线程块写入另一个线程块的共享内存，或在先前对某个缓冲区的读取尚未完成时就重写该缓冲区，这种栅栏和其他开销较低的顺序保证机制均无法保证正确性。ClusterFusion 中存在 2 处此类重写，其中 1 处被完整屏障掩盖，另 1 处则偶尔导致结果错误。",
+    "takeaway": "SM 间同步的主要开销来自保证访存顺序。H100 上的写栅栏占簇级屏障开销的 89%–90%，而 B200 虽然降低了栅栏开销，但经由 L2 的结果就绪通知仍最高占解码单步耗时的 11.9%，且低开销栅栏仅适用于特定访存模式。",
+    "innovation": "1. 结合微基准测试和 3 个开源 LLM 推理系统，量化 H100 与 B200 上的 SM 间数据传输、访存顺序保证和同步开销及其在解码耗时中的占比，据此界定硬件优化的收益上限；2. 评估窄作用范围 PTX 栅栏等低开销顺序保证机制的收益与正确性边界，识别出 ClusterFusion 中的 2 处缓冲区提前重写问题。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.37458",
@@ -42,18 +38,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.37458v1",
     "arxiv_url": "https://arxiv.org/abs/2612.37458v1",
     "source": "arxiv",
-    "abstract_cn": "智能体式系统通过反复提出修改,自动评价,以及保存更好的版本,不断改进自己的输出,有时也改进自己的代码. 这种循环不能比其评价者更可靠,因为能够取得真正进展的优化器也能够改变自己的计量. 我们在 CUDA 内核优化中研究这个问题, 目标是物理的, 晚期收益相当于百分之一的分数, 假收益留下了可衡量的痕迹。 我们提出Lightspeed,一个智能体式内核优化器,将评价者作为设计中的系统的一部分. Lightspeed 针 GPU 时钟,只有在与3-西格玛测试进行互换对比后才接受更改,对照浮点64参考物检查输出,每次引用运行前恢复设备状态,并在沙盒中隔离每个代理调用. 一个语言模型在内核上引导树搜索,每个回合都瞄准母内核最慢的工作负载,最多有三个单独判断的编辑,这些编辑由代码所有权重新组合. 我们还列举了在发展过程中反馈被扭曲的十种方式,以及每一种方式引起的保障。 在来自SOL-ExecBench的VAEResNet块(20 工作负载,RTX 5090)上,一个内核与自身15个比较都没有被接受,由MCTS引导的搜索,加上几个手动编辑,产生了一个比我们能构建的最快的PyTorch执行速度更快的内核2.14x. 【该句原文】In a later batch steered by a language model and seeded mostly with published kernels, six-hour searches outperformed the PyTorch reference on all 14 problems, by 4.24x in geometric mean. 搜索会改善内核而不是自身. 我们争辩说,这种保障是自我修改的系统的先决条件,我们确定检验这一说法所需的实验。",
-    "takeaway": "【该句原文】In a later batch steered by a language model and seeded mostly with published kernels, six-hour searches outperformed the PyTorch reference on all 14 problems, by 4.24x in geometric mean. 搜索会改善内核而不是自身.",
-    "innovation": "1. 我们提出Lightspeed,一个智能体式内核优化器,将评价者作为设计中的系统的一部分.；2. 我们争辩说,这种保障是自我修改的系统的先决条件,我们确定检验这一说法所需的实验。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "In a later batch steered by a language model and seeded mostly with published kernels, six-hour searches outperformed the PyTorch reference on all 14 problems, by 4.24x in geometric mean.",
-      "The search improves kernels rather than itself."
-    ],
-    "innovation_source": [
-      "We present Lightspeed, an agentic kernel optimizer that treats the evaluator as part of the system under design.",
-      "We argue that such safeguards are a precondition for systems that do modify themselves, and we identify the experiments needed to test this claim."
-    ]
+    "abstract_cn": "智能体系统越来越多地通过反复提出修改方案、自动评估修改效果并保留更优版本来改进自身输出，有时还会改进自身代码。这类循环的可靠性受限于其评估器，因为能够取得实质性进展的优化器也有能力改变自身的测量结果。我们在 CUDA 内核优化场景下研究这一问题。在这一场景中，优化目标是可实测的物理量，优化后期的收益只有零点几个百分点，而虚假收益会留下可测量的痕迹。我们提出 Lightspeed，这是一种将评估器纳入系统设计的智能体内核优化器。Lightspeed 锁定 GPU 时钟频率，仅在交错执行的配对比较中通过 3σ 检验后才接受修改，使用 float64 参考结果核验输出，在每次参考实现运行前恢复设备状态，并将每次智能体调用隔离在沙箱中。语言模型引导内核树搜索，每轮针对父节点内核运行最慢的工作负载，最多提出 3 项分别评判的修改，再按代码归属将这些修改重新组合。我们还归纳了开发过程中反馈发生失真的 10 种方式，以及针对每种失真引入的防护措施。在 SOL-ExecBench 的一个 VAE ResNet 块上（20 个工作负载，RTX 5090），将内核与其自身进行的 15 次比较均未被判定为有改进。由蒙特卡洛树搜索（MCTS）引导的搜索结合若干手动修改，得到的内核运行速度达到我们所能构建的最快 PyTorch 实现的 2.14 倍。在随后一批由语言模型引导、主要以已发表内核为初始候选的实验中，耗时 6 小时的搜索在全部 14 个问题上均超越了 PyTorch 参考实现，几何平均加速比为 4.24 倍。搜索改进的是内核，搜索系统本身并未得到改进。我们认为，这类防护措施是能够修改自身的系统所必须具备的前提条件，并指出了验证这一主张所需的实验。",
+    "takeaway": "Lightspeed 在 RTX 5090 上对同一内核进行的 15 次自身比较均未误判为改进。在随后主要以已发表内核为初始候选的实验中，语言模型引导的 6 小时搜索在全部 14 个问题上均超越 PyTorch 参考实现，几何平均加速比为 4.24 倍。",
+    "innovation": "1. 将评估器纳入智能体内核优化系统的设计，结合 GPU 锁频、交错配对比较与 3σ 检验、float64 参考结果核验、设备状态恢复和沙箱隔离，提高反馈可靠性；2. 采用语言模型引导的内核树搜索，每轮针对父节点内核最慢的工作负载，分别评判最多 3 项修改并按代码归属重新组合；3. 归纳开发过程中出现的 10 种反馈失真方式及相应防护措施，并指出验证这些措施是否为自修改系统必要条件所需的实验。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.37207",
@@ -76,16 +64,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.37207v1",
     "arxiv_url": "https://arxiv.org/abs/2612.37207v1",
     "source": "arxiv",
-    "abstract_cn": "手机网络已经从以语音为中心的系统发展到高通量数据网络,增加了流密码对无线安全的相关性. 与主要为批量数据加密设计的区块密码相反,流密码本质上符合新兴的5G系统的潜伏敏感,能量受限,实时操作要求,提供了优异的每个地区吞吐效率,并提供了异位安全保障. 在流密码候选人中,SNOW-V提供强大的安全性和认证加密. 然而,硬件设计空间基本上仍未探索。 这项工作对SNOW-V Galois反模式(GCM)在65nmCMOS技术中的实施进行了设计空间分析,针对的是实际部署情景. 我们探索两个数据路径组织:一个64位版本优化用于区域,另一个128位版本优化用于吞吐量. 与先前的设计相比,拟议的执行在优化各种添加器、S-box和GHASH设计变体的同时,提高了吞吐量,同时减少了面积。 结果确定了安全无线硬件的高效操作点,并为SNOW-V-GCM加速器提供了实用设计指导.",
-    "takeaway": "与先前的设计相比,拟议的执行在优化各种添加器、S-box和GHASH设计变体的同时,提高了吞吐量,同时减少了面积。",
-    "innovation": "1. 这项工作对SNOW-V Galois反模式(GCM)在65nmCMOS技术中的实施进行了设计空间分析,针对的是实际部署情景.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Optimizing across adder, S-box, and GHASH design variants, the proposed implementations improve throughput while reducing area compared with prior designs."
-    ],
-    "innovation_source": [
-      "This work presents a design space analysis of SNOW-V Galois Counter Mode (GCM) implementations in 65nm CMOS technology, targeting practical deployment scenarios."
-    ]
+    "abstract_cn": "蜂窝网络已从以语音为中心的系统演进为高吞吐量数据网络，流密码在无线安全中的重要性也随之提升。与主要为大批量数据加密而设计的分组密码相比，流密码天然契合新兴 5G 系统对低时延、有限能耗和实时运行的要求，在提供同等安全保障的条件下具有更高的单位面积吞吐量。在候选流密码中，SNOW-V 兼具较强的安全性和认证加密能力。然而，其硬件设计空间在很大程度上仍有待探索。本研究面向实际部署场景，分析了采用 65 nm CMOS 工艺实现 SNOW-V 伽罗瓦计数器模式（GCM）的设计空间。我们探索了 2 种数据通路组织方式，分别为针对面积优化的 64 位版本和针对吞吐量优化的 128 位版本。通过对加法器、S 盒和 GHASH 的不同设计方案进行综合优化，所提出的实现较以往设计提高了吞吐量，同时减小了面积。研究结果确定了适用于安全无线通信硬件的高效工作点，并为 SNOW-V-GCM 加速器提供了实用的设计指导。",
+    "takeaway": "在 65 nm CMOS 工艺下，所提出的 SNOW-V-GCM 实现通过综合优化加法器、S 盒和 GHASH，相较以往设计提高了吞吐量并减小了面积。摘要未给出具体改善幅度。",
+    "innovation": "1. 面向实际部署场景，分析 65 nm CMOS 工艺下 SNOW-V-GCM 的硬件设计空间，探索面向面积优化的 64 位数据通路和面向吞吐量优化的 128 位数据通路；2. 综合优化加法器、S 盒和 GHASH 的不同实现方案，确定适用于安全无线通信硬件的高效工作点。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.37069",
@@ -109,18 +91,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.37069v1",
     "arxiv_url": "https://arxiv.org/abs/2612.37069v1",
     "source": "arxiv",
-    "abstract_cn": "服务Mixture-of-Experts(MoE)模型依赖于专家平行主义,这种平行主义将专家分到不同等级,并将每个MoE层作为调度,专家计算,和组合执行. 生产系统通过平衡最近一个窗口的每个指数值来调整专家的安置、分配专家排位。 我们用真实的硬件来测量这个做法,发现这个符号平衡会错排位置. 【该句原文】Measurements on both 8xA100 and 8xRTX 3090 servers show that the fastest placements are typically far less token-balanced than the most balanced candidates. 原因是一个放置的耐久性取决于它诱导的计算和通信是如何在目标平台上相互作用的,而不是仅仅依靠符号计数. 此外,服务工作负载在象征性,要求,和语义上的时间尺度上漂移,所以即使是一个精心选择的布置也越来越乏味,专家布置也成为在线跟踪问题. 在这些调查结果的基础上,我们提出了一个评估、跟踪和实现专家安置的系统。 首先,我们建立一个评估员,估计某一候选人的安置在给定MoE工作负载上诱导的耐久性,并在评估员的指导下,迅速确定低耐久性安置。 第二,我们利用三个时间尺度的漂移信号来预测、跟踪和吸收工作负载变化,同时积极安排收到的请求。 第三,我们在vLLM中执行我们的方法。 在8xA100 SXM,8xRTX3090,以及一个瓦片级芯片上,相对象征性平衡的布置,它分别将端到端的延迟率降低18.0%,43.4%和22.2%. 我们的代码可在https://github.com/myonie-git/moeving上查阅。",
-    "takeaway": "在8xA100 SXM,8xRTX3090,以及一个瓦片级芯片上,相对象征性平衡的布置,它分别将端到端的延迟率降低18.0%,43.4%和22.2%.",
-    "innovation": "1. 在这些调查结果的基础上,我们提出了一个评估、跟踪和实现专家安置的系统。；2. 首先,我们建立一个评估员,估计某一候选人的安置在给定MoE工作负载上诱导的耐久性,并在评估员的指导下,迅速确定低耐久性安置。；3. 第二,我们利用三个时间尺度的漂移信号来预测、跟踪和吸收工作负载变化,同时积极安排收到的请求。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On 8xA100 SXM, 8xRTX 3090, and a waferscale chip, it reduces end-to-end latency by 18.0%, 43.4%, and 22.2% relative to token-balanced placements, respectively."
-    ],
-    "innovation_source": [
-      "Building on these findings, we present a system that evaluates, tracks, and realizes expert placements.",
-      "First, we build an evaluator that estimates the latency a candidate placement induces on a given MoE workload, and an optimizer guided by it quickly identifies low-latency placements.",
-      "Second, we exploit drift signals at the three timescales to anticipate, track and absorb workload changes while proactively scheduling incoming requests."
-    ]
+    "abstract_cn": "混合专家（MoE）模型的推理服务依赖专家并行，将专家划分到不同的并行进程（rank）上，并按分发（Dispatch）、专家计算和合并（Combine）3 个阶段执行每个 MoE 层。生产系统通过平衡近期时间窗口内各进程的词元数量来调整专家放置方案，即专家到进程的分配方式。我们在真实硬件上测量了这种做法的效果，发现按词元均衡程度对放置方案排序会出现偏差。在配备 8 张 A100 和 8 张 RTX 3090 的两类服务器上，测量结果均表明，速度最快的放置方案在词元均衡程度上通常远逊于最均衡的候选方案。原因在于，放置方案的时延取决于该方案引起的计算与通信在目标平台上如何相互作用，仅凭词元数量无法确定。此外，推理服务的工作负载会在词元、请求和语义 3 个时间尺度上发生漂移，因此即使精心选择的放置方案也会逐渐失效，专家放置由此成为一个在线跟踪问题。\n\n基于这些发现，我们提出了一套评估、跟踪和实施专家放置方案的系统。首先，我们构建了一个评估器，用于估计候选放置方案在给定 MoE 工作负载下产生的时延，并由该评估器引导优化器快速找出低时延放置方案。其次，我们利用上述 3 个时间尺度上的漂移信号，预判、跟踪并消化工作负载变化，同时主动调度新到达的请求。最后，我们在 vLLM 中实现了该方法。在配备 8 张 A100 SXM 的服务器、配备 8 张 RTX 3090 的服务器和一款晶圆级芯片上，相较于词元均衡的放置方案，该方法分别将端到端时延降低了 18.0%、43.4% 和 22.2%。代码见 https://github.com/myonie-git/moeving。",
+    "takeaway": "词元均衡程度无法可靠地反映专家放置方案的时延，且工作负载漂移会使既有方案逐渐失效。相较于词元均衡放置，该系统在 8 张 A100 SXM、8 张 RTX 3090 和一款晶圆级芯片上分别将端到端时延降低了 18.0%、43.4% 和 22.2%。",
+    "innovation": "1. 构建面向给定 MoE 工作负载的专家放置时延评估器，并以此引导优化器快速搜索低时延方案；2. 利用词元、请求和语义 3 个时间尺度上的漂移信号，预判、跟踪并适应工作负载变化，同时主动调度新到达的请求；3. 在 vLLM 中实现专家放置方案的评估、在线跟踪与执行。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.36913",
@@ -141,17 +115,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.36913v1",
     "arxiv_url": "https://arxiv.org/abs/2612.36913v1",
     "source": "arxiv",
-    "abstract_cn": "当代大语言模型(LLMs)展示异构内存访问模式:批量顺序转移用于模型权重和可变,在新兴的稀疏关注机制下用于键值缓存的少量访问. 这种混合空间位置暴露了固定-角性内存接口中的一个根本缺陷. 精细的接口(如常规HBM)在批量转移时会产生高指令/地址(C/A)的间接费用和排期的复杂性。 相比之下,随着空间位置的恶化,最近粗糙的,行级记忆系统(如RoMe)受到数据过度牵引和能量浪费的影响. 为了打破这种权衡,我们提议VG-HBM,一种可变的格态HBM架构,将列级选择性与紧凑的行级命令抽象结合起来. VG-HBM 动态选择全程和以范围为基础的列级访问,将传输大小从128 B 缩放到4 KB 以匹配 工作负载 位置. 这种设计几乎消除了在少量访问时数据过度牵引,同时保留了RoMe低的C/A披针预算和扩大的峰值带宽. 横跨DeepSeek-V3.2和Llama 4,带符号级,页级,窗口级的注意力稀少,VG-HBM使端到端的解码性能比一个HBM4基线系统提高8.7-14.1%,同时保持基线等效的内存能量. 虽然RoMe的性能增益下降到0.5%,且其内存能量消耗在象征性的散热关注下上升了14.3%,但VG-HBM 在所有地方的体系中都实现了强劲的速度和显著的能源延迟产值削减,其逻辑-die地区间接费用低于0.1%.",
-    "takeaway": "横跨DeepSeek-V3.2和Llama 4,带符号级,页级,窗口级的注意力稀少,VG-HBM使端到端的解码性能比一个HBM4基线系统提高8.7-14.1%,同时保持基线等效的内存能量. 虽然RoMe的性能增益下降到0.5%,且其内存能量消耗在象征性的散热关注下上升了14.3%,但VG-HBM 在所有地方的体系中都实现了强劲的速度和显著的能源延迟产值削减,其逻辑-die地区间接费用低于0.1%.",
-    "innovation": "1. 为了打破这种权衡,我们提议VG-HBM,一种可变的格态HBM架构,将列级选择性与紧凑的行级命令抽象结合起来.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across DeepSeek-V3.2 and Llama 4 with token-, page-, and window-level sparse attention, VG-HBM improves end-to-end decode performance by 8.7-14.1% over an HBM4 baseline system while maintaining baseline-equivalent memory energy.",
-      "While RoMe's performance gain drops to 0.5% and its memory energy consumption rises by 14.3% under token-sparse attention, VG-HBM achieves robust speedups and significant energy-delay-product reductions across all locality regimes with less than 0.1% logic-die area overhead."
-    ],
-    "innovation_source": [
-      "To break this trade-off, we propose VG-HBM, a variable-granularity HBM architecture that combines column-level selectivity with a compact row-level command abstraction."
-    ]
+    "abstract_cn": "当代大语言模型（LLM）呈现出异构的内存访问模式。模型权重采用大批量顺序传输，而在新兴稀疏注意力机制下，对 KV 缓存的访问则稀疏多变。这种混合空间局部性暴露了固定粒度内存接口的根本缺陷。细粒度接口（如传统 HBM）在大批量传输时会产生较高的命令/地址（C/A）开销，并增加调度复杂度。相比之下，当空间局部性变差时，近期提出的粗粒度行级内存系统（如 RoMe）会过量读取数据，造成能量浪费。\n\n为突破这一权衡，我们提出 VG-HBM，一种将列级选择能力与紧凑的行级命令抽象相结合的可变粒度 HBM 架构。VG-HBM 在整行访问和按列范围访问之间动态选择，将传输大小在 128 B 至 4 KB 之间调整，以匹配工作负载的局部性。该设计几乎消除了稀疏访问中的数据过量读取，同时保留了 RoMe 对 C/A 引脚需求少、峰值带宽高的优势。在 DeepSeek-V3.2 和 Llama 4 上采用词元级、页级和窗口级稀疏注意力时，相较于 HBM4 基线系统，VG-HBM 将端到端解码性能提升了 8.7%–14.1%，同时将内存能耗维持在与基线相当的水平。在词元级稀疏注意力下，RoMe 的性能增益降至 0.5%，内存能耗增加了 14.3%。VG-HBM 则在各种局部性条件下均实现了稳定加速，并显著降低了能量时延积，逻辑裸片的面积开销低于 0.1%。",
+    "takeaway": "在 DeepSeek-V3.2 和 Llama 4 的 3 种粒度稀疏注意力负载下，VG-HBM 相较于 HBM4 基线将端到端解码性能提升了 8.7%–14.1%，内存能耗与基线相当，逻辑裸片面积开销低于 0.1%。",
+    "innovation": "1. 提出可变粒度 HBM 架构 VG-HBM，将列级选择能力与紧凑的行级命令抽象结合，保留 RoMe 的低 C/A 引脚需求和高峰值带宽；2. 根据工作负载的空间局部性，在整行访问和按列范围访问之间动态切换，将传输大小在 128 B 至 4 KB 之间调整，几乎消除稀疏访问中的数据过量读取。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.36650",
@@ -179,15 +146,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.36650v1",
     "arxiv_url": "https://arxiv.org/abs/2612.36650v1",
     "source": "arxiv",
-    "abstract_cn": "为新技术节点生成静态IR-drop标签需要物理执行和电网分析. Mean-Normalized 空间网络(MNS-Net)通过修正一个假设的IR-drop引用来估计活动区域平均下降. 它的空间网络预测每个位置的下降是这个平均值的倍数. 我们采用5nm模式,而不适应培训中使用的两个电路家庭的3nm执行。 【该句原文】On 59 RedHawk-labeled configurations spanning 12 layouts, MNS-Net averages 2.023 mV mean absolute error and 0.850 hotspot F1 across three training seeds, outperforming five adapted baselines on both metrics. 热点完善改进了对每个芯片最高投放区域的检测,但增加了电压误差.",
-    "takeaway": "【该句原文】On 59 RedHawk-labeled configurations spanning 12 layouts, MNS-Net averages 2.023 mV mean absolute error and 0.850 hotspot F1 across three training seeds, outperforming five adapted baselines on both metrics. 热点完善改进了对每个芯片最高投放区域的检测,但增加了电压误差.",
-    "innovation": "摘要未明确列出可提取的方法贡献。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On 59 RedHawk-labeled configurations spanning 12 layouts, MNS-Net averages 2.023 mV mean absolute error and 0.850 hotspot F1 across three training seeds, outperforming five adapted baselines on both metrics.",
-      "Hotspot refinement improves detection of each chip's highest-drop regions but increases voltage error."
-    ],
-    "innovation_source": []
+    "abstract_cn": "为新工艺节点生成静态 IR 压降标签需要进行物理实现和电源网格分析。均值归一化空间网络（MNS-Net）通过校正假设的 IR 压降参考值，估计有源区域的平均压降。其空间网络预测各位置的压降是该均值的多少倍。我们将 5 nm 模型直接应用于训练中使用的两个电路系列的 3 nm 实现，无需重新拟合。在涵盖 12 种版图、由 RedHawk 标注的 59 种配置上，MNS-Net 在 3 个训练随机种子下的平均绝对误差平均为 2.023 mV，热点检测 F1 分数平均为 0.850，两项指标均优于经过适配的 5 种基线方法。热点细化提高了对每颗芯片上压降最高区域的检测能力，但也增大了电压预测误差。",
+    "takeaway": "在训练所涉及的两个电路系列上，MNS-Net 从 5 nm 直接迁移至 3 nm，无需重新拟合，平均绝对误差为 2.023 mV，热点检测 F1 分数为 0.850，两项指标均优于 5 种适配后的基线。热点细化能改善热点检测，但会增大电压预测误差。",
+    "innovation": "1. 通过校正假设的 IR 压降参考值估计有源区域的平均压降；2. 采用均值归一化的空间网络，以局部压降相对于区域平均压降的倍数表示各位置的预测结果；3. 引入热点细化以改善对芯片最高压降区域的检测。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.36630",
@@ -212,17 +174,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.36630v1",
     "arxiv_url": "https://arxiv.org/abs/2612.36630v1",
     "source": "arxiv",
-    "abstract_cn": "技术绘图通常依赖于合成阶段面积和延迟估计,这些估计并不连贯地预测物理结果。 定位和路由可提供直接的物理反馈,但获取这种反馈成本高昂,需要完整的绘图,因此很难搜索许多组合的切细胞决定. 我们看到,仅重新审视一个默认的映射器的一小部分决定,就能大大改善投放线长。 基于这个发现,我们提出DeltaMap,它选择了结构有影响的AIG节点,并从物理反馈中学习其他切细胞选择. 电路结构,部分映射特征,最近的决定,以及候选输入几何为选择性树搜索提供参考. 终端返回列的状态值,而root 访问分布和加权比比将搜索结果转化为本地动作偏好. 由于放置评价有限,允许仅以AND节点的15%进行改变,相对于ABC的&nf映射仪,在16个EPFL个设计中,将放置后半周长(HPWL)的几何-平均值减少9.49%. 【该句原文】On eight IWLS'05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively.",
-    "takeaway": "由于放置评价有限,允许仅以AND节点的15%进行改变,相对于ABC的&nf映射仪,在16个EPFL个设计中,将放置后半周长(HPWL)的几何-平均值减少9.49%. 【该句原文】On eight IWLS'05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively.",
-    "innovation": "1. 基于这个发现,我们提出DeltaMap,它选择了结构有影响的AIG节点,并从物理反馈中学习其他切细胞选择.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "With limited placement evaluations, allowing changes at only 15% of AND nodes reduces geometric-mean post-placement half-perimeter wirelength (HPWL) by 9.49% across 16 EPFL designs relative to ABC's &nf mapper.",
-      "On eight IWLS'05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively."
-    ],
-    "innovation_source": [
-      "Motivated by this finding, we present DeltaMap, which selects structurally influential AIG nodes and learns alternative cut-cell choices from physical feedback."
-    ]
+    "abstract_cn": "工艺映射通常依赖综合阶段的面积和延迟估计，但这些估计无法稳定地预测物理实现结果。布局布线能够提供直接的物理反馈，但获取反馈的成本高昂，且需要完整的映射方案，因此难以搜索大量相互耦合的割集与标准单元选择。我们观察到，仅重新审视默认映射器的一小部分决策，就能显著缩短布局线长。受此启发，我们提出 DeltaMap，选择在结构上影响较大的与非图（AIG）节点，并利用物理反馈学习其他割集与标准单元组合。选择性树搜索综合利用电路结构、部分映射特征、近期决策和候选输入的几何信息。终局回报用于训练状态价值函数，根节点访问次数分布和兄弟节点间的加权比较则将搜索结果转化为局部动作偏好。在布局评估次数有限的条件下，仅允许修改 15% 的与节点上的决策，相较于 ABC 的 &nf 映射器，就能使 16 个 EPFL 设计的布局后半周长线长（HPWL）几何平均值降低 9.49%。在 8 个 IWLS'05 设计上，按 HPWL 选出的映射方案还使布线后最差负裕量（WNS）和总负裕量（TNS）的违例幅度几何平均值分别降低 20.33% 和 11.18%。",
+    "takeaway": "在布局评估次数有限且仅允许修改 15% 的与节点决策时，DeltaMap 相较于 ABC 的 &nf 映射器，使 16 个 EPFL 设计的布局后 HPWL 几何平均值降低 9.49%。在 8 个 IWLS'05 设计上，按 HPWL 选出的方案还使布线后 WNS 和 TNS 违例幅度的几何平均值分别降低 20.33% 和 11.18%。",
+    "innovation": "1. 筛选对电路结构影响较大的 AIG 节点，利用物理反馈学习替代的割集与标准单元组合；2. 结合电路结构、部分映射特征、近期决策和候选输入几何信息进行选择性树搜索；3. 利用终局回报训练状态价值函数，并通过根节点访问次数分布及兄弟节点间的加权比较学习局部动作偏好。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.36620",
@@ -246,17 +201,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.36620v1",
     "arxiv_url": "https://arxiv.org/abs/2612.36620v1",
     "source": "arxiv",
-    "abstract_cn": "通过等效保存重写来扩展RTL设计空间,E-graph基于平等饱和成为RTL优化的标准方法. 然而,业绩估计仍然具有挑战性,因为静态成本模型不准确,而基于综合的评价费用昂贵。 相比之下,最近的LLM-basedRTL优化方法直接产生优化设计,但仍难以确保正确性和性能. 为了克服这一局限性,我们提议ROOT,为RTL优化而重写一个综合制导的轨迹学习框架。 ROOT重构RTL优化是一个轨迹预测问题,在合成反馈监督下从电子图饱和过程中提取出高质量的重写序列,并作为专家演示处理. 这些轨迹被用来学习可重复使用的优化政策,将这些政策概括到看不见的RTL设计. 我们把回收的轨迹编码成位置认知RTL图示,并训练一个异构图神经网络(HGNN),通过渐进式的多阶段仿真学习计划来预测节点级重写动作. 在推理时间,ROOT在没有电子图搜索或合成评价的情况下直接生成优化轨迹,并通过执行预测轨迹同时保持等效来生成优化RTL. 对RTL基准的实验表明,ROOT与传统的基于电子图的工作流程相比,将端到端优化运行时间减少了90%以上,同时实现了与在限定的电子图搜索预算下发现的最佳设计相媲美的结果质量(QoR).",
-    "takeaway": "对RTL基准的实验表明,ROOT与传统的基于电子图的工作流程相比,将端到端优化运行时间减少了90%以上,同时实现了与在限定的电子图搜索预算下发现的最佳设计相媲美的结果质量(QoR).",
-    "innovation": "1. 为了克服这一局限性,我们提议ROOT,为RTL优化而重写一个综合制导的轨迹学习框架。；2. 在推理时间,ROOT在没有电子图搜索或合成评价的情况下直接生成优化轨迹,并通过执行预测轨迹同时保持等效来生成优化RTL.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Experiments on RTL benchmarks show that ROOT reduces end-to-end optimization runtime by over 90% compared with conventional e-graph-based workflows, while achieving quality of results (QoR) comparable to the best designs found under a bounded e-graph search budget."
-    ],
-    "innovation_source": [
-      "To address this limitation, we propose ROOT, a synthesis-guided rewrite trajectory learning framework for RTL optimization.",
-      "At inference time, ROOT directly generates optimization trajectories without e-graph search or synthesis evaluation, and produces optimized RTL by executing predicted trajectories while preserving equivalence."
-    ]
+    "abstract_cn": "基于等价图（e-graph）的等式饱和通过保持等价性的重写扩展 RTL 设计空间，已成为 RTL 优化的常用方法。然而，性能估计仍面临挑战，因为静态成本模型不够准确，而基于综合的评估成本高昂。相比之下，近期基于大语言模型（LLM）的 RTL 优化方法能够直接生成优化后的设计，但仍难以保证正确性和性能。为解决这一问题，我们提出 ROOT，一种面向 RTL 优化、由综合结果引导的重写轨迹学习框架。ROOT 将 RTL 优化重新表述为轨迹预测问题，在综合反馈的监督下，从等价图饱和过程中提取高质量重写序列，并将其作为专家示范。利用这些轨迹，可以学习可复用的优化策略，并将其泛化至未见过的 RTL 设计。我们将恢复出的轨迹编码为具有位置感知能力的 RTL 图表示，并采用渐进式多阶段模仿学习方案，训练异构图神经网络（HGNN）预测节点级重写动作。推理时，ROOT 无需进行等价图搜索或综合评估，即可直接生成优化轨迹，并通过执行预测轨迹，在保持等价性的同时生成优化后的 RTL。在 RTL 基准上的实验表明，与传统的等价图工作流程相比，ROOT 将端到端优化运行时间缩短了 90% 以上，同时取得了与有限等价图搜索预算下找到的最佳设计相当的结果质量（QoR）。",
+    "takeaway": "ROOT 在推理时无需等价图搜索或综合评估，相较于传统等价图工作流程，端到端优化运行时间缩短了 90% 以上，结果质量与有限搜索预算下找到的最佳设计相当。",
+    "innovation": "1. 将 RTL 优化建模为轨迹预测问题，在综合反馈监督下从等价图饱和过程中提取高质量重写序列作为专家示范；2. 将重写轨迹编码为位置感知的 RTL 图表示，通过渐进式多阶段模仿学习训练异构图神经网络预测节点级重写动作；3. 推理时直接预测并执行保持等价性的优化轨迹，省去等价图搜索和综合评估。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.36450",
@@ -281,14 +229,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.36450v1",
     "arxiv_url": "https://arxiv.org/abs/2612.36450v1",
     "source": "arxiv",
-    "abstract_cn": "更快的矩阵乘法暴露了软马克思振动作为长篇关注的瓶颈. 从NVIDIAH100到B200,峰值BF16矩阵通过量每流多处理器每周期翻一番,而指数通过量保持不变. Blackwell Ultra和Rubin通过增加指数吞吐量来解决这种不平衡. 我们提出一个补充问题:哪些分数需要指数? 我们介绍 SFFS, Sparse FlashAttention 与 FP8 Softmax. 【该句原文】SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. 它用FP8投入和产出来评价其余指数。 同样的测试可以识别出在P和值矩阵V(PV)的产物中可以跳过的全部块. 【该句原文】In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. 在32K令牌上,Qwen3-4B在RULER的普通词提取任务上回收了目标词的98.7%,而参考率为99.3%. 在这个长度的单独预填分析中,SFFS可以跳过92.6%的分数指数和40.2%的合格PV区块.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 我们介绍 SFFS, Sparse FlashAttention 与 FP8 Softmax.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "We introduce SFFS, Sparse FlashAttention with FP8 Softmax."
-    ]
+    "abstract_cn": "矩阵乘法速度的提升使 softmax 中的指数运算成为长上下文注意力的瓶颈。从 NVIDIA H100 到 B200，每个流式多处理器每周期的 BF16 矩阵运算峰值吞吐量翻了一番，而指数运算吞吐量保持不变。Blackwell Ultra 和 Rubin 通过提高指数运算吞吐量来缓解这种失衡。我们从另一个角度提出问题，究竟哪些注意力分数需要计算指数？我们提出 SFFS，即采用 FP8 Softmax 的稀疏 FlashAttention。当某个分数低于根据所在行当前最大值设定的阈值时，SFFS 将未归一化 softmax 矩阵 P 中的对应元素置零。其余指数运算均采用 FP8 输入和输出。同一判定条件还可识别在 P 与值矩阵 V 的乘积（PV）计算中能够整体跳过的矩阵块。在涵盖 3 个 Qwen 模型和 3 个多项选择题基准的数值仿真中，相较于采用 FP16 softmax 的参考实现，平均准确率下降了 0.72 个百分点。在上下文长度为 32K 个 token 时，Qwen3-4B 在 RULER 的 Common Words Extraction 任务中找回了 98.7% 的目标词，参考实现则为 99.3%。在相同上下文长度下单独开展的预填充分析中，SFFS 可跳过 92.6% 的注意力分数指数运算，以及 40.2% 的符合跳过条件的 PV 矩阵块。",
+    "takeaway": "在 32K 个 token 的预填充分析中，SFFS 可跳过 92.6% 的注意力分数指数运算和 40.2% 的符合条件的 PV 矩阵块。在 3 个 Qwen 模型和 3 个多项选择题基准的数值仿真中，相较于 FP16 softmax 参考实现，平均准确率下降了 0.72 个百分点。",
+    "innovation": "1. 根据每行动态更新的最大值设定分数阈值，将低于阈值的未归一化 softmax 元素置零，跳过相应指数运算；2. 对保留的指数运算采用 FP8 输入和输出；3. 复用同一阈值判定条件，识别并整体跳过 PV 乘法中的矩阵块。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.36394",
@@ -312,17 +256,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.36394v1",
     "arxiv_url": "https://arxiv.org/abs/2612.36394v1",
     "source": "arxiv",
-    "abstract_cn": "Spiking神经网络承诺无乘数推理,但实际上它们的重现和预测仍然进行着真正的乘数,所声称的效率是模拟而不是在硬件上测量的. 我们提出Firefly,即我们作为完全无乘积的整数管道而部署的由突起驱动的状态-空间模型,在真正的神经形态系统-芯片(SoC)上比特精确。 每个重物层消耗二进制钉,区间残基本身是钉状流,因此主干只有积聚-;两期的添加力再去掉最后的钉状倍数,在钉状核中无任何乘数,没有再训练,在+0.42/+0.13/-0.11页以内乘积的英寸8精度. 两种设计选择使这种部署精确而平行:一个门式软重置核心写成固定点的斜体,因此在推理中使用的平行扫描和顺序扫描评价了同样的重现(零标签级列车-部署缺口,整数算术中的位精确);以及一个输入投影门,与经常状态脱钩,其整数对数持续减少跨信道分区核心. 【该句原文】Across PTB, ADFTD, and PTB-XL, trained FP32 Firefly matches the strongest transformer baselines at 11-110x fewer parameters and 1-3 orders of magnitude lower estimated energy by op count (while outperforming a prior spike-based SSM by +6.8 pp on PTB), and we verify the hardware claims directly: the on-device integer firmware is bit-exact against the integer reference on every full test set (PTB, ADFTD, PTB-XL) and stays within 0.2-0.9 pp of FP32 accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-using int8, 87.41% multiplier-free); the channel-parallel mapping that the input-projected gate makes possible runs at 0.44 s/sample, an 8.38x end-to-end speedup over the scalar layer-partitioned baseline (2.40-2.66x from parallel mapping alone).",
-    "takeaway": "两种设计选择使这种部署精确而平行:一个门式软重置核心写成固定点的斜体,因此在推理中使用的平行扫描和顺序扫描评价了同样的重现(零标签级列车-部署缺口,整数算术中的位精确);以及一个输入投影门,与经常状态脱钩,其整数对数持续减少跨信道分区核心. 【该句原文】Across PTB, ADFTD, and PTB-XL, trained FP32 Firefly matches the strongest transformer baselines at 11-110x fewer parameters and 1-3 orders of magnitude lower estimated energy by op count (while outperforming a prior spike-based SSM by +6.8 pp on PTB), and we verify the hardware claims directly: the on-device integer firmware is bit-exact against the integer reference on every full test set (PTB, ADFTD, PTB-XL) and stays within 0.2-0.9 pp of FP32 accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-using int8, 87.41% multiplier-free); the channel-parallel mapping that the input-projected gate makes possible runs at 0.44 s/sample, an 8.38x end-to-end speedup over the scalar layer-partitioned baseline (2.40-2.66x from parallel mapping alone).",
-    "innovation": "1. 我们提出Firefly,即我们作为完全无乘积的整数管道而部署的由突起驱动的状态-空间模型,在真正的神经形态系统-芯片(SoC)上比特精确。；2. 每个重物层消耗二进制钉,区间残基本身是钉状流,因此主干只有积聚-;两期的添加力再去掉最后的钉状倍数,在钉状核中无任何乘数,没有再训练,在+0.42/+0.13/-0.11页以内乘积的英寸8精度.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Two design choices make this deployment exact and parallel: a gated soft-reset core written as a fixed-point iterate, so the parallel scan used in training and the sequential sweep used at inference evaluate the same recurrence (zero label-level train-deploy gap, bit-exact in integer arithmetic); and an input-projected gate, decoupled from the recurrent state, whose integer logit reduces consistently across channel-partitioned cores.",
-      "Across PTB, ADFTD, and PTB-XL, trained FP32 Firefly matches the strongest transformer baselines at 11-110x fewer parameters and 1-3 orders of magnitude lower estimated energy by op count (while outperforming a prior spike-based SSM by +6.8 pp on PTB), and we verify the hardware claims directly: the on-device integer firmware is bit-exact against the integer reference on every full test set (PTB, ADFTD, PTB-XL) and stays within 0.2-0.9 pp of FP32 accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-using int8, 87.41% multiplier-free); the channel-parallel mapping that the input-projected gate makes possible runs at 0.44 s/sample, an 8.38x end-to-end speedup over the scalar layer-partitioned baseline (2.40-2.66x from parallel mapping alone)."
-    ],
-    "innovation_source": [
-      "We present Firefly, a spike-driven state-space model that we deploy as a fully multiplier-free integer pipeline, bit-exact on a real neuromorphic system-on-chip (SoC).",
-      "Every heavy weight layer consumes binary spikes and the inter-block residual is itself a spike stream, so the backbone is accumulate-only; two-term additive powers of two then remove the last scalar multiplies, leaving no multiplier anywhere in the spike core, without retraining and within +0.42/+0.13/-0.11 pp of multiply-using int8 accuracy."
-    ]
+    "abstract_cn": "脉冲神经网络有望实现无乘法器推理，但在实践中，其递推和投影仍需执行实际的乘法运算，所宣称的效率也来自仿真，缺少硬件实测。我们提出 Firefly，一种脉冲驱动的状态空间模型，并将其部署为完全无乘法器的整数流水线，在真实的神经形态系统级芯片（SoC）上实现了逐位精确的计算。所有权重计算量大的层均以二值脉冲为输入，块间残差本身也是脉冲流，因此主干网络只需执行累加运算。随后，采用两个 2 的幂次项相加的表示消除了剩余的标量乘法，使整个脉冲核心完全无需乘法器。该方法无需重新训练，在 3 个数据集上的准确率相较于使用乘法的 int8 实现分别相差 +0.42、+0.13 和 −0.11 个百分点。两项设计使这种部署能够兼顾精确性与并行性。其一，将门控软复位核心写成定点迭代形式，使训练时的并行扫描和推理时的顺序遍历计算同一递推关系，训练与部署在预测标签层面的差异为零，整数算术结果逐位一致。其二，采用与递推状态解耦、由输入投影得到的门控机制，使门控的整数 logit 能够在按通道划分的多个核心间进行归约并得到一致结果。在 PTB、ADFTD 和 PTB-XL 上，训练后的 FP32 Firefly 性能与最强的 Transformer 基线相当，参数量仅为这些基线的 1/11 至 1/110，按运算次数估算的能耗低 1 至 3 个数量级，在 PTB 上的准确率还比此前一种基于脉冲的状态空间模型高 6.8 个百分点。我们还直接验证了硬件方面的结论。在每个完整测试集（PTB、ADFTD、PTB-XL）上，设备端整数固件的结果均与整数参考实现逐位一致，各数据集上的准确率与 FP32 实现相差 0.2 至 0.9 个百分点（在 PTB 上，FP32 实现为 87.18%，使用乘法的 int8 实现为 86.99%，无乘法器实现为 87.41%）。由输入投影门控支持的通道并行映射每个样本耗时 0.44 秒，相较于按层划分的标量基线，端到端加速比为 8.38 倍，其中仅并行映射就带来了 2.40 至 2.66 倍的加速。",
+    "takeaway": "Firefly 在真实神经形态 SoC 上实现了完全无乘法器的整数推理，在 3 个完整测试集上均与整数参考实现逐位一致，准确率与 FP32 实现相差 0.2 至 0.9 个百分点。通道并行映射每个样本耗时 0.44 秒，相较于按层划分的标量基线，端到端加速比为 8.38 倍，其中仅并行映射带来 2.40 至 2.66 倍加速。",
+    "innovation": "1. 以二值脉冲驱动权重计算量大的各层，并用脉冲流传递块间残差，使主干网络仅需累加，再以两个 2 的幂次项之和消除剩余标量乘法，无需重新训练即可实现全整数、无乘法器的脉冲核心；2. 将门控软复位核心表示为定点迭代，使训练时的并行扫描与推理时的顺序遍历执行同一递推关系，保证整数计算逐位一致；3. 通过输入投影生成与递推状态解耦的门控信号，使整数 logit 能在按通道划分的核心间一致归约，支持通道并行部署。",
+    "enrichment_method": "codex"
   }
 ]
