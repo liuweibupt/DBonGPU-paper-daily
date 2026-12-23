@@ -1,0 +1,283 @@
+[
+  {
+    "id": "2612.36815",
+    "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+    "authors": [
+      "Yu Wang",
+      "Bowen Qin",
+      "Xinle Wu",
+      "Yao Lu",
+      "Jiaheng Lu"
+    ],
+    "abstract": "Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple database systems (i.e. polyglot persistence systems). In particular, we propose to handle the storage and processing of long-term memories with five database paradigms, including knowledge graph databases, multi-model databases, spatiotemporal databases, probabilistic databases, and streaming databases. There are six tasks for long-term memory management, including consolidation, indexing, updating, compression, forgetting and retrieval. We discuss how to solve these six challenges of long-term memory with the five database systems. This tutorial will demonstrate two systems to show how to develop a polyglot database system to implement long-term memory. The tutorial targets researchers and practitioners who are interested in the synergy between AI agent memory and data management.",
+    "published_date": "2026-12-22T11:23:39Z",
+    "updated_date": "2026-12-22T11:23:39Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.36815v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.36815v1",
+    "source": "arxiv",
+    "score": 0.4186901593208313,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究数据库系统相关技术。\n\n核心内容：Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple database systems (i.e。",
+    "takeaway": "本文聚焦数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.35765",
+    "title": "MACS: One SSD, Many Places to Compute",
+    "authors": [
+      "Alberto Lerner",
+      "Philippe Bonnet",
+      "Kibin Park",
+      "Sangjin Lee"
+    ],
+    "abstract": "Modern SSDs rely on proprietary controllers that manage data transfers between the host and flash memory. Storage vendors design these controllers' hardware and firmware to meet performance, endurance, and cost objectives, drawing on a generic understanding of how applications use the device. This design, of course, leaves the device's internal behavior immutable. What if, instead, cloud providers and data-system designers could reprogram these controllers to meet the specific requirements of their applications? What if, beyond managing storage on their behalf, the device could also execute portions of those applications?\n  This paper presents a vision for a computational SSD architecture that enables this degree of device customization and near-data processing. Unlike prior approaches that offload processing to a single site, the architecture distributes it across several sites in the SSD. We call it the Multi-site Architecture for Computational SSDs (MACS). Each site represents an intermediate step along the data path between flash memory and the host, presenting a distinct opportunity to manipulate data at that stage. We explain why we selected these sites, how to dimension each to keep pace with the data, and what we learned from our early implementations. We then outline the research agenda for advancing MACS and discuss its potential to change how data-intensive systems interact with storage devices.",
+    "published_date": "2026-12-21T20:01:13Z",
+    "updated_date": "2026-12-21T20:01:13Z",
+    "categories": [
+      "cs.DB",
+      "cs.AR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.35765v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.35765v1",
+    "source": "arxiv",
+    "score": 0.3872353279590607,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究数据处理相关技术。\n\n核心内容：Modern SSDs rely on proprietary controllers that manage data transfers between the host and flash memory. Storage vendors design these controllers' hardware and firmware to meet performance, endurance, and cost objectives, drawing on a generic understanding of how applications use the device。",
+    "takeaway": "本文聚焦数据处理，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.37274",
+    "title": "Efficient Datalog Processing in Recursive SQL",
+    "authors": [
+      "Amir Shaikhha",
+      "Anna Herlihy",
+      "Hung Ngo"
+    ],
+    "abstract": "Datalog's concise, rule-based syntax makes it a natural fit for fixed-point problems such as graph analytics and static program analysis. SQL also offers fixed-point evaluation, without the concise syntax but with the advantage of decades of query optimization that make evaluation efficient in practice. Yet advanced analyses require advanced forms of recursion: points-to analysis, context-free language reachability, and ontology reasoning rely on non-linear recursion, where a recursive relation is joined with itself, and on mutual recursion, where several relations are defined in terms of each other. Most SQL engines reject mutually-recursive queries and evaluate the recursive step against a working table with only the delta, tuples derived in the previous iteration, which fails for non-linear queries because they require the accumulated relation that contains every tuple derived so far. Existing Datalog-to-SQL compilers therefore either stop at the linear fragment, restricting the set of analyses that can be executed, or drive the fixed point from outside the engine, hiding the full fixed-point computation from the query optimizer.\n  This paper proposes SNaQL, a compiler that unlocks non-linear and mutually-recursive queries on unmodified engines by compiling Datalog with stratified negation into a single SQL query. SNaQL expands each rule into its semi-naive variant, fuses each mutually recursive group into one relation, and provides three encodings that make the accumulated relation available alongside the delta. On eight workloads of four non-linear programs, SNaQL on Umbra outperforms the state-of-the-art Datalog engine Soufflé on every workload, by geometric means of 3.83x over its default schedule, with speedups up to 18.35x. Its portable encodings run on Hyper and PostgreSQL. SNaQL thus makes relational engines competitive with dedicated Datalog engines.",
+    "published_date": "2026-12-22T15:19:58Z",
+    "updated_date": "2026-12-22T15:19:58Z",
+    "categories": [
+      "cs.DB",
+      "cs.PL"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.37274v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.37274v1",
+    "source": "arxiv",
+    "score": 0.35309281945228577,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询优化相关技术。\n\n核心内容：Datalog's concise, rule-based syntax makes it a natural fit for fixed-point problems such as graph analytics and static program analysis. SQL also offers fixed-point evaluation, without the concise syntax but with the advantage of decades of query optimization that make evaluation efficient in pract...。",
+    "takeaway": "本文聚焦查询优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.35121",
+    "title": "BranchMem: A Shared Page Pool for Efficient Reads in Branching Databases",
+    "authors": [
+      "Arsalan Khan",
+      "Hamid Alian",
+      "Denghong Liao",
+      "Yifei Qi",
+      "Xi Chen"
+    ],
+    "abstract": "LLM agents increasingly explore alternative actions by forking database state, and disaggregated databases make such forks cheap by sharing unchanged pages across branches in storage. Reading a branch, however, remains expensive. Each branch runs on its own compute node with a cold buffer pool, so the storage layer reconstructs every inherited page version separately for each branch that reads it, even when sibling branches read the same versions. We present UBPool, a shared page pool built on UnifiedBus (UB), Huawei's high-speed hardware interconnect that provides memory-semantic access to remote resources through load/store, asynchronous read/write, and atomic operations. The pool holds reconstructed page versions once and serves them to all compute nodes. The PageServer fills the pool, and compute nodes read from it directly over UB. UBPool identifies each page version by the write that created it rather than by the branch that requests it. Branches that inherit the same version therefore find the same entry without coordination, and only the first request pays for reconstruction. We implement UBPool in openGauss with a Neon-style disaggregated storage layer and evaluate it on BranchMem, a branching workload derived from agent-memory evolution. Without the pool, the PageServer reconstructs each page version 26 times on average across a 155-branch tree. UBPool removes 93.8% of PageServer fetches and reduces page transfer from 1.77GB to 112MB. It serves a hit in about 4$μ$s instead of about 237$μ$s for a fetch, and it shortens execution of the full tree by 24% with 20000 memories in the store.",
+    "published_date": "2026-12-21T16:21:45Z",
+    "updated_date": "2026-12-21T16:21:45Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.35121v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.35121v1",
+    "source": "arxiv",
+    "score": 0.31189013957977296,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：LLM agents increasingly explore alternative actions by forking database state, and disaggregated databases make such forks cheap by sharing unchanged pages across branches in storage. Reading a branch, however, remains expensive。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.37541",
+    "title": "Set-Circuits: A Unifying Perspective on Factorised Representations",
+    "authors": [
+      "Cristian Riveros",
+      "Harry Vinall-Smeeth"
+    ],
+    "abstract": "Factorised representations for different data models have been intensively studied over the last decades and have underpinned several results in enumerating and counting query results. Important examples include factorised databases, DNNF circuits, Path Multiset Representations and Enumerable Compact Sets. On the surface, these representation formats look very different. They all share a circuit-like structure but it is unclear how to compare their properties, how algorithms developed for one setting carry over to another, and how to translate succinctness results between them. In this work, we present a new unifying algebraic framework, called set-circuits, that allows us to view all previous proposals for factorised representations in database theory through the same lens. We show through several examples that set-circuits generalise many previous approaches and naturally leads us to introduce new variants of factorised representations. Through set-circuits, we can study these previous representations together, while also isolating the important properties which distinguish representation formats. For example, we are able to study the computational complexity of the emptiness, membership, enumeration, and counting problems in a unified way. Although most of these problems are hard in general, we pinpoint concrete examples where they become tractable. For overcoming this hardness barrier, we take inspiration from knowledge compilation and distinguish general subclasses of set circuits in which counting and enumeration problems become tractable. Furthermore, we can leverage succinctness results from knowledge compilation and factorised databases to general subclasses of set-circuits, and even generalise these techniques to prove new succinctness results. Together, this provides a unifying perspective on factorised representation in databases and opens several questions for future work.",
+    "published_date": "2026-12-22T17:31:09Z",
+    "updated_date": "2026-12-22T17:31:09Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.37541v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.37541v1",
+    "source": "arxiv",
+    "score": 0.30261884570121766,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索相关技术。\n\n核心内容：Factorised representations for different data models have been intensively studied over the last decades and have underpinned several results in enumerating and counting query results. Important examples include factorised databases, DNNF circuits, Path Multiset Representations and Enumerable Compac...。",
+    "takeaway": "本文聚焦隐私信息检索，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.36383",
+    "title": "CloudDBOpsBench: Fine-Grained Process Evaluation of Agents for Cloud Database Operations",
+    "authors": [
+      "Zhaoyan Hong",
+      "Zhenghao Ding",
+      "Junhao Lan",
+      "Xinwei Yu",
+      "Xinyi Zhang",
+      "Shuang Liu",
+      "Shuangqiao Wu",
+      "Wei Lu",
+      "Yun Luo",
+      "Xiaoyong Du"
+    ],
+    "abstract": "Evaluating agents for cloud database operations requires both realistic cloud-service tasks and fine-grained assessment of their execution processes. However, existing interactive benchmarks primarily focus on DBMS-level operations and end-to-end outcomes, leaving cloud-specific operations and step-level capabilities insufficiently evaluated. To address these limitations, we present CloudDBOpsBench, an interactive benchmark comprising 975 tasks across six cloud database products, covering 23 anomaly categories and six operational assistance domains. CloudDBOpsBench transforms real-world operational scenarios into executable tasks while preserving essential operational mechanisms and diagnostic evidence. For fine-grained evaluation, it constructs multi-path step-level references from expert annotations and diverse agent traces, and attributes execution events to task-critical steps, enabling step-level assessment through programmatic verification and LLM-based judgment. Experiments show that (1) agents often understand tasks but fail to complete them, (2) this gap varies across cloud database products, and (3) even successful agents may violate safety constraints or make unsupported claims.",
+    "published_date": "2026-12-22T06:29:35Z",
+    "updated_date": "2026-12-22T06:29:35Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.36383v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.36383v1",
+    "source": "arxiv",
+    "score": 0.2777677917480469,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Evaluating agents for cloud database operations requires both realistic cloud-service tasks and fine-grained assessment of their execution processes. However, existing interactive benchmarks primarily focus on DBMS-level operations and end-to-end outcomes, leaving cloud-specific operations and step-...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.37231",
+    "title": "HIG: A Balanced Hierarchical IVF Index for Efficient Range-Filtered Vector Search",
+    "authors": [
+      "Sangqi Zhang",
+      "Liwei Wang",
+      "Shuhao Zhang",
+      "Yujie Shu",
+      "Qing Xie",
+      "Zhiyong Peng"
+    ],
+    "abstract": "Filtered vector search has become a fundamental capability in modern retrieval systems, as many applications need to combine semantic nearest-neighbor search with structured constraints. Applications such as online product search and RAG systems require vector indexes to serve metadata-filtered queries while incorporating incremental data. Existing hybrid indexes, however, cannot balance query performance and update throughput on such evolving workloads. To address this challenge, we propose HIG, a dynamically updatable index that augments a two-level IVF hierarchy with portal centroid graph refinement, enabling cross-partition routing repair under a fixed probing budget without vector-level graph maintenance. To quantify the query-update trade-off, we introduce the matched-recall Query-Update Geometric Mean (QUGM) as a unified metric for evaluating query-update efficiency. Experiments show that HIG achieves the highest trade-off across all three evaluated datasets, demonstrating the best overall balance between query and update performance.",
+    "published_date": "2026-12-22T15:01:00Z",
+    "updated_date": "2026-12-22T15:01:00Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.37231v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.37231v1",
+    "source": "arxiv",
+    "score": 0.25773292779922485,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究吞吐量相关技术。\n\n核心内容：Filtered vector search has become a fundamental capability in modern retrieval systems, as many applications need to combine semantic nearest-neighbor search with structured constraints. Applications such as online product search and RAG systems require vector indexes to serve metadata-filtered quer...。",
+    "takeaway": "本文聚焦吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.35915",
+    "title": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation",
+    "authors": [
+      "Suchitra Roy",
+      "Suprio Ray"
+    ],
+    "abstract": "The ever-growing volumes of unstructured data, often associated with different modalities, necessitate efficient management of such data. Traditional relational databases are not well-suited for managing and querying multi-modal unstructured data. Advances in Large Language Model (LLM) have ushered in a new paradigm that enables natural language processing tasks on unstructured text. Since LLMs are susceptible to `hallucination', Retrieval Augmented Generation (RAG) guided by vector indexes has emerged as a key enabler for LLM oriented data analysis. Consequently, several specialized vector database systems have been proposed. However, maintaining different data systems for different data tasks is fraught with challenges. A unified vector-relational database can offer the best of both worlds and hence may be preferable over custom solutions. Although vector-relational databases, based on vector extensions, have been introduced recently, their functionalities and performance vary widely. Recent innovations in LLMs technology have led to Vision-Language Models (VLMs) that can incorporate visual inputs. This has opened up new possibilities for analyzing multimedia data, besides text, through multi-modal retrieval. In this paper, we present a multi-faceted and systematic experimental evaluation of VLM supported multi-modal RAG search with two open-source vector-relational databases. For our experimental analysis, we utilize an AI-assisted personalized nutrition application that we have developed, as well as a synthetic dataset with different data volumes to evaluate the scalability. Our study reveals several interesting findings and a few issues with existing systems, and it points to some future research directions.",
+    "published_date": "2026-12-21T21:59:37Z",
+    "updated_date": "2026-12-21T21:59:37Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.35915v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.35915v1",
+    "source": "arxiv",
+    "score": 0.24827741026878358,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究向量数据库、数据库系统相关技术。\n\n核心内容：The ever-growing volumes of unstructured data, often associated with different modalities, necessitate efficient management of such data. Traditional relational databases are not well-suited for managing and querying multi-modal unstructured data。",
+    "takeaway": "本文聚焦向量数据库、数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.36467",
+    "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+    "authors": [
+      "Yin Zhu",
+      "Yifu Liu",
+      "Teng Cao",
+      "Bin Yang"
+    ],
+    "abstract": "From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution-grounded data curation and training. We propose BridgeSQL, a pipeline-agnostic, execution-grounded framework for data curation designed as a downstream stage of from-scratch synthesis pipelines. BridgeSQL introduces two core mechanisms: (1) Code-Driven Database Population, which transforms empty schemas into realistic, large-scale databases via LLM-generated code, and (2) Execution-Grounded Peer Review, which uses multi-model agreement over execution results to screen candidates and construct training targets. The resulting curated datasets naturally support both Supervised Fine-Tuning and Reinforcement Learning from Verifiable Rewards. Using the same SFT recipe on a 7B model, BridgeSQL-48k achieves 60.1% average execution accuracy across seven cross-domain benchmarks, surpassing the 58.2% achieved by SynSQL-2.5M; GRPO-based RLVR further raises its performance to 61.7%.",
+    "published_date": "2026-12-22T07:42:00Z",
+    "updated_date": "2026-12-22T07:42:00Z",
+    "categories": [
+      "cs.CL",
+      "cs.DB"
+    ],
+    "primary_category": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2612.36467v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.36467v1",
+    "source": "arxiv",
+    "score": 0.23257541596889497,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.36642",
+    "title": "Co-Versioned Audit Inverse Views: Keeping Data and Measurement Semantics in One Snapshot",
+    "authors": [
+      "Yusen Wu",
+      "Xiaotie Deng"
+    ],
+    "abstract": "A historical analytic answer can preserve yesterday's records yet silently reinterpret them with today's measurement model. We call this requirement the \\emph{semantic snapshot invariant}: data and the operator giving them meaning must resolve at one system-time cutoff. We instantiate this principle as a \\emph{co-versioned audit inverse view} (\\VAIV) for latent measurements. Anchors compile measurement semantics into a versioned catalog; typed data and structured catalog changes compile to exact physical deltas, with rebuild as fallback. For any fixed cutoff, replay is deterministic; live histories converge after receiving the same revisions. Across 2,400 controlled orders, \\VAIV has zero violations and maximum discrepancy $2.22\\times10^{-16}$. At 64 coordinates, validated-catalog numerical migration kernels are $19.42\\times$ and $2.58\\times$ faster than rebuild for parameter and rank-one changes. Stress tests remain certified through condition number $10^7$; at $10^9$ the certificate rejects explicit-inverse service while Cholesky remains accurate. An injected lifecycle over BPI Challenge 2018 values verifies all evidence transitions without presenting injected revisions as source events.",
+    "published_date": "2026-12-22T09:36:08Z",
+    "updated_date": "2026-12-22T09:36:08Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.36642v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.36642v1",
+    "source": "arxiv",
+    "score": 0.19284380912780763,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：A historical analytic answer can preserve yesterday's records yet silently reinterpret them with today's measurement model. We call this requirement the \\emph{semantic snapshot invariant}: data and the operator giving them meaning must resolve at one system-time cutoff。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-23</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-23</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-23" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 30 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-23.html" aria-current="page">2026-12-23</a></li>
+<li><a href="2026-12-22.html">2026-12-22</a></li>
+<li><a href="2026-12-21.html">2026-12-21</a></li>
+<li><a href="2026-12-20.html">2026-12-20</a></li>
+<li><a href="2026-12-19.html">2026-12-19</a></li>
+<li><a href="2026-12-18.html">2026-12-18</a></li>
+<li><a href="2026-12-17.html">2026-12-17</a></li>
+<li><a href="2026-12-16.html">2026-12-16</a></li>
+<li><a href="2026-12-15.html">2026-12-15</a></li>
+<li><a href="2026-12-14.html">2026-12-14</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-13.html">2026-12-13</a></li><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.37482v1" target="_blank" rel="noopener">Characterizing GPU Inter-SM Synchronization in Fused LLM Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Siamak Biglari, Hui Zhao</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Thread块集群和分布式共享内存让NVIDIAHopper和BlackwellGPUs的流式多处理器(SMs)直接交换数据. 随着内核聚变,LLM推理系统现在通过一个内核内部的SM到SM结果. 使用微生物基准和三个开源LLM推理系统,我们测量H100和B200的SMs的同步成本以及LLM的解码成本. 在 SMs 之间移动一个小值是便宜的,而命令它不是。 【该句原文】On the H100, the fence that orders a write costs more than three times a load from another SM&#x27;s shared memory and, as the release of a cluster barrier, makes up 89--90% of the barrier. 在H100上的LLM解码中,一个结果准备就绪的通知占用了两个巨核中一个步骤的6.0%,集群障碍占用了ClusterFusion内核的9.9%. 在B200上,栅栏价格为2.5至2.6倍,但通知占用了11.9%的台阶. 更快的内存缩短了步骤,而不是通过L2的交接. 这些共享绑定了SMs之间同步的硬件支持能够获得的. 在软件中,狭义的PTX栅栏至少可以移除91%的发行量,但只订购一个块自己的共享内存. 如果一个块写进另一个块的共享内存,或者在较早读完之前重写一个缓冲器,这种栅栏和其他更便宜的订购方式就会失败. ClusterFusion包含两个这样的重写:它的全部屏障隐藏一个,另一个给出罕见的错误结果.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Thread block clusters and distributed shared memory let the streaming multiprocessors (SMs) of NVIDIA Hopper and Blackwell GPUs exchange data directly. With kernel fusion, LLM inference systems now pass results from SM to SM inside one kernel. Using microbenchmarks and three open-source LLM inference systems, we measure what synchronization between SMs costs on an H100 and a B200 and how much of LLM decode it takes. Moving a small value between SMs is cheap, and ordering it is not. On the H100, the fence that orders a write costs more than three times a load from another SM&#x27;s shared memory and, as the release of a cluster barrier, makes up 89--90\% of the barrier. In LLM decode on the H100, the notification that a result is ready takes up to 6.0\% of a step in two megakernels, and cluster barriers take up to 9.9\% of ClusterFusion&#x27;s kernel. On the B200, the fence is 2.5 to 2.6 times cheaper, but the notification takes up to 11.9\% of a step. Faster memory shortens the step, not the hand-off through L2. These shares bound what hardware support for synchronization between SMs can gain. In software, a narrow PTX fence removes at least 91\% of the release but orders only a block&#x27;s own shared memory. This fence and other cheaper forms of ordering fail where a block writes into another block&#x27;s shared memory or rewrites a buffer before an earlier read of it has finished. ClusterFusion contains two such rewrites: its full barriers hide one, and the other gives rare wrong results.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 在软件中,狭义的PTX栅栏至少可以移除91%的发行量,但只订购一个块自己的共享内存.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.37482v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.37482v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.37458v1" target="_blank" rel="noopener">Lightspeed: Trustworthy Feedback for Agentic Improvement Loops, Tested on CUDA Kernel Optimization</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Sicheng Zhao</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>智能体式系统通过反复提出修改,自动评价,以及保存更好的版本,不断改进自己的输出,有时也改进自己的代码. 这种循环不能比其评价者更可靠,因为能够取得真正进展的优化器也能够改变自己的计量. 我们在 CUDA 内核优化中研究这个问题, 目标是物理的, 晚期收益相当于百分之一的分数, 假收益留下了可衡量的痕迹。 我们提出Lightspeed,一个智能体式内核优化器,将评价者作为设计中的系统的一部分. Lightspeed 针 GPU 时钟,只有在与3-西格玛测试进行互换对比后才接受更改,对照浮点64参考物检查输出,每次引用运行前恢复设备状态,并在沙盒中隔离每个代理调用. 一个语言模型在内核上引导树搜索,每个回合都瞄准母内核最慢的工作负载,最多有三个单独判断的编辑,这些编辑由代码所有权重新组合. 我们还列举了在发展过程中反馈被扭曲的十种方式,以及每一种方式引起的保障。 在来自SOL-ExecBench的VAEResNet块(20 工作负载,RTX 5090)上,一个内核与自身15个比较都没有被接受,由MCTS引导的搜索,加上几个手动编辑,产生了一个比我们能构建的最快的PyTorch执行速度更快的内核2.14x. 【该句原文】In a later batch steered by a language model and seeded mostly with published kernels, six-hour searches outperformed the PyTorch reference on all 14 problems, by 4.24x in geometric mean. 搜索会改善内核而不是自身. 我们争辩说,这种保障是自我修改的系统的先决条件,我们确定检验这一说法所需的实验。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Agentic systems increasingly improve their own outputs, and in some cases their own code, by repeatedly proposing a change, evaluating it automatically, and keeping the better version. Such a loop can be no more reliable than its evaluator, because an optimizer capable of real progress is also capable of shifting its own measurement. We study this problem in CUDA kernel optimization, where the objective is physical, late gains amount to fractions of a percent, and spurious gains leave measurable traces. We present Lightspeed, an agentic kernel optimizer that treats the evaluator as part of the system under design. Lightspeed pins GPU clocks, accepts a change only after an interleaved paired comparison with a 3-sigma test, checks outputs against a float64 reference, restores device state before each reference run, and isolates every agent call in a sandbox. A language model steers a tree search over kernels, and each round targets the workload on which the parent kernel is slowest, with up to three separately judged edits that are recombined by code ownership. We also catalogue ten ways in which feedback was distorted during development, together with the safeguard that each one prompted. On a VAE ResNet block from SOL-ExecBench (20 workloads, RTX 5090), none of 15 comparisons of a kernel with itself was accepted, and searches steered by MCTS, combined with several manual edits, produced a kernel 2.14x faster than the fastest PyTorch implementation we could construct. In a later batch steered by a language model and seeded mostly with published kernels, six-hour searches outperformed the PyTorch reference on all 14 problems, by 4.24x in geometric mean. The search improves kernels rather than itself. We argue that such safeguards are a precondition for systems that do modify themselves, and we identify the experiments needed to test this claim.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】In a later batch steered by a language model and seeded mostly with published kernels, six-hour searches outperformed the PyTorch reference on all 14 problems, by 4.24x in geometric mean. 搜索会改善内核而不是自身.</dd></div><div><dt>创新点</dt><dd>1. 我们提出Lightspeed,一个智能体式内核优化器,将评价者作为设计中的系统的一部分.；2. 我们争辩说,这种保障是自我修改的系统的先决条件,我们确定检验这一说法所需的实验。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.37458v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.37458v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.37207v1" target="_blank" rel="noopener">Design Space Exploration of SNOW-V Authenticated Encryption Hardware in 65nm for 5G Applications</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.CR</span></div>
+            <p class="paper-authors">Samarth Shivakumar Titti, Biplab Das S, Shreyas Sen, Angshuman Karmakar 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>手机网络已经从以语音为中心的系统发展到高通量数据网络,增加了流密码对无线安全的相关性. 与主要为批量数据加密设计的区块密码相反,流密码本质上符合新兴的5G系统的潜伏敏感,能量受限,实时操作要求,提供了优异的每个地区吞吐效率,并提供了异位安全保障. 在流密码候选人中,SNOW-V提供强大的安全性和认证加密. 然而,硬件设计空间基本上仍未探索。 这项工作对SNOW-V Galois反模式(GCM)在65nmCMOS技术中的实施进行了设计空间分析,针对的是实际部署情景. 我们探索两个数据路径组织:一个64位版本优化用于区域,另一个128位版本优化用于吞吐量. 与先前的设计相比,拟议的执行在优化各种添加器、S-box和GHASH设计变体的同时,提高了吞吐量,同时减少了面积。 结果确定了安全无线硬件的高效操作点,并为SNOW-V-GCM加速器提供了实用设计指导.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Cellular networks have evolved from voice-centric systems to high-throughput data networks, increasing the relevance of stream ciphers for wireless security. In contrast to block ciphers designed primarily for bulk data encryption, stream ciphers inherently match the latency-sensitive, energy-constrained, and real-time operational requirements of emerging 5G systems, offering superior throughput-per-area efficiency with iso-security guarantees. Among the stream cipher candidates, SNOW-V offers strong security and authenticated encryption. However, the hardware design space remains largely unexplored. This work presents a design space analysis of SNOW-V Galois Counter Mode (GCM) implementations in 65nm CMOS technology, targeting practical deployment scenarios. We explore two datapath organizations: a 64-bit version optimized for area and a 128-bit version optimized for throughput. Optimizing across adder, S-box, and GHASH design variants, the proposed implementations improve throughput while reducing area compared with prior designs. The results identify efficient operating points for secure wireless hardware and provide practical design guidance for SNOW-V-GCM accelerators.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>与先前的设计相比,拟议的执行在优化各种添加器、S-box和GHASH设计变体的同时,提高了吞吐量,同时减少了面积。</dd></div><div><dt>创新点</dt><dd>1. 这项工作对SNOW-V Galois反模式(GCM)在65nmCMOS技术中的实施进行了设计空间分析,针对的是实际部署情景.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.37207v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.37207v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.37069v1" target="_blank" rel="noopener">Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Yicheng Xing, Xiayi Wang, Dahu Feng, Jianan Zhang 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>服务Mixture-of-Experts(MoE)模型依赖于专家平行主义,这种平行主义将专家分到不同等级,并将每个MoE层作为调度,专家计算,和组合执行. 生产系统通过平衡最近一个窗口的每个指数值来调整专家的安置、分配专家排位。 我们用真实的硬件来测量这个做法,发现这个符号平衡会错排位置. 【该句原文】Measurements on both 8xA100 and 8xRTX 3090 servers show that the fastest placements are typically far less token-balanced than the most balanced candidates. 原因是一个放置的耐久性取决于它诱导的计算和通信是如何在目标平台上相互作用的,而不是仅仅依靠符号计数. 此外,服务工作负载在象征性,要求,和语义上的时间尺度上漂移,所以即使是一个精心选择的布置也越来越乏味,专家布置也成为在线跟踪问题. 在这些调查结果的基础上,我们提出了一个评估、跟踪和实现专家安置的系统。 首先,我们建立一个评估员,估计某一候选人的安置在给定MoE工作负载上诱导的耐久性,并在评估员的指导下,迅速确定低耐久性安置。 第二,我们利用三个时间尺度的漂移信号来预测、跟踪和吸收工作负载变化,同时积极安排收到的请求。 第三,我们在vLLM中执行我们的方法。 在8xA100 SXM,8xRTX3090,以及一个瓦片级芯片上,相对象征性平衡的布置,它分别将端到端的延迟率降低18.0%,43.4%和22.2%. 我们的代码可在https://github.com/myonie-git/moeving上查阅。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Serving Mixture-of-Experts (MoE) models relies on expert parallelism, which partitions experts across ranks and executes each MoE layer as Dispatch, expert computation, and Combine. Production systems tune the expert placement, the assignment of experts to ranks, by balancing per-rank token counts on a recent window. We measure this practice on real hardware and find that token balance misranks placements. Measurements on both 8xA100 and 8xRTX 3090 servers show that the fastest placements are typically far less token-balanced than the most balanced candidates. The reason is that a placement&#x27;s latency depends on how the computation and communication it induces interact on the target platform, rather than on token counts alone. Moreover, the serving workload drifts at token, request, and semantic timescales, so even a well-chosen placement grows stale and expert placement becomes an online tracking problem.
+  Building on these findings, we present a system that evaluates, tracks, and realizes expert placements. First, we build an evaluator that estimates the latency a candidate placement induces on a given MoE workload, and an optimizer guided by it quickly identifies low-latency placements. Second, we exploit drift signals at the three timescales to anticipate, track and absorb workload changes while proactively scheduling incoming requests. Third, we implement our approach in vLLM. On 8xA100 SXM, 8xRTX 3090, and a waferscale chip, it reduces end-to-end latency by 18.0%, 43.4%, and 22.2% relative to token-balanced placements, respectively. Our code is available at https://github.com/myonie-git/moeving.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在8xA100 SXM,8xRTX3090,以及一个瓦片级芯片上,相对象征性平衡的布置,它分别将端到端的延迟率降低18.0%,43.4%和22.2%.</dd></div><div><dt>创新点</dt><dd>1. 在这些调查结果的基础上,我们提出了一个评估、跟踪和实现专家安置的系统。；2. 首先,我们建立一个评估员,估计某一候选人的安置在给定MoE工作负载上诱导的耐久性,并在评估员的指导下,迅速确定低耐久性安置。；3. 第二,我们利用三个时间尺度的漂移信号来预测、跟踪和吸收工作负载变化,同时积极安排收到的请求。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.37069v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.37069v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36913v1" target="_blank" rel="noopener">VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Seungmin Baek, Hwayong Nam, Jumin Kim, Jung Ho Ahn</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>当代大语言模型(LLMs)展示异构内存访问模式:批量顺序转移用于模型权重和可变,在新兴的稀疏关注机制下用于键值缓存的少量访问. 这种混合空间位置暴露了固定-角性内存接口中的一个根本缺陷. 精细的接口(如常规HBM)在批量转移时会产生高指令/地址(C/A)的间接费用和排期的复杂性。 相比之下,随着空间位置的恶化,最近粗糙的,行级记忆系统(如RoMe)受到数据过度牵引和能量浪费的影响. 为了打破这种权衡,我们提议VG-HBM,一种可变的格态HBM架构,将列级选择性与紧凑的行级命令抽象结合起来. VG-HBM 动态选择全程和以范围为基础的列级访问,将传输大小从128 B 缩放到4 KB 以匹配 工作负载 位置. 这种设计几乎消除了在少量访问时数据过度牵引,同时保留了RoMe低的C/A披针预算和扩大的峰值带宽. 横跨DeepSeek-V3.2和Llama 4,带符号级,页级,窗口级的注意力稀少,VG-HBM使端到端的解码性能比一个HBM4基线系统提高8.7-14.1%,同时保持基线等效的内存能量. 虽然RoMe的性能增益下降到0.5%,且其内存能量消耗在象征性的散热关注下上升了14.3%,但VG-HBM 在所有地方的体系中都实现了强劲的速度和显著的能源延迟产值削减,其逻辑-die地区间接费用低于0.1%.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Contemporary large language models (LLMs) exhibit heterogeneous memory access patterns: bulk sequential transfers for model weights and variable, sparse accesses for key-value cache under emerging sparse attention mechanisms. This hybrid spatial locality exposes a fundamental drawback in fixed-granularity memory interfaces. Fine-grained interfaces (e.g., conventional HBM) incur high command/address (C/A) overhead and scheduling complexity during bulk transfers. By contrast, recent coarse-grained, row-level memory systems (e.g., RoMe) suffer from data overfetch and energy waste as spatial locality deteriorates.
+  To break this trade-off, we propose VG-HBM, a variable-granularity HBM architecture that combines column-level selectivity with a compact row-level command abstraction. VG-HBM dynamically chooses between full-row and range-based column-level accesses, scaling the transfer size from 128 B to 4 KB to match workload locality. This design nearly eliminates data overfetch during sparse accesses while preserving RoMe&#x27;s low C/A pin budget and expanded peak bandwidth. Across DeepSeek-V3.2 and Llama 4 with token-, page-, and window-level sparse attention, VG-HBM improves end-to-end decode performance by 8.7-14.1% over an HBM4 baseline system while maintaining baseline-equivalent memory energy. While RoMe&#x27;s performance gain drops to 0.5% and its memory energy consumption rises by 14.3% under token-sparse attention, VG-HBM achieves robust speedups and significant energy-delay-product reductions across all locality regimes with less than 0.1% logic-die area overhead.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>横跨DeepSeek-V3.2和Llama 4,带符号级,页级,窗口级的注意力稀少,VG-HBM使端到端的解码性能比一个HBM4基线系统提高8.7-14.1%,同时保持基线等效的内存能量. 虽然RoMe的性能增益下降到0.5%,且其内存能量消耗在象征性的散热关注下上升了14.3%,但VG-HBM 在所有地方的体系中都实现了强劲的速度和显著的能源延迟产值削减,其逻辑-die地区间接费用低于0.1%.</dd></div><div><dt>创新点</dt><dd>1. 为了打破这种权衡,我们提议VG-HBM,一种可变的格态HBM架构,将列级选择性与紧凑的行级命令抽象结合起来.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36913v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36913v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36650v1" target="_blank" rel="noopener">Mean-Normalized Spatial Learning for Cross-Technology IR-Drop Prediction</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Hyunsuk Lee, Donghyeok Chae, Pyoengsik Kim, Wooihn Ban 等 11 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>为新技术节点生成静态IR-drop标签需要物理执行和电网分析. Mean-Normalized 空间网络(MNS-Net)通过修正一个假设的IR-drop引用来估计活动区域平均下降. 它的空间网络预测每个位置的下降是这个平均值的倍数. 我们采用5nm模式,而不适应培训中使用的两个电路家庭的3nm执行。 【该句原文】On 59 RedHawk-labeled configurations spanning 12 layouts, MNS-Net averages 2.023 mV mean absolute error and 0.850 hotspot F1 across three training seeds, outperforming five adapted baselines on both metrics. 热点完善改进了对每个芯片最高投放区域的检测,但增加了电压误差.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Generating static IR-drop labels for a new technology node requires physical implementation and power-grid analysis. Mean-Normalized Spatial Network (MNS-Net) estimates the active-region mean drop by correcting a hypothetical IR-drop reference. Its spatial network predicts each location&#x27;s drop as a multiple of that mean. We apply the 5-nm model without refitting to 3-nm implementations of two circuit families used in training. On 59 RedHawk-labeled configurations spanning 12 layouts, MNS-Net averages 2.023 mV mean absolute error and 0.850 hotspot F1 across three training seeds, outperforming five adapted baselines on both metrics. Hotspot refinement improves detection of each chip&#x27;s highest-drop regions but increases voltage error.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】On 59 RedHawk-labeled configurations spanning 12 layouts, MNS-Net averages 2.023 mV mean absolute error and 0.850 hotspot F1 across three training seeds, outperforming five adapted baselines on both metrics. 热点完善改进了对每个芯片最高投放区域的检测,但增加了电压误差.</dd></div><div><dt>创新点</dt><dd>摘要未明确列出可提取的方法贡献。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36650v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36650v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36630v1" target="_blank" rel="noopener">DeltaMap: Learning Node-Level Decisions from Physical Feedback with Selective Tree Search for Technology Mapping</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Shukai Liu, Peiyu Wang, Siyuan Xu, Mingxuan Yuan 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>技术绘图通常依赖于合成阶段面积和延迟估计,这些估计并不连贯地预测物理结果。 定位和路由可提供直接的物理反馈,但获取这种反馈成本高昂,需要完整的绘图,因此很难搜索许多组合的切细胞决定. 我们看到,仅重新审视一个默认的映射器的一小部分决定,就能大大改善投放线长。 基于这个发现,我们提出DeltaMap,它选择了结构有影响的AIG节点,并从物理反馈中学习其他切细胞选择. 电路结构,部分映射特征,最近的决定,以及候选输入几何为选择性树搜索提供参考. 终端返回列的状态值,而root 访问分布和加权比比将搜索结果转化为本地动作偏好. 由于放置评价有限,允许仅以AND节点的15%进行改变,相对于ABC的&amp;nf映射仪,在16个EPFL个设计中,将放置后半周长(HPWL)的几何-平均值减少9.49%. 【该句原文】On eight IWLS&#x27;05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Technology mapping typically relies on synthesis-stage area and delay estimates, which do not consistently predict physical outcomes. Placement and routing provide direct physical feedback, but obtaining it is costly and requires complete mappings, making it difficult to search many coupled cut-cell decisions. We observe that revisiting only a small fraction of a default mapper&#x27;s decisions can substantially improve placement wirelength. Motivated by this finding, we present DeltaMap, which selects structurally influential AIG nodes and learns alternative cut-cell choices from physical feedback. Circuit structure, partial-mapping features, recent decisions, and candidate-input geometry inform selective tree search. Terminal returns train state values, while root visit distributions and weighted sibling comparisons translate search outcomes into local action preferences. With limited placement evaluations, allowing changes at only 15% of AND nodes reduces geometric-mean post-placement half-perimeter wirelength (HPWL) by 9.49% across 16 EPFL designs relative to ABC&#x27;s &amp;nf mapper. On eight IWLS&#x27;05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>由于放置评价有限,允许仅以AND节点的15%进行改变,相对于ABC的&amp;nf映射仪,在16个EPFL个设计中,将放置后半周长(HPWL)的几何-平均值减少9.49%. 【该句原文】On eight IWLS&#x27;05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively.</dd></div><div><dt>创新点</dt><dd>1. 基于这个发现,我们提出DeltaMap,它选择了结构有影响的AIG节点,并从物理反馈中学习其他切细胞选择.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36630v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36630v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36620v1" target="_blank" rel="noopener">ROOT: Trajectory-Guided RTL Optimization via Imitation Learning from Synthesis-Selected Rewriting</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Kexin Chen, Yi Liu, Dongsheng Zuo, Xuhang Wang 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>通过等效保存重写来扩展RTL设计空间,E-graph基于平等饱和成为RTL优化的标准方法. 然而,业绩估计仍然具有挑战性,因为静态成本模型不准确,而基于综合的评价费用昂贵。 相比之下,最近的LLM-basedRTL优化方法直接产生优化设计,但仍难以确保正确性和性能. 为了克服这一局限性,我们提议ROOT,为RTL优化而重写一个综合制导的轨迹学习框架。 ROOT重构RTL优化是一个轨迹预测问题,在合成反馈监督下从电子图饱和过程中提取出高质量的重写序列,并作为专家演示处理. 这些轨迹被用来学习可重复使用的优化政策,将这些政策概括到看不见的RTL设计. 我们把回收的轨迹编码成位置认知RTL图示,并训练一个异构图神经网络(HGNN),通过渐进式的多阶段仿真学习计划来预测节点级重写动作. 在推理时间,ROOT在没有电子图搜索或合成评价的情况下直接生成优化轨迹,并通过执行预测轨迹同时保持等效来生成优化RTL. 对RTL基准的实验表明,ROOT与传统的基于电子图的工作流程相比,将端到端优化运行时间减少了90%以上,同时实现了与在限定的电子图搜索预算下发现的最佳设计相媲美的结果质量(QoR).</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>E-graph-based equality saturation has become a standard approach for RTL optimization by expanding the RTL design space via equivalence-preserving rewrites. However, performance estimation remains challenging, as static cost models are inaccurate while synthesis-based evaluation is expensive. In contrast, recent LLM-based RTL optimization methods directly generate optimized designs but still struggle to ensure correctness and performance. To address this limitation, we propose ROOT, a synthesis-guided rewrite trajectory learning framework for RTL optimization. ROOT reframes RTL optimization as a trajectory prediction problem, where high-quality rewrite sequences are extracted from the e-graph saturation process under synthesis feedback supervision and treated as expert demonstrations. These trajectories are used to learn reusable optimization policies that generalize to unseen RTL designs. We encode the recovered trajectories into position-aware RTL graph representations and train a heterogeneous graph neural network (HGNN) to predict node-level rewrite actions via a progressive multi-stage imitation learning scheme. At inference time, ROOT directly generates optimization trajectories without e-graph search or synthesis evaluation, and produces optimized RTL by executing predicted trajectories while preserving equivalence. Experiments on RTL benchmarks show that ROOT reduces end-to-end optimization runtime by over 90% compared with conventional e-graph-based workflows, while achieving quality of results (QoR) comparable to the best designs found under a bounded e-graph search budget.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对RTL基准的实验表明,ROOT与传统的基于电子图的工作流程相比,将端到端优化运行时间减少了90%以上,同时实现了与在限定的电子图搜索预算下发现的最佳设计相媲美的结果质量(QoR).</dd></div><div><dt>创新点</dt><dd>1. 为了克服这一局限性,我们提议ROOT,为RTL优化而重写一个综合制导的轨迹学习框架。；2. 在推理时间,ROOT在没有电子图搜索或合成评价的情况下直接生成优化轨迹,并通过执行预测轨迹同时保持等效来生成优化RTL.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36620v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36620v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36450v1" target="_blank" rel="noopener">SFFS: Sparse FlashAttention with FP8 Softmax</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.CL</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Hui Dong, Haowei Wen, Yanzhao Li, Zhiyuan Zhang 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>更快的矩阵乘法暴露了软马克思振动作为长篇关注的瓶颈. 从NVIDIAH100到B200,峰值BF16矩阵通过量每流多处理器每周期翻一番,而指数通过量保持不变. Blackwell Ultra和Rubin通过增加指数吞吐量来解决这种不平衡. 我们提出一个补充问题:哪些分数需要指数? 我们介绍 SFFS, Sparse FlashAttention 与 FP8 Softmax. 【该句原文】SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. 它用FP8投入和产出来评价其余指数。 同样的测试可以识别出在P和值矩阵V(PV)的产物中可以跳过的全部块. 【该句原文】In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. 在32K令牌上,Qwen3-4B在RULER的普通词提取任务上回收了目标词的98.7%,而参考率为99.3%. 在这个长度的单独预填分析中,SFFS可以跳过92.6%的分数指数和40.2%的合格PV区块.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Faster matrix multiplication has exposed softmax exponentiation as a bottleneck in long-context attention. From NVIDIA H100 to B200, peak BF16 matrix throughput doubled per streaming multiprocessor per cycle, while exponential throughput stayed constant. Blackwell Ultra and Rubin address this imbalance by increasing exponential throughput. We ask a complementary question: which scores need an exponential at all? We introduce SFFS, Sparse FlashAttention with FP8 Softmax. SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. It evaluates the remaining exponentials with FP8 inputs and outputs. The same test identifies entire blocks that can be skipped in the product of P and the value matrix V (PV). In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. At 32K tokens, Qwen3-4B recovers 98.7% of target words on RULER&#x27;s Common Words Extraction task, compared with 99.3% for the reference. In a separate prefill analysis at this length, SFFS can skip 92.6% of score exponentials and 40.2% of eligible PV blocks.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们介绍 SFFS, Sparse FlashAttention 与 FP8 Softmax.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36450v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36450v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36394v1" target="_blank" rel="noopener">Firefly: Multiplier-Free Spiking State-Space Models for Bit-Exact Parallel On-Device Deployment</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Si Yong Lee, Hawon Park, Ryangjin Lee, Yoon Seok Yang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>Spiking神经网络承诺无乘数推理,但实际上它们的重现和预测仍然进行着真正的乘数,所声称的效率是模拟而不是在硬件上测量的. 我们提出Firefly,即我们作为完全无乘积的整数管道而部署的由突起驱动的状态-空间模型,在真正的神经形态系统-芯片(SoC)上比特精确。 每个重物层消耗二进制钉,区间残基本身是钉状流,因此主干只有积聚-;两期的添加力再去掉最后的钉状倍数,在钉状核中无任何乘数,没有再训练,在+0.42/+0.13/-0.11页以内乘积的英寸8精度. 两种设计选择使这种部署精确而平行:一个门式软重置核心写成固定点的斜体,因此在推理中使用的平行扫描和顺序扫描评价了同样的重现(零标签级列车-部署缺口,整数算术中的位精确);以及一个输入投影门,与经常状态脱钩,其整数对数持续减少跨信道分区核心. 【该句原文】Across PTB, ADFTD, and PTB-XL, trained FP32 Firefly matches the strongest transformer baselines at 11-110x fewer parameters and 1-3 orders of magnitude lower estimated energy by op count (while outperforming a prior spike-based SSM by +6.8 pp on PTB), and we verify the hardware claims directly: the on-device integer firmware is bit-exact against the integer reference on every full test set (PTB, ADFTD, PTB-XL) and stays within 0.2-0.9 pp of FP32 accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-using int8, 87.41% multiplier-free); the channel-parallel mapping that the input-projected gate makes possible runs at 0.44 s/sample, an 8.38x end-to-end speedup over the scalar layer-partitioned baseline (2.40-2.66x from parallel mapping alone).</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Spiking neural networks promise multiplier-free inference, but in practice their recurrences and projections still perform real multiplies, and the claimed efficiency is simulated rather than measured on hardware. We present Firefly, a spike-driven state-space model that we deploy as a fully multiplier-free integer pipeline, bit-exact on a real neuromorphic system-on-chip (SoC). Every heavy weight layer consumes binary spikes and the inter-block residual is itself a spike stream, so the backbone is accumulate-only; two-term additive powers of two then remove the last scalar multiplies, leaving no multiplier anywhere in the spike core, without retraining and within +0.42/+0.13/-0.11 pp of multiply-using int8 accuracy. Two design choices make this deployment exact and parallel: a gated soft-reset core written as a fixed-point iterate, so the parallel scan used in training and the sequential sweep used at inference evaluate the same recurrence (zero label-level train-deploy gap, bit-exact in integer arithmetic); and an input-projected gate, decoupled from the recurrent state, whose integer logit reduces consistently across channel-partitioned cores. Across PTB, ADFTD, and PTB-XL, trained FP32 Firefly matches the strongest transformer baselines at 11-110x fewer parameters and 1-3 orders of magnitude lower estimated energy by op count (while outperforming a prior spike-based SSM by +6.8 pp on PTB), and we verify the hardware claims directly: the on-device integer firmware is bit-exact against the integer reference on every full test set (PTB, ADFTD, PTB-XL) and stays within 0.2-0.9 pp of FP32 accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-using int8, 87.41% multiplier-free); the channel-parallel mapping that the input-projected gate makes possible runs at 0.44 s/sample, an 8.38x end-to-end speedup over the scalar layer-partitioned baseline (2.40-2.66x from parallel mapping alone).</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>两种设计选择使这种部署精确而平行:一个门式软重置核心写成固定点的斜体,因此在推理中使用的平行扫描和顺序扫描评价了同样的重现(零标签级列车-部署缺口,整数算术中的位精确);以及一个输入投影门,与经常状态脱钩,其整数对数持续减少跨信道分区核心. 【该句原文】Across PTB, ADFTD, and PTB-XL, trained FP32 Firefly matches the strongest transformer baselines at 11-110x fewer parameters and 1-3 orders of magnitude lower estimated energy by op count (while outperforming a prior spike-based SSM by +6.8 pp on PTB), and we verify the hardware claims directly: the on-device integer firmware is bit-exact against the integer reference on every full test set (PTB, ADFTD, PTB-XL) and stays within 0.2-0.9 pp of FP32 accuracy on each (on PTB, 87.18% FP32; 86.99% multiply-using int8, 87.41% multiplier-free); the channel-parallel mapping that the input-projected gate makes possible runs at 0.44 s/sample, an 8.38x end-to-end speedup over the scalar layer-partitioned baseline (2.40-2.66x from parallel mapping alone).</dd></div><div><dt>创新点</dt><dd>1. 我们提出Firefly,即我们作为完全无乘积的整数管道而部署的由突起驱动的状态-空间模型,在真正的神经形态系统-芯片(SoC)上比特精确。；2. 每个重物层消耗二进制钉,区间残基本身是钉状流,因此主干只有积聚-;两期的添加力再去掉最后的钉状倍数,在钉状核中无任何乘数,没有再训练,在+0.42/+0.13/-0.11页以内乘积的英寸8精度.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36394v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36394v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-23T15:13+08:00">2026-12-23 15:13</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
