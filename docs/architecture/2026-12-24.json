@@ -1,0 +1,310 @@
+[
+  {
+    "id": "2612.39729",
+    "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+    "authors": [
+      "Chihan Cui",
+      "Yang Zhou",
+      "Ming Liu"
+    ],
+    "abstract": "The transition from monolithic to chiplet-based GPUs challenges conventional LLM serving optimizations. Modern serving systems overlook physically distributed compute, memory, and I/O resources, causing performance anomalies during concurrent computation and communication. Diagnosing these anomalies is challenging because interference spans chiplet boundaries and depends on transfer direction, concurrency, synchronization, and placement. Existing solutions lack visibility into cross-chiplet interactions, overlook physical resource boundaries, or fail to isolate shared resources.\n  In this paper, we conduct a systematic characterization of chiplet GPUs under concurrent computation and communication, identifying four architectural root causes: cross-die synchronization, shared I/O contention, physical link asymmetry, and insufficient die-level isolation. Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server. Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving.",
+    "published_date": "2026-12-23T18:48:25Z",
+    "updated_date": "2026-12-23T18:48:25Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR",
+      "cs.LG",
+      "cs.OS"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.39729v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39729v1",
+    "source": "arxiv",
+    "abstract_cn": "从单体到芯片基的过渡GPUs挑战常规LLM服务优化. 现代服务系统忽略了物理分布计算、内存和I/O资源,在同时进行计算和通信时造成性能异常。 对这些异常现象的诊断具有挑战性,因为干扰跨越芯片边界,并依赖于转移方向,货币,同步,和位置. 现有的解决方案在跨芯互动中缺乏可见度,忽略了实际资源界限,或者无法孤立共享资源. 在本文中,我们在同步计算和通信下对芯片GPUs进行系统化的定性,找出四个建筑根源:交叉同步,共享I/O争用,物理链接不对称,以及死层隔离不足. 【该句原文】Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning. 我们构建一个芯片-感知服务系统 atop vLLM,并评价在eight-GPUMI300X服务器上服务于30B到671B的四条LLMs的分类预填解码. 我们的原型可达到5.08x的吞吐量和16.3x更低的合用地点尾延迟,同时消除在拉诺-平行服务下观察到的运行时间碰撞。",
+    "takeaway": "我们的原型可达到5.08x的吞吐量和16.3x更低的合用地点尾延迟,同时消除在拉诺-平行服务下观察到的运行时间碰撞。",
+    "innovation": "1. 【该句原文】Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning.；2. 我们构建一个芯片-感知服务系统 atop vLLM,并评价在eight-GPUMI300X服务器上服务于30B到671B的四条LLMs的分类预填解码.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Our prototype achieves up to 5.08x the throughput and 16.3x lower tail latency of colocated serving, while eliminating observed runtime crashes under tensor-parallel serving."
+    ],
+    "innovation_source": [
+      "Based on these findings, we propose three design guidelines for chiplet-aware LLM serving: selecting resource-efficient transports according to physical datapaths, coordinating execution through hardware-aware queue placement and synchronization management, and respecting physical resource boundaries through topology-aware placement and die-level partitioning.",
+      "We build a chiplet-aware serving system atop vLLM and evaluate disaggregated prefill-decode serving across four LLMs ranging from 30B to 671B parameters on an eight-GPU MI300X server."
+    ]
+  },
+  {
+    "id": "2612.39342",
+    "title": "Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace",
+    "authors": [
+      "Majesa Trimmel",
+      "Fabio Banchelli",
+      "David Vicente",
+      "Bibek Chapagain",
+      "Filippo Spiga",
+      "Filippo Mantovani",
+      "Marta Garcia-Gasulla"
+    ],
+    "abstract": "The NVIDIA Grace CPU Superchip brings a high memory bandwidth and a low power draw to Arm-based supercomputers. Whether they lower the time and energy to solution of scientific applications at scale is still open, since published studies of Grace run on a single node or do not measure energy. MareNostrum 5 allows a direct comparison, because it hosts a Grace partition (NGP) next to an Intel Sapphire Rapids partition (GPP) with the same energy monitoring framework. We characterize both nodes with micro-benchmarks and run four scientific applications, Alya, GROMACS, OpenFOAM and Quantum ESPRESSO, on up to 32 nodes, measuring the energy of every run. A Grace node sustains 2.2 times the memory bandwidth of a Sapphire Rapids node, while its measured power in the applications is 330 to 590 W, against 690 to 940 W. NGP runs three of the four applications faster on few nodes but scales worse, a gap that the parallel efficiency metrics attribute mainly to communication. On 32 nodes, GPP is faster for all four applications. NGP needs less energy on up to 16 nodes, while GROMACS on 21 to 32 nodes and OpenFOAM on 32 nodes need a comparable energy on both partitions. The advantages of Grace thus translate into time savings on few nodes and into energy savings that shrink as the number of nodes grows. We also examine the effect of the CPU frequency and of the compiler.",
+    "published_date": "2026-12-23T15:25:58Z",
+    "updated_date": "2026-12-23T15:25:58Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR",
+      "cs.PF"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.39342v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39342v1",
+    "source": "arxiv",
+    "abstract_cn": "NVIDIA Grace CPU Superchip为基于Arm的超级计算机带来了一个高内存带宽和低功率的抽图. 它们是否将时间和能量降低到解决规模的科学应用上仍然开放,因为Grace的出版研究运行在一个单一的节点上或不测量能量. MareNostrum 5允许直接比较,因为它在Intel Sapphire Rapids分区(GPP)旁边有一个Grace分区(NGP),具有相同的能量监测框架. 我们把两个节点都定性为带有微型基准的节点,并运行四个科学应用,Alya,GROMACS,OpenFOAM和QuantumESPRESSO,在最多32个节点上,测量每个运行的能量. 一个Grace节点维持一个蓝宝石Rapids节点的2.2倍内存带宽,而其在应用中的测量功率为330至590W,相对690至940W. NGP在少数节点上运行四个应用程序中的三个更快,但比例更差,这个差距是平行效率度量法主要归因于通信. 【该句原文】On 32 nodes, GPP is faster for all four applications. 【该句原文】NGP needs less energy on up to 16 nodes, while GROMACS on 21 to 32 nodes and OpenFOAM on 32 nodes need a comparable energy on both partitions. 格蕾丝的优点因此转化为在少数节点上的时间节省,以及随着节点数量的增加而缩减的能量节约. 我们还审查了CPU频率和编译器的效果。",
+    "takeaway": "【该句原文】NGP needs less energy on up to 16 nodes, while GROMACS on 21 to 32 nodes and OpenFOAM on 32 nodes need a comparable energy on both partitions.",
+    "innovation": "摘要未明确列出可提取的方法贡献。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "NGP needs less energy on up to 16 nodes, while GROMACS on 21 to 32 nodes and OpenFOAM on 32 nodes need a comparable energy on both partitions."
+    ],
+    "innovation_source": []
+  },
+  {
+    "id": "2612.39325",
+    "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+    "authors": [
+      "Kashyap Manjusha",
+      "Murali Emani"
+    ],
+    "abstract": "AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions to modeling fidelity? We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published measurements. Our results show modeling fidelity can fundamentally change architectural conclusions. The estimated same-generation advantage of the best heterogeneous configuration drops from 34% under a simplified evaluator to just 1.3% under the full model. Similarly, a previously reported 1.93x result decreases to 1.70x, below the 1.72x achieved by a homogeneous B200 platform. Benefits of heterogeneity are workload-dependent. Pairing an FP64 GPU solver with a wafer-scale surrogate accelerates coupled AI+HPC workloads by 1.5-2.8x, while combining GPU prefill with wafer-scale decoding improves LLM serving by 1-4%. In contrast, training and FP64-intensive kernels perform best on homogeneous systems using their most suitable accelerator. Sensitivity analysis identifies per-layer wafer-scale decoding latency as critical: large wafer-scale partitions can deliver 19% gain or incur 10% loss. Across 118 LLM agent runs and three stochastic baselines, strong planners identify configurations within 1% of the homogeneous optimum in fewer than 50 evaluations, matching Bayesian optimization, while weaker planners terminate prematurely. These findings highlight the importance of workload-aware, constraint-aware modeling for evaluating heterogeneous AI-HPC architectures.",
+    "published_date": "2026-12-23T15:17:34Z",
+    "updated_date": "2026-12-23T15:17:34Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI",
+      "cs.DC"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.39325v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39325v1",
+    "source": "arxiv",
+    "abstract_cn": "AI-HPC系统越来越多地集成各种加速器,包括GPUs,SRAM-based数据流处理器,瓦费尔级发动机,以及RISC-V加速器,通过供应商特定的升级链接和竞争的升级网络连接. 然而,这种异质性何时能改善平等权力预算下的业绩,结论对树立忠诚的模范有多敏感? 我们开发了一个了解制约因素的分析评价器,该评价器记录了针对供应商的连通性限制、段间转移费用、服务阶段的资源共享、延迟目标,以及根据公布的测量结果对瓦费尔尺度的性能进行校准。 我们的结果显示,建模忠诚可以从根本上改变建筑结论。 估计最佳异构配置的同代优势从简化评价员的34%下降到全模型的1.3%。 同样,以前报告的1.93x结果降至1.70x,低于一个单一的B200平台实现的1.72x。 异质性的好处取决于工作量。 将一个FP64 GPU 解码器与一个瓦片比例代位加速结合AI+HPC 工作负载乘以1.5-2.8x,同时将GPU预填和瓦片比例的解码改进LLM组合为1-4%. 相比之下,培训和FP64-intensive内核在使用最合适的加速器的同质系统中表现最好. 灵敏度分析确定每层华费尺度解码延迟为关键:大型华费尺度隔板可以实现19%的增益或发生10%的损失. 【该句原文】Across 118 LLM agent runs and three stochastic baselines, strong planners identify configurations within 1% of the homogeneous optimum in fewer than 50 evaluations, matching Bayesian optimization, while weaker planners terminate prematurely. 这些调查结果突出表明,在评价异构AI-HPC架构时,必须采用对工作量有敏感认识、对制约有敏感认识的模式。",
+    "takeaway": "同样,以前报告的1.93x结果降至1.70x,低于一个单一的B200平台实现的1.72x。 将一个FP64 GPU 解码器与一个瓦片比例代位加速结合AI+HPC 工作负载乘以1.5-2.8x,同时将GPU预填和瓦片比例的解码改进LLM组合为1-4%.",
+    "innovation": "1. 我们开发了一个了解制约因素的分析评价器,该评价器记录了针对供应商的连通性限制、段间转移费用、服务阶段的资源共享、延迟目标,以及根据公布的测量结果对瓦费尔尺度的性能进行校准。；2. 相比之下,培训和FP64-intensive内核在使用最合适的加速器的同质系统中表现最好.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Similarly, a previously reported 1.93x result decreases to 1.70x, below the 1.72x achieved by a homogeneous B200 platform.",
+      "Pairing an FP64 GPU solver with a wafer-scale surrogate accelerates coupled AI+HPC workloads by 1.5-2.8x, while combining GPU prefill with wafer-scale decoding improves LLM serving by 1-4%."
+    ],
+    "innovation_source": [
+      "We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published measurements.",
+      "In contrast, training and FP64-intensive kernels perform best on homogeneous systems using their most suitable accelerator."
+    ]
+  },
+  {
+    "id": "2612.39210",
+    "title": "CRAMER: Low-power CNN-based Hardware Design for Real-time EMG-based Hand Gesture Recognition",
+    "authors": [
+      "Kamal Sai Malla",
+      "Pradhuman Singh",
+      "Madhuri Nissankararao",
+      "Swarnima",
+      "Debayan Das"
+    ],
+    "abstract": "This work presents CRAMER, an energy-efficient Convolutional Neural Network (CNN)-based hardware accelerator for real-time hand gesture recognition using multi-channel sEMG signals on wearable edge devices. The proposed streaming 1D CNN architecture is optimized for low-power and resource-constrained environments. Implemented in TSMC 65nm technology, the accelerator achieves 95.49% classification accuracy while supporting scalable operation across different frequency ranges for energy-efficient deployment. Post-synthesis results demonstrate low-latency operation with milliwatt-level power consumption, enabling up to 542.82 hours of continuous operation on a 300 mAh battery. Compared with existing approaches, CRAMER provides a balanced trade-off between accuracy, latency, and energy efficiency, outperforming Spiking Neural Network(SNN) based designs and achieving comparable accuracy to Quantized Depthwise Separable Convolutional Neural Network (QDS-CNN) architectures with significantly lower power consumption.",
+    "published_date": "2026-12-23T14:37:04Z",
+    "updated_date": "2026-12-23T14:37:04Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.39210v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39210v1",
+    "source": "arxiv",
+    "abstract_cn": "这部作品呈现CRAMER,一个基于节能的转录神经网络(CNN)硬件加速器,用于在可穿戴的边缘装置上使用多通道sEMG信号进行实时手势识别. 拟议的流式1DCNN架构被优化,以适应低功率和资源受限的环境. 在TSMC65nm技术中实施,加速器实现了95.49%的分类精度,同时支持跨不同频率范围的可伸缩操作,用于节能部署. 合成后结果表明,低纬度操作与毫瓦级功耗,使得300mAh电池的连续操作时间能达到542.82小时。 与现有方法相比,CRAMER在准确性,耐久性和能源效率之间提供了平衡的权衡,优于脉冲神经网络(SNN)基于设计,并实现与功耗显著较低的量子化深度分离式神经网络(QDS-CNN)架构的可比较准确性.",
+    "takeaway": "在TSMC65nm技术中实施,加速器实现了95.49%的分类精度,同时支持跨不同频率范围的可伸缩操作,用于节能部署. 与现有方法相比,CRAMER在准确性,耐久性和能源效率之间提供了平衡的权衡,优于脉冲神经网络(SNN)基于设计,并实现与功耗显著较低的量子化深度分离式神经网络(QDS-CNN)架构的可比较准确性.",
+    "innovation": "1. 这部作品呈现CRAMER,一个基于节能的转录神经网络(CNN)硬件加速器,用于在可穿戴的边缘装置上使用多通道sEMG信号进行实时手势识别.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Implemented in TSMC 65nm technology, the accelerator achieves 95.49% classification accuracy while supporting scalable operation across different frequency ranges for energy-efficient deployment.",
+      "Compared with existing approaches, CRAMER provides a balanced trade-off between accuracy, latency, and energy efficiency, outperforming Spiking Neural Network(SNN) based designs and achieving comparable accuracy to Quantized Depthwise Separable Convolutional Neural Network (QDS-CNN) architectures with significantly lower power consumption."
+    ],
+    "innovation_source": [
+      "This work presents CRAMER, an energy-efficient Convolutional Neural Network (CNN)-based hardware accelerator for real-time hand gesture recognition using multi-channel sEMG signals on wearable edge devices."
+    ]
+  },
+  {
+    "id": "2612.39128",
+    "title": "HBFound: Rebuilding the Foundations of HBF for Next-Generation AI Infrastructure",
+    "authors": [
+      "Weikai Xu",
+      "Meng Li",
+      "Yuan Xie"
+    ],
+    "abstract": "As large language models (LLMs) continue to scale, both memory capacity and bandwidth have become critical to efficient LLM serving. High Bandwidth Flash (HBF) bridges this gap by offering bandwidth approaching that of high-bandwidth memory with far higher capacity. However, existing HBF studies inherit the fixed page-read latency assumption of SSDs, which demands impractical plane parallelism while overlooking the state-dependent 3D NAND locality and shared-issue multi-plane dynamics exposed by the wide interface of HBF, thereby biasing both architectural conclusions and optimization directions for LLM serving. To address these challenges, we propose HBFound, a cross-layer framework that rebuilds the foundations of HBF from unique 3D NAND flash device characteristics up to the LLM serving system. HBFound captures geometry- and history-dependent 3D NAND read behaviors to build a silicon-grounded simulator (HSim), which models each read by the retained wordline and block state, while charging each parallel multi-plane read group by its slowest page. On top of HSim, HBFound co-designs an LLM-aware layout that keeps successive pages block-local within full read groups, together with device-aware locality scheduling (DALS) in the base die that charges each request flow by its marginal command latency and reorders reads only when doing so shortens the critical path. Evaluations on both model weights and KV caches from vLLM and SGLang demonstrate that access history alone shifts completion time by 5-8x under identical page balance, placement alone shifts bandwidth by up to 24x, and gated DALS in HBFound boosts HBF bandwidth by up to 2.72x over FIFO, establishing a rigorous foundation for HBF-based next-generation AI infrastructure.",
+    "published_date": "2026-12-23T13:53:10Z",
+    "updated_date": "2026-12-23T13:53:10Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.39128v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39128v1",
+    "source": "arxiv",
+    "abstract_cn": "随着大型语言模型(LLMs)继续规模化,内存容量和带宽都变得对高效LLM服务至关重要. High Bandwidth Flash(HBF)通过提供带宽接近容量远高于高带宽的内存来弥补这一缺口. 然而,现有的HBF研究继承了SSDs的固定的页面阅读时空假设,这需要不切实际的平面平行主义,同时俯瞰国家依赖的3DNAND的局部和共享问题多行星动力学被HBF的宽接口所暴露,从而对LLM的服务同时偏向建筑结论和优化方向. 为了应对这些挑战,我们提议HBFound,一个跨层框架,从独特的3DNAND闪存设备特性重建HBF的基础,直到LLM服务系统. HBFound抓取几何学和历史依赖的3DNAND读取行为来构建一个硅基模拟器(HSim),每个模拟器由保留词条和块态读取,同时将每个平行多行星读取组按其最慢的页面充电. 在HSim上,HBFound共同设计了一个LLM-aware布局,将连续的页面块-局部保留在全读组内,加上基部中的设备-感知位置调度(DALS),将每个请求的流量按其边际指令时序充电,重排则只在这样缩短关键路径时才会读取. 对来自vLLM和SGLang的模型权重和KV缓存的评价表明,仅访问历史就在同一页平衡下将完成时间由5-8x转换为完成时间,将单移带宽由最高24x放置,在HBFound中加门DALS将HBF带宽由最高2.72x提升至FIFO,为HBF-based下一代AI基础设施奠定了坚实的基础.",
+    "takeaway": "对来自vLLM和SGLang的模型权重和KV缓存的评价表明,仅访问历史就在同一页平衡下将完成时间由5-8x转换为完成时间,将单移带宽由最高24x放置,在HBFound中加门DALS将HBF带宽由最高2.72x提升至FIFO,为HBF-based下一代AI基础设施奠定了坚实的基础.",
+    "innovation": "1. 为了应对这些挑战,我们提议HBFound,一个跨层框架,从独特的3DNAND闪存设备特性重建HBF的基础,直到LLM服务系统.；2. 在HSim上,HBFound共同设计了一个LLM-aware布局,将连续的页面块-局部保留在全读组内,加上基部中的设备-感知位置调度(DALS),将每个请求的流量按其边际指令时序充电,重排则只在这样缩短关键路径时才会读取.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Evaluations on both model weights and KV caches from vLLM and SGLang demonstrate that access history alone shifts completion time by 5-8x under identical page balance, placement alone shifts bandwidth by up to 24x, and gated DALS in HBFound boosts HBF bandwidth by up to 2.72x over FIFO, establishing a rigorous foundation for HBF-based next-generation AI infrastructure."
+    ],
+    "innovation_source": [
+      "To address these challenges, we propose HBFound, a cross-layer framework that rebuilds the foundations of HBF from unique 3D NAND flash device characteristics up to the LLM serving system.",
+      "On top of HSim, HBFound co-designs an LLM-aware layout that keeps successive pages block-local within full read groups, together with device-aware locality scheduling (DALS) in the base die that charges each request flow by its marginal command latency and reorders reads only when doing so shortens the critical path."
+    ]
+  },
+  {
+    "id": "2612.39113",
+    "title": "Faithful Single-Precision Floating-Point Tangent for FPGAs",
+    "authors": [
+      "Martin Langhammer",
+      "Bogdan Pasca"
+    ],
+    "abstract": "This paper presents an FPGA-specific implementation of the floating-point tangent function. The implementation inputs values in the interval $[-π/2, π/2]$, targets the IEEE-754 single-precision format and has an accuracy of 1$ulp$. The method presented in this paper uses an unconventional approach to calculate the tangent function. We first recursively expand the identity to create a seemingly much more complicated set of expressions, but on closer examination, many of the bits created fall outside the precision of the single precision floating point representation. Many of the operations can be removed or require only a subset of their outputs, greatly simplifying the calculation, even compared to the original identity. As a result, the floating point tangent can be calculated entirely using integer operations with modest precision, although a more direct (fewer individual operations) versions can be achieved using floating point operators.\n  We compare both integer and floating point versions, targeting the Altera Agilex 7 devices. Interestingly, although the hard floating-point version uses fewer logic resources, the separately rounded denominator product does not preserve the original accuracy bound.",
+    "published_date": "2026-12-23T13:47:27Z",
+    "updated_date": "2026-12-23T13:47:27Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.39113v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39113v1",
+    "source": "arxiv",
+    "abstract_cn": "本文件介绍FPGA-specific 浮点正切函数的实现。 执行输入值在间隔[- ?? /2, ?? /2]中针对IEEE-754单精度格式,准确度为1ulp. 本文件中介绍的方法使用非常规方法计算正切函数. 我们首先递归性地扩展身份,创造出一套看起来要复杂得多的表达方式,但是在更仔细的检查中,所创造的许多位点都超出了单精度浮点表示的精度. 许多操作可以被移除,或者只需要其产出的子集,即使与原始身份相比,也大大简化了计算. 因此,浮点切换可以完全使用精度不高的整数操作来计算,尽管使用浮点操作器可以实现更直接(fewer 个人操作)的版本. 我们比较了整数和浮点两个版本,针对的是Altera Agilex 7设备. 有趣的是,虽然硬浮点版本使用较少的逻辑资源,但单独四舍五入的分母产品并不保留原精度约束.",
+    "takeaway": "因此,浮点切换可以完全使用精度不高的整数操作来计算,尽管使用浮点操作器可以实现更直接(fewer 个人操作)的版本.",
+    "innovation": "1. 本文件介绍FPGA-specific 浮点正切函数的实现。；2. 本文件中介绍的方法使用非常规方法计算正切函数.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "As a result, the floating point tangent can be calculated entirely using integer operations with modest precision, although a more direct (fewer individual operations) versions can be achieved using floating point operators."
+    ],
+    "innovation_source": [
+      "This paper presents an FPGA-specific implementation of the floating-point tangent function.",
+      "The method presented in this paper uses an unconventional approach to calculate the tangent function."
+    ]
+  },
+  {
+    "id": "2612.38845",
+    "title": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
+    "authors": [
+      "Ting Liu"
+    ],
+    "abstract": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\\mathbb{E}[γ_{\\mathrm{eff}}^2]\\equiv 1$) paired with continuous $2\\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\\times$ at 4K) on RTX 5090.",
+    "published_date": "2026-12-23T11:10:40Z",
+    "updated_date": "2026-12-23T11:10:40Z",
+    "categories": [
+      "cs.CL",
+      "cs.AR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2612.38845v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38845v1",
+    "source": "arxiv",
+    "abstract_cn": "激活sparsity只当从算术和内存流量中省略零输入,同时保留模型质量时,才会加速语言解码. SymbolicLight V1(arXiv:2605.21333)在高伸缩度训练,但在密集度上跑得较慢 GPUs,而SymbolicLight V2(arXiv:2609.09772)则降低了固定检查点FPGA/ARM 能量,同时在模糊度下,以~18%的强度下同轴密度GPT-2 194M控制. 我们提出SymbolicLight V3 (197.45M参数),这是一种本土预先训练的三站点激活式双路径结构,可以解决这两个漏洞. UnitRMSNorm (\\mathbb{E}[X ?? mathrm{eff ?? 2]\\equiv 1] 与连续2×FirmShrink对齐,消除STE不匹配和大信号偏差,同时建立分析的高斯拉伸定点,不设L_1处罚. 每个区块运行RoPE,QK-RMSNorm,与因果\\mathrm{Conv1d}(k=4)平行的因果Softmax局部注意(W=256+4锚),以及O(1)状态输出的Griffin RG-LRU,覆盖了跨越17个捆绑层的92.19%的骨干线性重量. 【该句原文】Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at 253× overtraining to +2.38% (vs. +308.63% in GPT-2 194M). 共同设计的内核在 ROCK 5T ARM (17.99 GB/s 密度当量) 上达到65.49吨/秒,在 GTX 1060 (4.50x at 4K) 上达到419.7 INT8 / 494.7 FP4 吨/秒,在 RTX 5090上达到1,806.6 GB/s (1.5B骨干) 加上1,400.7吨/秒 (9.26x at 4K).",
+    "takeaway": "【该句原文】Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at 253× overtraining to +2.38% (vs. +308.63% in GPT-2 194M).",
+    "innovation": "1. 我们提出SymbolicLight V3 (197.45M参数),这是一种本土预先训练的三站点激活式双路径结构,可以解决这两个漏洞.；2. 共同设计的内核在 ROCK 5T ARM (17.99 GB/s 密度当量) 上达到65.49吨/秒,在 GTX 1060 (4.50x at 4K) 上达到419.7 INT8 / 494.7 FP4 吨/秒,在 RTX 5090上达到1,806.6 GB/s (1.5B骨干) 加上1,400.7吨/秒 (9.26x at 4K).",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at 253× overtraining to +2.38% (vs. +308.63% in GPT-2 194M)."
+    ],
+    "innovation_source": [
+      "We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps.",
+      "Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 (4.50× at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s (9.26× at 4K) on RTX 5090."
+    ]
+  },
+  {
+    "id": "2612.38761",
+    "title": "AnaGlyph: Contrastive Representation Learning for a Topology-Aware LLM on Analog Circuit Netlists",
+    "authors": [
+      "Mohsen Ahmadzadeh",
+      "Jiaqi Wang",
+      "Georges Gielen"
+    ],
+    "abstract": "LLM-based analog EDA can support many tasks, such as netlist generation, documentation, retrieval, correction, and sizing-oriented design support, but it is blocked by a representation mismatch: the functional meaning of a SPICE-native netlist is carried by topology and device roles, whereas a generic language model represents the netlist primarily as a token sequence. This problem is aggravated by scarce, often proprietary, and weakly standardized analog netlist data across SPICE dialects and tool flows. Benign edits such as renaming devices or shuffling lines can radically change the surface text while preserving the underlying circuit, whereas small local edits such as opens, shorts, polarized pin swaps, or device mutations can preserve textual similarity yet destroy connectivity. AnaGlyph adapts a Qwen3-14B decoder operating on native SPICE netlists using topology contrastive learning, netlist-text alignment, and response-only language modeling. Contrastive training brings topology-preserving views together and separates unrelated circuits and topology-breaking variants. The corpus expands 1,045 circuit records into about 58k contrastive views and 8k text artifacts. Under a common evaluation protocol, AnaGlyph improves topology-equivalence F1 from 10.8% to 62.9%, intent-retrieval R@1 from 12.4% to 35.8%, and NetlistQA reliable accuracy from 65.9% to 83.7% relative to response-only supervised fine-tuning (SFT). Under matched verification on sixteen circuit families represented in the training data, generation pass@1 increases from 40.3% for SFT to 57.8% for AnaGlyph. A focused evaluation of legal functional changes achieves 21/24 correct pair rankings, while independently authored questions yield 79.2% reliable accuracy versus 64.6% for SFT. These results demonstrate the benefits of topology-aware supervision within the evaluated backbone and circuit distribution.",
+    "published_date": "2026-12-23T10:06:22Z",
+    "updated_date": "2026-12-23T10:06:22Z",
+    "categories": [
+      "cs.LG",
+      "cs.AR"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.38761v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38761v1",
+    "source": "arxiv",
+    "abstract_cn": "LLM-based 模拟 EDA可以支持许多任务,例如网列表生成,文档,检索,校正,以及面向尺寸的设计支持,但被一种表示不匹配所阻断:一个SPICE-native网列表的功能含义由地形和器件角色携带,而一个通用语言模型主要代表网列表作为符号序列. 这一问题由于缺乏经常是专有的,以及整个SPICE方言和工具流中标准化的模拟网表数据薄弱而加剧. 诸如重命名设备或洗刷行等底线编辑可以在保留基础电路的同时彻底改变表面文本,而小的局部编辑如打开,短线,极化的针交换,或设备突变则可以保持文字相似性,但破坏连接性. AnaGlyph 改编一个在原生SPICE网列表上运行的Qwen3-14B解码器,使用地形对比学习,网列表-文本对齐,以及只响应语言建模. 矛盾训练将地形保护观点汇集在一起,分离了无关的电路和地形破碎的变体. 教程将1,045个电路记录扩展为约58k的对比视图和8k的文字文物. 根据共同评价协议,AnaGlyph将地形-等效F1从10.8%提高到62.9%,意图检索R@1从12.4%提高到35.8%,NetlistQA可靠准确度从65.9%提高到83.7%,相对于仅由反应监督的微调(SFT)。 【该句原文】Under matched verification on sixteen circuit families represented in the training data, generation pass@1 increases from 40.3% for SFT to 57.8% for AnaGlyph. 对法律功能变化的有重点评价实现了21/24对对对的正确排名,而独立作者的提问得到79.2%的可靠准确度,而SFT为64.6%. 这些结果显示,在所评价的骨干和电路分布范围内,对地貌 -- -- 认知 -- -- 进行监督是有好处的。",
+    "takeaway": "【该句原文】Under matched verification on sixteen circuit families represented in the training data, generation pass@1 increases from 40.3% for SFT to 57.8% for AnaGlyph. 对法律功能变化的有重点评价实现了21/24对对对的正确排名,而独立作者的提问得到79.2%的可靠准确度,而SFT为64.6%.",
+    "innovation": "1. AnaGlyph 改编一个在原生SPICE网列表上运行的Qwen3-14B解码器,使用地形对比学习,网列表-文本对齐,以及只响应语言建模.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Under matched verification on sixteen circuit families represented in the training data, generation pass@1 increases from 40.3% for SFT to 57.8% for AnaGlyph.",
+      "A focused evaluation of legal functional changes achieves 21/24 correct pair rankings, while independently authored questions yield 79.2% reliable accuracy versus 64.6% for SFT."
+    ],
+    "innovation_source": [
+      "AnaGlyph adapts a Qwen3-14B decoder operating on native SPICE netlists using topology contrastive learning, netlist-text alignment, and response-only language modeling."
+    ]
+  },
+  {
+    "id": "2612.38714",
+    "title": "Front-End Dependence Chain Extraction for Runahead Execution",
+    "authors": [
+      "Yanru Lin",
+      "Hiroshi Sasaki"
+    ],
+    "abstract": "Advanced runahead execution variants improve processor performance by pre-executing the dependence chains of performance-critical delinquent instructions (either loads or branches) to issue precise prefetches or branch pre-computations. History-based approaches extract these chains from recent execution history, whose finite window captures neither unobserved control-flow paths nor producers lying beyond its reach, so pre-execution diverges when required instructions are missing. We propose a hardware-based extraction method that briefly borrows the front-end stages of the processor to collect the relevant code region---including paths absent from recent execution history---and constructs dependence chains from it. For delinquent loads, our method improves performance by up to 19.1% (6.0% on average) over an idealized baseline that restricts pre-execution to a 768-instruction history window and assumes zero extraction latency. It also outperforms Decoupled Vector Runahead (DVR) on six of eight benchmarks, whereas DVR performs better on the other two, where it achieves higher memory-level parallelism.",
+    "published_date": "2026-12-23T09:41:08Z",
+    "updated_date": "2026-12-23T09:41:08Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.38714v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38714v1",
+    "source": "arxiv",
+    "abstract_cn": "高级runahead执行变体通过预先执行性能关键不良指令的依赖链(负载或分支)来改进处理器的性能,以发布精确的预Fetches或分支预算. 以历史为基础的方法从最近的执行历史中提取这些链条,其有限的窗口既不能捕捉到无法观察到的控制流路径,也不能捕捉到无法到达的生产者,因此,在缺少必要的指示时,执行前的差异就不同了。 我们提出一种基于硬件的提取方法, 简略地借用处理器的前端阶段来收集相关的代码区域—— 包括最近执行历史所没有的路径—— 并从中构建依赖链. 对于不良负载,我们的方法比理想化的基线提高了高达19.1%(平均为6.0%)的性能,该基准将执行前限制在768指令历史窗口,并假定为零提取时空。 【该句原文】It also outperforms Decoupled Vector Runahead (DVR) on six of eight benchmarks, whereas DVR performs better on the other two, where it achieves higher memory-level parallelism.",
+    "takeaway": "对于不良负载,我们的方法比理想化的基线提高了高达19.1%(平均为6.0%)的性能,该基准将执行前限制在768指令历史窗口,并假定为零提取时空。 【该句原文】It also outperforms Decoupled Vector Runahead (DVR) on six of eight benchmarks, whereas DVR performs better on the other two, where it achieves higher memory-level parallelism.",
+    "innovation": "1. 我们提出一种基于硬件的提取方法, 简略地借用处理器的前端阶段来收集相关的代码区域—— 包括最近执行历史所没有的路径—— 并从中构建依赖链.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "For delinquent loads, our method improves performance by up to 19.1% (6.0% on average) over an idealized baseline that restricts pre-execution to a 768-instruction history window and assumes zero extraction latency.",
+      "It also outperforms Decoupled Vector Runahead (DVR) on six of eight benchmarks, whereas DVR performs better on the other two, where it achieves higher memory-level parallelism."
+    ],
+    "innovation_source": [
+      "We propose a hardware-based extraction method that briefly borrows the front-end stages of the processor to collect the relevant code region---including paths absent from recent execution history---and constructs dependence chains from it."
+    ]
+  },
+  {
+    "id": "2612.38637",
+    "title": "Pushing the Capacity-Throughput Frontier of High-bandwidth Flash via Sparse Attention in LLM",
+    "authors": [
+      "Yongjoo Jang",
+      "Duhyeon Kim",
+      "Jaeha Kung"
+    ],
+    "abstract": "High-bandwidth flash (HBF) is a promising solution for large language model (LLM) inference serving because of its large capacity. However, its limited bandwidth relative to capacity constrains throughput gains. Sparse attention reduces key-value (KV) cache reads, but how plane-load imbalance affects its throughput benefits in batched serving remains unclear. In this work, we quantify these benefits for decode nodes by incorporating plane-load statistics from real requests into LLM inference. We also present a cluster-based sparse attention configuration tailored to HBF-based LLM serving architecture. Under a 100-ms TPOT SLO with 16 GPUs, our proposal improves long-context throughput by 3.33$\\times$ for Llama 3.1 405B and 2.61$\\times$ for Llama 4 Maverick on average across both 1- and 4-$μ$s HBF page-read latency.",
+    "published_date": "2026-12-23T09:06:00Z",
+    "updated_date": "2026-12-23T09:06:00Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.38637v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38637v1",
+    "source": "arxiv",
+    "abstract_cn": "高波段width flash(HBF)是大语言模型(LLM)推理因其容量大而服务的一种有希望的解决方案. 然而,相对于容量而言,其有限的带宽限制了吞吐量的增益。 sparse关注会减少密钥值(KV)缓存读取,但平面负载不平衡如何影响其在批量服务中的吞吐效益,仍然不清楚. 在这项工作中,我们将实际要求的平面载荷统计纳入LLM推理,从而量化解码节点的这些好处. 我们还提出了针对HBF-basedLLM服务架构的基于集群的稀疏关注配置。 在100米TPOTSLO和16米GPUs下,我们的提案使长文本吞吐量提高了3.33×对Llama的3.1 405B和2.61×对Llama 4 Maverick平均在1-和4-μ之间HBF页读空.",
+    "takeaway": "在100米TPOTSLO和16米GPUs下,我们的提案使长文本吞吐量提高了3.33×对Llama的3.1 405B和2.61×对Llama 4 Maverick平均在1-和4-μ之间HBF页读空.",
+    "innovation": "1. 我们还提出了针对HBF-basedLLM服务架构的基于集群的稀疏关注配置。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Under a 100-ms TPOT SLO with 16 GPUs, our proposal improves long-context throughput by 3.33× for Llama 3.1 405B and 2.61× for Llama 4 Maverick on average across both 1- and 4-μs HBF page-read latency."
+    ],
+    "innovation_source": [
+      "We also present a cluster-based sparse attention configuration tailored to HBF-based LLM serving architecture."
+    ]
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "2612.38503",
+    "title": "Farsight: A Database-Native Framework for LLM-Backed Query Processing",
+    "authors": [
+      "Ashwin Gerard Colaco",
+      "Sarvesh Pandey",
+      "Vishal Chakraborty",
+      "Sharad Mehrotra"
+    ],
+    "abstract": "Large language and vision models now let analysts pose cross-media queries over relational data such as \"list the distinct outcomes across a corpus of dialogues\", \"join reviews of opposite sentiment\", or \"flag pricey products whose photo shows a defect\". Existing systems contribute two things at once: a language of semantic operators (sem_filter, sem_map, sem_join) for asking such questions, and a custom engine that runs them cheaply. We keep the operators but change the engine. Each operator's output becomes a virtual column, declared in one statement with a domain and an enrichment function; its entries, or cells, are filled on demand by an LLM, an ML model, or an external API, and the analyst's query is plain SQL. Farsight realizes this as middleware over an unmodified SQL engine. For every virtual column a query references, it synthesizes a probe query, ordinary SQL that the database's own optimizer plans and runs, returning the cells whose value can still change the answer; it enriches them in an iterative loop and re-probes until none remain. Relational structure often settles an answer while leaving most cells uncomputed, e.g., a DISTINCT over 361,822 dialogues resolves in 192 model calls. Farsight is lossless: as long as every model output lies in its column's declared domain, the answer is identical to running the model on every cell the query touches, at a fraction of the calls. Enriched cells persist as ordinary data, so later queries reuse them.",
+    "published_date": "2026-12-23T07:45:33Z",
+    "updated_date": "2026-12-23T07:45:33Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.38503v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38503v1",
+    "source": "arxiv",
+    "score": 0.3799063849449158,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询处理相关技术。\n\n核心内容：Large language and vision models now let analysts pose cross-media queries over relational data such as \"list the distinct outcomes across a corpus of dialogues\", \"join reviews of opposite sentiment\", or \"flag pricey products whose photo shows a defect\". Existing systems contribute two things at onc...。",
+    "takeaway": "本文聚焦查询处理，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.37907",
+    "title": "JITHub: An Adaptive, Low-Latency, and Portable Query Compilation Framework",
+    "authors": [
+      "Pei Mu",
+      "Bita Asoodeh",
+      "Antonio Barbalace",
+      "Anderson Chaves Carniel",
+      "Amir Shaikhha"
+    ],
+    "abstract": "Compiling database queries into compact and efficient machine code yields excellent performance. However, query compilation still suffers from three limitations: (1) machine code is specialized to a static plan with inaccurate cardinality estimation, (2) heavy query compilation overhead often exceeds the query execution time and hinders opportunities for dynamic plan adjustments during runtime, and (3) query compilers are tightly coupled to their host engine, causing significant system complexity in implementing them for different DBMSs. To address these challenges, we propose JITHub, a portable framework that uses runtime statistics to optimize query compilation adaptively while reducing compilation latency. To demonstrate portability, we integrate JITHub with two widely used DBMS engines, DuckDB and PostgreSQL, and evaluate it on the Join Order Benchmark (JOB) and the Decision Support Benchmark (DSB). JITHub speeds up PostgreSQL by 3.05x on JOB and 1.65x on DSB, and DuckDB by 2.0x on JOB and 1.08x on DSB, demonstrating the effectiveness of JITHub in accelerating query execution while amortizing the compilation overhead.",
+    "published_date": "2026-12-22T20:43:05Z",
+    "updated_date": "2026-12-22T20:43:05Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.37907v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.37907v1",
+    "source": "arxiv",
+    "score": 0.36905853390693666,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究连接顺序优化、延迟优化相关技术。\n\n核心内容：Compiling database queries into compact and efficient machine code yields excellent performance. However, query compilation still suffers from three limitations: (1) machine code is specialized to a static plan with inaccurate cardinality estimation, (2) heavy query compilation overhead often exceed...。",
+    "takeaway": "本文聚焦连接顺序优化、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.39600",
+    "title": "PBench - Benchmarking Relational Provenance Systems (Extended Version)",
+    "authors": [
+      "Pengyuan Li",
+      "Davood Rafiei",
+      "Boris Glavic"
+    ],
+    "abstract": "Data provenance is fundamental to establishing trust in data, debugging complex computations, explaining query outcomes, and supporting auditing and compliance. Over the past two decades, several relational provenance systems have been proposed, but comparing them remains difficult because they differ not only in runtime, but also in the provenance models they support, the SQL features they handle, the representation they produce, and the extent to which captured provenance can support downstream tasks. Existing evaluations typically focus on a subset of these dimensions, making it difficult to understand the practical trade-offs among competing designs. We present PBench, the first benchmark for relational provenance systems that evaluates these dimensions jointly. Using PBench, we compare four representative provenance systems - GProM, ProvSQL, SQLProv, and SmokedDuck. Our results reveal clear trade-offs between capture cost, storage overhead, provenance expressiveness, and downstream utility.",
+    "published_date": "2026-12-23T17:45:00Z",
+    "updated_date": "2026-12-23T17:45:00Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.39600v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.39600v1",
+    "source": "arxiv",
+    "score": 0.32739073038101196,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Data provenance is fundamental to establishing trust in data, debugging complex computations, explaining query outcomes, and supporting auditing and compliance. Over the past two decades, several relational provenance systems have been proposed, but comparing them remains difficult because they diff...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.38793",
+    "title": "The INTENT Ontology: An Ontology for Intent-based Data Operation in the Computing Continuum",
+    "authors": [
+      "Lorenzo Balzotti",
+      "Donatella Firmani",
+      "Francesco Leotta",
+      "Andrea Piermartini",
+      "Jacopo Rossi",
+      "Verena Pietsch",
+      "Valerio Frascolla",
+      "Hui Song",
+      "Dumitru Roman",
+      "Rustem Dautov",
+      "Ioan Toma",
+      "Hyunwhan Joe",
+      "Hong-Gee Kim",
+      "Alexandre Ulisses",
+      "Ahmed Khalid"
+    ],
+    "abstract": "The computing continuum, including cloud, edge, and Internet of Things (IoT) domains, offers opportunities for scalable, energy efficient, and real-time data processing. However, interoperability remains a major issue in bridging people's intentions and resources, due to their dynamic, distributed and heterogeneous nature. Managing operations across the computing continuum remains challenging. This paper introduces a new ontology for intent-based data operations in the computing continuum. Our ontology is developed as part of the INTEND research project and provides a standardized, machine-readable framework to express high-level intents that may include multiple goals and requests, such as data storage, processing, or transfer, while abstracting the underlying infrastructure and technologies. The INTENT ontology connects, in a single model, the different domains involved in turning a user request into the deployment of applications: users understood as natural persons, intents initially expressed in natural language, business and user resources, applications that can be deployed, and the workflow aimed at managing and organizing these domains. It explicitly models key components of the intent lifecycle, including intent managers and intent reports, supporting transparency, traceability, and interoperability. The INTENT ontology is built upon the TM Forum, W3C, PROV-O, FOAF, ORG, SOSA ontologies. We validate the ontology on an industrial use case from FILL GmbH, a machine-tool manufacturer and partner of the INTEND project, using 53 natural-language intents. The novelty of the INTENT ontology lies in enabling intent-based interactions through structured representation of user high-level goals, such as the deployment of applications in the computing continuum with latency constraints, while supporting their translation into executable actions and the reporting on their fulfillment.",
+    "published_date": "2026-12-23T10:35:36Z",
+    "updated_date": "2026-12-23T10:35:36Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.38793v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38793v1",
+    "source": "arxiv",
+    "score": 0.29331220626831056,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究数据处理、异构计算、延迟优化相关技术。\n\n核心内容：The computing continuum, including cloud, edge, and Internet of Things (IoT) domains, offers opportunities for scalable, energy efficient, and real-time data processing. However, interoperability remains a major issue in bridging people's intentions and resources, due to their dynamic, distributed a...。",
+    "takeaway": "本文聚焦数据处理、异构计算、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 支持分布式/多 GPU 扩展；2. 异构 CPU-GPU 协同执行策略"
+  },
+  {
+    "id": "2612.38209",
+    "title": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
+    "authors": [
+      "Jiaheng Huang",
+      "Dingfeng Wang",
+      "Huck Boon Soon"
+    ],
+    "abstract": "When SQL synthesized from natural language times out, preserving equivalence to the failed query can silently reproduce temporal-boundary or join-fanout errors. We present IntentGuard, a pre-execution verifier that compiles a compact structural contract from the user's question and schema DDL, then symbolically screens candidate rewrites via SQL abstract syntax tree analysis before database execution (1.41 ms median, 3.88 ms P99). We formalize a checked relational fragment and prove soundness properties for precision-aware temporal normalization and bottom-up superkey and multiplicity propagation across non-recursive CTEs, subqueries, and scoped outer joins. On ContractSemantics-112, IntentGuard achieves 104/104 correct in-scope verdicts, compared with 55/104 for an unhardened outer-block checker. We evaluate seven PostgreSQL 16 cohorts covering 11.62 million distinct rows, including four prospective cohorts with a frozen verifier, a three-call LLM budget, and a 15-second recovery deadline. On natural timeouts, IntentGuard achieves 59/59 correct recoveries on GPT-4.1 and 38/42 on GPT-4.1-mini, with no silent wrong answers, outperforming prompt-only contracts (25/59 and 11/42) and an LLM contract critic (24/59 and 11/42). On held-out warehouses, it achieves 29/30 correct recoveries without fabricating answers to six ambiguous questions. Under consistent timeout conditions, symbolic screening improves accuracy from 71/96 to 86/96 (p = 0.000061) and reduces silent errors from 17 to 1. We also identify limitations from contract compiler over-abstention and physical scan latency, observing parity with prompt-only recovery (32/60) on a timestamp-free workload derived from BIRD-Dev.",
+    "published_date": "2026-12-23T02:55:42Z",
+    "updated_date": "2026-12-23T02:55:42Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.38209v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38209v1",
+    "source": "arxiv",
+    "score": 0.22431199193000795,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究扫描、延迟优化相关技术。\n\n核心内容：When SQL synthesized from natural language times out, preserving equivalence to the failed query can silently reproduce temporal-boundary or join-fanout errors. We present IntentGuard, a pre-execution verifier that compiles a compact structural contract from the user's question and schema DDL, then ...。",
+    "takeaway": "本文聚焦扫描、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.35274",
+    "title": "Federated Multi-Relational Data Synthesis with Differential Privacy",
+    "authors": [
+      "Gauri Pradhan",
+      "Antti Koskela",
+      "Tejas Kulkarni"
+    ],
+    "abstract": "Traditional differentially private data synthesis algorithms predominantly assume centralized access to the protected data. This assumption overlooks the practical setting in which data is horizontally partitioned across multiple clients. If clients synthesize their data independently, combining their synthetic datasets may yield a biased estimate of the global data distribution. Existing private data synthesis algorithms for the federated setting focus on single-relation databases. In practice, databases usually contain multiple relations, and analyses of these databases depend on the re-lationships between records across relations. In this paper, we adapt PrivPetal, a state-of-the-art algorithm for differ- entially private relational data synthesis, to the federated setting. We propose two variants, both of which keep source records at the clients. In the trusted-server setting, the server receives exact client summaries and adds noise to their sum. In the honest-but-curious server setting, the server follows the protocol but may use the messages it receives to infer information about individual groups. Each client therefore adds noise before transmission to protect each parent and its dependent records. We evaluate both variants on California census, Instacart, and AirBnB database, using centralized PrivPetal as a baseline for within-relation fidelity and the accuracy of aggregate queries across linked relations. On California census, both variants achieve a median relative query error of at most $2\\times$ that of centralized PrivPetal across all privacy budgets.",
+    "published_date": "2026-12-21T17:22:51Z",
+    "updated_date": "2026-12-21T17:22:51Z",
+    "categories": [
+      "cs.DB",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.35274v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.35274v1",
+    "source": "arxiv",
+    "score": 0.17433123230934144,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Traditional differentially private data synthesis algorithms predominantly assume centralized access to the protected data. This assumption overlooks the practical setting in which data is horizontally partitioned across multiple clients。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.38609",
+    "title": "PRISM: Dynamic Pricing System for Vector Retrieval Services",
+    "authors": [
+      "Xueya Zhang",
+      "Guoxin Kang",
+      "Lei Wang",
+      "Wanling Gao",
+      "Zhouning Tan",
+      "Jianfeng Zhan"
+    ],
+    "abstract": "Dynamic pricing can improve the reward of vector retrieval services by balancing retrieval quality, computational cost, and buyer demand. This presents two main challenges: (1) selecting an appropriate retrieval configuration for each query with low online overhead, and (2) accurately and interpretably learning marketplace demand, including buyers' willingness to pay and their sensitivity to retrieval quality and latency. However, existing state-of-the-art methods fall into two extremes. Static methods avoid online exploration but cannot adapt to constantly changing marketplace demand. Online methods adopt black-box multi-armed bandits to explore retrieval configurations and prices, resulting in cold-start inefficiency and poor interpretability. To address these challenges, we propose PRISM, a dynamic pricing system that separates offline-profileable system information from unobservable marketplace demand learned online and integrates both to jointly optimize retrieval configurations and prices for each query. PRISM profiles retrieval configurations offline, enabling low-cost evaluation of candidate configurations for each query while executing only the final selected one. To learn marketplace demand, PRISM uses a two-dimensional probit model to estimate buyers' willingness to pay from acceptance feedback. It further uses a three-dimensional residual logit model to estimate market sensitivity to retrieval quality and latency from post-retrieval satisfaction feedback. By considering both buyer acceptance and satisfaction, PRISM estimates the expected reward of each retrieval configuration-price plan and selects the best one. Extensive experiments show that PRISM consistently outperforms baselines, improving average reward by 32.45%-94.56%, reducing cumulative regret by 72.69%-83.16%, and decreasing end-to-end pricing latency by 26.53%-42.42% compared with the state-of-the-art VTHB.",
+    "published_date": "2026-12-23T08:52:17Z",
+    "updated_date": "2026-12-23T08:52:17Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.38609v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.38609v1",
+    "source": "arxiv",
+    "score": 0.15792444348335266,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：Dynamic pricing can improve the reward of vector retrieval services by balancing retrieval quality, computational cost, and buyer demand. This presents two main challenges: (1) selecting an appropriate retrieval configuration for each query with low online overhead, and (2) accurately and interpreta...。",
+    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.33421",
+    "title": "Large-scale Unified Integration and Structural Archive of Solid-State Electrolyte Databases Enabled by Retrieval-Augmented Generation (RAG)",
+    "authors": [
+      "Igor Gabriel Ito Iwakiri",
+      "Luana P. Queiroz",
+      "Rafael Bessa Loureiro",
+      "Nuno M. Delgado",
+      "Amaro G. Barreto",
+      "Erick Giovani Sperandio Nascimento",
+      "Idelfonso B. R. Nogueira"
+    ],
+    "abstract": "The development of solid-state electrolytes (SSEs) is increasingly driven by data-centric screening and machine-learning approaches, yet the experimental conductivity record remains difficult to reuse at scale because it is fragmented and often not machine-linkable to a specific crystal structure. Generalist databases such as the Materials Project (MP) provide curated structures and computed descriptors, but typically lack experimentally measured ionic conductivities. Conversely, specialist SSE datasets curate conductivity measurements but frequently provide only coarse or inconsistent structural descriptors (e.g. family labels, space group), leaving it ambiguous which polymorph a reported conductivity pertains to.\n  We address this bottleneck by harmonizing three open experimental SSE conductivity datasets against MP, creating a merged corpus in which each retained conductivity measurement is linked to a unique MP identifier and annotated with a tiered, transparent confidence label. The resulting dataset comprises 3106 measurements mapped onto 303 distinct MP entries. Of these, 554 entries fall into high-confidence tiers (T1-T3), while a broader set of lower-confidence matches (T4) is retained to preserve chemical coverage.\n  A statistical analysis shows that the structure-assigned subset is dominated by oxide and sulfide families central to contemporary SSE research, reproduces expected conductivity trends across structural families, and quantifies key limitations. Finally, we demonstrate a retrieval-augmented query interface combining semantic search with deterministic ranking to explore the conductivity landscape in a numerically grounded manner. Overall, we deliver a reusable, structure-anchored SSE conductivity dataset and a generalizable blueprint for converting experimentally reported properties into interoperable, machine-readable links to large-scale materials repositories.",
+    "published_date": "2026-12-20T15:59:11Z",
+    "updated_date": "2026-12-20T15:59:11Z",
+    "categories": [
+      "cs.DB",
+      "cond-mat.mtrl-sci",
+      "cs.IR",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.33421v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.33421v1",
+    "source": "arxiv",
+    "score": 0.1484522068500519,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The development of solid-state electrolytes (SSEs) is increasingly driven by data-centric screening and machine-learning approaches, yet the experimental conductivity record remains difficult to reuse at scale because it is fragmented and often not machine-linkable to a specific crystal structure. G...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.35822",
+    "title": "High-Value Compact Region Discovery via Center-of-Mass-Guided Adaptive Search",
+    "authors": [
+      "Xingzhong Fan",
+      "Fatemeh Nargesian",
+      "Nikolaus Augsten"
+    ],
+    "abstract": "Scientific data from weather radar, brain imaging, and molecular-cloud observations are commonly represented as three-dimensional scalar fields, where voxel values represent quantities such as radar reflectivity, functional correlation, and emission intensity. The region discovery problem involves identifying high-valued, spatially connected, and geometrically compact voxel regions of arbitrary sizes. We formulate region discovery as a set optimization problem that balances total voxel value and geometric compactness. We propose Frontier-CoM, which combines voxel values with scale-compensated center-of-mass (CoM) displacement into a local gain that guides the addition of neighboring voxels and determines when region growth stops. The method incrementally updates the CoM as voxels are added, enabling constant-time scoring of each neighboring voxel. We establish theoretical guarantees for adaptive stopping and analyze solution quality. Experiments on synthetic data show that Frontier-CoM accurately recovers ground-truth region sizes and achieves comparable solution quality with orders-of-magnitude speedups over fixed-size optimization baselines. A brain imaging case study demonstrates that Frontier-CoM discovers neuroscientifically meaningful regions.",
+    "published_date": "2026-12-21T20:36:05Z",
+    "updated_date": "2026-12-21T20:36:05Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.35822v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.35822v1",
+    "source": "arxiv",
+    "score": 0.10793574154376984,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Scientific data from weather radar, brain imaging, and molecular-cloud observations are commonly represented as three-dimensional scalar fields, where voxel values represent quantities such as radar reflectivity, functional correlation, and emission intensity. The region discovery problem involves i...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.31621",
+    "title": "Text2EER: Evaluating Structural Recovery and EER Modeling Correctness",
+    "authors": [
+      "Ali Ansari",
+      "Eduard Dragut"
+    ],
+    "abstract": "Natural-language-to-Enhanced Entity-Relationship (EER) systems must both recover schema-relevant information from text and represent that information correctly using EER constructs. Existing evaluations largely conflate these two sources of error. We introduce Text2EER, a diagnostic benchmark that evaluates them separately through structural recovery and EER modeling correctness. Text2EER includes 917 schemas with controlled wording variants and 54 independently authored instructional texts, and introduces EER Rule Compliance (EER-RC), which measures whether EER properties such as keys, cardinalities, participation constraints, weak entities, and higher-order relationships are represented correctly. Across six LLMs, strong structural recovery does not imply correct EER modeling: on the independently authored texts, schema-element recovery, measured by node F1, exceeds EER-RC by 0.19-0.38 across models. To investigate this gap, we introduce Fact-Extraction -> Verify (FEV), which first makes recovered schema facts explicit and then verifies and refines the resulting EER graph. FEV improves EER-RC for all six models on the independently authored texts, with comparatively small changes in structural recovery. Much of this improvement arises from making recovered facts explicit rather than from subsequent refinement. However, verification remains limited by fact recovery: the EER properties identified from extracted facts match those identified from the gold design for only 42.6% of generated schemas. Together, Text2EER and FEV provide a diagnostic evaluation framework for distinguishing failures in fact recovery from errors in EER modeling. These results suggest that text-to-EER generation may benefit from explicit intermediate representations rather than being treated solely as an end-to-end text-to-schema mapping.",
+    "published_date": "2026-12-18T20:35:02Z",
+    "updated_date": "2026-12-18T20:35:02Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.31621v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.31621v1",
+    "source": "arxiv",
+    "score": 0.036537617444992065,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Natural-language-to-Enhanced Entity-Relationship (EER) systems must both recover schema-relevant information from text and represent that information correctly using EER constructs. Existing evaluations largely conflate these two sources of error。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
