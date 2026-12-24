@@ -23,9 +23,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究查询处理相关技术。\n\n核心内容：Large language and vision models now let analysts pose cross-media queries over relational data such as \"list the distinct outcomes across a corpus of dialogues\", \"join reviews of opposite sentiment\", or \"flag pricey products whose photo shows a defect\". Existing systems contribute two things at onc...。",
-    "takeaway": "本文聚焦查询处理，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "如今，借助大型语言模型和视觉模型，分析人员可以对关系数据提出跨媒体查询，例如“列出对话语料库中所有不重复的对话结果”“将情感倾向相反的评论进行连接”，或“标记照片中可见缺陷的高价商品”。现有系统同时提供了两项功能，一套用于表达此类查询的语义算子语言（sem_filter、sem_map、sem_join），以及一个以低成本执行这些算子的定制引擎。我们保留这些算子，同时更换执行引擎。每个算子的输出都成为一个虚拟列，只需一条语句即可声明该列的值域和数据增强函数。列中的各个条目（即单元格）由大语言模型（LLM）、机器学习模型或外部 API 按需填充，分析人员则使用普通 SQL 编写查询。Farsight 以中间件的形式在未经修改的 SQL 引擎之上实现了这一方案。对于查询引用的每个虚拟列，Farsight 都会合成一条探测查询。这是一条普通 SQL 语句，由数据库自身的优化器制定执行计划，再由数据库执行，返回取值仍可能改变查询结果的单元格。Farsight 迭代地填充这些单元格并重新探测，直至不再有此类单元格。借助关系结构，往往无需计算大多数单元格即可确定查询结果。例如，对 361,822 条对话执行 DISTINCT 查询，仅需调用模型 192 次即可确定结果。Farsight 保证结果无损。只要模型的每次输出都落在对应列声明的值域内，查询结果就与对查询涉及的每个单元格都运行模型所得的结果完全一致，而模型调用次数仅为后者的一小部分。已填充的单元格作为普通数据持久化存储，可供后续查询复用。",
+    "takeaway": "只要模型输出均落在各列声明的值域内，Farsight 就能以远少于逐单元格计算的模型调用次数得到完全相同的查询结果。对 361,822 条对话执行 DISTINCT 查询时，仅需调用模型 192 次。",
+    "innovation": "1. 将语义算子的输出表示为声明了值域和数据增强函数的虚拟列，支持用普通 SQL 查询并按需填充单元格；2. 在未经修改的 SQL 引擎之上实现中间件，为每个虚拟列合成探测查询，利用数据库自身的优化器和执行引擎，迭代识别并填充仍可能影响结果的单元格；3. 在模型输出满足值域约束的条件下保证结果无损，并将已填充的单元格作为普通数据持久化，供后续查询复用。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.37907",
@@ -51,9 +52,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究连接顺序优化、延迟优化相关技术。\n\n核心内容：Compiling database queries into compact and efficient machine code yields excellent performance. However, query compilation still suffers from three limitations: (1) machine code is specialized to a static plan with inaccurate cardinality estimation, (2) heavy query compilation overhead often exceed...。",
-    "takeaway": "本文聚焦连接顺序优化、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "将数据库查询编译成紧凑高效的机器码可以获得出色的性能。然而，查询编译仍有 3 项局限。（1）机器码针对静态执行计划专门生成，而该计划所依据的基数估计并不准确。（2）高昂的查询编译开销往往超过查询执行时间，也限制了运行时动态调整计划的机会。（3）查询编译器与宿主引擎紧密耦合，导致为不同数据库管理系统（DBMS）实现查询编译器时，系统复杂度显著增加。为解决这些问题，我们提出了可移植框架 JITHub。该框架利用运行时统计信息自适应地优化查询编译，同时降低编译延迟。为展示其可移植性，我们将 JITHub 集成到 DuckDB 和 PostgreSQL 这 2 个广泛使用的 DBMS 引擎中，并在连接顺序基准（JOB）和决策支持基准（DSB）上进行评估。JITHub 在 JOB 和 DSB 上分别为 PostgreSQL 带来 3.05 倍和 1.65 倍的加速，为 DuckDB 带来 2.0 倍和 1.08 倍的加速。这些结果表明，JITHub 能够有效加速查询执行，同时摊薄编译开销。",
+    "takeaway": "与各自原有引擎相比，集成 JITHub 后，PostgreSQL 在 JOB 和 DSB 上的加速比分别为 3.05 倍和 1.65 倍，DuckDB 分别为 2.0 倍和 1.08 倍。",
+    "innovation": "1. 提出可移植的查询编译框架 JITHub，利用运行时统计信息自适应地优化查询编译，同时降低编译延迟；2. 将同一框架集成到 DuckDB 和 PostgreSQL 中，验证其跨引擎可移植性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.39600",
@@ -77,9 +79,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Data provenance is fundamental to establishing trust in data, debugging complex computations, explaining query outcomes, and supporting auditing and compliance. Over the past two decades, several relational provenance systems have been proposed, but comparing them remains difficult because they diff...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "数据溯源是建立对数据的信任、调试复杂计算、解释查询结果以及支持审计与合规工作的基础。过去 20 年间，研究人员提出了多种关系数据溯源系统，但这些系统仍难以比较。它们的差异涉及运行时间、支持的溯源模型、能够处理的 SQL 特性、生成的溯源信息表示形式，以及所采集的溯源信息能在多大程度上支持下游任务。现有评估通常只关注其中部分维度，因此难以了解不同设计方案在实际应用中的取舍。我们提出 PBench，这是首个联合评估上述维度的关系数据溯源系统基准。我们使用 PBench 比较了 4 个具有代表性的溯源系统，即 GProM、ProvSQL、SQLProv 和 SmokedDuck。结果显示，溯源信息的采集成本、存储开销、表达能力和下游实用性之间存在明显的权衡。",
+    "takeaway": "PBench 对 GProM、ProvSQL、SQLProv 和 SmokedDuck 的比较表明，关系数据溯源系统在采集成本、存储开销、溯源表达能力和下游实用性之间存在明显的权衡。",
+    "innovation": "1. 提出首个联合评估运行时间、溯源模型支持、SQL 特性支持、溯源信息表示形式及下游任务支持能力的关系数据溯源系统基准 PBench。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38793",
@@ -115,9 +118,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究数据处理、异构计算、延迟优化相关技术。\n\n核心内容：The computing continuum, including cloud, edge, and Internet of Things (IoT) domains, offers opportunities for scalable, energy efficient, and real-time data processing. However, interoperability remains a major issue in bridging people's intentions and resources, due to their dynamic, distributed a...。",
-    "takeaway": "本文聚焦数据处理、异构计算、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 支持分布式/多 GPU 扩展；2. 异构 CPU-GPU 协同执行策略"
+    "abstract_cn": "涵盖云、边缘和物联网（IoT）等领域的计算连续体，为实现可扩展、高能效和实时的数据处理提供了机会。然而，由于人的意图和资源具有动态性、分布性和异构性，在将二者衔接起来时，互操作性仍是一大难题。跨计算连续体管理各项操作依然充满挑战。本文提出一种面向计算连续体中基于意图的数据操作的新本体。该本体是 INTEND 研究项目的一部分，提供了一个标准化、机器可读的框架，用于表达可包含多个目标和请求的高层意图，例如数据存储、处理或传输，同时对底层基础设施和技术进行抽象。INTENT 本体在单一模型中关联了从用户请求到应用部署所涉及的不同领域，包括作为自然人的用户、最初以自然语言表达的意图、业务资源和用户资源、可部署的应用，以及旨在管理和组织这些领域的工作流。它对意图生命周期中的关键组成部分进行显式建模，包括意图管理器和意图报告，从而支持透明性、可追溯性和互操作性。INTENT 本体以 TM Forum、W3C、PROV-O、FOAF、ORG 和 SOSA 本体为基础构建。我们使用 53 条自然语言意图，在机床制造商兼 INTEND 项目合作伙伴 FILL GmbH 提供的工业用例中验证了该本体。INTENT 本体的创新之处在于，通过结构化表示用户的高层目标，例如在计算连续体中部署满足延迟约束的应用，实现基于意图的交互，同时支持将这些目标转化为可执行的操作，并报告目标的达成情况。",
+    "takeaway": "INTENT 本体将用户的高层意图、资源、应用和工作流纳入统一模型，支持将目标转化为可执行操作并报告达成情况。研究人员使用 53 条自然语言意图，在 FILL GmbH 的工业用例中验证了该本体。",
+    "innovation": "1. 提供标准化、机器可读的高层意图表示框架，支持表达多个目标和请求，并抽象底层基础设施和技术；2. 在单一模型中关联用户、自然语言意图、业务资源和用户资源、可部署应用及工作流，支持将包含延迟约束等要求的高层目标转化为可执行操作；3. 显式建模意图管理器和意图报告等生命周期组成部分，支持报告目标达成情况，并增强透明性、可追溯性和互操作性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38209",
@@ -141,9 +145,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究扫描、延迟优化相关技术。\n\n核心内容：When SQL synthesized from natural language times out, preserving equivalence to the failed query can silently reproduce temporal-boundary or join-fanout errors. We present IntentGuard, a pre-execution verifier that compiles a compact structural contract from the user's question and schema DDL, then ...。",
-    "takeaway": "本文聚焦扫描、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "当根据自然语言生成的 SQL 查询超时时，保持改写后的查询与失败查询等价，可能会在不易察觉的情况下重现时间边界错误或连接扇出错误。我们提出执行前验证器 IntentGuard。它根据用户问题和数据库模式的 DDL 编译出紧凑的结构契约，随后在数据库执行查询前，通过分析 SQL 抽象语法树对候选改写进行符号筛查（耗时中位数为 1.41 ms，P99 为 3.88 ms）。我们对验证器所检查的关系查询子集进行了形式化定义，并证明了两类操作的可靠性，即考虑时间精度的时间规范化，以及跨非递归公用表表达式（CTE）、子查询和受作用域约束的外连接自底向上传播超键与多重性。在 ContractSemantics-112 上，IntentGuard 在检查范围内正确判定了 104/104 个案例，而未经强化、仅检查最外层查询块的检查器正确判定了 55/104 个案例。我们在 PostgreSQL 16 上评估了 7 组测试用例，涵盖 1,162 万个互不相同的数据行。其中 4 组为前瞻性测试，验证器版本固定，LLM 调用预算为 3 次，恢复时限为 15 秒。在自然发生的超时案例中，IntentGuard 使用 GPT-4.1 时正确恢复了 59/59 个查询，使用 GPT-4.1-mini 时正确恢复了 38/42 个查询，均未出现静默错误答案。其表现优于仅通过提示词提供契约的方法（分别为 25/59 和 11/42）和使用 LLM 评审契约的方法（分别为 24/59 和 11/42）。在留作测试的数据仓库上，IntentGuard 正确恢复了 29/30 个查询，且未对 6 个有歧义的问题编造答案。在一致的超时条件下，符号筛查将正确率从 71/96 提高到 86/96（p = 0.000061），并将静默错误从 17 个减少到 1 个。我们还发现，契约编译器过于频繁地放弃判定以及物理扫描延迟会限制该方法的效果。在由 BIRD-Dev 衍生、不含时间戳的工作负载上，该方法与仅使用提示词的恢复方法表现持平（32/60）。",
+    "takeaway": "在自然超时案例中，IntentGuard 使用 GPT-4.1 和 GPT-4.1-mini 分别正确恢复了 59/59 和 38/42 个查询，均未出现静默错误答案，优于仅通过提示词提供契约的方法（25/59 和 11/42）。在由 BIRD-Dev 衍生、不含时间戳的工作负载上，两种方法表现持平（32/60）。",
+    "innovation": "1. 根据用户问题和数据库模式 DDL 编译紧凑的结构契约，在执行前通过 SQL 抽象语法树分析对候选改写进行符号筛查；2. 形式化定义可检查的关系查询子集，并证明考虑时间精度的时间规范化操作具有可靠性；3. 证明跨非递归 CTE、子查询和受作用域约束的外连接自底向上传播超键与多重性的可靠性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.35274",
@@ -168,9 +173,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Traditional differentially private data synthesis algorithms predominantly assume centralized access to the protected data. This assumption overlooks the practical setting in which data is horizontally partitioned across multiple clients。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "传统的差分隐私数据合成算法大多假设能够集中访问受保护的数据。这一假设忽略了数据水平分区存储在多个客户端上的实际场景。如果各客户端独立合成数据，将其合成数据集合并后，可能会对全局数据分布产生有偏估计。现有面向联邦场景的隐私数据合成算法主要关注单关系数据库。在实践中，数据库通常包含多个关系，对这些数据库的分析依赖于不同关系中记录之间的关联。本文将先进的差分隐私关系数据合成算法 PrivPetal 扩展到联邦场景。我们提出了两种变体，均将原始记录保留在客户端。在服务器可信的场景下，服务器接收各客户端的精确汇总统计量，并对其总和添加噪声。在服务器诚实但好奇的场景下，服务器遵循协议，但可能利用收到的消息推断有关单个记录组的信息。因此，各客户端在传输前添加噪声，以保护每条父记录及其从属记录。我们在加利福尼亚州人口普查、Instacart 和 AirBnB 数据库上评估了这两种变体，以集中式 PrivPetal 为基线，考察关系内部的数据保真度以及跨关联关系的聚合查询准确性。在加利福尼亚州人口普查数据集上，在所有隐私预算下，两种变体的查询相对误差中位数均不超过集中式 PrivPetal 的 2 倍。",
+    "takeaway": "两种联邦 PrivPetal 变体均将原始记录保留在客户端。在加利福尼亚州人口普查数据集的所有隐私预算下，两者的查询相对误差中位数均不超过集中式 PrivPetal 的 2 倍。",
+    "innovation": "1. 将差分隐私关系数据合成算法 PrivPetal 扩展到数据水平分区的联邦多关系数据库场景；2. 针对可信服务器场景，由服务器汇总客户端的精确统计量后统一添加噪声；3. 针对诚实但好奇的服务器场景，由客户端在传输前添加噪声，以保护每条父记录及其从属记录。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38609",
@@ -197,9 +203,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究延迟优化相关技术。\n\n核心内容：Dynamic pricing can improve the reward of vector retrieval services by balancing retrieval quality, computational cost, and buyer demand. This presents two main challenges: (1) selecting an appropriate retrieval configuration for each query with low online overhead, and (2) accurately and interpreta...。",
-    "takeaway": "本文聚焦延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "动态定价可以通过平衡检索质量、计算成本和买方需求，提高向量检索服务的收益。这面临两项主要挑战。（1）以较低的在线开销为每个查询选择合适的检索配置。（2）以准确且可解释的方式学习市场需求，包括买方的支付意愿及其对检索质量和延迟的敏感程度。然而，现有最先进的方法走向了两个极端。静态方法避免了在线探索，却无法适应不断变化的市场需求。在线方法采用黑箱多臂老虎机算法探索检索配置和价格，导致冷启动阶段效率低下，且可解释性较差。为应对这些挑战，我们提出动态定价系统 PRISM。该系统将可通过离线性能分析获得的系统信息与需要在线学习、无法直接观测的市场需求分开处理，再结合二者，针对每个查询联合优化检索配置和价格。PRISM 离线分析各检索配置的性能，从而能够以较低成本评估每个查询的候选配置，仅执行最终选定的配置。为学习市场需求，PRISM 使用二维 Probit 模型，根据买方是否接受报价的反馈估计其支付意愿。随后，系统使用三维残差 Logit 模型，根据检索后的满意度反馈估计市场对检索质量和延迟的敏感程度。PRISM 综合考虑买方的接受情况和满意度，估计每种检索配置与价格组合方案的预期收益，并选择最优方案。大量实验表明，PRISM 的表现始终优于各基线。与最先进的 VTHB 相比，PRISM 的平均收益提高了 32.45%–94.56%，累积遗憾降低了 72.69%–83.16%，端到端定价延迟降低了 26.53%–42.42%。",
+    "takeaway": "PRISM 结合离线检索性能分析与在线市场需求学习，为每个查询联合优化检索配置和价格。与 VTHB 相比，其平均收益提高了 32.45%–94.56%，累积遗憾降低了 72.69%–83.16%，端到端定价延迟降低了 26.53%–42.42%。",
+    "innovation": "1. 将可离线分析的系统信息与需在线学习的市场需求分开处理，再结合二者联合优化每个查询的检索配置和价格；2. 离线分析检索配置的性能，在线低成本评估候选配置，仅执行最终选定的配置；3. 使用二维 Probit 模型，根据报价接受反馈估计买方支付意愿；4. 使用三维残差 Logit 模型，根据检索后的满意度反馈估计市场对检索质量和延迟的敏感程度；5. 综合买方接受情况和满意度，估计各检索配置与价格组合的预期收益并择优选择。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.33421",
@@ -230,9 +237,10 @@
     "reasons": [
       "与数据库系统和查询处理相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：The development of solid-state electrolytes (SSEs) is increasingly driven by data-centric screening and machine-learning approaches, yet the experimental conductivity record remains difficult to reuse at scale because it is fragmented and often not machine-linkable to a specific crystal structure. G...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 优化查询处理流程"
+    "abstract_cn": "固态电解质（SSE）的研发日益依赖以数据为中心的筛选方法和机器学习方法。然而，实验电导率记录分散，且往往无法通过机器处理与特定晶体结构建立关联，因此仍难以大规模复用。Materials Project（MP）等综合性数据库提供经过整理的结构和计算所得的描述符，但通常缺少实验测得的离子电导率。相反，专门的 SSE 数据集收录了电导率测量数据，却往往只提供粗略或不一致的结构描述符（如家族标签、空间群），因而难以确定所报告的电导率对应哪种多晶型。\n\n为解决这一瓶颈，我们以 MP 为参照，对 3 个开放的 SSE 实验电导率数据集进行统一整理，构建了一个合并语料库。其中，每条保留的电导率测量记录均关联到一个唯一的 MP 标识符，并标注了分级明确、判定依据透明的置信度标签。最终数据集包含 3106 条测量记录，映射到 303 个不同的 MP 条目。其中，554 条记录属于高置信度层级（T1–T3）。为保留对不同化学体系的覆盖，数据集还收录了范围更广的低置信度匹配记录（T4）。\n\n统计分析表明，已确定对应结构的数据子集以当前 SSE 研究重点关注的氧化物和硫化物家族为主，并再现了不同结构家族间预期的电导率变化趋势。分析还量化了主要局限性。最后，我们展示了一个结合语义搜索与确定性排序的检索增强查询界面，用于以数值数据为依据探索电导率的整体分布。总体而言，我们提供了一个可复用、与晶体结构明确关联的 SSE 电导率数据集，以及一套可推广的方法，用于将实验报告的材料性质与大规模材料数据库建立可互操作、机器可读的关联。",
+    "takeaway": "研究整合了 3 个开放的 SSE 实验电导率数据集，将 3106 条测量记录映射到 303 个不同的 MP 条目，其中 554 条记录属于高置信度层级（T1–T3）。已确定对应结构的数据子集再现了不同结构家族间预期的电导率变化趋势。",
+    "innovation": "1. 以 Materials Project 为参照，统一整理并合并 3 个开放的 SSE 实验电导率数据集，将每条保留的测量记录关联到唯一的 MP 标识符；2. 引入判定依据透明的分级置信度标签，并保留低置信度匹配记录以维持化学体系覆盖范围；3. 构建结合语义搜索和确定性排序的检索增强查询界面，支持以数值数据为依据探索电导率分布；4. 提出可推广的关联方法，将实验报告的材料性质与大规模材料数据库建立可互操作、机器可读的关联。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.35822",
@@ -256,9 +264,10 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Scientific data from weather radar, brain imaging, and molecular-cloud observations are commonly represented as three-dimensional scalar fields, where voxel values represent quantities such as radar reflectivity, functional correlation, and emission intensity. The region discovery problem involves i...。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "气象雷达、脑成像和分子云观测产生的科学数据通常表示为三维标量场，其中体素值表示雷达反射率、功能相关性和发射强度等物理量或指标。区域发现问题旨在识别任意大小、体素值高、空间连通且几何形状紧凑的体素区域。我们将区域发现形式化为一个集合优化问题，权衡体素值总和与几何紧凑性。我们提出 Frontier-CoM，将体素值与经过尺度补偿的质心（CoM）位移相结合，构成局部增益，用于指导邻近体素的添加，并决定何时停止区域生长。该方法在添加体素时增量更新质心，从而能在常数时间内为每个邻近体素评分。我们为自适应停止机制给出了理论保证，并分析了解的质量。合成数据实验表明，Frontier-CoM 能够准确恢复区域的真实大小，与固定大小的优化基线相比，解的质量相当，速度提升了数个数量级。脑成像案例研究表明，Frontier-CoM 能够发现具有神经科学意义的区域。",
+    "takeaway": "在合成数据上，Frontier-CoM 能够准确恢复区域的真实大小，在解的质量与固定大小优化基线相当的情况下，速度提升了数个数量级。脑成像案例还表明，该方法能够发现具有神经科学意义的区域。",
+    "innovation": "1. 将区域发现形式化为权衡体素值总和与几何紧凑性的集合优化问题；2. 提出 Frontier-CoM，将体素值与经过尺度补偿的质心位移结合为局部增益，指导邻近体素的添加和区域生长的自适应停止；3. 通过增量更新质心，实现对每个邻近体素的常数时间评分；4. 为自适应停止机制提供理论保证并分析解的质量。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.31621",
@@ -282,8 +291,9 @@
     "reasons": [
       "与硬件架构或数据系统相关"
     ],
-    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Natural-language-to-Enhanced Entity-Relationship (EER) systems must both recover schema-relevant information from text and represent that information correctly using EER constructs. Existing evaluations largely conflate these two sources of error。",
-    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
-    "innovation": "1. 针对特定场景提出优化方案"
+    "abstract_cn": "将自然语言转换为增强实体关系（EER）模型的系统，既要从文本中恢复与数据库模式相关的信息，又要使用 EER 构造正确表示这些信息。现有评估大多将这两类错误混为一谈。我们推出诊断性基准 Text2EER，从结构恢复和 EER 建模正确性两个方面分别进行评估。Text2EER 包含 917 个配有受控措辞变体的数据库模式和 54 篇独立编写的教学文本，并引入 EER 规则符合度（EER-RC）指标，用于衡量键、基数、参与约束、弱实体和高阶联系等 EER 属性是否得到正确表示。对 6 个大语言模型的评估表明，较强的结构恢复能力并不意味着能正确进行 EER 建模。在独立编写的文本上，各模型以节点 F1 衡量的模式元素恢复得分均比 EER-RC 高出 0.19–0.38。为研究这一差距，我们提出“事实提取→验证”（Fact-Extraction → Verify，FEV）方法。该方法首先显式表示恢复出的模式事实，随后验证并改进生成的 EER 图。在独立编写的文本上，FEV 提高了全部 6 个模型的 EER-RC 得分，而结构恢复表现的变化相对较小。大部分改进来自对已恢复事实的显式表示，后续改进步骤的贡献较小。然而，验证效果仍受事实恢复能力的限制。仅有 42.6% 的生成模式中，从提取出的事实识别到的 EER 属性与从金标准设计中识别到的属性一致。Text2EER 和 FEV 共同构成了一套诊断性评估框架，用于区分事实恢复失败与 EER 建模错误。这些结果表明，在文本到 EER 的生成任务中，引入显式中间表示可能比仅将其视为端到端的文本到模式映射更有益。",
+    "takeaway": "在独立编写的文本上，6 个大语言模型的节点 F1 均比 EER-RC 高出 0.19–0.38，表明结构恢复良好并不保证 EER 建模正确。FEV 提高了全部 6 个模型的 EER-RC，主要收益来自显式表示已恢复的事实，但仅有 42.6% 的生成模式能从提取事实中识别出与金标准设计一致的 EER 属性。",
+    "innovation": "1. 推出诊断性基准 Text2EER，利用 917 个配有受控措辞变体的数据库模式和 54 篇独立编写的教学文本，分别评估结构恢复与 EER 建模正确性；2. 引入 EER 规则符合度（EER-RC）指标，衡量键、基数、参与约束、弱实体和高阶联系等 EER 属性的表示是否正确；3. 提出“事实提取→验证”（FEV）方法，先显式表示恢复出的模式事实，再验证并改进生成的 EER 图，以区分事实恢复失败与建模错误。",
+    "enrichment_method": "codex"
   }
 ]
