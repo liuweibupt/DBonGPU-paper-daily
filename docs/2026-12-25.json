@@ -1,0 +1,107 @@
+[
+  {
+    "id": "2612.40938",
+    "title": "Improving DiskANN Search Throughput with Residual Quantization, Query-Dependent Entry Points, and Block Reuse",
+    "authors": [
+      "Denis Zubarev",
+      "Dmitry Devyatkin",
+      "Sergey Volkov",
+      "Alexander Naumchev",
+      "Ilya Sochenkov"
+    ],
+    "abstract": "DiskANN enables approximate nearest neighbor search on datasets that exceed main memory capacity by storing the search graph on disk. We present a set of complementary extensions to DiskANN to improve search throughput, with a focus on offline batch processing. We combine residual quantization, which improves candidate distance estimates without increasing the per-vector code size, with query-dependent entry points that allow search to bypass the initial traversal from a medoid. We also implement locality-aware block placement and two strategies for reusing retrieved nodes: query-local caching and immediate neighborhood expansion. We add support for larger blocks and additional lightweight on-disk vector codecs to fit more nodes per block and increase opportunities for reuse. We integrate asynchronous I/O into the search loop to help offset the additional computational cost by overlapping traversal with disk reads. We evaluate combined configurations against corresponding DiskANN baselines on four datasets containing up to one billion vectors, using graphs constructed with Vamana and CAGRA. Even with the original disk layout, the enhanced traversal configuration reduces logical reads per query by approximately 15-44%. At dataset-specific recall@10 targets, the selected configurations achieve 1.45-3.11x the throughput of their baselines on Vamana-built graphs and 1.56-3.63x on CAGRA-built graphs. We publicly release our implementation, benchmark framework, configurations, and experimental results.",
+    "published_date": "2026-12-24T12:59:47Z",
+    "updated_date": "2026-12-24T12:59:47Z",
+    "categories": [
+      "cs.DB",
+      "cs.CL"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.40938v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.40938v1",
+    "source": "arxiv",
+    "score": 0.27078309655189514,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、缓存、吞吐量相关技术。\n\n核心内容：DiskANN enables approximate nearest neighbor search on datasets that exceed main memory capacity by storing the search graph on disk. We present a set of complementary extensions to DiskANN to improve search throughput, with a focus on offline batch processing。",
+    "takeaway": "本文聚焦近邻搜索、缓存、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.40654",
+    "title": "Scout: Knowledge-Grounded, Telemetry-Gated Multi-Agent Bug Finding for a Production DBMS",
+    "authors": [
+      "Jyoti Leeka"
+    ],
+    "abstract": "Large database management systems accumulate faults across query optimization, execution, storage, recovery, and cloud-service boundaries. Synthetic testing provides executable oracles, while production telemetry shows customer exposure, but neither alone connects a suspicious implementation path to a reproducible, prioritized, independently reviewed engineering change. We present Regression Scout, a deployed workflow combining feature-specific telemetry ontologies, code knowledge graphs, incident and retrospective knowledge, parallel bug-hunting agents, independent tester agents, isolated DBMS reproduction, duplicate detection, and a production-evidence gate. The gate permits a defect to be rated High or Critical only when production telemetry shows its symptom or exact trigger, with a narrow exception for code-proven security defects. In an observational deployment on Microsoft SQL Server, 47 runs produced 679 candidate records. Independent testers confirmed 372 defects; 73 candidates were duplicates and 177 remained below the publication threshold. The current evidence policy classified 166 confirmed defects for filing: 127 High and 39 Critical, spanning 68 features in seven engine areas. Of these, 145 had production telemetry evidence and 21 used the security exception. All 97 filed defects executable in an isolated retail SQL Server environment reproduced; 69 depended on cloud services or distributed components and were validated using path-specific tests plus production evidence. Ninety-four percent were latent, pre-existing faults rather than recent regressions. Two case studies show a per-execution vector-search memory leak and a restore-time metadata defect crossing service and storage-engine boundaries.",
+    "published_date": "2026-12-24T09:21:32Z",
+    "updated_date": "2026-12-24T09:21:32Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.40654v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.40654v1",
+    "source": "arxiv",
+    "score": 0.1938325309753418,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询优化相关技术。\n\n核心内容：Large database management systems accumulate faults across query optimization, execution, storage, recovery, and cloud-service boundaries. Synthetic testing provides executable oracles, while production telemetry shows customer exposure, but neither alone connects a suspicious implementation path to...。",
+    "takeaway": "本文聚焦查询优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 支持分布式/多 GPU 扩展"
+  },
+  {
+    "id": "2612.40797",
+    "title": "Exact sound edge filtering of directly-follows graphs for process mining: heuristic gaps and the budget-frequency frontier",
+    "authors": [
+      "Krzysztof Kluza"
+    ],
+    "abstract": "Directly-follows graphs (DFGs) are a common first view of an event log in process-mining tools, but on real-life logs they are too dense and need filtering. Sound filtering, unlike a frequency threshold, keeps every activity on a path from start to end. Finding the sound DFG with the fewest edges is NP-hard, yet neither existing heuristics nor this objective has been evaluated with exact optima. This paper solves this problem exactly with a mixed-integer linear program and introduces a fixed-budget variant defining the budget-frequency frontier. On 13 benchmark logs, every instance is solved to proven optimality, the fewest-edges variant within about a second on all but one log and in 69 s on the hardest. The smallest heuristic DFG has 6%-54% more edges than the minimum, while at equal size heuristics retain a median of 10% or 30% less frequency than optimal, depending on the heuristic. Such optima fit the log significantly better but are not systematically more precise. The fewest-edges objective is too strict, as its optimum is a single sequence on 5 logs. Frontier knees provide practical default budgets above this minimum. Optimal edge sets are often not nested, so no frequency-threshold filter is optimal at every budget.",
+    "published_date": "2026-12-24T11:19:35Z",
+    "updated_date": "2026-12-24T11:19:35Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.40797v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.40797v1",
+    "source": "arxiv",
+    "score": 0.18225891888141632,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Directly-follows graphs (DFGs) are a common first view of an event log in process-mining tools, but on real-life logs they are too dense and need filtering. Sound filtering, unlike a frequency threshold, keeps every activity on a path from start to end。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.40876",
+    "title": "Approximate Subgraph Counting Based on Workload-Dependent Summary",
+    "authors": [
+      "Yubo Luo",
+      "Zhaonian Zou",
+      "Guangyu Sui"
+    ],
+    "abstract": "Approximate subgraph counting (ASC) is important for the management and mining of graph data. In this paper, a new ASC algorithm called WavSC is proposed. WavSC depends on a workload-dependent summary called WAV. Unlike existing summaries for ASC that are query-independent or single-query-dependent, WAV is built based on both the data graph and a query workload and captures both of their characteristics. The optimal WAV summary is built to maximize its utility with respect to the workload within a storage budget. The experimental evaluation on five real-world datasets shows that WAV summaries can be successfully constructed within the given storage budgets and reasonable construction time, and that WavSC improves the accuracy of estimation over existing query-independent ASC methods, reducing the median error by up to 3.7 times and the tail error by up to 118 times, with only a slight increase in online estimation time. For a query that contains some query patterns in the workload, WAV increases the accuracy of estimation; for an unseen query, WAV also supports accurate estimation without building a summary online for the query. Another contribution of this paper is a formal framework of summaries for ASC that encompasses WAV and existing summaries. This study demonstrates that this formal framework can guide the design of new summaries.",
+    "published_date": "2026-12-24T12:14:29Z",
+    "updated_date": "2026-12-24T12:14:29Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.40876v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.40876v1",
+    "source": "arxiv",
+    "score": 0.15361905097961426,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Approximate subgraph counting (ASC) is important for the management and mining of graph data. In this paper, a new ASC algorithm called WavSC is proposed。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  }
+]
