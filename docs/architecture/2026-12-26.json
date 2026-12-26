@@ -18,17 +18,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.40506v1",
     "arxiv_url": "https://arxiv.org/abs/2612.40506v1",
     "source": "arxiv",
-    "abstract_cn": "具有可核查奖励的强化学习成为培养大型语言模型(LLMs)写Verilog的主要配方,团体相对政策优化(GRPO)是其最常见的形式. GRPO只从奖励不同的推出团体中学习. 然而,在经过核实的Verilog程序书中,很大一部分问题从未产生有用的组别:当政策每次推出时,组别没有梯度,当它每次推出失败时,部分信用奖励最多会略好一些不正确的设计. 现有的VerilogRL管道只是丢弃了这些问题. 我们提出HiVa-GRPO,这在两个政权中恢复了一个学习信号. 政策无法解决的问题得到提示性说明,使问题更容易解决。 它已经掌握的问题接收了更硬的变体,它们有自己的参考设计和测试台,在模拟检查后才被接受。 每条提示和变体都会对政策进行校准,该方法只增加了培训组,因此香草GRPO的每一个更新都保留下来. 应用到只有600个训练问题的CodeV-R1,HiVa-GRPO在VerilogEvalv2上达到71.3%通过@1,在RTLLMv2上达到71.2%,在7B Verilog模型中达到新的艺术水平. 它改进了我们应用的每个模型:另外三个最近经过RL训练的Verilog模型,或优惠优化获得1.9到4.7分的通过@1,以及一个一般代码模型获得约10分的通过. 在同样的问题上,它的表现超过了香草GRPO,训练的推出次数相同.",
-    "takeaway": "它改进了我们应用的每个模型:另外三个最近经过RL训练的Verilog模型,或优惠优化获得1.9到4.7分的通过@1,以及一个一般代码模型获得约10分的通过. 在同样的问题上,它的表现超过了香草GRPO,训练的推出次数相同.",
-    "innovation": "1. 我们提出HiVa-GRPO,这在两个政权中恢复了一个学习信号.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "It improves every model we apply it to: three other recent Verilog models trained with RL or preference optimization gain 1.9 to 4.7 points of pass@1, and a general code model gains about 10 points.",
-      "On the same problems, it outperforms vanilla GRPO trained with the same number of rollouts."
-    ],
-    "innovation_source": [
-      "We present HiVa-GRPO, which recovers a learning signal in both regimes."
-    ]
+    "abstract_cn": "基于可验证奖励的强化学习已成为训练大语言模型（LLM）编写 Verilog 的主流方法，其中最常用的是组相对策略优化（GRPO）。GRPO 只能从组内各次采样的奖励存在差异的样本组中学习。然而，在经过验证的 Verilog 语料库中，有相当一部分问题始终无法产生有效的样本组。当策略生成的所有样本都通过验证时，该组不产生梯度，而当所有样本都未通过验证时，部分得分奖励至多只能让策略偏向稍好一些的错误设计。现有的 Verilog 强化学习流程直接丢弃这些问题。我们提出 HiVa-GRPO，在这两种情况下都能恢复学习信号。对于策略无法解决的问题，我们在设计规格中加入提示以降低难度。对于策略已掌握的问题，我们生成难度更高的变体，每个变体都配有独立的参考设计和测试平台，且只有通过仿真检查后才会被采纳。每条提示和每个变体都根据当前策略进行校准。该方法仅增加训练样本组，因此保留了原始 GRPO 的每一次更新。将 HiVa-GRPO 应用于 CodeV-R1，仅使用 600 道训练题，便在 VerilogEval v2 和 RTLLM v2 上分别取得 71.3% 和 71.2% 的 pass@1，在 7B 参数规模的 Verilog 模型中达到新的最高水平。我们应用该方法的所有模型均有所提升，另外 3 个近期采用强化学习或偏好优化训练的 Verilog 模型的 pass@1 提高了 1.9 至 4.7 个百分点，一个通用代码模型则提高了约 10 个百分点。在相同问题上，该方法优于使用相同采样次数训练的原始 GRPO。",
+    "takeaway": "HiVa-GRPO 仅用 600 道训练题就使 CodeV-R1 在 VerilogEval v2 和 RTLLM v2 上的 pass@1 分别达到 71.3% 和 71.2%，创下 7B Verilog 模型的新纪录。在训练问题和采样次数相同时，该方法优于原始 GRPO。",
+    "innovation": "① 针对策略无法解决的问题，在设计规格中加入提示，针对已掌握的问题，生成配有独立参考设计和测试平台且通过仿真检查的更难变体；② 根据当前策略校准每条提示和每个变体，使两类问题重新产生学习信号；③ 仅增补训练样本组，保留原始 GRPO 的全部更新。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.40350",
@@ -49,16 +42,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.40350v1",
     "arxiv_url": "https://arxiv.org/abs/2612.40350v1",
     "source": "arxiv",
-    "abstract_cn": "将短变的源头在双通道数理论变换(NTT)中移换,这些变化是中心曲折因素的巧合. 我们得出了循环和内环的每个长方形分裂力的精确最小的明显系数NTTs。 约束允许任意的端口分区和链接通路,如果每个首通内核的列为\\pm 1条目,而每个次通内核有这样的行. 五人签署的权力即使以自由的否定方式实现约束。 【该句原文】For negacyclic NTTs, optimizing the split reduces the minimum from Θ(\\sqrt{N}\\log N) on a square to Θ(\\sqrt{N\\log N}). 对于自行车NTTs,每种选择的起源都涵盖所有普通的短阶段根到签字为止. 【该句原文】On the fixed cyclic radix-two graph, our construction minimizes nontrivial multiplications under the original short-stage storage budget. 在这个数量上,它也最大限度地减少了两个方向共享的全阶段词典. 在2 ?? 24}点,平方环形词典从中心指数下的2,009,954个显著因素缩小到30,696个(65.5×). A 128 通道 FPGA 芯能保存72.2%的LUTs作为分布式 RAM在不变的耐久性下使用. 在65,536点的双向输油管中,中央表从32,768条缩小到1,392条(23.54×). 包括端点缓冲和地址,块内存从192个到137个BRAM36当量(28.6%),每周期两个系数和100个MHz.",
-    "takeaway": "【该句原文】For negacyclic NTTs, optimizing the split reduces the minimum from Θ(\\sqrt{N}\\log N) on a square to Θ(\\sqrt{N\\log N}).",
-    "innovation": "1. 在65,536点的双向输油管中,中央表从32,768条缩小到1,392条(23.54×).",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "For negacyclic NTTs, optimizing the split reduces the minimum from Θ(\\sqrt{N}\\log N) on a square to Θ(\\sqrt{N\\log N})."
-    ],
-    "innovation_source": [
-      "In a 65,536-point two-path pipeline, the central table shrinks from 32,768 to 1,392 entries (23.54×)."
-    ]
+    "abstract_cn": "移动两遍数论变换（NTT）中各个短变换的原点，会改变中间级旋转因子的重合关系。对于循环和负循环 NTT 的每一种边长均为 2 的幂的矩形划分，我们推导出了不同旋转因子数量的精确最小值。只要第一遍的每个变换核都有一列元素全为 ±1，第二遍的每个变换核都有一行满足同样条件，该界就允许任意划分端口和置换链路。即使取负不计成本，带正负号的 5 的幂也能达到该界。对于负循环 NTT，优化划分方式可将最小值从正方形划分时的 Θ(√N log N) 降至 Θ(√(N log N))。对于循环 NTT，无论如何选择原点，在忽略正负号的情况下，都能覆盖常规短变换各级所用的全部单位根。在固定的循环基 2 变换图上，我们的构造在原有短变换各级的存储预算内，使非平凡乘法次数最少。在这一乘法次数下，该构造还使正逆变换共享的全级旋转因子字典最小。对于 2²⁴ 点变换，正方形划分下的循环 NTT 字典从采用居中索引时的 2,009,954 个不同因子缩减至 30,696 个，缩小至原来的 1/65.5。一个 128 路并行 FPGA 核在延迟不变的情况下，节省了 72.2% 用作分布式 RAM 的查找表（LUT）。在一条 65,536 点双路流水线中，中间级表从 32,768 项缩减至 1,392 项，缩小至原来的 1/23.54。计入端点缓冲区和寻址开销后，在每周期处理 2 个系数、时钟频率为 100 MHz 的条件下，块存储器用量从等效的 192 个 BRAM36 降至 137 个，减少了 28.6%。",
+    "takeaway": "论文给出了循环和负循环 NTT 在各类 2 的幂矩形划分下中间级旋转因子数量的精确最小值。对于 2²⁴ 点正方形划分的循环 NTT，字典规模缩至居中索引方案的 1/65.5，128 路并行 FPGA 核在延迟不变的情况下节省了 72.2% 用作分布式 RAM 的 LUT。",
+    "innovation": "① 通过分析短变换原点对旋转因子重合关系的影响，推导循环和负循环 NTT 在各类 2 的幂矩形划分下不同中间级因子数量的精确下界，并给出以带正负号的 5 的幂达到该界的构造；② 优化负循环 NTT 的矩形划分，将最小字典规模的渐近量级降至 Θ(√(N log N))；③ 在固定的循环基 2 变换图和原有短变换存储预算下，最小化非平凡乘法次数，并在该次数下最小化正逆变换共享的全级字典。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.40270",
@@ -80,18 +67,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.40270v1",
     "arxiv_url": "https://arxiv.org/abs/2612.40270v1",
     "source": "arxiv",
-    "abstract_cn": "中原子量子计算机(NAQCs)将原子阵列分割成长寿命存储区和Rydberg-活性缠绕区. 在这样的区块硬件上,区块之间的原子转移比雷德伯格脉冲需要长~42x,使得运动成为主要的编译成本. 现有的区块编译器在输入电路的双方位依赖层内优化布置和移动,但绝不通过单方位操作移动双方位门或重写电路以暴露新的平行性. 这使得跨层平行主义无法在下游恢复. 【该句原文】We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph. CASCO 夫妇一个十四 ZX-calculus 的封闭的库 重写在扩展的本土基础上,一个单一的全球目标法优先化在双方位深 D ?? 2q}, 莱德伯格阶段的计数. 然后通过多步原子再利用和相互作用感知布置的区间后端降低优化的电路,同时加装一个QEC前端用于表层码综合征弹. 在所有71 QASMBench 电路中, CASCO 改进了 15没有回归, 11.0% 的几何-平均值 D ?? 2q 的减少 , 与前一个区块编译器匹配的层层。 增益集中在NAQCs的电路级上,用于运行:CASCO消除了某些算术电路上的每个雷德伯格级,将重复码综合征深度减半,并将表面码原子的转移常数控制在34个回合之间,而输入令成本则从76个增加到304个. 与qiskit.transpile L3(539对132)相比,它将4x的Rydberg级去除,而与ZAC-style单步复用基准相比,它在一个共享成本模型下将原子运动削减高达95.7%. 跨层门运动是新的优化轴,它与现有的区块编译器组成.",
-    "takeaway": "在所有71 QASMBench 电路中, CASCO 改进了 15没有回归, 11.0% 的几何-平均值 D ?? 2q 的减少 , 与前一个区块编译器匹配的层层。 与qiskit.transpile L3(539对132)相比,它将4x的Rydberg级去除,而与ZAC-style单步复用基准相比,它在一个共享成本模型下将原子运动削减高达95.7%.",
-    "innovation": "1. 【该句原文】We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph.；2. 跨层门运动是新的优化轴,它与现有的区块编译器组成.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across all 71 QASMBench circuits, CASCO improves 15 with no regressions, an 11.0% geometric-mean D_{2q} reduction over the in-layer floor that prior zoned compilers match.",
-      "Head-to-head, it removes 4x more Rydberg stages than qiskit.transpile L3 (539 versus 132), and against a ZAC-style single-step-reuse baseline it cuts atom movement by up to 95.7% under a shared cost model."
-    ],
-    "innovation_source": [
-      "We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph.",
-      "Cross-layer gate movement is a new optimization axis that composes with existing zoned compilers."
-    ]
+    "abstract_cn": "中性原子量子计算机（NAQC）将原子阵列划分为可长时间保存量子态的存储区和可激发里德堡态的纠缠区。在这种分区硬件上，原子跨区转移的耗时约为一次里德堡脉冲的 42 倍，因此原子移动成为编译时最主要的成本。现有分区编译器在输入电路由双量子比特门依赖关系确定的分层内优化布局和移动，但从不将双量子比特门移过单量子比特操作，也不改写电路以发掘新的并行性。这使得后续编译阶段无法恢复跨层并行性。我们提出通信感知电路协同设计编译器 CASCO（Communication-Aware Circuit CO-design Compiler），这是首个将双量子比特门视为可在门依赖图中跨层移动的逻辑通信事件的 NAQC 编译器。CASCO 在扩展的原生门基上构建了一个由 14 条 ZX 演算改写规则组成的封闭规则库，并将其与单一全局优化目标结合。该目标按字典序优先优化双量子比特门深度 D₂q，即里德堡操作阶段数。优化后的电路随后由支持多步原子复用和交互感知布局的分区后端进行降层编译，系统还配备用于表面码综合征测量轮次的量子纠错（QEC）前端。在 QASMBench 的全部 71 个电路中，CASCO 改进了其中 15 个，其余电路均未出现性能退化。相对于此前分区编译器所达到的层内优化下限，D₂q 的几何平均降幅为 11.0%。收益主要集中在分区式 NAQC 所面向的电路类型上。CASCO 消除了部分算术电路中的全部里德堡操作阶段，将重复码的综合征测量深度减半，并使表面码的原子转移次数在不同轮数下均保持为 34 次，而按输入顺序执行的转移次数则从 76 次增至 304 次。直接比较表明，CASCO 消除的里德堡操作阶段数约为 qiskit.transpile L3 的 4 倍（539 个对 132 个）。在相同成本模型下，相对于采用 ZAC 风格单步复用的基线，CASCO 最多减少了 95.7% 的原子移动。跨层移动量子门提供了一个可与现有分区编译器结合的新优化维度。",
+    "takeaway": "在 QASMBench 的 71 个电路中，CASCO 改进了 15 个，其余均未退化，相对现有编译器达到的层内优化下限，双量子比特门深度的几何平均降幅为 11.0%。在相同成本模型下，相对 ZAC 风格的单步复用基线，原子移动最多减少 95.7%。",
+    "innovation": "① 将双量子比特门建模为可在门依赖图中跨层移动的逻辑通信事件，发掘跨层并行性；② 将扩展原生门基上的 14 条 ZX 演算改写规则组成封闭规则库，结合按字典序优先优化里德堡操作阶段数的统一全局目标；③ 集成支持多步原子复用和交互感知布局的分区后端，以及面向表面码综合征测量轮次的量子纠错前端。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.40014",
@@ -117,16 +96,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.40014v1",
     "arxiv_url": "https://arxiv.org/abs/2612.40014v1",
     "source": "arxiv",
-    "abstract_cn": "分布式传感器阵列的地震逆流原始波形等科学感应任务,其速率可饱和集中式工作流程的无线上行链路. 近代的硬件物理共导分布式设计通过每个边缘节点部署一个紧凑的旋变神经网络(CNN)编码器来关闭这个带宽壁,但将绑定的束缚从通信转移到每个节点的能量. 将CNN在一般用途边上挤压CPU不会恢复能量预算: 算法水平的螺旋性会削减耐久性,而不是瓦特. 能源的相称性需要原始的,其产出本来就是稀有的,需要底物,其功率的大小则与这种微缩一样。 因此,我们将稠密的CNN编码器替换为脉冲神经网络个漏泄的集成和火的神经元,这些神经元只在临界点(根据需要的烟雾)向神经形态底质上开火,每尖点充电突触操作,而不是每钟滴。 在10个OpenFWI基准上,SNN编码器保留了CNN重建质量的94.1%,平均发射率为8.5%。 【该句原文】On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window. 除了能量以外,同样的LIF膜在达到突起阈值之前会减弱传感器噪声,因此编码器超过了所有10个数据集在10 dB传感器噪声下的CNN基线. 底质-不可知解码器承认任何CNN/SNN的混合,在all-CNN基线的几页内,在容易平缓的场景上,既允许在阵列间逐渐迁移,也允许在节点内随着实地条件的演化而进行每个窗口模式的切换.",
-    "takeaway": "【该句原文】On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window.",
-    "innovation": "1. 因此,我们将稠密的CNN编码器替换为脉冲神经网络个漏泄的集成和火的神经元,这些神经元只在临界点(根据需要的烟雾)向神经形态底质上开火,每尖点充电突触操作,而不是每钟滴。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window."
-    ],
-    "innovation_source": [
-      "We therefore replace the dense CNN encoder with a spiking neural network of leaky integrate-and-fire neurons that fire only at threshold crossings (spikes as needed) on a neuromorphic substrate charging synaptic operations per spike, not per clock tick."
-    ]
+    "abstract_cn": "在地震反演等科学传感任务中，分布式传感器阵列持续传输原始波形，数据速率足以使集中式工作流的无线上行链路饱和。近期一项由硬件与物理规律共同指导的分布式设计在每个边缘节点部署紧凑的卷积神经网络（CNN）编码器，突破了这一带宽瓶颈，但主要约束随之从通信转向单节点能耗。在通用边缘 CPU 上缩小 CNN 仍无法满足能耗预算，因为算法层面的稀疏性可以缩短延迟，却不能降低功率。要使能耗与工作量成比例，需要一种输出天然稀疏的计算原语，以及功率随这种稀疏性变化的硬件平台。因此，我们用由漏积分发放（LIF）神经元构成的脉冲神经网络（SNN）替代稠密 CNN 编码器。这些神经元仅在膜电位越过阈值时按需发放脉冲，所用神经形态硬件按脉冲而非按时钟周期计入突触操作开销。在 10 个 OpenFWI 基准上，SNN 编码器以 8.5% 的平均发放率保留了 CNN 重建质量的 94.1%。在接入 8 个接收器的 Loihi 2 部署中，运行脉冲驱动阶段的芯片每次推理消耗 17.7 mJ，约为接收器数量相同的 Raspberry Pi 5 基线（162 mJ）的 1/9，若仅计动态能耗则为 1/31。计入主机端的初始特征提取模块、读出模块以及主机与神经形态核心之间的链路后，完整节点的能耗为 48 mJ，约为 Pi 5 节点的 1/3.4，动态能耗约为其 1/5.6，延迟也远低于数据采集时间窗口的长度。除节能外，同一 LIF 神经元的膜电位动力学还能在传感器噪声触发脉冲之前将其衰减，因此在 10 dB 传感器噪声条件下，该编码器在全部 10 个数据集上均优于 CNN 基线。解码器不依赖特定硬件平台，支持任意比例的 CNN/SNN 混合配置。在简单至中等难度的场景中，其表现与全 CNN 基线相差仅几个百分点，因此既支持整个阵列逐步迁移，也支持单个节点随现场条件变化按采集窗口切换模式。",
+    "takeaway": "在 10 个 OpenFWI 基准上，SNN 编码器以 8.5% 的平均发放率保留了 CNN 重建质量的 94.1%，在 10 dB 传感器噪声下均优于 CNN。接入 8 个接收器时，计入主机和通信链路的 Loihi 2 完整节点每次推理消耗 48 mJ，约为 Pi 5 节点的 1/3.4。",
+    "innovation": "① 采用仅在越过阈值时发放脉冲的 LIF 神经元构建分布式 SNN 编码器，并在按脉冲计入突触操作开销的神经形态硬件上执行；② 利用 LIF 神经元的膜电位动力学在脉冲触发前衰减传感器噪声；③ 采用与硬件平台无关的解码器，支持任意比例的 CNN/SNN 混合部署、阵列逐步迁移和节点按采集窗口切换模式。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38614",
@@ -144,17 +117,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.38614v1",
     "arxiv_url": "https://arxiv.org/abs/2612.38614v1",
     "source": "arxiv",
-    "abstract_cn": "在边缘部署能够推理的大型语言模型(LLMs)需要紧凑参数计数. 【该句原文】Looped LLMs reduce model size by reusing one shared block across 3-32 passes per token, with deeper loops scaling multi-step reasoning without adding weights. 因为每次传球都应用相同的权重来精炼一个令牌的隐藏状态,循环LLMs显示出适合数字计算(CIM)加速的重重再利用和跨 Loop关联. 然而在边缘SRAM-CIM芯片上,在芯片上存储不能持有0.6B-3.5B共享块;在这种重量流制中的批次-1解码时,中间投影会互相驱赶,强迫离芯片DDR4重量读取,每经96B宏观重编程. 我们提议LoopSlice-CIM,一种增量的streamed-CIM架构,它利用跨loop状态进化,将列激活三角塔和4位低位响应再利用在一个W8DDR4布局上,并共享前端. 【该句原文】For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy. 在具有较大状态跳跃的浅潜模型(Ouro, ARLoop, Huginn-M)上,相同的硬件以零量化错误回落到比特精确的列切. 在\"南门45\"200MHz中,共享前端合成区削减了43.7%,并符合原区域预算内的后路段. 我们进一步分析书写端口扩展和32行的页面边界如何制约streamed-CIM速度,并显示512KiB历史缓冲能捕捉到大多数完整的历史收益.",
-    "takeaway": "【该句原文】For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy. 在\"南门45\"200MHz中,共享前端合成区削减了43.7%,并符合原区域预算内的后路段.",
-    "innovation": "1. 我们提议LoopSlice-CIM,一种增量的streamed-CIM架构,它利用跨loop状态进化,将列激活三角塔和4位低位响应再利用在一个W8DDR4布局上,并共享前端.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy.",
-      "In Nangate45 at 200 MHz, the shared front end cuts synthesis area by 43.7% and fits post-route within the original area budget."
-    ],
-    "innovation_source": [
-      "We propose LoopSlice-CIM, an incremental streamed-CIM architecture that exploits cross-loop state evolution to combine column activation deltas and 4-bit low-bit response reuse on one W8 DDR4 layout and a shared front end."
-    ]
+    "abstract_cn": "在边缘端部署具备推理能力的大语言模型（LLM）要求模型参数量较小。循环式 LLM 在处理每个词元时重复使用同一个共享模块，执行 3 至 32 遍计算，从而减小模型规模。增加循环深度可以在不增加权重的情况下增强多步推理能力。由于每一遍都使用相同权重来细化同一个词元的隐藏状态，循环式 LLM 具有较高的权重复用率和跨循环相关性，适合采用数字存内计算（CIM）加速。然而，边缘 SRAM-CIM 芯片的片上存储无法容纳拥有 6 亿至 35 亿个参数的共享模块。在这种权重流式加载模式下，以批大小 1 进行解码时，各中间投影所需的权重会相互逐出，迫使系统在每一遍计算中都从片外 DDR4 读取权重，并对 96 B 的存内计算宏单元重新编程。我们提出 LoopSlice-CIM，这是一种增量式流式存内计算架构。它利用状态在循环间的演变，在同一套 W8 DDR4 数据布局和共享前端上结合按列计算的激活值增量与低 4 位响应复用。对于状态逐渐收敛的深循环模型，其联合模式（列与比特联合复用）在运行 32 次循环的 Huginn-3.5B 上，相对稠密 W8 CIM 将请求延迟降低了 35.7%，将解码延迟降低了 40.1%，并且在延迟和能耗两方面均优于仅复用比特的方案。对于状态变化幅度较大的浅循环模型（Ouro、ARLoop、Huginn-M），同一硬件可回退至逐比特精确的列切片模式，量化误差为零。在 Nangate45 工艺库和 200 MHz 时钟频率下，共享前端将综合面积减少了 43.7%，布线后的面积仍在原始面积预算之内。我们还分析了写端口扩展和 32 行的页边界如何限制流式 CIM 的加速效果，并表明仅用 512 KiB 的历史缓冲区即可获得保留全部历史信息所带来的大部分收益。",
+    "takeaway": "对于运行 32 次循环的 Huginn-3.5B，LoopSlice-CIM 的列与比特联合模式相对稠密 W8 CIM 将请求延迟和解码延迟分别降低了 35.7% 和 40.1%。对于状态变化较大的浅循环模型，同一硬件可切换到量化误差为零的列切片模式。",
+    "innovation": "① 利用跨循环状态演变，在统一的 W8 DDR4 数据布局和共享前端上结合按列计算的激活值增量与低 4 位响应复用；② 在同一硬件上为状态收敛的深循环模型提供列与比特联合模式，为状态变化较大的浅循环模型提供逐比特精确的列切片模式；③ 分析写端口扩展和 32 行页边界对流式 CIM 加速效果的限制，并评估有限容量历史缓冲区的收益。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38515",
@@ -173,16 +139,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.38515v1",
     "arxiv_url": "https://arxiv.org/abs/2612.38515v1",
     "source": "arxiv",
-    "abstract_cn": "出版模拟电路引起两个关切:再分配权和无原工艺设计包的可用性(PDK). 删除一个 PDK可以留下进程特定的几何和未解决的设备引用 。 这部作品引入了OpenPDK,用于构建合成PDKs的开源SDK,用于公共电路释放. 【该句原文】It covers the creation of OpenAccess libraries, parameterized layouts, models, verification decks and documentation, with a teaching kit plus six planar CMOS variants from 180 nm to 28 nm. 【该句原文】All seven are validated in Virtuoso, Spectre and Calibre: 14 layouts pass checks, 63 operating conditions are matched, and the teaching-kit oscillator report is reproducible byte-for-byte from source. 论文还展现了混合信号能力:28纳米的套装能产生54个经过验证的标准电池,带有Liberty定时模型. 开源RV32I芯完成合成,位置和路线,计时分析,门级模拟和物理核查,没有设计规则错误,正确晶体管级比较. 这些结果证明一个合成过程定义可以支持自定义模拟和自动化数字设计流. 合成包支持符合IP和工具许可证的公共研究,并不代表实际的铸造工艺。",
-    "takeaway": "开源RV32I芯完成合成,位置和路线,计时分析,门级模拟和物理核查,没有设计规则错误,正确晶体管级比较.",
-    "innovation": "1. 这部作品引入了OpenPDK,用于构建合成PDKs的开源SDK,用于公共电路释放.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "An open-source RV32I core completes synthesis, place-and-route, timing analysis, gate-level simulation and physical verification with no design-rule errors and correct transistor-level comparison."
-    ],
-    "innovation_source": [
-      "This work introduces OpenPDK, an open-source SDK for building synthetic PDKs for public circuit releases."
-    ]
+    "abstract_cn": "公开发布模拟电路设计面临两个问题：是否拥有再分发权，以及在缺少原始工艺设计套件（PDK）的情况下能否使用这些设计。移除 PDK 后，设计中可能仍留有特定工艺的几何图形和无法解析的器件引用。本文提出 OpenPDK，这是一款开源软件开发套件（SDK），用于构建供电路设计公开发布时使用的合成 PDK。它涵盖 OpenAccess 库、参数化版图、模型、验证规则文件和文档的创建，并提供 1 套教学套件和 6 种工艺节点从 180 nm 到 28 nm 的平面 CMOS 套件。全部 7 套套件均在 Virtuoso、Spectre 和 Calibre 中通过验证，14 个版图通过检查，63 种工作条件下的结果相匹配，且可从源文件逐字节复现教学套件中的振荡器报告。\n\n本文还展示了混合信号设计能力。使用 28 nm 套件生成了 54 个经过验证且配有 Liberty 时序模型的标准单元。一个开源 RV32I 内核完成了综合、布局布线、时序分析、门级仿真和物理验证，未出现设计规则错误，晶体管级比对结果正确。这些结果证明，同一套合成工艺定义可以同时支持定制模拟设计流程和自动化数字设计流程。这些合成套件可在遵守知识产权和工具许可条款的前提下用于公开研究，并不代表实际的晶圆代工工艺。",
+    "takeaway": "OpenPDK 构建的 7 套合成 PDK 均在 Virtuoso、Spectre 和 Calibre 中通过验证。28 nm 套件还支持开源 RV32I 内核完成数字设计全流程，未出现设计规则错误，晶体管级比对结果正确，表明同一套合成工艺定义可兼顾模拟与数字设计。",
+    "innovation": "1. 提出用于构建合成 PDK 的开源 SDK OpenPDK，覆盖 OpenAccess 库、参数化版图、模型、验证规则文件和文档的创建；2. 提供 1 套教学套件和 6 种覆盖 180 nm 至 28 nm 的平面 CMOS 套件，并在商业 EDA 工具中验证；3. 基于 28 nm 合成工艺构建带有 Liberty 时序模型的标准单元库，并通过开源 RV32I 内核验证其对自动化数字设计流程的支持。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38323",
@@ -204,15 +164,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.38323v1",
     "arxiv_url": "https://arxiv.org/abs/2612.38323v1",
     "source": "arxiv",
-    "abstract_cn": "由于边缘计算要求越来越密集的芯片数字信号处理(DSP)加速,导航精度,动力消散,硅区,以及耐久性之间的权衡,为手动优化提供了巨大的设计空间难题. 本文介绍EvoFFT,是使用NSGA-II算法的混合精度快速傅里叶变换(FFT)处理器的自动化系统级设计空间探索(DSE)框架. 我们开发了一个闭路管道,包括一个参数化的硬件模板编译器,一个用于Signal-to-Quantization-Noise比(SQNR)评价的Icarus Verilog模拟包装器,以及一个用于精确面积、功率和计时提取的双重物理合成链(Yosys+OpenROAD和Xilinx Vivado)。 模板动态探索FP4(E2M1)和FP8(E4M3)格式之间的多级精度缩放. 在多目标成本函数的驱动下,EvoFFT在经过变换长度的优化核心评价空间上,自主地汇合到一个非主导前沿. 其功效表现为将256分的帕雷托最佳核集成到RISC-VSoC中. 这项工作从静态设计转向自动化的硬件软件协同合成.",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 本文介绍EvoFFT,是使用NSGA-II算法的混合精度快速傅里叶变换(FFT)处理器的自动化系统级设计空间探索(DSE)框架.；2. 我们开发了一个闭路管道,包括一个参数化的硬件模板编译器,一个用于Signal-to-Quantization-Noise比(SQNR)评价的Icarus Verilog模拟包装器,以及一个用于精确面积、功率和计时提取的双重物理合成链(Yosys+OpenROAD和Xilinx Vivado)。",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "This paper presents EvoFFT, an automated system-level design space exploration (DSE) framework for mixed-precision Fast Fourier Transform (FFT) processors using the NSGA-II algorithm.",
-      "We have developed a closed-loop pipeline comprising a parameterized hardware template compiler, an Icarus Verilog simulation wrapper for Signal-to-Quantization-Noise Ratio (SQNR) evaluation, and a dual physical synthesis chain (Yosys+OpenROAD and Xilinx Vivado) for precise area, power, and timing extraction."
-    ]
+    "abstract_cn": "随着边缘计算对片上数字信号处理（DSP）加速的集成密度要求日益提高，如何权衡精度、功耗、芯片面积和延迟，形成了一个难以通过人工优化求解的庞大设计空间。本文提出 EvoFFT，一个采用 NSGA-II 算法、面向混合精度快速傅里叶变换（FFT）处理器的自动化系统级设计空间探索（DSE）框架。我们开发了一套闭环流程，包括参数化硬件模板编译器、用于评估信号与量化噪声比（SQNR）的 Icarus Verilog 仿真封装，以及用于精确提取面积、功耗和时序数据的两条物理综合工具链（Yosys+OpenROAD 和 Xilinx Vivado）。该模板可动态探索在 FFT 多个级中采用 FP4（E2M1）至 FP8（E4M3）格式的精度调整方案。在多目标代价函数的驱动下，EvoFFT 针对不同变换长度，在已评估的设计空间内自主收敛到由优化内核构成的非支配前沿。我们将一个 256 点帕累托最优内核集成到 RISC-V SoC 中，展示了该框架的有效性。这项工作推动了从静态设计向自动化软硬件协同综合的转变。",
+    "takeaway": "EvoFFT 可在已评估的设计空间内自动找到不同 FFT 变换长度下的非支配设计前沿。研究通过将一个 256 点帕累托最优 FFT 内核集成到 RISC-V SoC 中展示了框架的有效性。",
+    "innovation": "1. 提出基于 NSGA-II 的混合精度 FFT 处理器系统级多目标设计空间探索框架 EvoFFT；2. 开发参数化硬件模板编译器，支持动态探索 FFT 各级在 FP4（E2M1）至 FP8（E4M3）之间的精度配置；3. 将 Icarus Verilog 的 SQNR 仿真评估与 Yosys+OpenROAD、Xilinx Vivado 两条物理综合工具链整合为闭环流程，联合评估精度、面积、功耗和时序。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38243",
@@ -236,16 +191,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.38243v1",
     "arxiv_url": "https://arxiv.org/abs/2612.38243v1",
     "source": "arxiv",
-    "abstract_cn": "边疆大语言模型(LLMs)依赖于四种组合输入和状态依赖的动态机制:Mixture-of-Experts(MoE) 路由,交叉请求前缀KV 重复使用,动态Sparse 注意页面选择,以及Speculative解码(SpecDec),接受草稿不确定. 现有的系统模拟器要么通过静态统一抽象来省略这些行为,要么将其模型化为脱钩的每个托肯直方图,导致负载平衡严重不准确,内存带宽,尾延迟扭曲了建筑决策. 在数据中心GPU集群上收集硬件痕迹同样不切实际:边疆模型进化迅速,硬件捆绑的痕迹不能转移给未建成的硬件. 我们提出DynAI,一个两阶段的提取-当时的合成框架,将硬件独立的模型行为与硬件特定的计时后端脱钩,用于端到端的4D动态模拟. 以一项经验性研究为指导,该研究揭示了量化、政策外取样和拒绝的代号草稿之间的尖锐敏感性不对称现象,DynAI-Extract通过O(N)的引信分散的内核和层流执行,从消费者24GBGPUs的模型中获取了可达671B参数的紧凑组合校准池。 DynAI-Synth然后校准一个轻量级,有条件结合的基因模型,将CPUs上百万个托肯的痕迹合成到318K吨/秒,驱动一个可堆叠配置的multi-GPUHBM和High-Bandwidth闪电(HBF)模拟器通过DynAI-Bridge而不重运行LLM. 【该句原文】Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE).",
-    "takeaway": "【该句原文】Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE).",
-    "innovation": "1. 我们提出DynAI,一个两阶段的提取-当时的合成框架,将硬件独立的模型行为与硬件特定的计时后端脱钩,用于端到端的4D动态模拟.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE)."
-    ],
-    "innovation_source": [
-      "We present DynAI, a two-stage extract-then-synthesize framework that decouples hardware-independent model behavior from hardware-specific timing backends for end-to-end 4D dynamic simulation."
-    ]
+    "abstract_cn": "前沿大语言模型（LLM）依赖 4 种相互耦合、随输入和状态变化的动态机制，即混合专家（MoE）路由、跨请求前缀 KV 缓存复用、动态稀疏注意力页面选择，以及草稿词元接受情况不确定的推测解码（SpecDec）。现有系统模拟器要么采用静态均匀抽象而忽略这些行为，要么使用彼此独立的逐词元直方图对其建模，导致负载均衡、内存带宽和尾延迟的估计出现严重偏差，进而误导体系结构设计决策。在数据中心 GPU 集群上采集硬件执行轨迹同样不切实际，因为前沿模型迭代迅速，且绑定特定硬件的轨迹无法迁移到尚未建成的硬件上。\n\n本文提出 DynAI，一个先提取、后合成的两阶段框架，将与硬件无关的模型行为同特定硬件的时序后端解耦，实现端到端的 4 维动态模拟。实证研究发现，模型行为对量化、同策略与异策略采样以及被拒绝的草稿词元的敏感性存在显著不对称性。在这一发现的指导下，DynAI-Extract 借助复杂度为 O(N) 的融合稀疏注意力内核和逐层流式执行，在配备 24 GB 显存的消费级 GPU 上，从参数量最高达 6710 亿的模型中提取保留行为耦合关系的紧凑校准数据池。随后，DynAI-Synth 校准一个轻量级条件耦合生成模型，在 CPU 上以最高 31.8 万词元/秒的速度合成百万词元规模的轨迹，并通过 DynAI-Bridge 驱动堆栈配置可调的多 GPU 高带宽内存（HBM）与高带宽闪存（HBF）模拟器，无需重新运行 LLM。在参数量最高达 6710 亿的 4 个前沿 MoE 模型上，DynAI 将纯 HBM 集群中多 GPU 专家并行的 P99 单步延迟误差从均匀模型的 −44.2% 和解耦直方图模型的 −11.9% 降至 −2.3%，同时在分层 HBM-HBF 设计空间探索（DSE）中保持了 100% 的硬件配置排序保真度。",
+    "takeaway": "在参数量最高达 6710 亿的 4 个前沿 MoE 模型上，DynAI 将纯 HBM 集群中多 GPU 专家并行的 P99 单步延迟误差从均匀模型的 −44.2% 和解耦直方图模型的 −11.9% 降至 −2.3%。在分层 HBM-HBF 设计空间探索中，硬件配置排序保真度达到 100%。",
+    "innovation": "1. 提出先提取、后合成的两阶段框架 DynAI，将 4 种动态机制的耦合行为与硬件时序后端解耦；2. 通过实证研究揭示量化、同策略与异策略采样以及被拒绝的草稿词元所涉及的敏感性不对称现象，指导校准数据提取；3. DynAI-Extract 采用 O(N) 融合稀疏注意力内核和逐层流式执行，在 24 GB 消费级 GPU 上提取保留耦合关系的紧凑校准数据池；4. DynAI-Synth 采用轻量级条件耦合生成模型在 CPU 上合成百万词元规模的轨迹，并通过 DynAI-Bridge 驱动堆栈配置可调的多 GPU HBM-HBF 模拟器，无需重新运行 LLM。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38224",
@@ -266,17 +215,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.38224v1",
     "arxiv_url": "https://arxiv.org/abs/2612.38224v1",
     "source": "arxiv",
-    "abstract_cn": "频率分割多功能让超导方位共享读出行. 控制器必须将每个样本中的qubit音符分开,然而它只将每个qubit分类一次每次读出. 【该句原文】In our five-qubit reference design, demodulation requires about 15× as many multiplications as the five neural networks combined for a 1000 ns readout. 我们问,每个样本需要多少位控制器? 由于分类器从所有噪音的样本中提取证据,读出后可以容忍单个样本中的小错误. RESQALE利用这个属性来降低整个读取管道的位精度,从数字化和降级到过滤和分类. 与14位ADCs和浮点处理相比,RESQALE使用6位ADCs将数据速率削减57%,用位点操作取代数字降级中的一般乘法,将滤波系数和网络权重的综合存储减少73%. 【该句原文】Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.",
-    "takeaway": "与14位ADCs和浮点处理相比,RESQALE使用6位ADCs将数据速率削减57%,用位点操作取代数字降级中的一般乘法,将滤波系数和网络权重的综合存储减少73%. 【该句原文】Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.",
-    "innovation": "1. RESQALE利用这个属性来降低整个读取管道的位精度,从数字化和降级到过滤和分类.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Compared with 14-bit ADCs and floating-point processing, RESQALE uses 6-bit ADCs to cut the data rate by 57%, replaces general multiplications in digital demodulation with bit-wise operations, and reduces combined storage for filter coefficients and network weights by up to 73%.",
-      "Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns."
-    ],
-    "innovation_source": [
-      "RESQALE exploits this property to reduce bit precision throughout the readout pipeline,from digitization and demodulation to filtering and classification."
-    ]
+    "abstract_cn": "频分复用使多个超导量子比特能够共用一条读出线。控制器必须在每个采样点分离各量子比特对应的频率分量，但每次读出只需对每个量子比特分类 1 次。在我们的 5 量子比特参考设计中，当读出时长为 1000 ns 时，解调所需的乘法次数约为 5 个神经网络所需乘法总次数的 15 倍。我们提出的问题是，控制器的每个采样值需要多少位？由于分类器利用整段含噪采样序列进行判断，读出过程可以容忍单个采样值中的小误差。RESQALE 利用这一特性，降低了从数字化、解调到滤波和分类的整个读出流水线的位精度。\n\n与采用 14 位模数转换器（ADC）和浮点处理的方案相比，RESQALE 使用 6 位 ADC 将数据率降低了 57%，用按位运算替代数字解调中的通用乘法，并将滤波器系数与网络权重的总存储需求最多降低了 73%。通过回放 5 量子比特实验记录 [1]，我们发现，读出时长为 1000 ns 时，分类准确率仅下降 0.14 个百分点，读出时长为 250 ns 时仅下降 0.31 个百分点。",
+    "takeaway": "与 14 位 ADC 和浮点处理方案相比，RESQALE 使用 6 位 ADC 将数据率降低了 57%，滤波器系数与网络权重的总存储需求最多降低了 73%。在 5 量子比特实验记录回放中，1000 ns 和 250 ns 读出时长下的分类准确率分别仅下降 0.14 和 0.31 个百分点。",
+    "innovation": "1. 利用整段采样序列分类对单个采样误差的容忍性，降低数字化、解调、滤波和分类各环节的位精度；2. 使用 6 位 ADC 进行数字化，并以按位运算替代数字解调中的通用乘法；3. 降低滤波器系数和神经网络权重的存储精度，减少总存储需求。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.38223",
@@ -296,16 +238,9 @@
     "pdf_url": "https://arxiv.org/pdf/2612.38223v1",
     "arxiv_url": "https://arxiv.org/abs/2612.38223v1",
     "source": "arxiv",
-    "abstract_cn": "CUDA-like语言使数据平行内核变得方便,但其传统的同步接口是由主机驱动的:主机代码发射内核和将内存操作排入流中,记录事件,并在适当的边界同步. 当设备-居民控制器动态地发现精细的工作时,常规设备-侧控制码通常是同步的;在设备上需要同步任务模型的应用程序通常引入自定义任务运行时间,并明确管理任务描述符和参数存储. 本文介绍代码盘,一个对CUDA-like 异构 C/C++模型的扩展,引入一个同步的_codelet_函数类型. 一个指定的设备-驻地控制器线程执行普通设备控制码调度器,带有明确的依赖处理器,构建一个设备-驻地依赖图,后来通过 ac_start 加入,它完成它所选择的处理器所需的图表工作,并将密码符执行器重新连接到控制器的同步控制流. 编译器生成的stubs 将参数从同步激活记录中生成到运行时管理的引用上下文,并在编码器条目中重建它们. 同一源也可以同步执行,但需受数据追踪和副作用限制. 我们提出编程模型,其论证转移和控制流正确性学科,扩展至多个控制器,以及实现它所需的执行支持.",
-    "takeaway": "一个指定的设备-驻地控制器线程执行普通设备控制码调度器,带有明确的依赖处理器,构建一个设备-驻地依赖图,后来通过 ac_start 加入,它完成它所选择的处理器所需的图表工作,并将密码符执行器重新连接到控制器的同步控制流.",
-    "innovation": "1. 本文介绍代码盘,一个对CUDA-like 异构 C/C++模型的扩展,引入一个同步的_codelet_函数类型.；2. 我们提出编程模型,其论证转移和控制流正确性学科,扩展至多个控制器,以及实现它所需的执行支持.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "A designated device-resident controller thread executing ordinary device control code dispatches codelets with explicit dependence handlers, constructing a device-resident dependency graph, and later joins it through ac_start, which completes the graph work required by its selected handler and reconnects codelet execution to the controller's synchronous control flow."
-    ],
-    "innovation_source": [
-      "This paper presents codelets, an extension to a CUDA-like heterogeneous C/C++ model that introduces an asynchronous __codelet__ function kind.",
-      "We present the programming model, its argument transfer and control-flow correctness discipline, its extension to multiple controllers, and the implementation support needed to realize it."
-    ]
+    "abstract_cn": "类 CUDA 语言便于编写数据并行内核，但其传统异步接口由主机驱动。主机代码启动内核，将内存操作加入流的队列，记录事件，并在适当的边界执行同步。当驻留在设备端的控制器动态发现细粒度任务时，传统的设备端控制代码通常以同步方式运行。需要在设备端使用异步任务模型的应用通常会引入定制的任务运行时，并显式管理任务描述符和参数存储。本文提出 codelets，对类 CUDA 的异构 C/C++ 模型进行扩展，引入异步函数类型 __codelet__。一个指定的设备端常驻控制器线程在执行普通设备端控制代码时，通过显式依赖处理器派发 codelet，在设备端构建依赖图，随后通过 ac_start 与该图中的任务汇合。ac_start 完成所选处理器要求执行的图中任务，并将 codelet 的执行重新接入控制器的同步控制流。编译器生成的桩代码将参数从同步函数的活动记录中封送到运行时管理的调用上下文，并在 codelet 入口处重建这些参数。在满足有关数据竞争和副作用的限制条件时，同一份源代码也可以同步执行。本文介绍了该编程模型、确保参数传递与控制流正确性的规则、面向多控制器的扩展，以及实现该模型所需的支持。",
+    "takeaway": "codelets 允许设备端常驻控制器动态派发异步任务、构建依赖图，并通过 ac_start 与所选任务汇合。在满足数据竞争和副作用限制的条件下，同一份源代码也可同步执行。",
+    "innovation": "1. 扩展类 CUDA 的异构 C/C++ 编程模型，引入 __codelet__ 异步函数类型，支持设备端控制器通过显式依赖处理器派发任务并构建依赖图；2. 提供 ac_start 汇合机制，完成所选处理器要求执行的图中任务并恢复控制器的同步控制流；3. 由编译器生成桩代码，在同步活动记录与运行时管理的调用上下文之间封送和重建参数；4. 给出参数传递和控制流的正确性规则，支持同一份源代码在满足限制条件时回退到同步执行，并将编程模型扩展至多控制器场景。",
+    "enrichment_method": "codex"
   }
 ]
