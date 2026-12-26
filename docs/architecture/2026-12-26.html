@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-26</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-26</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-26" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 33 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-26.html" aria-current="page">2026-12-26</a></li>
+<li><a href="2026-12-25.html">2026-12-25</a></li>
+<li><a href="2026-12-24.html">2026-12-24</a></li>
+<li><a href="2026-12-23.html">2026-12-23</a></li>
+<li><a href="2026-12-22.html">2026-12-22</a></li>
+<li><a href="2026-12-21.html">2026-12-21</a></li>
+<li><a href="2026-12-20.html">2026-12-20</a></li>
+<li><a href="2026-12-19.html">2026-12-19</a></li>
+<li><a href="2026-12-18.html">2026-12-18</a></li>
+<li><a href="2026-12-17.html">2026-12-17</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-16.html">2026-12-16</a></li><li><a href="2026-12-15.html">2026-12-15</a></li><li><a href="2026-12-14.html">2026-12-14</a></li><li><a href="2026-12-13.html">2026-12-13</a></li><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.40506v1" target="_blank" rel="noopener">HiVa-GRPO: Calibrated Hints and Harder Variants for Reinforcement Learning of Verilog Generation</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-24</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Armin Abdollahi, Negin Ashrafi, Mehdi Kamal, Massoud Pedram</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>具有可核查奖励的强化学习成为培养大型语言模型(LLMs)写Verilog的主要配方,团体相对政策优化(GRPO)是其最常见的形式. GRPO只从奖励不同的推出团体中学习. 然而,在经过核实的Verilog程序书中,很大一部分问题从未产生有用的组别:当政策每次推出时,组别没有梯度,当它每次推出失败时,部分信用奖励最多会略好一些不正确的设计. 现有的VerilogRL管道只是丢弃了这些问题. 我们提出HiVa-GRPO,这在两个政权中恢复了一个学习信号. 政策无法解决的问题得到提示性说明,使问题更容易解决。 它已经掌握的问题接收了更硬的变体,它们有自己的参考设计和测试台,在模拟检查后才被接受。 每条提示和变体都会对政策进行校准,该方法只增加了培训组,因此香草GRPO的每一个更新都保留下来. 应用到只有600个训练问题的CodeV-R1,HiVa-GRPO在VerilogEvalv2上达到71.3%通过@1,在RTLLMv2上达到71.2%,在7B Verilog模型中达到新的艺术水平. 它改进了我们应用的每个模型:另外三个最近经过RL训练的Verilog模型,或优惠优化获得1.9到4.7分的通过@1,以及一个一般代码模型获得约10分的通过. 在同样的问题上,它的表现超过了香草GRPO,训练的推出次数相同.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Reinforcement learning with verifiable rewards has become the main recipe for training large language models (LLMs) to write Verilog, and group relative policy optimization (GRPO) is its most common form. GRPO learns only from groups of rollouts whose rewards differ. On a verified Verilog corpus, however, a large share of problems never produce a useful group: when the policy passes every rollout, the group has no gradient, and when it fails every rollout, the partial-credit reward at best favors slightly better incorrect designs. Existing Verilog RL pipelines simply discard these problems. We present HiVa-GRPO, which recovers a learning signal in both regimes. Problems the policy cannot solve receive hinted specifications that make them easier. Problems it has mastered receive harder variants with their own reference design and testbench, accepted only after simulation checks. Every hint and variant is calibrated on the policy, and the method only adds training groups, so every update of vanilla GRPO is kept. Applied to CodeV-R1 with only 600 training problems, HiVa-GRPO reaches 71.3% pass@1 on VerilogEval v2 and 71.2% on RTLLM v2, a new state of the art among 7B Verilog models. It improves every model we apply it to: three other recent Verilog models trained with RL or preference optimization gain 1.9 to 4.7 points of pass@1, and a general code model gains about 10 points. On the same problems, it outperforms vanilla GRPO trained with the same number of rollouts.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>它改进了我们应用的每个模型:另外三个最近经过RL训练的Verilog模型,或优惠优化获得1.9到4.7分的通过@1,以及一个一般代码模型获得约10分的通过. 在同样的问题上,它的表现超过了香草GRPO,训练的推出次数相同.</dd></div><div><dt>创新点</dt><dd>1. 我们提出HiVa-GRPO,这在两个政权中恢复了一个学习信号.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.40506v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.40506v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.40350v1" target="_blank" rel="noopener">Minimum Central Twiddle Dictionaries for Vector and Streaming NTTs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-24</span> <span class="tag">cs.AR</span> <span class="tag">cs.IT</span></div>
+            <p class="paper-authors">Yunjie Li, Jianfei Wang, Chen Yang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>将短变的源头在双通道数理论变换(NTT)中移换,这些变化是中心曲折因素的巧合. 我们得出了循环和内环的每个长方形分裂力的精确最小的明显系数NTTs。 约束允许任意的端口分区和链接通路,如果每个首通内核的列为\pm 1条目,而每个次通内核有这样的行. 五人签署的权力即使以自由的否定方式实现约束。 【该句原文】For negacyclic NTTs, optimizing the split reduces the minimum from Θ(\sqrt{N}\log N) on a square to Θ(\sqrt{N\log N}). 对于自行车NTTs,每种选择的起源都涵盖所有普通的短阶段根到签字为止. 【该句原文】On the fixed cyclic radix-two graph, our construction minimizes nontrivial multiplications under the original short-stage storage budget. 在这个数量上,它也最大限度地减少了两个方向共享的全阶段词典. 在2 ?? 24}点,平方环形词典从中心指数下的2,009,954个显著因素缩小到30,696个(65.5×). A 128 通道 FPGA 芯能保存72.2%的LUTs作为分布式 RAM在不变的耐久性下使用. 在65,536点的双向输油管中,中央表从32,768条缩小到1,392条(23.54×). 包括端点缓冲和地址,块内存从192个到137个BRAM36当量(28.6%),每周期两个系数和100个MHz.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Shifting the origins of the short transforms in a two-pass number-theoretic transform (NTT) changes which central twiddle factors coincide. We derive the exact minimum number of distinct factors for every power-of-two rectangular split of cyclic and negacyclic NTTs. The bound allows arbitrary port partitions and link permutations if each first-pass kernel has a column of $\pm 1$ entries and each second-pass kernel has such a row. Signed powers of five attain the bound even with free negation. For negacyclic NTTs, optimizing the split reduces the minimum from $Θ(\sqrt{N}\log N)$ on a square to $Θ(\sqrt{N\log N})$. For cyclic NTTs, every choice of origins covers all ordinary short-stage roots up to sign. On the fixed cyclic radix-two graph, our construction minimizes nontrivial multiplications under the original short-stage storage budget. At this count it also minimizes the all-stage dictionary shared by both directions. At $2^{24}$ points, the square cyclic dictionary shrinks from 2,009,954 distinct factors under centered indexing to 30,696 ($65.5\times$). A 128-lane FPGA core saves 72.2% of the LUTs used as distributed RAM at unchanged latency. In a 65,536-point two-path pipeline, the central table shrinks from 32,768 to 1,392 entries ($23.54\times$). Including endpoint buffers and addressing, block memory falls from 192 to 137 BRAM36 equivalents (28.6%) at two coefficients per cycle and 100 MHz.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】For negacyclic NTTs, optimizing the split reduces the minimum from Θ(\sqrt{N}\log N) on a square to Θ(\sqrt{N\log N}).</dd></div><div><dt>创新点</dt><dd>1. 在65,536点的双向输油管中,中央表从32,768条缩小到1,392条(23.54×).</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.40350v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.40350v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.40270v1" target="_blank" rel="noopener">CASCO: Communication-Aware Circuit Co-Design Compiler for Zoned Neutral-Atom Architectures</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-24</span> <span class="tag">cs.AR</span> <span class="tag">quant-ph</span></div>
+            <p class="paper-authors">Zefan Du, Panayiotis Christou, Zhiding Liang, Ying Mao</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>中原子量子计算机(NAQCs)将原子阵列分割成长寿命存储区和Rydberg-活性缠绕区. 在这样的区块硬件上,区块之间的原子转移比雷德伯格脉冲需要长~42x,使得运动成为主要的编译成本. 现有的区块编译器在输入电路的双方位依赖层内优化布置和移动,但绝不通过单方位操作移动双方位门或重写电路以暴露新的平行性. 这使得跨层平行主义无法在下游恢复. 【该句原文】We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph. CASCO 夫妇一个十四 ZX-calculus 的封闭的库 重写在扩展的本土基础上,一个单一的全球目标法优先化在双方位深 D ?? 2q}, 莱德伯格阶段的计数. 然后通过多步原子再利用和相互作用感知布置的区间后端降低优化的电路,同时加装一个QEC前端用于表层码综合征弹. 在所有71 QASMBench 电路中, CASCO 改进了 15没有回归, 11.0% 的几何-平均值 D ?? 2q 的减少 , 与前一个区块编译器匹配的层层。 增益集中在NAQCs的电路级上,用于运行:CASCO消除了某些算术电路上的每个雷德伯格级,将重复码综合征深度减半,并将表面码原子的转移常数控制在34个回合之间,而输入令成本则从76个增加到304个. 与qiskit.transpile L3(539对132)相比,它将4x的Rydberg级去除,而与ZAC-style单步复用基准相比,它在一个共享成本模型下将原子运动削减高达95.7%. 跨层门运动是新的优化轴,它与现有的区块编译器组成.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Neutral-atom quantum computers (NAQCs) partition the atom array into long-lived storage zones and Rydberg-active entanglement zones. On such zoned hardware, atom transfer between zones takes ~42x longer than a Rydberg pulse, making movement the dominant compilation cost. Existing zoned compilers optimize placement and movement within the two-qubit dependency layering of the input circuit, but never move a two-qubit gate past a single-qubit operation or rewrite the circuit to expose new parallelism. This leaves cross-layer parallelism unrecoverable downstream. We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph. CASCO couples a closed library of fourteen ZX-calculus rewrites over an extended native basis with a single global objective lex-prioritized on two-qubit depth $D_{2q}$, the Rydberg-stage count. The optimized circuit is then lowered through a zoned backend with multistep atom reuse and interaction-aware placement, together with a QEC frontend for surface-code syndrome rounds. Across all 71 QASMBench circuits, CASCO improves 15 with no regressions, an 11.0% geometric-mean $D_{2q}$ reduction over the in-layer floor that prior zoned compilers match. The gains concentrate on the circuit classes zoned NAQCs are built to run: CASCO eliminates every Rydberg stage on some arithmetic circuits, halves repetition-code syndrome depth, and holds surface-code atom transfers constant at 34 across rounds while input-order cost grows from 76 to 304. Head-to-head, it removes 4x more Rydberg stages than qiskit.transpile L3 (539 versus 132), and against a ZAC-style single-step-reuse baseline it cuts atom movement by up to 95.7% under a shared cost model. Cross-layer gate movement is a new optimization axis that composes with existing zoned compilers.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在所有71 QASMBench 电路中, CASCO 改进了 15没有回归, 11.0% 的几何-平均值 D ?? 2q 的减少 , 与前一个区块编译器匹配的层层。 与qiskit.transpile L3(539对132)相比,它将4x的Rydberg级去除,而与ZAC-style单步复用基准相比,它在一个共享成本模型下将原子运动削减高达95.7%.</dd></div><div><dt>创新点</dt><dd>1. 【该句原文】We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph.；2. 跨层门运动是新的优化轴,它与现有的区块编译器组成.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.40270v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.40270v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.40014v1" target="_blank" rel="noopener">Spikes as Needed: Energy-Efficient and Noise-Robust Distributed Neuromorphic Encoding</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">cs.NE</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Yuchen Yuan, Alberta Dadeboe, Ramashish Gaurav, Youzuo Lin 等 6 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>分布式传感器阵列的地震逆流原始波形等科学感应任务,其速率可饱和集中式工作流程的无线上行链路. 近代的硬件物理共导分布式设计通过每个边缘节点部署一个紧凑的旋变神经网络(CNN)编码器来关闭这个带宽壁,但将绑定的束缚从通信转移到每个节点的能量. 将CNN在一般用途边上挤压CPU不会恢复能量预算: 算法水平的螺旋性会削减耐久性,而不是瓦特. 能源的相称性需要原始的,其产出本来就是稀有的,需要底物,其功率的大小则与这种微缩一样。 因此,我们将稠密的CNN编码器替换为脉冲神经网络个漏泄的集成和火的神经元,这些神经元只在临界点(根据需要的烟雾)向神经形态底质上开火,每尖点充电突触操作,而不是每钟滴。 在10个OpenFWI基准上,SNN编码器保留了CNN重建质量的94.1%,平均发射率为8.5%。 【该句原文】On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window. 除了能量以外,同样的LIF膜在达到突起阈值之前会减弱传感器噪声,因此编码器超过了所有10个数据集在10 dB传感器噪声下的CNN基线. 底质-不可知解码器承认任何CNN/SNN的混合,在all-CNN基线的几页内,在容易平缓的场景上,既允许在阵列间逐渐迁移,也允许在节点内随着实地条件的演化而进行每个窗口模式的切换.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Scientific sensing tasks such as seismic inversion stream raw waveforms from distributed sensor arrays at rates that saturate the wireless uplink of a centralized workflow. A recent hardware-physics co-guided distributed design closes this bandwidth wall by deploying a compact convolutional neural network (CNN) encoder per edge node, but shifts the binding constraint from communication to per-node energy. Shrinking the CNN on a general-purpose edge CPU does not recover the energy budget: sparsity at the algorithm level cuts latency, not watts. Energy proportionality instead requires a primitive whose output is inherently sparse and a substrate whose power scales with that sparsity. We therefore replace the dense CNN encoder with a spiking neural network of leaky integrate-and-fire neurons that fire only at threshold crossings (spikes as needed) on a neuromorphic substrate charging synaptic operations per spike, not per clock tick. On the 10 OpenFWI benchmarks the SNN encoder retains 94.1% of CNN reconstruction quality at 8.5% average firing rate. On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window. Beyond energy, the same LIF membrane attenuates sensor noise before it can reach the spike threshold, so the encoder surpasses the CNN baseline on all 10 datasets under 10 dB sensor noise. The substrate-agnostic decoder admits any CNN/SNN mix, within a few pp of the all-CNN baseline on easy-to-moderate scenes, enabling both gradual migration across the array and per-window mode switching within a node as field conditions evolve.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window.</dd></div><div><dt>创新点</dt><dd>1. 因此,我们将稠密的CNN编码器替换为脉冲神经网络个漏泄的集成和火的神经元,这些神经元只在临界点(根据需要的烟雾)向神经形态底质上开火,每尖点充电突触操作,而不是每钟滴。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.40014v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.40014v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38614v1" target="_blank" rel="noopener">LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Junyi Chen</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>在边缘部署能够推理的大型语言模型(LLMs)需要紧凑参数计数. 【该句原文】Looped LLMs reduce model size by reusing one shared block across 3-32 passes per token, with deeper loops scaling multi-step reasoning without adding weights. 因为每次传球都应用相同的权重来精炼一个令牌的隐藏状态,循环LLMs显示出适合数字计算(CIM)加速的重重再利用和跨 Loop关联. 然而在边缘SRAM-CIM芯片上,在芯片上存储不能持有0.6B-3.5B共享块;在这种重量流制中的批次-1解码时,中间投影会互相驱赶,强迫离芯片DDR4重量读取,每经96B宏观重编程. 我们提议LoopSlice-CIM,一种增量的streamed-CIM架构,它利用跨loop状态进化,将列激活三角塔和4位低位响应再利用在一个W8DDR4布局上,并共享前端. 【该句原文】For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy. 在具有较大状态跳跃的浅潜模型(Ouro, ARLoop, Huginn-M)上,相同的硬件以零量化错误回落到比特精确的列切. 在&quot;南门45&quot;200MHz中,共享前端合成区削减了43.7%,并符合原区域预算内的后路段. 我们进一步分析书写端口扩展和32行的页面边界如何制约streamed-CIM速度,并显示512KiB历史缓冲能捕捉到大多数完整的历史收益.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Deploying reasoning-capable large language models (LLMs) at the edge demands compact parameter counts. Looped LLMs reduce model size by reusing one shared block across 3-32 passes per token, with deeper loops scaling multi-step reasoning without adding weights. Because each pass applies the same weights to refine one token&#x27;s hidden state, looped LLMs exhibit high weight reuse and cross-loop correlation suited to digital compute-in-memory (CIM) acceleration. On edge SRAM-CIM chips, however, on-chip storage cannot hold a 0.6B-3.5B shared block; during batch-1 decoding in this weight-streamed regime, intermediate projections evict one another, forcing off-chip DDR4 weight reads and 96 B macro reprogramming on every pass. We propose LoopSlice-CIM, an incremental streamed-CIM architecture that exploits cross-loop state evolution to combine column activation deltas and 4-bit low-bit response reuse on one W8 DDR4 layout and a shared front end. For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy. On shallow-loop models (Ouro, ARLoop, Huginn-M) with larger state jumps, the same hardware falls back to bit-exact column slicing with zero quantization error. In Nangate45 at 200 MHz, the shared front end cuts synthesis area by 43.7% and fits post-route within the original area budget. We further analyze how write-port expansion and 32-row page boundaries constrain streamed-CIM speedup, and show that a 512 KiB history buffer captures most full-history gains.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】For deep-loop models with converging states, its joint (column-and-bit) mode cuts 32-loop Huginn-3.5B request latency by 35.7% and decode latency by 40.1% over dense W8 CIM, while outperforming bit-only reuse in both latency and energy. 在&quot;南门45&quot;200MHz中,共享前端合成区削减了43.7%,并符合原区域预算内的后路段.</dd></div><div><dt>创新点</dt><dd>1. 我们提议LoopSlice-CIM,一种增量的streamed-CIM架构,它利用跨loop状态进化,将列激活三角塔和4位低位响应再利用在一个W8DDR4布局上,并共享前端.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38614v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38614v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38515v1" target="_blank" rel="noopener">OpenPDK: Sharing Analog and Digital Circuit Designs in Commercial EDA Flows with an Open-Source PDK Development Kit</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">cs.ET</span></div>
+            <p class="paper-authors">Zuochang Ye</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>出版模拟电路引起两个关切:再分配权和无原工艺设计包的可用性(PDK). 删除一个 PDK可以留下进程特定的几何和未解决的设备引用 。 这部作品引入了OpenPDK,用于构建合成PDKs的开源SDK,用于公共电路释放. 【该句原文】It covers the creation of OpenAccess libraries, parameterized layouts, models, verification decks and documentation, with a teaching kit plus six planar CMOS variants from 180 nm to 28 nm. 【该句原文】All seven are validated in Virtuoso, Spectre and Calibre: 14 layouts pass checks, 63 operating conditions are matched, and the teaching-kit oscillator report is reproducible byte-for-byte from source. 论文还展现了混合信号能力:28纳米的套装能产生54个经过验证的标准电池,带有Liberty定时模型. 开源RV32I芯完成合成,位置和路线,计时分析,门级模拟和物理核查,没有设计规则错误,正确晶体管级比较. 这些结果证明一个合成过程定义可以支持自定义模拟和自动化数字设计流. 合成包支持符合IP和工具许可证的公共研究,并不代表实际的铸造工艺。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Publishing analog circuits raises two concerns: redistribution rights and usability without the original process design kit (PDK). Removing a PDK can leave process-specific geometry and unresolved device references. This work introduces OpenPDK, an open-source SDK for building synthetic PDKs for public circuit releases. It covers the creation of OpenAccess libraries, parameterized layouts, models, verification decks and documentation, with a teaching kit plus six planar CMOS variants from 180 nm to 28 nm. All seven are validated in Virtuoso, Spectre and Calibre: 14 layouts pass checks, 63 operating conditions are matched, and the teaching-kit oscillator report is reproducible byte-for-byte from source.
+  The paper also demonstrates mixed-signal capability: the 28 nm kit yields 54 verified standard cells with Liberty timing models. An open-source RV32I core completes synthesis, place-and-route, timing analysis, gate-level simulation and physical verification with no design-rule errors and correct transistor-level comparison. These results prove one synthetic process definition can support both custom analog and automated digital design flows. The synthetic kits support public research subject to IP and tool licenses and do not represent actual foundry processes.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>开源RV32I芯完成合成,位置和路线,计时分析,门级模拟和物理核查,没有设计规则错误,正确晶体管级比较.</dd></div><div><dt>创新点</dt><dd>1. 这部作品引入了OpenPDK,用于构建合成PDKs的开源SDK,用于公共电路释放.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38515v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38515v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38323v1" target="_blank" rel="noopener">EvoFFT: Evolutionary Multi-Objective Design Space Exploration of Mixed-Precision FFT Architectures for RISC-V Systems</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">cs.NE</span> <span class="tag">eess.SP</span></div>
+            <p class="paper-authors">Shaivi Nandi, H. Rohan Kamath, Madhav Rao</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>由于边缘计算要求越来越密集的芯片数字信号处理(DSP)加速,导航精度,动力消散,硅区,以及耐久性之间的权衡,为手动优化提供了巨大的设计空间难题. 本文介绍EvoFFT,是使用NSGA-II算法的混合精度快速傅里叶变换(FFT)处理器的自动化系统级设计空间探索(DSE)框架. 我们开发了一个闭路管道,包括一个参数化的硬件模板编译器,一个用于Signal-to-Quantization-Noise比(SQNR)评价的Icarus Verilog模拟包装器,以及一个用于精确面积、功率和计时提取的双重物理合成链(Yosys+OpenROAD和Xilinx Vivado)。 模板动态探索FP4(E2M1)和FP8(E4M3)格式之间的多级精度缩放. 在多目标成本函数的驱动下,EvoFFT在经过变换长度的优化核心评价空间上,自主地汇合到一个非主导前沿. 其功效表现为将256分的帕雷托最佳核集成到RISC-VSoC中. 这项工作从静态设计转向自动化的硬件软件协同合成.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents a massive design space intractable for manual optimization. This paper presents EvoFFT, an automated system-level design space exploration (DSE) framework for mixed-precision Fast Fourier Transform (FFT) processors using the NSGA-II algorithm. We have developed a closed-loop pipeline comprising a parameterized hardware template compiler, an Icarus Verilog simulation wrapper for Signal-to-Quantization-Noise Ratio (SQNR) evaluation, and a dual physical synthesis chain (Yosys+OpenROAD and Xilinx Vivado) for precise area, power, and timing extraction. The template dynamically explores multi-stage precision scaling between FP4 (E2M1) and FP8 (E4M3) formats. Driven by multi-objective cost functions, EvoFFT autonomously converges upon a non-dominated front over the evaluated space of optimized cores across transform lengths. Its efficacy is shown by integrating a 256-point Pareto-optimal core into a RISC-V SoC. This work shifts from static design to automated hardware-software co-synthesis.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 本文介绍EvoFFT,是使用NSGA-II算法的混合精度快速傅里叶变换(FFT)处理器的自动化系统级设计空间探索(DSE)框架.；2. 我们开发了一个闭路管道,包括一个参数化的硬件模板编译器,一个用于Signal-to-Quantization-Noise比(SQNR)评价的Icarus Verilog模拟包装器,以及一个用于精确面积、功率和计时提取的双重物理合成链(Yosys+OpenROAD和Xilinx Vivado)。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38323v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38323v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38243v1" target="_blank" rel="noopener">DynAI: Coupled Dynamic Behavior Synthesis for Frontier LLM System Simulation</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Zhuoyuan Yang, Zengshi Wang, Wenbin Liao, Jun Han</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>边疆大语言模型(LLMs)依赖于四种组合输入和状态依赖的动态机制:Mixture-of-Experts(MoE) 路由,交叉请求前缀KV 重复使用,动态Sparse 注意页面选择,以及Speculative解码(SpecDec),接受草稿不确定. 现有的系统模拟器要么通过静态统一抽象来省略这些行为,要么将其模型化为脱钩的每个托肯直方图,导致负载平衡严重不准确,内存带宽,尾延迟扭曲了建筑决策. 在数据中心GPU集群上收集硬件痕迹同样不切实际:边疆模型进化迅速,硬件捆绑的痕迹不能转移给未建成的硬件. 我们提出DynAI,一个两阶段的提取-当时的合成框架,将硬件独立的模型行为与硬件特定的计时后端脱钩,用于端到端的4D动态模拟. 以一项经验性研究为指导,该研究揭示了量化、政策外取样和拒绝的代号草稿之间的尖锐敏感性不对称现象,DynAI-Extract通过O(N)的引信分散的内核和层流执行,从消费者24GBGPUs的模型中获取了可达671B参数的紧凑组合校准池。 DynAI-Synth然后校准一个轻量级,有条件结合的基因模型,将CPUs上百万个托肯的痕迹合成到318K吨/秒,驱动一个可堆叠配置的multi-GPUHBM和High-Bandwidth闪电(HBF)模拟器通过DynAI-Bridge而不重运行LLM. 【该句原文】Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE).</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Frontier large language models (LLMs) rely on four coupled input- and state-dependent dynamic mechanisms: Mixture-of-Experts (MoE) routing, cross-request Prefix KV reuse, Dynamic Sparse Attention page selection, and Speculative Decoding (SpecDec) with uncertain draft acceptance. Existing system simulators either omit these behaviors via static uniform abstractions or model them as decoupled per-token histograms, causing severe inaccuracies in load balance, memory bandwidth, and tail latency that distort architectural decisions. Collecting hardware traces on datacenter GPU clusters is equally impractical: frontier models evolve rapidly, and hardware-bound traces cannot transfer to unbuilt hardware.
+  We present DynAI, a two-stage extract-then-synthesize framework that decouples hardware-independent model behavior from hardware-specific timing backends for end-to-end 4D dynamic simulation. Guided by an empirical study revealing sharp sensitivity asymmetries across quantization, on- vs. off-policy sampling, and rejected draft tokens, DynAI-Extract acquires compact coupled calibration pools from models up to 671B parameters on consumer 24 GB GPUs via $O(N)$ fused sparse-attention kernels and layer-streaming execution. DynAI-Synth then calibrates a lightweight, conditionally coupled generative model that synthesizes million-token traces on CPUs at up to 318K tok/s, driving a stack-configurable multi-GPU HBM and High-Bandwidth Flash (HBF) simulator through DynAI-Bridge without re-running the LLM. Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE).</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Across four frontier MoE models up to 671B parameters, DynAI cuts multi-GPU Expert-Parallel P99 step-latency error on pure-HBM clusters from -44.2% (uniform) and -11.9% (decoupled histograms) to -2.3%, while preserving 100% hardware-configuration ranking fidelity in tiered HBM-HBF design space exploration (DSE).</dd></div><div><dt>创新点</dt><dd>1. 我们提出DynAI,一个两阶段的提取-当时的合成框架,将硬件独立的模型行为与硬件特定的计时后端脱钩,用于端到端的4D动态模拟.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38243v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38243v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38224v1" target="_blank" rel="noopener">RESQALE: Reducing Bit Precision in Superconducting Qubit Readout</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">quant-ph</span></div>
+            <p class="paper-authors">Maxwell Phillips, Chaithanya Naik Mude, Swamit Tannu</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>频率分割多功能让超导方位共享读出行. 控制器必须将每个样本中的qubit音符分开,然而它只将每个qubit分类一次每次读出. 【该句原文】In our five-qubit reference design, demodulation requires about 15× as many multiplications as the five neural networks combined for a 1000 ns readout. 我们问,每个样本需要多少位控制器? 由于分类器从所有噪音的样本中提取证据,读出后可以容忍单个样本中的小错误. RESQALE利用这个属性来降低整个读取管道的位精度,从数字化和降级到过滤和分类. 与14位ADCs和浮点处理相比,RESQALE使用6位ADCs将数据速率削减57%,用位点操作取代数字降级中的一般乘法,将滤波系数和网络权重的综合存储减少73%. 【该句原文】Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Frequency-division multiplexing lets superconducting qubits share a readout line. The controller must separate the qubit tones in every sample, yet it classifies each qubit only once per readout. In our five-qubit reference design, demodulation requires about 15$\times$ as many multiplications as the five neural networks combined for a 1000 ns readout. We ask, how many bits per sample does the controller need? Since the classifier draws evidence from an entire trace of noisy samples, readout is tolerant to small errors in individual samples. RESQALE exploits this property to reduce bit precision throughout the readout pipeline,from digitization and demodulation to filtering and classification.
+  Compared with 14-bit ADCs and floating-point processing, RESQALE uses 6-bit ADCs to cut the data rate by 57%, replaces general multiplications in digital demodulation with bit-wise operations, and reduces combined storage for filter coefficients and network weights by up to 73%. Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>与14位ADCs和浮点处理相比,RESQALE使用6位ADCs将数据速率削减57%,用位点操作取代数字降级中的一般乘法,将滤波系数和网络权重的综合存储减少73%. 【该句原文】Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.</dd></div><div><dt>创新点</dt><dd>1. RESQALE利用这个属性来降低整个读取管道的位精度,从数字化和降级到过滤和分类.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38224v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38224v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38223v1" target="_blank" rel="noopener">Codelets: One Source for Device-Side Asynchronous Execution and Synchronous Fallback</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Jiangning Liu, Hao Liu</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>CUDA-like语言使数据平行内核变得方便,但其传统的同步接口是由主机驱动的:主机代码发射内核和将内存操作排入流中,记录事件,并在适当的边界同步. 当设备-居民控制器动态地发现精细的工作时,常规设备-侧控制码通常是同步的;在设备上需要同步任务模型的应用程序通常引入自定义任务运行时间,并明确管理任务描述符和参数存储. 本文介绍代码盘,一个对CUDA-like 异构 C/C++模型的扩展,引入一个同步的_codelet_函数类型. 一个指定的设备-驻地控制器线程执行普通设备控制码调度器,带有明确的依赖处理器,构建一个设备-驻地依赖图,后来通过 ac_start 加入,它完成它所选择的处理器所需的图表工作,并将密码符执行器重新连接到控制器的同步控制流. 编译器生成的stubs 将参数从同步激活记录中生成到运行时管理的引用上下文,并在编码器条目中重建它们. 同一源也可以同步执行,但需受数据追踪和副作用限制. 我们提出编程模型,其论证转移和控制流正确性学科,扩展至多个控制器,以及实现它所需的执行支持.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>CUDA-like languages make data-parallel kernels convenient, but their conventional asynchronous interface is host-driven: host code launches kernels and enqueues memory operations into streams, records events, and synchronizes at an appropriate boundary. When a device-resident controller discovers fine-grained work dynamically, conventional device-side control code is commonly synchronous; applications that need an asynchronous task model on the device typically introduce a custom task runtime and manage task descriptors and argument storage explicitly. This paper presents codelets, an extension to a CUDA-like heterogeneous C/C++ model that introduces an asynchronous __codelet__ function kind. A designated device-resident controller thread executing ordinary device control code dispatches codelets with explicit dependence handlers, constructing a device-resident dependency graph, and later joins it through ac_start, which completes the graph work required by its selected handler and reconnects codelet execution to the controller&#x27;s synchronous control flow. Compiler-generated stubs marshal arguments from a synchronous activation record into a runtime-managed invocation context and reconstruct them at the codelet entry. The same source can also execute synchronously, subject to data-race and side-effect restrictions. We present the programming model, its argument transfer and control-flow correctness discipline, its extension to multiple controllers, and the implementation support needed to realize it.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>一个指定的设备-驻地控制器线程执行普通设备控制码调度器,带有明确的依赖处理器,构建一个设备-驻地依赖图,后来通过 ac_start 加入,它完成它所选择的处理器所需的图表工作,并将密码符执行器重新连接到控制器的同步控制流.</dd></div><div><dt>创新点</dt><dd>1. 本文介绍代码盘,一个对CUDA-like 异构 C/C++模型的扩展,引入一个同步的_codelet_函数类型.；2. 我们提出编程模型,其论证转移和控制流正确性学科,扩展至多个控制器,以及实现它所需的执行支持.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38223v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38223v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-26T15:15+08:00">2026-12-26 15:15</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
