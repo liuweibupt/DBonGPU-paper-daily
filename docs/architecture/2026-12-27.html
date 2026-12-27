@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-27</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-27</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-27" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 34 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-27.html" aria-current="page">2026-12-27</a></li>
+<li><a href="2026-12-26.html">2026-12-26</a></li>
+<li><a href="2026-12-25.html">2026-12-25</a></li>
+<li><a href="2026-12-24.html">2026-12-24</a></li>
+<li><a href="2026-12-23.html">2026-12-23</a></li>
+<li><a href="2026-12-22.html">2026-12-22</a></li>
+<li><a href="2026-12-21.html">2026-12-21</a></li>
+<li><a href="2026-12-20.html">2026-12-20</a></li>
+<li><a href="2026-12-19.html">2026-12-19</a></li>
+<li><a href="2026-12-18.html">2026-12-18</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-17.html">2026-12-17</a></li><li><a href="2026-12-16.html">2026-12-16</a></li><li><a href="2026-12-15.html">2026-12-15</a></li><li><a href="2026-12-14.html">2026-12-14</a></li><li><a href="2026-12-13.html">2026-12-13</a></li><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38109v1" target="_blank" rel="noopener">CMACS: Concrete Microarchitecture-Aware Cache Side-Channel Analysis Framework</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span> <span class="tag">cs.CR</span></div>
+            <p class="paper-authors">Dao Xian Ding, Christopher Ryu, Fatemeh Arkannezhad, Nader Sehatbakhsh</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>基于缓存的侧道继续在当代计算机系统中构成重大的安全风险. 识别这些信息的泄露涉及审查软件如何与基本的缓存层次进行互动. 为此,创建了各种静态和动态分析工具. 然而,现有方法面临着一个根本的取舍:静态方法依赖于抽象缓存模型,这些模型提供了灵活性,但往往错过了微妙的微体系结构的效果;而动态的,即时硬件技术则提供了更高的忠诚度,但缺乏各种或新兴架构的可伸缩性和可配置性. 为了弥补这一差距,我们提出了一个微architecture-aware二进制分析框架,用于准确而灵活的缓存侧通道外漏探测. 我们的方法系统地探索程序执行路径,同时与一个详细,可参数化的微体系结构的模型接口,以捕捉精细的缓存行为. 这使得能够进行精确的渗出分析,同时又不牺牲研究各种建筑布局的能力. 我们的工作作出了两项重要贡献。 首先,我们提供了一种系统的方法来分析微体系结构的的特性,例如缓存配置和替换政策,撞击侧通道渗出等. 其次,我们引入了第一个框架,将详细的微体系结构的建模紧密地整合到二进制分析中,弥合了抽象的静态模型和僵硬的硬件驱动方法之间的差距. 【该句原文】We evaluate our framework on seven OpenSSL cryptographic implementations across 12 microarchitectural configurations, demonstrating its ability to uncover nuanced leakage patterns missed by prior methods. 为了便利今后的研究,我们发布了我们的工具,作为开放来源:https://github.com/sysarch/CMACS。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Cache-based side channels continue to pose a major security risk in contemporary computer systems. Identifying these information leaks involves examining how software interacts with the underlying cache hierarchy. To this end, various static and dynamic analysis tools have been created. Existing approaches, however, face a fundamental tradeoff: static methods rely on abstract cache models that offer flexibility but often miss subtle microarchitectural effects, while dynamic, hardware-in-the-loop techniques provide higher fidelity but lack scalability and configurability across diverse or emerging architectures. To address this gap, we present a microarchitecture-aware binary analysis framework for accurate and flexible cache side-channel leakage detection. Our approach systematically explores program execution paths while interfacing with a detailed, parameterizable microarchitectural model to capture fine-grained cache behaviors. This enables precise leakage analysis without sacrificing the ability to study a wide range of architectural configurations. Our work makes two key contributions. First, we provide a systematic methodology to analyze how microarchitectural features, such as cache configurations and replacement policies, impact side-channel leakage. Second, we introduce the first framework that tightly integrates detailed microarchitectural modeling into binary analysis, bridging the gap between abstract static models and rigid hardware-driven approaches. We evaluate our framework on seven OpenSSL cryptographic implementations across 12 microarchitectural configurations, demonstrating its ability to uncover nuanced leakage patterns missed by prior methods. To facilitate future research, we release our tool as open source: https://github.com/ssysarch/CMACS.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 为了弥补这一差距,我们提出了一个微architecture-aware二进制分析框架,用于准确而灵活的缓存侧通道外漏探测.；2. 首先,我们提供了一种系统的方法来分析微体系结构的的特性,例如缓存配置和替换政策,撞击侧通道渗出等.；3. 其次,我们引入了第一个框架,将详细的微体系结构的建模紧密地整合到二进制分析中,弥合了抽象的静态模型和僵硬的硬件驱动方法之间的差距.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38109v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38109v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38093v1" target="_blank" rel="noopener">Adelia: A 4nm LLM Processing Unit with Streamlined Dataflow and Dual-Mode Parallelism for Maximizing Hardware Efficiency</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-23</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Sukbin Lim, Jung-Hoon Kim, Seungjae Moon, Junseo Cha 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>大型语言模型作为跨域基础模型的扩散,由于在参数计数和推算时间计算中都进行了积极的缩放而火上浇油. 尖端推理模型的出现进一步加速了这一趋势,要求更长的上下文窗口,并提升了推理的计算和内存负担. 一个根本性的挑战来自大语言模型(LLM 推理)的双模式性质,由计算前装填相和内存后装解码相组成. 这种双重性为常规建筑(如GPUs和NPUs)造成了重大的性能瓶颈,这些建筑一般只用于一个阶段优化,导致另一个阶段的资源严重利用不足. 本文介绍 Adelia,是一款小说 LLM 推理 加速器,旨在通过同时优化内存和计算效率来解决这一挑战. Adelia 具有简化的数据流,使持续的计算吞吐量与可获得的外部内存带宽保持一致,使推理两个阶段的利用最大化。 其架构具有强大的矩阵和向量执行引擎,由同位素参数路径相接而来,高效地多播模型参数和密钥-值缓存用于空间再利用,全部由RISC控制处理器来安排,提供动态指令调度并实现双相模平行. Adelia通过从整体上解决双模式瓶颈,表明在推理期间表现了高性能和可扩展的效率。 三星4nm工艺所制造出,Adelia实现高通量512.6Tokens/s在Phi-3-mini上,末到末运行时间为5.993;65.72Tokens/s在LLaMA-30B上,运行时间为46.741.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>The proliferation of large language models as cross-domain foundation models is fueled by aggressive scaling in both parameter counts and inference-time computation. The emergence of sophisticated reasoning models further accelerates this trend, demanding longer context windows and escalating the computational and memory burdens of inference. A fundamental challenge arises from the bimodal nature of large language model (LLM) inference, which consists of a compute-bound prefill phase and a memory-bound decode phase. This duality creates a significant performance bottleneck for conventional architectures like GPUs and NPUs, which are typically optimized for only one phase, leading to severe underutilization of resources in the other. This paper introduces Adelia, a novel LLM inference accelerator designed to resolve this challenge by co-optimizing for both memory and compute efficiency. Adelia features a streamlined dataflow that aligns sustained compute throughput with available external memory bandwidth, maximizing utilization across both inference phases. Its architecture features powerful matrix and vector execution engines fed by a systolic parameter path interconnect, which efficiently multicasts model parameters and key-value caches for spatial reuse, all orchestrated by a RISC control processor that provides dynamic instruction dispatch and enables dual-mode parallelism. By holistically addressing the bimodal bottleneck, Adelia demonstrates high performance and scalable efficiency during inference. Fabricated in Samsung&#x27;s 4nm process, Adelia achieves a high throughput of 512.6 Tokens/s on Phi-3-mini with an end-to-end runtime of 5.993s, and 65.72 Tokens/s on LLaMA-30B with a runtime of 46.741s.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>三星4nm工艺所制造出,Adelia实现高通量512.6Tokens/s在Phi-3-mini上,末到末运行时间为5.993;65.72Tokens/s在LLaMA-30B上,运行时间为46.741.</dd></div><div><dt>创新点</dt><dd>1. 本文介绍 Adelia,是一款小说 LLM 推理 加速器,旨在通过同时优化内存和计算效率来解决这一挑战.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38093v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38093v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38030v1" target="_blank" rel="noopener">Software-Defined Temporal Super-Resolution of GPU Power Sensing for LLM Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.DC</span> <span class="tag">cs.PF</span></div>
+            <p class="paper-authors">Anastasios Sidiropoulos, Gonçalo Ferreira, Sangeeth Kochanthara, Bram Veenboer 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>GPUs主导了AI的计算,LLM 工作负载已经成为数据中心负载的一个主要来源. 在训练期间和推理期间,其功率平平平在毫秒范围内波动。 在训练中,数以千计的GPUs在计算和通信之间同步切换,而在推理中,请求在计算输入的预填和内存输入的解码之间进行分批并交替. 在集群规模上,这些摇摆会给供电带来压力并制约供电。 管理这种能量,从按要求归属到电能封顶,都需要高频能见度. 然而NVML,机上NVIDIA GPU传感器接口,报告的平均值相隔一秒以内,缺失了这些动态. 外部仪器直接以千赫兹速率测量电能铁道,但需要每个节点安装,在多租户环境中规模不切实际. 我们提出了基于软件的时超分辨率方法,从NVML遥测和vLLM请求日志,在运行时间重建出高频(可达20赫兹)GPU功率痕迹. 一个轻量级多层能见度,通过外部传感器的硬件测量进行线下训练,将1Hz NVML读取与vLLM服务引擎的请求级元数据相接. 【该句原文】On bursty workloads served by vLLM, it reduces power estimation error by 71% (MAE of 4.05 W vs. 13.79 W for raw NVML) and per-request energy attribution error by 89% (from 14.3% to 1.55%). 我们进一步评价超级解析在闭路用例中的效用:一个DVFS-basedGPU 电源开关控制器. 在回放中,估计检测出64%的违反上限情况,而原始数据为42%NVML。 我们的结果显示,基于软件的超级分辨率支持vLLM中每个请求的能量归属,服务并帮助电力管理工具准确诊断和作出决策.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>GPUs dominate AI computation, and LLM workloads have become a major source of data centre load. Their power draw fluctuates at millisecond scale both during training and inference. In training, thousands of GPUs synchronously switch between computation and communication, while in inference, requests are batched and alternate between compute-bound prefill and memory-bound decode. At cluster scale, these swings stress power delivery and constrain provisioning. Managing this energy, from per-request attribution to power capping, requires high-frequency power visibility. Yet NVML, the on-board NVIDIA GPU sensor interface, reports windowed averages at intervals of up to one second, missing these dynamics. External instruments measure power rails directly at kilohertz rates, but require per-node installation and are impractical at scale in multi-tenant environments. We present a software-based temporal super-resolution approach that reconstructs high-frequency (up to 20 Hz) GPU power traces at runtime from NVML telemetry and vLLM request logs. A lightweight multilayer perceptron, trained offline against hardware measurements from an external sensor, fuses 1 Hz NVML readings with request-level metadata from the vLLM serving engine. On bursty workloads served by vLLM, it reduces power estimation error by 71% (MAE of 4.05 W vs. 13.79 W for raw NVML) and per-request energy attribution error by 89% (from 14.3% to 1.55%). We further evaluate the utility of super-resolution in a closed-loop use case: a DVFS-based GPU power-capping controller. In replay, the estimates detect 64% of cap violations versus 42% for raw NVML. Our results show that software-based super-resolution supports per-request energy attribution in vLLM serving and helps power management tools to accurately diagnose and take decisions.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】On bursty workloads served by vLLM, it reduces power estimation error by 71% (MAE of 4.05 W vs. 13.79 W for raw NVML) and per-request energy attribution error by 89% (from 14.3% to 1.55%). 我们的结果显示,基于软件的超级分辨率支持vLLM中每个请求的能量归属,服务并帮助电力管理工具准确诊断和作出决策.</dd></div><div><dt>创新点</dt><dd>1. 然而NVML,机上NVIDIA GPU传感器接口,报告的平均值相隔一秒以内,缺失了这些动态.；2. 我们提出了基于软件的时超分辨率方法,从NVML遥测和vLLM请求日志,在运行时间重建出高频(可达20赫兹)GPU功率痕迹.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38030v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38030v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38023v1" target="_blank" rel="noopener">AutoKernel: Crossing the Opaque Custom-Call Wall via HLO-Boundary-Aware Bi-Level Optimization on Cloud TPU v7x</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Rabimba Karanjai</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>自动内核合成在局部速度由全模型内部构成的假设下,在被隔离的微生物基准上优化了收音机操作员. 在 Cloud TPUs 上的全图 XLA 编译中,该假设失败: 注册自定义的 Pallas 内核会插入一个不透明的编译屏障,将矩阵-单位的内聚变切除,并针对周围编译的代码引入了拉摩平板-放出不匹配. 因此,一个Pallas RMSNorm 内核在隔离中运行速度快于1.14x,在Cloud TPU v7x上将编译预填速度减慢至9%,而自定义 gated-MLP 内核要么在编译时间将芯片上的矢量内存耗尽,要么大幅膨胀 HBM流量. 我们将整型 TPU 优化作为一个双层问题,并构建 AutoKernel,一个将图框选择置于内核合成之上的系统. 鉴于硬件剖面跟踪,一个外接选择器识别并穿透了网-负自定义调用边界,保留了被熔化的矩阵-单位上下文并避免了无分期HBM重排,并沿着幸存的瓶颈到最小的覆盖补救:图级调度修复,代数扫描重写,或内接芯片上帕拉斯合成. 【该句原文】Across three pretrained language model families (Gemma-4, Qwen3, and a held-out Llama-3.2 model) on Cloud TPU v7x, AutoKernel accelerates compiled autoregressive decode by 1.21x to 1.82x in counterbalanced trials (1.47x standalone and 1.60x co-activated zero-shot on Llama-3.2), reduces LoRA training peak memory by up to 3.0 GiB at step-time parity while outperforming OpenXLA Tokamax&#x27;s cross-entropy kernel by 1.6x to 8.9x, and preserves validation perplexity and fine-tuning convergence.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Automated kernel synthesis optimizes tensor operators on isolated micro-benchmarks under the assumption that local speedups compose inside full models. Under whole-graph XLA compilation on Cloud TPUs, that assumption fails: registering a custom Pallas kernel inserts an opaque compiler barrier that severs matrix-unit epilogue fusions and introduces tensor tile-layout mismatches against surrounding compiled code. As a result, a Pallas RMSNorm kernel that runs 1.14x faster in isolation slows down compiled prefill by up to 9% on Cloud TPU v7x, while custom gated-MLP kernels either exhaust on-chip vector memory at compile time or substantially inflate HBM traffic. We formulate whole-model TPU optimization as a bi-level problem and build AutoKernel, a system that places graph-boundary selection above kernel synthesis. Given hardware profiling traces, an outer selector identifies and prunes net-negative custom-call boundaries, preserving fused matrix-unit epilogues and avoiding un-amortized HBM retiling, and routes surviving bottlenecks to the lowest-overhead remedy: graph-level dispatch repair, algebraic scan rewrites, or inner on-chip Pallas synthesis. Across three pretrained language model families (Gemma-4, Qwen3, and a held-out Llama-3.2 model) on Cloud TPU v7x, AutoKernel accelerates compiled autoregressive decode by 1.21x to 1.82x in counterbalanced trials (1.47x standalone and 1.60x co-activated zero-shot on Llama-3.2), reduces LoRA training peak memory by up to 3.0 GiB at step-time parity while outperforming OpenXLA Tokamax&#x27;s cross-entropy kernel by 1.6x to 8.9x, and preserves validation perplexity and fine-tuning convergence.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Across three pretrained language model families (Gemma-4, Qwen3, and a held-out Llama-3.2 model) on Cloud TPU v7x, AutoKernel accelerates compiled autoregressive decode by 1.21x to 1.82x in counterbalanced trials (1.47x standalone and 1.60x co-activated zero-shot on Llama-3.2), reduces LoRA training peak memory by up to 3.0 GiB at step-time parity while outperforming OpenXLA Tokamax&#x27;s cross-entropy kernel by 1.6x to 8.9x, and preserves validation perplexity and fine-tuning convergence.</dd></div><div><dt>创新点</dt><dd>1. 我们将整型 TPU 优化作为一个双层问题,并构建 AutoKernel,一个将图框选择置于内核合成之上的系统.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38023v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38023v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.38019v1" target="_blank" rel="noopener">Crumple: Compact Radix Page Tables for Fast Address Translation</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.OS</span></div>
+            <p class="paper-authors">Yuqi Mai, Xilin Tang, Simon Bertron, Linfeng He 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>虚拟内存翻译是现代系统的关键组成部分,但由于TLB漏取和多层次的页表行走,造成大量间接费用. 随着内存能力向兆字节及以后发展,这些间接费用日益影响执行时间。 虽然先前的工作侧重于减少页表行走深度,但我们注意到,延时性往往以取取叶平面页表条目(PTEs)为主,这些条目数量众多,缓存不足,而且经常被取用. 我们呈现Crumple,一种硬件-软件共同设计的页面表架构,通过压缩PTEs而不是缩短行走深度来减少翻译的间接性. 【该句原文】Crumple replaces conventional page frame numbers with compact encodings using tiny-pointer allocation, reducing PTE size by 4×, which significantly improves both Page Walk Cache (PWC) utilization and data cache locality across all page-table levels, including the leaf level. Crumple保留了标准的radx-tree行走语义,同时引入了高效解码,大页支持和多流程共享的机制. 我们在Linux中执行Crumple,并使用全系统模拟来评价. 纵观不同的内存密集度工作负载,Crumple分别实现了1.58×和1.17×的几何平均行走和行走速度,同时将用户-空间页面表内存足迹减少了74.8%. 我们的结果表明,压缩页面表格条目是加速现代系统处理翻译问题的有效和互补办法。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Virtual memory translation is a critical component of modern systems but incurs significant overhead due to TLB misses and multi-level page-table walks. As memory capacities scale to terabytes and beyond, these overheads increasingly impact execution time. While prior work has focused on reducing page-table walk depth, we observe that latency is frequently dominated by fetching leaf-level page table entries (PTEs), which are numerous, poorly cached, and frequently accessed.
+  We present Crumple, a hardware-software co-designed page table architecture that reduces translation overhead by compressing PTEs rather than shortening walk depth. Crumple replaces conventional page frame numbers with compact encodings using tiny-pointer allocation, reducing PTE size by $4\times$, which significantly improves both Page Walk Cache (PWC) utilization and data cache locality across all page-table levels, including the leaf level. Crumple preserves standard radix-tree walk semantics while introducing mechanisms for efficient decoding, huge-page support and multi-process sharing.
+  We implement Crumple in Linux and evaluate it using full-system simulation. Across diverse memory-intensive workloads, Crumple achieves geometric mean page-walk and execution speedups of $1.58\times$ and $1.17\times$, respectively, while reducing user-space page table memory footprint by 74.8%. Our results demonstrate that compressing page table entries is an effective and complementary approach to accelerating address translation in modern systems.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Crumple replaces conventional page frame numbers with compact encodings using tiny-pointer allocation, reducing PTE size by 4×, which significantly improves both Page Walk Cache (PWC) utilization and data cache locality across all page-table levels, including the leaf level. 纵观不同的内存密集度工作负载,Crumple分别实现了1.58×和1.17×的几何平均行走和行走速度,同时将用户-空间页面表内存足迹减少了74.8%.</dd></div><div><dt>创新点</dt><dd>1. 我们呈现Crumple,一种硬件-软件共同设计的页面表架构,通过压缩PTEs而不是缩短行走深度来减少翻译的间接性.；2. 我们在Linux中执行Crumple,并使用全系统模拟来评价.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.38019v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.38019v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.37948v1" target="_blank" rel="noopener">SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Bobby Labonite, Gonzalo Hartstein, Sepehr Tabrizchi, Arman Roohi</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>取能传感器节点需要神经 推理 高效并能活过功率故障. 嵌入式框架如 TensorFlow lite Micro (TFLM) 高效地运行被量化的模型,但无法恢复被中断的 推理. 现有的断断续续的框架往往与持续的计算相配合,增加NVM流量、能耗和内存磨损,同时限制硬件的可移植性。 我们发现,停站点和收复站点不必重合。 我们提出SLICE,一个可移植的推理框架,将计算可以停止的地方分开,必须在那里保存什么,以及应用程序保存什么。 一个具有静态模型部署和硬件加速内核的高效Int8引擎在显式光标后执行一个可续用的工作单元中的模型;一个单独的库只按需要保存一个单位边界活态,并在电源返回后恢复;一个新的平台只需要一个NVM后端,以及可选的加速内核. 【该句原文】On an FRAM-based MSP430FR5994, SLICE runs 5.9-14.3x faster than a CPU-based TFLM port and 1.16-4.58x faster than Lupe&#x27;s default checkpoint-enabled build, supports CNNs with up to 2.4x as many weights as evaluated intermittent frameworks and 11% more than TFLM, and accommodates ResNet-8, which none of the evaluated baselines can fit at -O2. 【该句原文】On an MRAM-based Ambiq Apollo4, it runs 1.58x faster than TFLM with CMSIS-NN kernels. 在注射出电故障下SRAM活化(每 推理个检查站),会写出88-116x比Lupe少NVM个字和322-3409x比TAILS,HAWAII个字和SONIC个字,并会写出故障警告,与故障成正比,几乎没有重复工作. 在阿波罗4号上,一个SLICE-based相机管道保存了两次物理功率故障的获取进度并完成了推理.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Energy-harvesting sensor nodes need neural inference that is efficient and survives power failures. Embedded frameworks like TensorFlow Lite Micro (TFLM) run quantized models efficiently but cannot resume an interrupted inference. Existing intermittent frameworks often couple persistence with computation, increasing NVM traffic, energy overhead, and memory wear while limiting hardware portability. We observe that stop and recovery points need not coincide. We present SLICE, a portable inference framework that separates where computation can stop, what must be preserved there, and when the application preserves it. An efficient int8 engine with static model deployment and hardware-accelerated kernels executes a model in resumable work units behind an explicit cursor; a separate library saves only the live state at a unit boundary on demand and restores it after power returns; and a new platform needs only an NVM backend and, optionally, accelerated kernels. On an FRAM-based MSP430FR5994, SLICE runs 5.9-14.3x faster than a CPU-based TFLM port and 1.16-4.58x faster than Lupe&#x27;s default checkpoint-enabled build, supports CNNs with up to 2.4x as many weights as evaluated intermittent frameworks and 11% more than TFLM, and accommodates ResNet-8, which none of the evaluated baselines can fit at -O2. On an MRAM-based Ambiq Apollo4, it runs 1.58x faster than TFLM with CMSIS-NN kernels. With SRAM activations under injected power failures (one checkpoint per inference), it writes 88-116x fewer NVM words than Lupe and 322-3,409x fewer than TAILS, HAWAII, and SONIC, and with failure warnings, writes stay proportional to failures with almost no repeated work. On the Apollo4, a SLICE-based camera pipeline preserves acquisition progress across two physical power failures and completes inference.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在阿波罗4号上,一个SLICE-based相机管道保存了两次物理功率故障的获取进度并完成了推理.</dd></div><div><dt>创新点</dt><dd>1. 我们提出SLICE,一个可移植的推理框架,将计算可以停止的地方分开,必须在那里保存什么,以及应用程序保存什么。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.37948v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.37948v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.37941v1" target="_blank" rel="noopener">Accurate Models of Intel XMX and Xeon AMX Floating-Point Matrix Multipliers</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Faizan A. Khattak, Mantas Mikaitis</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>通过数字特性测试构建的 NVIDIA 张量核心 和 AMD 矩阵核心的比特精确度模型,表明这些单位的数值在销售商之间以及不同世代之间是不同的. 英特尔GPUs的Xe Matrix扩展(XMX)核心没有文献记载. 【该句原文】We apply feature-targeted test vectors to the XMX cores of the Intel Data Center GPU Max~1550 (used in Argonne National Lab&#x27;s Aurora machine) and to the Advanced Matrix Extensions (AMX) of 4th- to 6th-generation Intel Xeon processors. 在bf16和fp16输入后,XMX个核心在两个互通链中积累出一对产品,保留四个额外的对齐比特,将每个对齐的名词向下回绕,并用正确的四舍五入的加法加入链. 在tf32输入后,它们会缩短输入并每步增加一出产品. AMX单元在fp32引信相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相相相接相接相接相接相接相接相接相接相接相相接相接相接相相接相接相接相接相接相相接相接相接相接相相接相接相接相相接相接相接相接相接相接相接相接相接相接相相相相接相相相相相相 我们构建两个单元的比特精确模型,并在大型随机组合上验证它们,使用贝叶斯边界来量化未被发现的错配概率. 最后,我们利用模型将XMX核与NVIDIA和AMD矩阵核作比较,用长点产品和非负值来比较.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Bit-accurate models of NVIDIA tensor cores and AMD matrix cores, built by numerical feature testing, show that the numerics of these units differ between vendors and between generations. The Xe Matrix Extensions (XMX) cores of Intel GPUs are not documented. We apply feature-targeted test vectors to the XMX cores of the Intel Data Center GPU Max~1550 (used in Argonne National Lab&#x27;s Aurora machine) and to the Advanced Matrix Extensions (AMX) of 4th- to 6th-generation Intel Xeon processors. With bf16 and fp16 inputs, the XMX cores accumulate pairs of products in two interleaved chains, keep four extra alignment bits, round each aligned term down, and join the chains with a correctly rounded addition. With tf32 inputs, they truncate the inputs and add one product per step. The AMX units accumulate even- and odd-indexed products in two chains of fp32 fused multiply-adds. We build bit-accurate models of both units and validate them on large random ensembles, using Bayesian bounds to quantify the probability of an undetected mismatch. Finally, using the models, we compare the XMX cores with NVIDIA and AMD matrix cores, in long dot products with non-negative terms.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们构建两个单元的比特精确模型,并在大型随机组合上验证它们,使用贝叶斯边界来量化未被发现的错配概率.；2. 最后,我们利用模型将XMX核与NVIDIA和AMD矩阵核作比较,用长点产品和非负值来比较.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.37941v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.37941v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36377v1" target="_blank" rel="noopener">Chip Design by Conversation: A 125 mm^2 NPU Array from RTL to Layout</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.AI</span></div>
+            <p class="paper-authors">Shaohua Dong</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>我们报告一个没有芯片设计背景的人进行的芯片执行,只通过与 LLM (Anthropic Claude Opus 5.5)的聊天来工作,只使用开源工具. 该型号写出并验证了变压器的RTL NPU,并驱动了由RTL到GDSII的GEMM阵列与Yosys和OpenROAD的四级分级执行. 阵列在125 mm^2 ASAP7上有262,144 MACs死相,由一瓦的128份所制取. 最终布局在慢而典型的角落会于700 MHz 的设置并被坚守在快快的角落中,在被取出寄生虫的下方出现零顶层过渡,电容,扇出和路由器DRC的侵犯. 最困难的部分不是生成设计而是关闭设计. 在时间安排结束后,最高一级仍有553起过渡违规事件。 首发维修轮左起347. 第二场,将驾驶员的提升与全面再执行结合起来,留下了286名,其中271名在上一轮没有违反. 两发增量弹只缓冲被测量的违反者,然后将计数降至7和0。 结果是在名义角关闭,而不是铺放准备。 在统一的芯片起伏变速下,顶级悬浮力以0.4%左右失败. 我们描述的护栏 使LLM-written流码 安全运行在小时 和数百千兆字节每迭代, 并列出 留在磁带出前的支票。 代码和GDS可查阅https://github.com/AnonymousR2021/chip-design-by-conversation。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>We report a chip implementation carried out by a person with no chip-design background, working only through chat with an LLM (Anthropic Claude Opus 5.5), using only open-source tools. The model wrote and verified the RTL of a transformer NPU and drove a four-level hierarchical implementation of its GEMM array from RTL to GDSII with Yosys and OpenROAD. The array has 262,144 MACs on a 125 mm^2 ASAP7 die and is built from 128 copies of one tile. The final layout meets setup at 700 MHz in the slow and typical corners and hold in the fast corner, with zero top-level transition, capacitance, fanout, and router DRC violations under extracted parasitics. The hardest part was not generating the design but closing it. After timing closure, 553 max-transition violations remained at the top level. A first repair round left 347. A second, which combined driver upsizing with a full re-implementation, left 286, of which 271 had not violated in the previous round. Two incremental rounds that buffered only the measured violators then reduced the count to 7 and to 0. The result is closure at nominal corners, not tapeout readiness. Under a uniform on-chip-variation derate, top-level hold fails at about 0.4%. We describe the guardrails that made LLM-written flow code safe to run at hours and hundreds of gigabytes per iteration, and list the checks that remain before tapeout. Code and GDS are available at https://github.com/AnonymousR2021/chip-design-by-conversation</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>两发增量弹只缓冲被测量的违反者,然后将计数降至7和0。</dd></div><div><dt>创新点</dt><dd>1. 第二场,将驾驶员的提升与全面再执行结合起来,留下了286名,其中271名在上一轮没有违反.；2. 我们描述的护栏 使LLM-written流码 安全运行在小时 和数百千兆字节每迭代, 并列出 留在磁带出前的支票。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36377v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36377v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36251v1" target="_blank" rel="noopener">LLM-PTP: A Transparent and Adaptive GPU+PIM Co-Design for LLM Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Gang Liu, Guizhe Zhang, Junyan Hu, Jianguo Chen 等 5 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>大型语言模型(LLM) 推理显示出强烈相相不对称:预填基本上是计算相接的,而解码越来越被内存密集的KV-cache存取所束缚. GPU+PIM 异构架构是一个很有希望的解决方案,但现有的设计仍然受到昂贵的GPU-side布局适应,静态卸载决定无法跟踪运行时动态,对在线数据放出维护的支持也微弱. 为了解决这些限制,我们提议LLM-PTP,一个GPU+PIM的共同设计,用于LLM推理,并有透明的地址管理. LLM-PTP引入了SRAM+ATU-based翻译层,从PIM物理组织中去除GPU请求,并去除明示的GPU-side数据重组. 它进一步结合了分层运行时间校正调度器和主动/肖多双表机制,支持适应性操作者定位和低干扰性在线再映射. 对宝石5的评价表明,LLM-PTP比PAISE改进了端到端的解码性能,在GPT-2和Llama2-7B上分别提高了4.3%和4.0%,同时大幅减少了PIM入侵适应的间接费用并导致网上再绘制的平均间接费用微不足道. 这些结果表明,LLM-PTP为长文LLM 推理提供了实用而高效的GPU+PIM架构.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Large language model (LLM) inference exhibits strong phase asymmetry: prefill is largely compute-bound, whereas decoding is increasingly bottlenecked by memory-intensive KV-cache accesses. GPU+PIM heterogeneous architectures are a promising solution, but existing designs still suffer from costly GPU-side layout adaptation, static offloading decisions that fail to track runtime dynamics, and weak support for online data-layout maintenance. To address these limitations, we propose LLM-PTP, a GPU+PIM co-design for LLM inference with transparent address management. LLM-PTP introduces a SRAM+ATU-based translation layer that decouples GPU requests from PIM physical organization and eliminates explicit GPU-side data reorganization. It further combines a layer-wise runtime-corrected scheduler with an Active/Shadow dual-table mechanism to support adaptive operator placement and low-disruption online remapping. Evaluations on gem5 show that LLM-PTP improves end-to-end decoding performance over PAISE by up to $4.3\%$ on GPT-2 and $4.0\%$ on Llama2-7B, while substantially reducing PIM ingress adaptation overhead and incurring negligible average overhead for online remapping. These results demonstrate that LLM-PTP provides a practical and efficient GPU+PIM architecture for long-context LLM inference.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对宝石5的评价表明,LLM-PTP比PAISE改进了端到端的解码性能,在GPT-2和Llama2-7B上分别提高了4.3%和4.0%,同时大幅减少了PIM入侵适应的间接费用并导致网上再绘制的平均间接费用微不足道.</dd></div><div><dt>创新点</dt><dd>1. 为了解决这些限制,我们提议LLM-PTP,一个GPU+PIM的共同设计,用于LLM推理,并有透明的地址管理.；2. LLM-PTP引入了SRAM+ATU-based翻译层,从PIM物理组织中去除GPU请求,并去除明示的GPU-side数据重组.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36251v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36251v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.36185v1" target="_blank" rel="noopener">Efficient On-Device Vector Retrieval with Matryoshka Adaptive Dimension</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-22</span> <span class="tag">cs.AR</span> <span class="tag">cs.DB</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Maoliang Li, Zimo Guo, Jiayu Chen, Hailong Zou 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>个人在设备上的代理持续地累积嵌入出移动 DRAM,强迫 近似最近邻搜索 (ANNS)到闪存上. 存储一/O主导了耐久性,并暴露出在线适配性和闪存效率之间的根本矛盾:之前的系统要么锁定读取到全向量和静态预算,要么使用能产生闪存快感的精细磨损. 我们注意到,Matryoshka代表学习通过与闪光区块相适应的渐进式嵌入水平来弥补这一差距。 现为\textsc{ MAD-ANNS},是一款上接设备 ANNS 引擎共设计前缀指向渐进搜索,结合了前缀唯一的导航,校准了交叉级的早期停止并进行分级再排,并解开了后残留的修饰,其闪光相通的运行时间以图序分级存储为主,相相机预接,并用交叉克力再用来共享缓冲. 在整个移动和桌面平台,\textsc{MAD-ANNS}在相应召回和DRAM预算时,将广泛采用的系统延迟减少7.36×分。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Personal on-device agents continuously accumulate embeddings that outgrow mobile DRAM, forcing approximate nearest neighbor search (ANNS) onto flash storage. Storage I/O dominates latency and exposes a fundamental tension between online adaptivity and flash efficiency: prior systems either lock reads to full vectors and static budgets, or use fine-grained pruning that fails to yield flash speedups. We observe that Matryoshka Representation Learning bridges this gap through progressive nested levels aligned with flash blocks. We present \textsc{MAD-ANNS}, an on-device ANNS engine co-designing prefix-guided progressive search, combining prefix-only navigation, calibrated cross-level early stopping and staged reranking, and decoupled residual refinement, with a flash-aligned runtime featuring graph-ordered tiered storage, stage-aware prefetching, and shared caching with cross-query reuse. Across mobile and desktop platforms, \textsc{MAD-ANNS} reduces latency by up to $7.36\times$ over widely-adopted systems at matched recall and DRAM budgets.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在整个移动和桌面平台,\textsc{MAD-ANNS}在相应召回和DRAM预算时,将广泛采用的系统延迟减少7.36×分。</dd></div><div><dt>创新点</dt><dd>1. 现为\textsc{ MAD-ANNS},是一款上接设备 ANNS 引擎共设计前缀指向渐进搜索,结合了前缀唯一的导航,校准了交叉级的早期停止并进行分级再排,并解开了后残留的修饰,其闪光相通的运行时间以图序分级存储为主,相相机预接,并用交叉克力再用来共享缓冲.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.36185v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.36185v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-27T15:08+08:00">2026-12-27 15:08</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
