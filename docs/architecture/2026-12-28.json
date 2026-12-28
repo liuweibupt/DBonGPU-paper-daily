@@ -1,0 +1,68 @@
+[
+  {
+    "id": "2612.36121",
+    "title": "ORBIT: Exact Symmetry Reduction for Distributed Training Simulation",
+    "authors": [
+      "Zhan Song",
+      "Bahar Asgari",
+      "Cunxi Yu"
+    ],
+    "abstract": "Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of the ranks. Before the simulation, ORBIT finds symmetries, permutations of the ranks that preserve every program and every message delay. Ranks that a symmetry maps onto each other act at the same times, so ORBIT retains one of them and computes when the others' messages arrive. A theorem, mechanized in Lean 4 for a formal model of the simulator, states that every retained rank then sees the same timed events as in the full run, provided that message delays do not depend on traffic and the simulator treats all ranks alike. In ASTRA-sim 2.0, extended to break ties within each rank, ORBIT reproduces the full run's finish times in all 664 comparisons, including 187 in which simulating one rank per pipeline stage is wrong. Over 468 designs of 4,096 ranks under its default rule, trace generation and simulation take 92 times less time in total, and the reduced runs need a median of 72.8 times less memory.",
+    "published_date": "2026-12-22T01:59:50Z",
+    "updated_date": "2026-12-22T01:59:50Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.36121v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.36121v1",
+    "source": "arxiv",
+    "abstract_cn": "分布式训练的信息级模拟器每级重播一个微量,因此其成本随模拟集群而增长. 大多数军衔执行相同的行动,但军衔只有在其信息仍然到达正确的时间时才能省略,这取决于军衔的位置. 在模拟之前,ORBIT会发现对称,排列的排位来保留每个程序和每个消息延迟. 排名显示一个对称的地图在同一时间互相作用,所以ORBIT保留其中之一,并在其他消息到达时进行计算. 一个定理,在Lean 4中为模拟器的正式模型机械化,它规定,每个保留等级之后都会看到与全程相同的定时事件,前提是消息延迟不依赖于流量,模拟器对所有等级一视同仁. 在ASTRA-sim2.0中,扩展为在每个军衔范围内断开关系,ORBIT在所有664年的比较中复制了全跑的完赛时间,包括187年,其中模拟每个输油管阶段一个军衔是错误的. 在它的默认规则下,超过468个4,096位的设计,痕量生成和模拟总共需要92倍的时间,减少的运行需要72.8倍内存的中位数.",
+    "takeaway": "在它的默认规则下,超过468个4,096位的设计,痕量生成和模拟总共需要92倍的时间,减少的运行需要72.8倍内存的中位数.",
+    "innovation": "1. 排名显示一个对称的地图在同一时间互相作用,所以ORBIT保留其中之一,并在其他消息到达时进行计算.；2. 在ASTRA-sim2.0中,扩展为在每个军衔范围内断开关系,ORBIT在所有664年的比较中复制了全跑的完赛时间,包括187年,其中模拟每个输油管阶段一个军衔是错误的.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Over 468 designs of 4,096 ranks under its default rule, trace generation and simulation take 92 times less time in total, and the reduced runs need a median of 72.8 times less memory."
+    ],
+    "innovation_source": [
+      "Ranks that a symmetry maps onto each other act at the same times, so ORBIT retains one of them and computes when the others' messages arrive.",
+      "In ASTRA-sim 2.0, extended to break ties within each rank, ORBIT reproduces the full run's finish times in all 664 comparisons, including 187 in which simulating one rank per pipeline stage is wrong."
+    ]
+  },
+  {
+    "id": "2612.36066",
+    "title": "ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master",
+    "authors": [
+      "Yufan Du",
+      "Xuanfei Ren",
+      "Shaojie Xiang",
+      "Jason Cong"
+    ],
+    "abstract": "As AI accelerators evolve, so must the software that realizes their performance. LLM agents can automate kernel optimization, yet their effectiveness on a particular accelerator depends on hardware-specific knowledge of what to optimize and how to realize it. We introduce ARTISAN, which acquires this knowledge through practice on a few expert kernels without updating model weights. Rather than imitating experts, ARTISAN uses expert-agent discrepancies to discover missed optimization decisions, measures their effects on hardware, and validates the resulting diagnostic tools and optimization guides through independent writer attempts. On 40 unseen Trainium 2 kernels, ARTISAN achieves 1.16-3.43x speedups over academic baselines with all kernels verified; it also adapts to Trainium 3 and Tenstorrent Wormhole and Blackhole. It achieves 1.58x and 1.71x speedups over the Trainium 2 and Trainium 3 vendor compilers, respectively, and improves four existing agentic optimization frameworks by 1.39-3.41x.",
+    "published_date": "2026-12-22T00:56:29Z",
+    "updated_date": "2026-12-22T00:56:29Z",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.AR",
+      "cs.PF"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.36066v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.36066v1",
+    "source": "arxiv",
+    "abstract_cn": "随着AI加速器的发展,实现它们性能的软件也必须如此. LLM 代理可以将内核优化自动化,然而其对特定加速器的效能取决于硬件对优化内容以及如何实现的特异性知识. 我们引入ARTISAN,它通过一些专家内核的实践来获得这种知识,而不更新模型权重. ARTISAN与其模仿专家,不如使用专家-代理差异来发现错失的优化决定,衡量其对硬件的影响,并通过独立写作尝试来验证由此产生的诊断工具和优化指南. 在40个看不见的Trainium 2内核上,ARTISAN在学术基线上实现1.16-3.43x的加速,并对所有内核进行验证;它也适应Trainium 3和Tenstorrent Wormhole和Blackhole. 【该句原文】It achieves 1.58x and 1.71x speedups over the Trainium 2 and Trainium 3 vendor compilers, respectively, and improves four existing agentic optimization frameworks by 1.39-3.41x.",
+    "takeaway": "在40个看不见的Trainium 2内核上,ARTISAN在学术基线上实现1.16-3.43x的加速,并对所有内核进行验证;它也适应Trainium 3和Tenstorrent Wormhole和Blackhole. 【该句原文】It achieves 1.58x and 1.71x speedups over the Trainium 2 and Trainium 3 vendor compilers, respectively, and improves four existing agentic optimization frameworks by 1.39-3.41x.",
+    "innovation": "1. 我们引入ARTISAN,它通过一些专家内核的实践来获得这种知识,而不更新模型权重.；2. ARTISAN与其模仿专家,不如使用专家-代理差异来发现错失的优化决定,衡量其对硬件的影响,并通过独立写作尝试来验证由此产生的诊断工具和优化指南.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "On 40 unseen Trainium 2 kernels, ARTISAN achieves 1.16-3.43x speedups over academic baselines with all kernels verified; it also adapts to Trainium 3 and Tenstorrent Wormhole and Blackhole.",
+      "It achieves 1.58x and 1.71x speedups over the Trainium 2 and Trainium 3 vendor compilers, respectively, and improves four existing agentic optimization frameworks by 1.39-3.41x."
+    ],
+    "innovation_source": [
+      "We introduce ARTISAN, which acquires this knowledge through practice on a few expert kernels without updating model weights.",
+      "Rather than imitating experts, ARTISAN uses expert-agent discrepancies to discover missed optimization decisions, measures their effects on hardware, and validates the resulting diagnostic tools and optimization guides through independent writer attempts."
+    ]
+  }
+]
