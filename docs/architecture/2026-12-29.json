@@ -1,0 +1,309 @@
+[
+  {
+    "id": "2612.44891",
+    "title": "Vernier: Microbenchmark-Driven Calibration for Coupled GPU Timing-Power Simulators",
+    "authors": [
+      "Yunxiang He",
+      "Quanyu Chen",
+      "Xin Lou"
+    ],
+    "abstract": "GPU simulators calibrated against aggregate application totals can hide opposing timing errors, misorder memory-access energies, and select inefficient operating points. Because microarchitectural subsystems are tightly coupled, revising one mechanism can also trigger hours of full-suite regression testing. We present Vernier, a microbenchmark-driven framework that calibrates coupled timing and power simulators without fitting applications. Paired microbenchmarks isolate timing mechanisms via independent excitation, Vernier-Power fits physically ordered per-event energies under each platform's supply-rail scope, and a dependency graph with a static opcode filter restricts verification to affected workloads. Across five commercial GPUs (A100, RTX 3090 Ti, RTX 4090, RTX 5090, and AGX Thor), Vernier achieves 6.2--8.6% offset-corrected per-kernel timing mean absolute percentage error (MAPE) and cuts pairwise inversions from 5.3--8.4% to 0.5% on the 20-application RTX 3090 Ti subset (4.7% on A100). Full-simulation power MAPE stays within 9.32--12.60% (including 10.30% board-input error on AGX Thor), recovering 92.5--100.0% of measured energy--latency hypervolume. Selective replay compresses microbenchmark verification across 27 RTX 4090 revisions to 19.95 min (119x over extrapolated full replay) and speeds measured application replay by 1.82x.",
+    "published_date": "2026-12-28T14:11:24Z",
+    "updated_date": "2026-12-28T14:11:24Z",
+    "categories": [
+      "cs.AR",
+      "cs.PF"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.44891v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44891v1",
+    "source": "arxiv",
+    "abstract_cn": "GPU 对照汇总应用总量校正的模拟器可以隐藏对立的计时错误,错误排序内存访问能量,并选择效率低下的操作点. 由于微体系结构的子系统紧密相接,修订出一种机制也可以触发数小时的全相机回归测试. 我们提出Vernier,一个微分基准驱动的框架,它校正结合的时间和动力模拟器,但没有合适的应用. Paired微分标通过独立激发来隔离计时机制,Vernier-Power符合每个平台供应-铁路范围下实际订购的每个事件能量,一个带有静态opcode过滤器的依赖性图表限制对被影响的核查工作负载. 【该句原文】Across five commercial GPUs (A100, RTX 3090 Ti, RTX 4090, RTX 5090, and AGX Thor), Vernier achieves 6.2--8.6% offset-corrected per-kernel timing mean absolute percentage error (MAPE) and cuts pairwise inversions from 5.3--8.4% to 0.5% on the 20-application RTX 3090 Ti subset (4.7% on A100). 【该句原文】Full-simulation power MAPE stays within 9.32--12.60% (including 10.30% board-input error on AGX Thor), recovering 92.5--100.0% of measured energy--latency hypervolume. 选择性回放压缩了跨27 RTX 4090修订至19.95分(119x比推算出完全回放)的微分基准验证,速度测量应用回放为1.82x.",
+    "takeaway": "【该句原文】Across five commercial GPUs (A100, RTX 3090 Ti, RTX 4090, RTX 5090, and AGX Thor), Vernier achieves 6.2--8.6% offset-corrected per-kernel timing mean absolute percentage error (MAPE) and cuts pairwise inversions from 5.3--8.4% to 0.5% on the 20-application RTX 3090 Ti subset (4.7% on A100).",
+    "innovation": "1. 我们提出Vernier,一个微分基准驱动的框架,它校正结合的时间和动力模拟器,但没有合适的应用.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across five commercial GPUs (A100, RTX 3090 Ti, RTX 4090, RTX 5090, and AGX Thor), Vernier achieves 6.2--8.6% offset-corrected per-kernel timing mean absolute percentage error (MAPE) and cuts pairwise inversions from 5.3--8.4% to 0.5% on the 20-application RTX 3090 Ti subset (4.7% on A100)."
+    ],
+    "innovation_source": [
+      "We present Vernier, a microbenchmark-driven framework that calibrates coupled timing and power simulators without fitting applications."
+    ]
+  },
+  {
+    "id": "2612.44817",
+    "title": "Orrery: Structure-Aware Sparse Emulation with a Zero-FP64 Tensor Core Datapath",
+    "authors": [
+      "Yunxiang He",
+      "Quanyu Chen",
+      "Xin Lou"
+    ],
+    "abstract": "Scientific sparse matrix multiplication requires IEEE-754 double precision (FP64) accuracy, whereas consumer and inference graphics processing units (GPUs) provide 1:64 native FP64 throughput or omit FP64 pipelines altogether. Dense Chinese Remainder Theorem (CRT)-based Ozaki-II libraries recover FP64 on 8-bit signed integer (INT8) Tensor Cores, yet they materialize dense workspaces on sparse matrices and rely on native FP64 hardware for scaling and reconstruction. We present Orrery, a structure-aware sparse Ozaki-II engine whose zero-FP64 core datapath runs quantization, sparse INT8 Tensor Core multiplication, coalesced integer overflow accumulation, and single-rounding 192-bit CRT reconstruction on integer and Tensor Core units. Format-specific backends select active-block packing (PAIR16), shared-mask 2:4 tiling, or compressed sparse row (CSR) strip condensation (Orrery-CSR), paired with a directed-rounding IEEE-754 single precision (FP32) column error certificate proving rel_L2 < 2e-15 on every passing column--retrying only uncertified columns and falling back matrix-wide on non-finite or B-underflow triggers. Across RTX 5090, RTX 4090, and RTX 3090 Ti on nine SuiteSparse matrices (s=17), Orrery runs 2.36-2.77x faster than GEMMul8 (s=17, fast=1) with up to 6.0x smaller workspace. At N_rhs=4096, Orrery-CSR speeds up steady-state solves by 2.18-2.50x over tuned cuSPARSE CSR across 25 active matrices; in a separate paired s=15 device-resident study, on-device integer execution runs 9.32x faster than multi-stream CPU offloading over PCIe 5.0.",
+    "published_date": "2026-12-28T13:08:04Z",
+    "updated_date": "2026-12-28T13:08:04Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.44817v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44817v1",
+    "source": "arxiv",
+    "abstract_cn": "科学稀有矩阵乘法需要IEEE-754双精度(FP64)精度,而消费者和推理图形处理单元(GPUs)则提供1:64原生 FP64吞吐量或完全省去FP64管道. Dense Chinese Remainder Torem (CRT)基于 Ozaki-II 的库以8位签名整数 (INT8 张量核心 恢复 FP64,然而它们却在稀疏的矩阵上实现了密集的工作空间并依靠本地 FP64 硬件来进行缩放和重建. 我们呈现Orrery,一个结构意识稀少的 Ozaki-II 引擎,其zero-FP64 核心数据路径运行于分数化,分数 INT8 Tensor Core相乘,相接的整数溢出积分,以及单圆的192-位 CRT在整数和分数核心单位上进行重建. 【该句原文】Format-specific backends select active-block packing (PAIR16), shared-mask 2:4 tiling, or compressed sparse row (CSR) strip condensation (Orrery-CSR), paired with a directed-rounding IEEE-754 single precision (FP32) column error certificate proving rel_L2 < 2e-15 on every passing column--retrying only uncertified columns and falling back matrix-wide on non-finite or B-underflow triggers. 【该句原文】Across RTX 5090, RTX 4090, and RTX 3090 Ti on nine SuiteSparse matrices (s=17), Orrery runs 2.36-2.77x faster than GEMMul8 (s=17, fast=1) with up to 6.0x smaller workspace. 【该句原文】At N_rhs=4096, Orrery-CSR speeds up steady-state solves by 2.18-2.50x over tuned cuSPARSE CSR across 25 active matrices; in a separate paired s=15 device-resident study, on-device integer execution runs 9.32x faster than multi-stream CPU offloading over PCIe 5.0.",
+    "takeaway": "【该句原文】At N_rhs=4096, Orrery-CSR speeds up steady-state solves by 2.18-2.50x over tuned cuSPARSE CSR across 25 active matrices; in a separate paired s=15 device-resident study, on-device integer execution runs 9.32x faster than multi-stream CPU offloading over PCIe 5.0.",
+    "innovation": "1. 我们呈现Orrery,一个结构意识稀少的 Ozaki-II 引擎,其zero-FP64 核心数据路径运行于分数化,分数 INT8 Tensor Core相乘,相接的整数溢出积分,以及单圆的192-位 CRT在整数和分数核心单位上进行重建.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "At N_rhs=4096, Orrery-CSR speeds up steady-state solves by 2.18-2.50x over tuned cuSPARSE CSR across 25 active matrices; in a separate paired s=15 device-resident study, on-device integer execution runs 9.32x faster than multi-stream CPU offloading over PCIe 5.0."
+    ],
+    "innovation_source": [
+      "We present Orrery, a structure-aware sparse Ozaki-II engine whose zero-FP64 core datapath runs quantization, sparse INT8 Tensor Core multiplication, coalesced integer overflow accumulation, and single-rounding 192-bit CRT reconstruction on integer and Tensor Core units."
+    ]
+  },
+  {
+    "id": "2612.44618",
+    "title": "SliceForge: ILP-Based Slice-Granular Multiplier Synthesis for FPGAs",
+    "authors": [
+      "Shangshang Yao",
+      "Ruoxi Wang",
+      "Kunlong Li",
+      "Huidong Ji",
+      "Zuoning Chen"
+    ],
+    "abstract": "FPGA soft multipliers are typically synthesised by compressor-tree optimisers that minimise look-up tables (LUTs), although devices allocate logic in slices, each coupling its LUT sites to one carry chain and a fixed output budget. On a Virtex-7 device, two 4x4 multipliers with identical LUT counts occupy 6 and 3 slices. We present SliceForge, which uses the slice as both its cost unit and the basis of its arithmetic library. From an exact slice model, it derives a library of SliceTiles, solves a single integer linear program that jointly tiles partial products, schedules compression and accounts for packing, and emits a relatively placed macro that preserves the selected packing. On Virtex-7, the dense variant occupies 34% fewer slices than the LUT-based Vivado IP core at 18% higher critical-path delay, and 30% fewer than a state-of-the-art LUT-based ILP at 17% lower delay. The fast variant occupies 16% fewer slices than the IP core at 3% lower delay. The gains hold on three further 7-series devices and grow on UltraScale+, where an eight-site slice model saves 39% of the IP core's slices. SliceForge also reduces a CNN accelerator's slice count by 29%. The code is available at https://github.com/yaoss96/SliceForge.",
+    "published_date": "2026-12-28T10:38:34Z",
+    "updated_date": "2026-12-28T10:38:34Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.44618v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44618v1",
+    "source": "arxiv",
+    "abstract_cn": "FPGA 软乘数一般由压缩器-树木选取器合成来将取取表(LUTs)最小化,虽然设备在切片中分配逻辑,但每个组合其LUT站点为一个载体链和一个固定输出预算. 在Virtex-7设备上,两个4x4的乘以相同LUT的计数占据了6和3个切片. 我们提出SliceForge,它既使用切片作为成本单位,又使用其算术库的基础. 它从一个精确的切片模型中获得一个SliceTiles的库,解出一个单整数线性程序,这个程序联合地打砖部分产品,时间表压缩并算入包装,并释放出一个相对位置的宏来保存所选择的包装. 在Virtex-7上,密集的变体占据了比LUT-basedVivado IP核高18%的临界-路径延迟的切片少了34%,比最先进的LUT-basedILP低17%的延迟少了30%. 快速变体占用的切片比 IP 核心少了16%,延迟率为3%. 【该句原文】The gains hold on three further 7-series devices and grow on UltraScale+, where an eight-site slice model saves 39% of the IP core's slices. SliceForge还使一个CNN加速器的切片计数减少29%. 该代码见https://github.com/yaoss96/SliceForge.",
+    "takeaway": "SliceForge还使一个CNN加速器的切片计数减少29%.",
+    "innovation": "1. 我们提出SliceForge,它既使用切片作为成本单位,又使用其算术库的基础.；2. 它从一个精确的切片模型中获得一个SliceTiles的库,解出一个单整数线性程序,这个程序联合地打砖部分产品,时间表压缩并算入包装,并释放出一个相对位置的宏来保存所选择的包装.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "SliceForge also reduces a CNN accelerator's slice count by 29%."
+    ],
+    "innovation_source": [
+      "We present SliceForge, which uses the slice as both its cost unit and the basis of its arithmetic library.",
+      "From an exact slice model, it derives a library of SliceTiles, solves a single integer linear program that jointly tiles partial products, schedules compression and accounts for packing, and emits a relatively placed macro that preserves the selected packing."
+    ]
+  },
+  {
+    "id": "2612.44512",
+    "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+    "authors": [
+      "Seong Hoon Seo",
+      "Donghyun Lee",
+      "Geonha Lee",
+      "Hojoon Kim",
+      "Yeonhong Park",
+      "Jae W. Lee"
+    ],
+    "abstract": "On-device large language model (LLM) inference enables low-latency and privacy-preserving computation but faces challenges from limited memory capacity and bandwidth. While quantization can fit a model into limited memory, it degrades accuracy at low bit widths. To recover the loss, existing compensation methods keep residuals alongside the quantized weights or fetch them from the host memory of a discrete-GPU system during single-token decoding, but neither suits an edge device with scarce, unified memory. Yet the same device has what these methods leave unused: a storage tier, and slack to read from it whenever multi-token processing, as in speculative decoding and diffusion LLMs, makes decoding less memory-bound. We therefore propose QUESO, the first system to leverage storage devices to compensate for quantization errors: it keeps residuals in storage and prefetches them within the available slack. Specifically, QUESO integrates low-precision residual quantization, adaptive precision selection, and an optimized GPU GEMM kernel. Overall, QUESO recovers much of the accuracy lost to low-bit quantization at minimal throughput cost, about 5% on average under speculative decoding and almost none under block diffusion.",
+    "published_date": "2026-12-28T08:56:12Z",
+    "updated_date": "2026-12-28T08:56:12Z",
+    "categories": [
+      "cs.LG",
+      "cs.AR"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.44512v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44512v1",
+    "source": "arxiv",
+    "abstract_cn": "On-device大型语言模型 (LLM) 推理 实现了低纬度和保持隐私的计算,但面临内存容量和带宽受限的挑战. 虽然量子化可以将一个模型放入有限的内存中,但它在低位宽度下会降解精度. 为了收回损失,现有的补偿方法将残余物与被量化的重量放在一起,或在单键解码时取出discrete-GPU系统的主机内存,但两者都不适合一个有稀缺的统一内存的边缘设备. 然而,同样的设备有这些方法留下的未使用之处:一个存储级,每当多键处理,如在投机解码和传播LLMs中,使解码的内存约束性更弱时,就会从中读取. 因此,我们提议QUESO,这是第一个利用存储设备来补偿量化错误的系统:它将剩余部分保存在存储中,并在可用的闲置中预扣. 具体来说,QUESO整合了低精度余量化,适应性精度选择,并优化了GPU GEMM内核. 总体而言,QUESO以最低的吞吐量成本回收了被低位量化所损失的大部分精度,在投机解码下平均回收5%左右,在块扩散下几乎完全回收.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 因此,我们提议QUESO,这是第一个利用存储设备来补偿量化错误的系统:它将剩余部分保存在存储中,并在可用的闲置中预扣.；2. 具体来说,QUESO整合了低精度余量化,适应性精度选择,并优化了GPU GEMM内核.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We therefore propose QUESO, the first system to leverage storage devices to compensate for quantization errors: it keeps residuals in storage and prefetches them within the available slack.",
+      "Specifically, QUESO integrates low-precision residual quantization, adaptive precision selection, and an optimized GPU GEMM kernel."
+    ]
+  },
+  {
+    "id": "2612.44380",
+    "title": "SWiFi: An Open-Source Wi-Fi 8 System Compiled with Siderix",
+    "authors": [
+      "Wuqiong Zhao",
+      "Xinyu Zhang"
+    ],
+    "abstract": "We present SWiFi, an open-source standalone dual-band multi-link operation (MLO) Wi-Fi 8 system implemented on a single AMD RFSoC 4x2 board with an external direct-RF front-end. SWiFi is built with Siderix, an automated software-to-hardware compilation and verification framework. From a single executable Rust specification, Siderix compiles and verifies the entire SWiFi FPGA fabric (dual-band IEEE 802.11a/b/g/n/ax/be and P802.11bn PHYs, autonomous low-MAC, a CPU-bypass 100 GbE data plane, inline WPA3 encryption, and IEEE 802.11bf channel state information export) without manually writing protocol RTL, while ARM Linux runs control and sensing DSP. Running at 250 MHz on RFSoC 4x2, SWiFi serves an unmodified commercial Wi-Fi 7 smartphone over the air at 1125.6 Mb/s WPA3 4096-QAM UDP (667.3 Mb/s TCP) downlink, 439.2 Mb/s uplink, dual-band simultaneous transmit and receive (STR) MLO (+67.3% NLOS TCP gain), zero-blackout Wi-Fi 8 packet duplication (UHR-DUP) failover, 3.15 ms loaded round-trip time (RTT), and live integrated sensing and communications (ISAC). SWiFi demonstrates how Siderix (https://siderix.io) enables rapid, standards-based wireless hardware development from software, with the complete open-source system released at https://github.com/siderix/swifi.",
+    "published_date": "2026-12-28T07:13:30Z",
+    "updated_date": "2026-12-28T07:13:30Z",
+    "categories": [
+      "cs.NI",
+      "cs.AR",
+      "eess.SP"
+    ],
+    "primary_category": "cs.NI",
+    "pdf_url": "https://arxiv.org/pdf/2612.44380v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44380v1",
+    "source": "arxiv",
+    "abstract_cn": "我们提出SWiFi,一个开源独立双波段多链路操作(MLO)Wi-Fi8系统,在单 AMD RFSoC 4x2板上执行,并有外 direct-RF前端. SWiFi 与Siderix相接而成,是软件对硬件的自动化编译与验证框架. 从单一可执行的 Rust 规格中,Siderix 编译并验证整个 SWiFi FPGA 织物 (双波段 IEEE 802.11a/b/g/n/ax/be和 P802.11bn PHYs,自主 low-MAC, a CPU-bypass 100 GbE 数据平面,内置 WPA3 加密,以及 IEEE 802.11bf 频道状态信息导出) 而不手动写入协议 RTL,而 ARM Linux 运行控制和感知 DSP. 【该句原文】Running at 250 MHz on RFSoC 4x2, SWiFi serves an unmodified commercial Wi-Fi 7 smartphone over the air at 1125.6 Mb/s WPA3 4096-QAM UDP (667.3 Mb/s TCP) downlink, 439.2 Mb/s uplink, dual-band simultaneous transmit and receive (STR) MLO (+67.3% NLOS TCP gain), zero-blackout Wi-Fi 8 packet duplication (UHR-DUP) failover, 3.15 ms loaded round-trip time (RTT), and live integrated sensing and communications (ISAC). SWiFi演示了Siderix(https://siderix.io)如何从软件中快速地,以标准为基础开发出无线硬件,完整的开源系统在https://github.com/siderix/swifi上发布.",
+    "takeaway": "SWiFi演示了Siderix(https://siderix.io)如何从软件中快速地,以标准为基础开发出无线硬件,完整的开源系统在https://github.com/siderix/swifi上发布.",
+    "innovation": "1. 我们提出SWiFi,一个开源独立双波段多链路操作(MLO)Wi-Fi8系统,在单 AMD RFSoC 4x2板上执行,并有外 direct-RF前端.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "SWiFi demonstrates how Siderix (https://siderix.io) enables rapid, standards-based wireless hardware development from software, with the complete open-source system released at https://github.com/siderix/swifi."
+    ],
+    "innovation_source": [
+      "We present SWiFi, an open-source standalone dual-band multi-link operation (MLO) Wi-Fi 8 system implemented on a single AMD RFSoC 4x2 board with an external direct-RF front-end."
+    ]
+  },
+  {
+    "id": "2612.44301",
+    "title": "Mini Runtime: Mechanisms and Implementation of an Independent NVIDIA GPU User-Mode Runtime",
+    "authors": [
+      "Tianxiao Xia"
+    ],
+    "abstract": "NVIDIA's closed-source CUDA libraries provide high-level APIs for memory allocation, data transfers, streams and events. The public open-gpu-kernel-modules and open-gpu-doc projects describe parts of the NVIDIA Resource Manager (RM) interface and GPU command formats. They leave open how a user-mode runtime can use these interfaces to set up a channel and submit GPU work. We combine public kernel driver source, hardware documentation and experiments on NVIDIA Ampere and Blackwell GPUs to develop an end-to-end model of channel submission. The model describes dependencies between RM objects, the relationship between RM handles and CPU and GPU virtual addresses, and how the GPFIFO queue and doorbell interact. It also covers engine binding, synchronization and data transfers. We validate the model with Mini Runtime, an independent implementation that uses the public RM ioctl ABI of nvidia.ko without relying on closed-source CUDA libraries. On an RTX 3060 (Ampere), Mini Runtime initializes resources, submits channel commands, synchronizes through semaphores and transfers data using Inline DMA and the Copy Engine. On an RTX 5060 (Blackwell), it runs a simple unmodified CUDA program by loading a cubin, constructing a QMD 5.0 descriptor, launching a kernel and reading back the result. The result matches that obtained with libcuda. These experiments demonstrate that the public RM interface suffices to implement this submission path on the hardware and driver versions tested. Source code is available at https://github.com/DeepGPU/minirt.",
+    "published_date": "2026-12-28T05:57:54Z",
+    "updated_date": "2026-12-28T05:57:54Z",
+    "categories": [
+      "cs.OS",
+      "cs.AR",
+      "cs.DC"
+    ],
+    "primary_category": "cs.OS",
+    "pdf_url": "https://arxiv.org/pdf/2612.44301v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44301v1",
+    "source": "arxiv",
+    "abstract_cn": "NVIDIA的闭源 CUDA 库为内存分配,数据传输,流和事件提供高层次APIs. 公共开口-gpu-内核-模块和开口-gpu-doc项目描述了NVIDIA资源管理器(RM)接口和GPU命令格式的部分. 他们留下了用户-模式运行时间如何使用这些接口来设置一个频道并提交GPU工作. 我们结合了公共内核驱动源,硬件文档和在NVIDIA安佩尔和布莱克韦尔GPUs上的实验,来开发一个端到端的频道提交模型. 该模型描述了RM对象之间的依赖关系,RM手柄与CPU和GPU虚拟地址之间的关系,以及GPFIFO队列与门铃的相互作用方式. 它还涵盖引擎绑定,同步和数据传输. 我们用 Mini runtime 验证这个模型,这是一个独立的执行,它使用 nvidia.ko 的 public RM ioctl ABI不依赖闭源 CUDA 库. 在 RTX 3060 (Ampere)上,Mini runtime初始化资源,提交频道命令,通过semaphore同步并使用Inline DMA和Copy Engine传输数据. 在一个 RTX 5060 (Blackwell)上,它通过加载一个立方体,构建一个 QMD 5.0 描述符,发射一个内核并读取结果来运行一个简单的未修改的 CUDA 程序. 结果与解放联盟相匹配。 这些实验表明,公众RM接口足以在所测试的硬件和驱动器版本上执行这个提交路径. 来源代码见https://github.com/DeepGPU/minirt.",
+    "takeaway": "摘要未明确报告可提取的结论。",
+    "innovation": "1. 我们用 Mini runtime 验证这个模型,这是一个独立的执行,它使用 nvidia.ko 的 public RM ioctl ABI不依赖闭源 CUDA 库.；2. 在 RTX 3060 (Ampere)上,Mini runtime初始化资源,提交频道命令,通过semaphore同步并使用Inline DMA和Copy Engine传输数据.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [],
+    "innovation_source": [
+      "We validate the model with Mini Runtime, an independent implementation that uses the public RM ioctl ABI of nvidia.ko without relying on closed-source CUDA libraries.",
+      "On an RTX 3060 (Ampere), Mini Runtime initializes resources, submits channel commands, synchronizes through semaphores and transfers data using Inline DMA and the Copy Engine."
+    ]
+  },
+  {
+    "id": "2612.44098",
+    "title": "ArchLean: Formally Verified Multi-Resolution Simulation and Auditing for Pre-RTL Computer Architecture",
+    "authors": [
+      "Zekai Chen",
+      "Zhonghao Chen",
+      "Taixin Li",
+      "Xueqing Li",
+      "Huazhong Yang"
+    ],
+    "abstract": "Pre-RTL architecture exploration relies on multi-resolution (zoom-in/zoom-out) simulation, modeling a focal block in cycle detail while folding surrounding memory and fabric layers into coarse approximations. When custom C++ or Python simulators act as both design and evaluator, two silent failures undermine conclusions: conservation collapse (negative times, phantom bandwidth, dropped tensors) and granularity overdraft from unmodeled contention.\n  We present ArchLean, a postulate-driven Lean 4 foundation for pre-RTL simulation and auditing. A category-free kernel (6,438 LoC) derives four contention/quota primitives and a compositional timing algebra from Metric Temporal Causality (P1) and Bounded-Supply Conservation (P2) under disclosed technology presets. One core drives two engines: (1) Forward Constructive Modeling checks zero-proof mixed-resolution graphs in <0.5 s, prunes designs via all-schedule bounds, and compiles stream-equivalent loops via Perceus to native C (1.75-27.7 ms per 100k steps, 0 KiB RSS growth from 100k to 1M); (2) Reverse Non-Invasive Auditing pairs parity and work-floor gates with a proved O(Nlog N) trace auditor and interval verifier.\n  Across 44 open-source simulators (134 pairs, 2023-2026), 21.6% certify sufficient granularity within 5% width, 22.4% fail physical constraints (26 upstream defect certificates across 22 simulators [23 bugs] plus 4 hardware wear/thermal walls), and 56.0% show insufficient granularity (52.2% threshold-invariant). Across 192 agentic co-design rounds (4 benchmarks, 4 LLM families), constructive ArchLean cuts final violations from 56.3% to 0%, lifts valid speedup 1.70x over Python and +19.9% over trace auditing, and raises unseen-skew certification from 1/4 to 4/4 with zero wasted rounds.",
+    "published_date": "2026-12-28T01:54:54Z",
+    "updated_date": "2026-12-28T01:54:54Z",
+    "categories": [
+      "cs.AR"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.44098v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44098v1",
+    "source": "arxiv",
+    "abstract_cn": "Pre-RTL 架构探索依赖于多分辨率(zoom-in/zoom-out)模拟,在循环细节中建模一个焦块,同时将周围的内存和织物层折叠成粗约. 当自定义 C++ 或 Python 模拟器同时起到设计和评价者的作用时,两个默默的失败会破坏结论:保护崩溃(负时,幽灵带宽,放出收分数)和颗粒性透支来自未建模争用. 【该句原文】We present ArchLean, a postulate-driven Lean 4 foundation for pre-RTL simulation and auditing. 【该句原文】A category-free kernel (6,438 LoC) derives four contention/quota primitives and a compositional timing algebra from Metric Temporal Causality (P1) and Bounded-Supply Conservation (P2) under disclosed technology presets. 一个核心驱动两个引擎:(1)前置建模检查<0.5 s的零防相混合解析图,通过全排行框进行平流设计,并编译流等环通过Perceus到原生C(每100克步1.75-27.7ms,0 KiBRSS从100克增长到1M);(2)倒置Non-Invasive 审计对等和工作底座门,并配有经证明的O(Nlog N)跟踪审计员和间隔验证员. 在44个开源模拟器(134对,2023-2026年)中,21.6%认证了5%宽范围内的足够颗粒性,22.4%未能实现物理约束(22个模拟器的26个上游缺陷证书[23个虫子]加上4个硬件磨损/热壁),56.0%显示颗粒性不足(52.2%的阈值-内变量)。 【该句原文】Across 192 agentic co-design rounds (4 benchmarks, 4 LLM families), constructive ArchLean cuts final violations from 56.3% to 0%, lifts valid speedup 1.70x over Python and +19.9% over trace auditing, and raises unseen-skew certification from 1/4 to 4/4 with zero wasted rounds.",
+    "takeaway": "【该句原文】Across 192 agentic co-design rounds (4 benchmarks, 4 LLM families), constructive ArchLean cuts final violations from 56.3% to 0%, lifts valid speedup 1.70x over Python and +19.9% over trace auditing, and raises unseen-skew certification from 1/4 to 4/4 with zero wasted rounds.",
+    "innovation": "1. 【该句原文】We present ArchLean, a postulate-driven Lean 4 foundation for pre-RTL simulation and auditing.；2. 【该句原文】A category-free kernel (6,438 LoC) derives four contention/quota primitives and a compositional timing algebra from Metric Temporal Causality (P1) and Bounded-Supply Conservation (P2) under disclosed technology presets.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "Across 192 agentic co-design rounds (4 benchmarks, 4 LLM families), constructive ArchLean cuts final violations from 56.3% to 0%, lifts valid speedup 1.70x over Python and +19.9% over trace auditing, and raises unseen-skew certification from 1/4 to 4/4 with zero wasted rounds."
+    ],
+    "innovation_source": [
+      "We present ArchLean, a postulate-driven Lean 4 foundation for pre-RTL simulation and auditing.",
+      "A category-free kernel (6,438 LoC) derives four contention/quota primitives and a compositional timing algebra from Metric Temporal Causality (P1) and Bounded-Supply Conservation (P2) under disclosed technology presets."
+    ]
+  },
+  {
+    "id": "2612.44062",
+    "title": "Characterizing and Exploiting Dispatch Regimes in Heterogeneous On-Device LLM Inference",
+    "authors": [
+      "Seongjin Yun",
+      "Gunju Park",
+      "Seungtae Hong",
+      "Youjin Kim",
+      "Jeong-Si Kim"
+    ],
+    "abstract": "As embedded systems such as robots and field equipment run language models on heterogeneous on-device platforms, it is difficult to decide which processors execute each request. The optimal execution path changes with request length, energy-delay preference, and operating conditions. However, the existing dispatchers select processors from input length alone or predict output length by a fixed rule. This causes the platform to use unsuitable processors or spend latency and energy on predictions that do not change the path. To address this problem, we characterize which information decides the execution path, and propose a regime-aware dispatcher that reads the path from an offline map and predicts output length only where it could be worth the cost. The relative delay and energy of two processors determine where output length matters. On a Jetson AGX Orin and an x86 host with a Mobilint NPU, the preference alone decides the path in 67% of the evaluated cases. Profiles at four length combinations already exclude all of these cases and retain every case in which the full profiles show no fixed path within 1% of the per-request optimum. On these platforms, the dispatcher keeps total cost under every evaluated preference within about 3.6% of the per-request optimum, versus 8.7% for the best fixed path, in trace-based evaluation with active energy, controlled output lengths, and input-length KV-cache transfer. The gain is larger for the initial delay than for the completion delay, where predictions are inexpensive but rarely improve path selection.",
+    "published_date": "2026-12-28T00:37:26Z",
+    "updated_date": "2026-12-28T00:37:26Z",
+    "categories": [
+      "cs.DC",
+      "cs.AR",
+      "cs.PF"
+    ],
+    "primary_category": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2612.44062v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44062v1",
+    "source": "arxiv",
+    "abstract_cn": "由于机器人和战地设备等嵌入式系统在异构的device平台上运行语言模型,因此很难决定哪个处理器执行每个请求. 最佳执行路径随着请求长度,能量-延迟偏好以及操作条件而变化. 然而,现有的调度员单独从输入长度中选择处理器,或者通过固定的规则来预测输出长度. 这导致平台使用不合适的处理器,或者将耐久和精力花在不改变路径的预测上. 为了解决这一问题,我们确定哪些信息决定了执行路径,并提议一个系统意识调度器,从离线地图上读出路径,并且只预测输出长度,只要它值得花费。 两个处理器的相对延迟和能量决定了输出长度在哪里重要. 在Jetson AGX Orin和一个有Mobilint NPU 的x86主机上,偏好本身决定了67%被评价病例的路径. 【该句原文】Profiles at four length combinations already exclude all of these cases and retain every case in which the full profiles show no fixed path within 1% of the per-request optimum. 在这些平台上,调度器将每项评估偏好的总成本保持在最佳要求的3.6%以内,最佳固定路径则保持在8.7%以活性能、可控产出长度和输入长度KV-cache的微量评价。 最初延迟的收益大于完成延迟的收益,因为预测费用低廉,但很少改进路径选择。",
+    "takeaway": "最初延迟的收益大于完成延迟的收益,因为预测费用低廉,但很少改进路径选择。",
+    "innovation": "1. 这导致平台使用不合适的处理器,或者将耐久和精力花在不改变路径的预测上.；2. 为了解决这一问题,我们确定哪些信息决定了执行路径,并提议一个系统意识调度器,从离线地图上读出路径,并且只预测输出长度,只要它值得花费。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "The gain is larger for the initial delay than for the completion delay, where predictions are inexpensive but rarely improve path selection."
+    ],
+    "innovation_source": [
+      "This causes the platform to use unsuitable processors or spend latency and energy on predictions that do not change the path.",
+      "To address this problem, we characterize which information decides the execution path, and propose a regime-aware dispatcher that reads the path from an offline map and predicts output length only where it could be worth the cost."
+    ]
+  },
+  {
+    "id": "2612.44006",
+    "title": "DOCENT: Don't-Care States-Enhanced Digital Compute-in-Memory for Efficient Ternary Neural Network Acceleration",
+    "authors": [
+      "Mahmudul Hasan",
+      "Sumeet Kumar Gupta"
+    ],
+    "abstract": "Ternary neural networks (TNNs) are becoming popular for various deep neural network (DNN) workloads due to low power and acceptably high inference accuracy. Further, digital computing-in-memory (DCiM) has shown promise to accelerate multiply-and-accumulate (MAC) operations in DNNs, but is plagued by energy and area inefficiencies associated primarily with the adder trees. To mitigate these adder tree inefficiencies for TNNs, we propose Don't-Care-States-Enhanced Ternary Digital CiM (DOCENT) where we take advantage of an unused state of ternary weight to propose energy-latency-area-optimized adder trees. We design DOCENT adders utilizing the don't care states to produce 3-bit sums without carry propagation. We utilize the DOCENT adders in adder trees based on ripple-carry-adders (RCA) and carry-save adders (CSA) to reduce the area, energy and delay. For a macro utilizing ${64 \\times 64}$ CiM sub-arrays, DOCENT$-$RCA (DOCENT$-$CSA) achieves 19.2\\% (15.5\\% -- 18.5\\%) reduction in area, 25.5\\% (26.6\\% -- 36.4\\%) energy savings and 18\\% lower delay (comparable to moderately higher latency) relative to the respective standard design. Further, we evaluate the system-level implications of the DOCENT approach for ternary vision transformer DeiT-Tiny and ResNet-18. DOCENT designs improve TOPS/W by up to 1.17$\\times$ and TOPS/mm$^{2}$ by up to 1.19$\\times$ over their baselines across both workloads.",
+    "published_date": "2026-12-27T22:50:53Z",
+    "updated_date": "2026-12-27T22:50:53Z",
+    "categories": [
+      "cs.AR",
+      "cs.PF"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.44006v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44006v1",
+    "source": "arxiv",
+    "abstract_cn": "由于功率低和可接受的高分推理精度,三级神经网络(TNNs)正被各种深层神经网络(DNN)工作负载所流行. 此外,数字计算(DCiM)已显示出在DNNs中加速乘积(MAC)操作的希望,但受到主要与外加树有关的能量和面积效率低下的困扰。 【该句原文】To mitigate these adder tree inefficiencies for TNNs, we propose Don't-Care-States-Enhanced Ternary Digital CiM (DOCENT) where we take advantage of an unused state of ternary weight to propose energy-latency-area-optimized adder trees. 我们设计 DOCENT 添加器 利用不关心状态 生产出3位数的金额不携带传播。 我们利用树上的DOCENT个添加器(以波纹-外接器(RCA)和搬运-外接器(CSA)为基础)来减少面积、能量和延迟。 对于使用{64×64} CiM 子阵列的宏,DOCENT-RCA (DOCENT-CSA)的面积减少了19.2%(15.5% -- -- 18.5%),节省了25.5%(26.6% -- -- 36.4%)的能耗,以及相对各标准设计而言降低了18%的延迟(可与稍高的延迟相比)。 此外,我们评价DOCENT方法对三元视变器DeiT-Tiny和ResNet-18的系统层面影响。 【该句原文】DOCENT designs improve TOPS/W by up to 1.17× and TOPS/mm^{2} by up to 1.19× over their baselines across both workloads.",
+    "takeaway": "对于使用{64×64} CiM 子阵列的宏,DOCENT-RCA (DOCENT-CSA)的面积减少了19.2%(15.5% -- -- 18.5%),节省了25.5%(26.6% -- -- 36.4%)的能耗,以及相对各标准设计而言降低了18%的延迟(可与稍高的延迟相比)。 【该句原文】DOCENT designs improve TOPS/W by up to 1.17× and TOPS/mm^{2} by up to 1.19× over their baselines across both workloads.",
+    "innovation": "1. 【该句原文】To mitigate these adder tree inefficiencies for TNNs, we propose Don't-Care-States-Enhanced Ternary Digital CiM (DOCENT) where we take advantage of an unused state of ternary weight to propose energy-latency-area-optimized adder trees.；2. 我们设计 DOCENT 添加器 利用不关心状态 生产出3位数的金额不携带传播。",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "For a macro utilizing {64 × 64} CiM sub-arrays, DOCENT-RCA (DOCENT-CSA) achieves 19.2% (15.5% -- 18.5%) reduction in area, 25.5% (26.6% -- 36.4%) energy savings and 18% lower delay (comparable to moderately higher latency) relative to the respective standard design.",
+      "DOCENT designs improve TOPS/W by up to 1.17× and TOPS/mm^{2} by up to 1.19× over their baselines across both workloads."
+    ],
+    "innovation_source": [
+      "To mitigate these adder tree inefficiencies for TNNs, we propose Don't-Care-States-Enhanced Ternary Digital CiM (DOCENT) where we take advantage of an unused state of ternary weight to propose energy-latency-area-optimized adder trees.",
+      "We design DOCENT adders utilizing the don't care states to produce 3-bit sums without carry propagation."
+    ]
+  },
+  {
+    "id": "2612.43926",
+    "title": "Vibe-Attention: A Silicon-Validated 28 nm Attention Chip Designed and Taped Out with AI Agents in Three Days",
+    "authors": [
+      "Zhishuai Zhang",
+      "Zengchun Chen"
+    ],
+    "abstract": "This paper presents Vibe-Attention, an accelerator that computes one complete INT8 attention head, a building block of large language models. AI coding agents led the design under the supervision of two designers, from specification to tape-out in three days. The agents wrote the reference model, RTL and testbench, and carried out synthesis, placement and routing. Fabricated in 28 nm CMOS, the chip occupies a core area of 0.31 mm^2 and runs at up to 390 MHz at 0.95 V. Measurement results on an agent-designed test board match the reference model bit for bit on all 458,752 values from 14 input sets. A newer agent produced a redesign with the same arithmetic, SRAM and synthesized logic area that in simulation matches the silicon results, improves multiplier utilization from 28.3% to 98.5% and computes a head 13.91x faster at equal clock frequency. The RTL, reference model and recorded chip outputs are public.",
+    "published_date": "2026-12-27T20:11:31Z",
+    "updated_date": "2026-12-27T20:11:31Z",
+    "categories": [
+      "cs.AR",
+      "cs.AI"
+    ],
+    "primary_category": "cs.AR",
+    "pdf_url": "https://arxiv.org/pdf/2612.43926v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.43926v1",
+    "source": "arxiv",
+    "abstract_cn": "本文提出 Vibe-Attention,是计算出一个完整的 INT8 注意头的加速器,是大型语言模型的构件. AI编码代理在两位设计师的监督下主导了设计,从规格到三天后磁带出厂. 物剂写出参考模型\"RTL\"和\"试管\",并进行合成,放置和取道. 该芯片在28 nm CMOS中被制造出,芯片占据了0.31 mm^2的核心面积,并运行于0.95 V上可达390 MHz. 【该句原文】Measurement results on an agent-designed test board match the reference model bit for bit on all 458,752 values from 14 input sets. 更新型的剂用同样的算术SRAM进行了重新设计,并合成了在模拟中与硅结果相匹配的逻辑领域,将乘数利用率从28.3%提高到98.5%,并在等时钟频率下计算出一个13.91x的机头. RTL,参考模型和所记录的芯片输出都是公开的.",
+    "takeaway": "更新型的剂用同样的算术SRAM进行了重新设计,并合成了在模拟中与硅结果相匹配的逻辑领域,将乘数利用率从28.3%提高到98.5%,并在等时钟频率下计算出一个13.91x的机头.",
+    "innovation": "1. 本文提出 Vibe-Attention,是计算出一个完整的 INT8 注意头的加速器,是大型语言模型的构件.",
+    "enrichment_method": "local_abstract_translation",
+    "takeaway_source": [
+      "A newer agent produced a redesign with the same arithmetic, SRAM and synthesized logic area that in simulation matches the silicon results, improves multiplier utilization from 28.3% to 98.5% and computes a head 13.91x faster at equal clock frequency."
+    ],
+    "innovation_source": [
+      "This paper presents Vibe-Attention, an accelerator that computes one complete INT8 attention head, a building block of large language models."
+    ]
+  }
+]

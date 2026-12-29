@@ -1,0 +1,275 @@
+[
+  {
+    "id": "2612.43440",
+    "title": "Kamome: Breaking the Memory Wall in Provably Exact Batched Vector Search",
+    "authors": [
+      "Yinuo Deng",
+      "Ying Zhang",
+      "Hanchen Wang",
+      "Zhouyang Xie",
+      "Kaiyu Deng",
+      "Wenjie Zhang"
+    ],
+    "abstract": "Approximate nearest neighbor (ANN) search enables fast vector retrieval at scale, with costly exact top-$k$ searches supplying ground truth for recall evaluation and parameter tuning. We observe that the memory wall remains a major performance bottleneck in batched exact search, with DRAM bandwidth pressure and access stalls persisting despite efficient computation and pruning. Moreover, float-based exact-search methods can still return mathematically incorrect top-$k$ results due to rounding. We present Kamome, an add-on exact-search engine that adds batched exact retrieval to existing ANN systems while sharing their original vector storage. To overcome the memory wall, Kamome organizes compact quantized blocks and parallel block execution around cross-query CPU cache reuse, reading original vectors only for surviving candidates. It jointly selects screening conditions and computation paths to balance pruning effectiveness against DRAM access and computation costs. To guard against quantization and rounding errors, it enforces end-to-end numerical safeguards across screening, candidate selection, and result merging. We prove that the complete execution path returns mathematically exact top-$k$ results. We demonstrate the deployment model through integrations with hnswlib and DiskANN3. Our evaluation shows up to $38.51\\times$ speedup over the fastest baseline under the same configuration. In an ANN quality-evaluation task on MS-Turing10M, Kamome reduces total time by 30.0\\%.",
+    "published_date": "2026-12-27T10:38:58Z",
+    "updated_date": "2026-12-27T10:38:58Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.43440v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.43440v1",
+    "source": "arxiv",
+    "score": 0.34465593099594116,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、带宽优化相关技术。\n\n核心内容：Approximate nearest neighbor (ANN) search enables fast vector retrieval at scale, with costly exact top-$k$ searches supplying ground truth for recall evaluation and parameter tuning. We observe that the memory wall remains a major performance bottleneck in batched exact search, with DRAM bandwidth ...。",
+    "takeaway": "本文聚焦近邻搜索、带宽优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.44661",
+    "title": "LeanDB: Verifying Synthesized Query Engines With Lean",
+    "authors": [
+      "Alexandru Oltean",
+      "Mihail Stoian",
+      "Cristian Rusu",
+      "Andreas Kipf"
+    ],
+    "abstract": "Recent work uses LLMs to synthesize query engines for SQL workloads, with substantial speedups over general-purpose query engines like DuckDB and Umbra. The question of their correctness with respect to a formal semantics of relational calculus has been less explored. We present ongoing work to formally verify the correctness of LLM-generated database query engines in Lean. We formalize a relational calculus as a first-order query language over finite domains and use its semantics as a declarative specification of SQL query behavior. Our generated engine code is written in Rust, and we make use of Aeneas to perform functional extraction of Rust into monadic Lean programs. By introducing an abstraction relation between Rust's representation of the database and first-order models, we are able to employ Aeneas' WP-style calculus to prove refinement between (i) the extracted Rust code and (ii) its first-order declarative spec. Preliminary results indicate that agentic tools make the automation of these Lean proofs feasible. The resulting pipeline amounts to a form of translation-validation of Rust: for the fragment of SQL that we target, we obtain Rust-level proofs of functional correctness, which further imply termination and panic freedom.",
+    "published_date": "2026-12-28T11:15:39Z",
+    "updated_date": "2026-12-28T11:15:39Z",
+    "categories": [
+      "cs.DB",
+      "cs.LO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.44661v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.44661v1",
+    "source": "arxiv",
+    "score": 0.28292192459106447,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Recent work uses LLMs to synthesize query engines for SQL workloads, with substantial speedups over general-purpose query engines like DuckDB and Umbra. The question of their correctness with respect to a formal semantics of relational calculus has been less explored。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.41460",
+    "title": "Learning Where to Store: Query-Aware Replication for Partition-Based Nearest Neighbor Search",
+    "authors": [
+      "Zachary Ives",
+      "Jiaming Liang",
+      "Ashwin Padaki",
+      "Erik Waingarten",
+      "Tian Zhang"
+    ],
+    "abstract": "Approximate nearest neighbor (ANN) search is a core primitive in AI systems. Partition-based ANN indexes such as IVF and ScaNN group vectors into lists and perform cache-friendly scans of selected lists at query time. Improving the recall of these indexes typically requires scanning more lists, which directly increases query latency. We propose an alternative approach that replicates vectors across multiple lists. Specifically, we introduce query-aware replication, which uses a sample of queries to learn where to place these copies. We formulate the allocation as a maximum coverage problem and solve it efficiently with a greedy algorithm. Across 24 datasets from the VIBE benchmark, query-aware replication increases the throughput of IVF at 90% recall by a median of $1.3\\times$ (up to $11.5\\times$) over query-agnostic replication methods, even when capped at $2\\times$ the memory of a standard index. Combined with ScaNN, query-aware replication is the fastest CPU method in VIBE on two of its out-of-distribution datasets, even outperforming graph-based indexes.",
+    "published_date": "2026-12-24T04:25:18Z",
+    "updated_date": "2026-12-24T04:25:18Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.41460v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.41460v1",
+    "source": "arxiv",
+    "score": 0.2553770840167999,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究近邻搜索、扫描、延迟优化、吞吐量相关技术。\n\n核心内容：Approximate nearest neighbor (ANN) search is a core primitive in AI systems. Partition-based ANN indexes such as IVF and ScaNN group vectors into lists and perform cache-friendly scans of selected lists at query time。",
+    "takeaway": "本文聚焦近邻搜索、扫描、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略；3. 智能缓存与数据放置优化"
+  },
+  {
+    "id": "2612.41935",
+    "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+    "authors": [
+      "Jyoti Leeka"
+    ],
+    "abstract": "Engram is a shared memory, finding-matching, and verification layer for tool-using AI agents. It stores bounded topic memories, verified query lessons, cause-indexed plans and findings, commit and test coverage, and provenance. For a candidate finding, Engram returns existing, new, or needs review, while current evidence, native duplicate search, and human review remain authoritative. Every reuse and prevented decision is recorded together with Engram's own retrieval, reread, and context-carry cost. We evaluate a deployment used by SQL Server engineering agents. The frozen store contains 21,150 active memory items and 467 plan templates. A golden replay answered three historical investigations correctly while blocking all seven misleading draft actions. On 73 historical duplicates and 377 distinct findings, a validated learned matcher flagged 41 duplicates with the correct item listed, merged none, and sent 138 distinct findings to review. A separate plan replay found a cause-compatible template for 212 of 365 eligible bugs (58.1%). Across 33 cost-complete live runs, Engram recorded 18,916.4 estimated credits of avoided work and cost 6,223.8 measured credits, yielding 12,692.6 net credits, or 2.2% of the counterfactual cost. Only nine runs were individually net-positive. A controlled first-time two-agent run reached 11.5% net savings. These results show that shared agent memory helps when reuse is specific, verifiable, and valuable enough to repay retrieval and review cost.",
+    "published_date": "2026-12-25T08:30:04Z",
+    "updated_date": "2026-12-25T08:30:04Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.41935v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.41935v1",
+    "source": "arxiv",
+    "score": 0.2136973285675049,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Engram is a shared memory, finding-matching, and verification layer for tool-using AI agents. It stores bounded topic memories, verified query lessons, cause-indexed plans and findings, commit and test coverage, and provenance。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.43859",
+    "title": "Venice: Universal Spectral Rate-Distortion Quantization Framework for Vector Search",
+    "authors": [
+      "Thomas Vecchiato",
+      "Jiří Iša",
+      "Rastislav Lenhardt"
+    ],
+    "abstract": "High-dimensional vector embeddings impose severe memory and latency constraints in large-scale maximum inner product search. Vector quantization has emerged as the standard compression paradigm, where existing state-of-the-art methods perform effectively under classical assumptions of uncorrelated dimensions and isotropic energy distributions. Most real-world embeddings, however, exhibit a different geometry characterized by coordinate cross-correlations and anisotropic spectral decay, which we prove randomized Hadamard transforms redistribute rather than remove. To harness the benefits of non-uniform bit budgets, remove these cross-correlations, and correct inner product distortion, we present Venice, a universal spectral framework that wraps arbitrary base quantizers as plug-and-play black boxes. Grounded in Shannon rate-distortion theory, Venice transforms anisotropic embeddings into decoupled sub-vectors of uniform sensitivity through closed-form spectral decorrelation, water-filling rate allocation, and sensitivity equalization. This establishes the geometry downstream codecs were designed for, while norm restoration corrects the shrinkage of their output. We not only mathematically prove the foundational properties of Venice, but also empirically validate its benefits across five benchmarks, wrapping six codecs of diverse nature. Across 4-, 2-, and 1-bit regimes, Venice consistently improves both training-free and learned codecs on anisotropic spectra, cutting recall loss by up to 93% and rescuing ultra-low-bit quantizers from performance collapse.",
+    "published_date": "2026-12-27T18:29:42Z",
+    "updated_date": "2026-12-27T18:29:42Z",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.DB",
+      "cs.IT"
+    ],
+    "primary_category": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.43859v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.43859v1",
+    "source": "arxiv",
+    "score": 0.20564717054367065,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究隐私信息检索、延迟优化相关技术。\n\n核心内容：High-dimensional vector embeddings impose severe memory and latency constraints in large-scale maximum inner product search. Vector quantization has emerged as the standard compression paradigm, where existing state-of-the-art methods perform effectively under classical assumptions of uncorrelated d...。",
+    "takeaway": "本文聚焦隐私信息检索、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 改进内存管理策略"
+  },
+  {
+    "id": "2612.41868",
+    "title": "Dynamic-OEH: Tag-Maintained Euler-Tour Monoid Trees and Laminar-Quotient Disjoint Decomposition for Churn-Resilient Hierarchy and Dense-DAG Roll-Ups",
+    "authors": [
+      "Sandeep Kunkunuru",
+      "Madhulatha Mandarapu"
+    ],
+    "abstract": "Analytical and graph queries combine transitive subsumption ($x \\sqsubseteq y$) with commutative monoid roll-ups ($SUM$, $COUNT$, $MIN$, $MAX$) across taxonomies, geographies, patent schemes, and biomedical ontologies. Static Euler intervals answer tree subsumption in $O(1)$ and roll-ups in $O(\\log N)$ but rebuild upon any edge write and fail on multi-parent directed acyclic graphs (DAGs); conversely, $2$-hop Pruned Landmark Labeling (PLL) lacks contiguous descendant intervals for monoid aggregation, and Jagadish chain covers require $O(N w)$ space at high width $w$. We introduce two unified structures closing both gaps. First, Laminar-Quotient Disjoint Decomposition (LQ-CSR) exploits spanning-forest interval laminarity to partition every DAG vertex's descendant set into $m_y$ pairwise-disjoint tree intervals stored bottom-up in compressed sparse rows, enabling exact, subtraction-free invertible or idempotent commutative monoid roll-ups without diamond double-counting. Second, Dynamic-OEH pairs an implicit Euler-tour monoid treap with Dietz-Sleator $64$-bit order-maintenance tags, respecting the Patrascu-Demaine partial-sums lower bound with $O(1)$ two-tag subsumption under local-window leaf churn and $O(\\log N)$ arbitrary-size subtree re-parenting. Across five public posets up to $2,849,912$ vertices (NCBI Taxonomy, GeoNames, WIPO IPC 2026.01, Gene Ontology, and HPO), LQ-CSR uses $8.00$-$34.07$ B/node ($2.29\\times$-$3.94\\times$ smaller than PLL), accelerates roll-ups by $4.17\\times$-$12,918.46\\times$ over bitset-BFS with zero errors, sustains $381,309.7$ mutations/s, and accelerates $102,484$-node subtree re-parenting by $50,139.6\\times$.",
+    "published_date": "2026-12-25T07:16:11Z",
+    "updated_date": "2026-12-25T07:16:11Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.41868v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.41868v1",
+    "source": "arxiv",
+    "score": 0.19685643911361694,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究聚合相关技术。\n\n核心内容：Analytical and graph queries combine transitive subsumption ($x \\sqsubseteq y$) with commutative monoid roll-ups ($SUM$, $COUNT$, $MIN$, $MAX$) across taxonomies, geographies, patent schemes, and biomedical ontologies. Static Euler intervals answer tree subsumption in $O(1)$ and roll-ups in $O(\\log ...。",
+    "takeaway": "本文聚焦聚合，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.43837",
+    "title": "Weight-Generative Distillation for Efficient Semantic Filtering",
+    "authors": [
+      "Zijie Zhao",
+      "Ryan Marcus"
+    ],
+    "abstract": "Next-generation DBMSes must have the ability to process natural language semantic predicates. However, existing techniques that either evaluate an LLM on each tuple or distill a proxy model from a subset of labeled data must still pay for expensive LLM inference. We propose Weight-Generative Distillation (WGD): We train a single hypernetwork that maps natural language predicates directly to lightweight classifiers. At query time, a single forward pass of the hypernetwork generates a low-cost classifier that scans the entire collection and outputs the predictions, without requiring labeled examples or parameter updates. We evaluate WGD on 80 predicates across four corpora with an average of 11,772 documents each. WGD achieves classification accuracy comparable to that of the Transformer-based cross-encoder (87.13% vs. 87.93%) while delivering orders of magnitude higher throughput. Specifically, WGD scans 117.84M document tokens/s on an NVIDIA RTX A6000 and 28.90M on an AMD Ryzen 7 9700X, corresponding to 5,716x and 51,384x the throughput of the cross-encoder, respectively.",
+    "published_date": "2026-12-27T17:49:14Z",
+    "updated_date": "2026-12-27T17:49:14Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.43837v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.43837v1",
+    "source": "arxiv",
+    "score": 0.19570274651050568,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究大模型推理、扫描、网络、吞吐量相关技术。\n\n核心内容：Next-generation DBMSes must have the ability to process natural language semantic predicates. However, existing techniques that either evaluate an LLM on each tuple or distill a proxy model from a subset of labeled data must still pay for expensive LLM inference。",
+    "takeaway": "本文聚焦大模型推理、扫描、网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.41778",
+    "title": "Sharp Bounds on Entity Counts from B-Cubed Scores",
+    "authors": [
+      "Prashant Chaudhary",
+      "Kapil Khandelwal"
+    ],
+    "abstract": "Entity resolution systems are graded on precision and recall, and their output is then used to count. We show how much the grades say about the count. For a fixed reported partition with record-weighted B-cubed precision and recall, we derive bounds on the number of true entities that are sharp under replication. They stay sharp when only the largest cluster size and a few size frequencies are disclosed, because one completion of the missing histogram gives both endpoints. A second bound uses the fact that counts on a single file are integers. On public benchmark files, 46 of 128 matching settings with F1 of at least .90 miscount the entities by more than 5%. We turn the bounds into a reporting rule of fourteen numbers. Across all our settings it proves 141 miscounts, against 149 for the full histogram. Newer matchers do not close the gap, and a careful choice of threshold does not either. With thresholds tuned on labeled data, a pretrained embedding and a fine-tuned classifier still miss in 72 of 333 high-scoring outputs, and the rule proves none of them. Slight errors are the hard ones, and they need an audit. A uniform sample of records bounds the count with no assumption about entity size, provided each sampled entity is fully resolved. In simulated samples of entities, adding the scores gave no detectable gain.",
+    "published_date": "2026-12-25T05:14:25Z",
+    "updated_date": "2026-12-25T05:14:25Z",
+    "categories": [
+      "cs.DB",
+      "cs.IR",
+      "math.CO"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.41778v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.41778v1",
+    "source": "arxiv",
+    "score": 0.18295453488826752,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究SHARP 集合计算相关技术。\n\n核心内容：Entity resolution systems are graded on precision and recall, and their output is then used to count. We show how much the grades say about the count。",
+    "takeaway": "本文聚焦SHARP 集合计算，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.41641",
+    "title": "Swoosh Across Sources: Generic Entity Resolution over Duplicate-Free Data Sources",
+    "authors": [
+      "Mayank Kejriwal",
+      "Zhisheng Tang"
+    ],
+    "abstract": "Entity resolution (ER) is a key step in data integration, where it identifies the records that describe the same real-world entity. Data integration often combines multiple sources that are each free of duplicates, such as product catalogues or knowledge bases, so a resolved entity should hold at most one record from each source. Swoosh is a generic framework for ER that treats the match and merge functions as black boxes and merges records until no further merges apply. Its guarantee is an answer that does not depend on the order of comparisons, provided the match and merge functions satisfy four properties. We study generic ER over K duplicate-free sources, a setting Swoosh does not cover because the one-record-per-source rule breaks one of those properties. We ask when the answer is unique, and how good it is. With Boolean matches, it is unique exactly when no record can come to match two records of one source. With scored matches, merging only mutual-best pairs gives a unique answer whenever merges never raise similarity and no scores tie. When two merged records are as similar as their closest parts, this answer attains at least 1/K of the best total similarity, a tight factor, while finding the best is NP-hard for three or more sources. We also refute a published guarantee of 1/2 and give an algorithm that never compares records the sources rule out. Experiments on benchmarks with up to 26 sources provide strong support for the theory.",
+    "published_date": "2026-12-25T01:25:55Z",
+    "updated_date": "2026-12-25T01:25:55Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.41641v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.41641v1",
+    "source": "arxiv",
+    "score": 0.16452166438102722,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Entity resolution (ER) is a key step in data integration, where it identifies the records that describe the same real-world entity. Data integration often combines multiple sources that are each free of duplicates, such as product catalogues or knowledge bases, so a resolved entity should hold at mo...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.45119",
+    "title": "PartBound: Optimizing Shared Partitions for Cardinality Bounds",
+    "authors": [
+      "Chaowei He",
+      "Fanxiang Meng",
+      "Yuanjun Liu",
+      "Weijie Shi",
+      "Qingzhi Ma",
+      "An Liu"
+    ],
+    "abstract": "Degree sequences are widely used in pessimistic cardinality estimation. Sorted degree sequences capture skew but discard key identities. When frequent keys differ across relations, bounds based on these sequences can be loose. We introduce PartBound, a pessimistic cardinality estimator for multiway equijoins with selection predicates. PartBound partitions each join-key domain across relations and stores per-group summaries of filtered and unfiltered frequencies. It chooses partitions by minimizing two sources of slack in local join bounds: the misalignment of degree profiles and the use of group maxima for additional join columns. We characterize when these losses vanish, prove that optimal shared partitioning is NP-hard, and develop a greedy algorithm with a computable bound on its optimality gap. At query time, PartBound combines group summaries without accessing base relations.\n  Experiments show that reassigning keys substantially changes bound tightness even when singleton keys and group sizes remain fixed. Across 16,296 join subplans, PartBound never underestimated, and its median estimate-to-truth ratio ranged from 1.08 to 1.37 across four workloads.",
+    "published_date": "2026-12-28T16:36:55Z",
+    "updated_date": "2026-12-28T16:36:55Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.45119v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.45119v1",
+    "source": "arxiv",
+    "score": 0.1572754830121994,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Degree sequences are widely used in pessimistic cardinality estimation. Sorted degree sequences capture skew but discard key identities。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  }
+]
