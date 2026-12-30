@@ -1,0 +1,233 @@
+[
+  {
+    "id": "2612.45476",
+    "title": "Zeta: One Log, Many Consumers -- A Database Family Built for AI Agents",
+    "authors": [
+      "Gene Zhang"
+    ],
+    "abstract": "AI agents are becoming a new kind of database user. They build and operate enterprise applications whose business data is as large as any, and they keep state of their own: they explore and back out, keep append-only records of what they did, run everywhere from a browser tab to a cloud fleet, and know the database interfaces in their training data. Zeta is a family of databases, written from scratch in Rust, built on one decision: transaction state lives in the log and in memory, never in the stored data, and the stores that serve reads, from the row store and its indexes to a columnar store for analytics, a change stream and branches of the whole database, are consumers of that log. This report describes the architecture that follows from the decision and how it serves two goals. For agents, versioned data gives branches that copy no data, a view of the past for as long as it is kept, and undo at the grain of a statement, a savepoint or a branch, behind PostgreSQL and MySQL interfaces, with agent memory (Zengram) and an agent-facing query language (Pipette) in layers above an engine that stays compatible. For scale, a commit on one shard is one append, no reader looks up another transaction's status on another node, nothing is left to clean up after commit, and isolating analytics from transactions becomes a choice of where a log consumer runs. We ground the agent requirements in a survey of production agent systems, compare where transaction state lives in Zeta and in Spanner, CockroachDB, YugabyteDB and TiDB, and say what the TLA+ models of its commit protocol have found. Each part is marked as built, designed or planned: this is a report on work in progress, and performance is left for later ones.",
+    "published_date": "2026-12-28T19:29:55Z",
+    "updated_date": "2026-12-28T19:29:55Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI",
+      "cs.DC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.45476v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.45476v1",
+    "source": "arxiv",
+    "score": 0.39396446824073794,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：AI agents are becoming a new kind of database user. They build and operate enterprise applications whose business data is as large as any, and they keep state of their own: they explore and back out, keep append-only records of what they did, run everywhere from a browser tab to a cloud fleet, and k...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  },
+  {
+    "id": "2612.46474",
+    "title": "A Tractable Circuit Map For Join Queries",
+    "authors": [
+      "A. Tjaden Schoell",
+      "Harry Vinall-Smeeth"
+    ],
+    "abstract": "One of the most fundamental tasks in database theory is evaluating join queries. Since the answer set may be exponentially large, it is natural to represent it in a succinct data-structure; this is the framework of factorised databases. But what data-structure should we use for our representation? There are two desirable properties: succinctness and algorithmic tractability. However, these may be in tension with each other. The key aim of this paper is to begin the systematic process of mapping out this trade-off.\n  In keeping with the existing literature, we focus on (subclasses of) $\\{\\cup,\\times\\}$-circuits (also known as d-representations). The main question studied in previous work is: given a join query $Q$ what is the best guarantee we can give on the size of a $\\{\\cup,\\times\\}$-circuit representing $Q(D)$ for a database $D$? We ask the same question for various subclasses of $\\{\\cup,\\times\\}$-circuits, in particular those corresponding to f-representations and to (non-deterministic) (ordered) read-once branching programs. We adapt existing upper bounds to this setting and show (often matching) lower bounds. Through this we are able to exactly quantify the trade-off of using different representation formats on different queries. Our (unconditional) lower bounds are all proved in a unified and novel framework which connects circuit size to certain pursuit-evasion games. It turns out this framework allows us to achieve extremely fine-grained lower bounds. As one concrete application we show that $Q(D)$ admits $O(\\|D\\|)$-sized $\\{\\cup,\\times\\}$-circuits iff $Q$ is $α$-acyclic.",
+    "published_date": "2026-12-29T12:08:12Z",
+    "updated_date": "2026-12-29T12:08:12Z",
+    "categories": [
+      "cs.DB",
+      "cs.CC"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.46474v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.46474v1",
+    "source": "arxiv",
+    "score": 0.2689779245853424,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：One of the most fundamental tasks in database theory is evaluating join queries. Since the answer set may be exponentially large, it is natural to represent it in a succinct data-structure; this is the framework of factorised databases。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.46232",
+    "title": "TS-HotIndex: Time-Series-Aware Predictive Query Indexing for Blockchain Data Retrieval",
+    "authors": [
+      "Chenchen Yan",
+      "Junchang Xin",
+      "Yusen Mao",
+      "Zhiqiong Wang"
+    ],
+    "abstract": "Blockchain systems provide tamper-evident data management, and their historical data are queried repeatedly for verification, analytics, provenance tracking, and compliance auditing. Every such query leaves a trace, so the accesses to each shard constitute a time series. Existing blockchain query schemes optimize the evaluation of a query that has already arrived, whereas storage-oriented schemes place data by static rules or by retrospective access counters. Neither anticipates where the next window of queries will land, so both react slowly to periodic demand, bursty traffic, and hotspot migration. To this end, we propose \\textsc{TS-HotIndex}, a time-series-aware predictive query indexing framework for blockchain data retrieval. \\textsc{TS-HotIndex} summarizes shard-level access logs into five interpretable temporal factors, predicts next-window shard hotness from them, and materializes that prediction as a two-level index binding each predicted hot shard to its storage location and its verification reference. A query probes the temporal hot bucket first and falls back to a complete shard directory otherwise, so prediction accelerates localization before data reconstruction while Merkle-style commitments keep every accepted answer auditable. Prediction is thus an optimization and never a correctness dependency. Experiments offer evidence that \\textsc{TS-HotIndex} lowers query latency by 18.2\\% and raises throughput by 22.3\\% over a static authenticated index, and lowers latency by 21.1\\% under hotspot migration, while shipping a 412-byte proof against the static index's 448 bytes.",
+    "published_date": "2026-12-29T08:56:56Z",
+    "updated_date": "2026-12-29T08:56:56Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.46232v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.46232v1",
+    "source": "arxiv",
+    "score": 0.22254718840122223,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：Blockchain systems provide tamper-evident data management, and their historical data are queried repeatedly for verification, analytics, provenance tracking, and compliance auditing. Every such query leaves a trace, so the accesses to each shard constitute a time series。",
+    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.46375",
+    "title": "HotBC: A Data Hotness-Aware Blockchain Storage Mechanism through Off-Chain Offloading",
+    "authors": [
+      "Chenchen Yan",
+      "Zhongming Yao",
+      "Zhiqiong Wang",
+      "Kun Hao",
+      "Yusen Mao",
+      "Yushuai Li",
+      "Tianyi Li",
+      "Junchang Xin"
+    ],
+    "abstract": "Blockchain provides data security, transparency, and immutability through the synergy of decentralized ledgers, consensus protocols, and cryptographic primitives. However, the full-replication strategy incurs high storage overhead. Erasure coding-based sharding mitigates this issue by distributing encoded data across nodes; however, such approaches still face two key challenges: (i) heavy decoding computation at nodes and (ii) inefficient access to sequential data due to lack of hotness-aware scheduling. To address these, we propose HotBC, a data hotness-aware blockchain storage mechanism that leverages off-chain offloading for high throughput and low latency. HotBC partitions data on-chain while offloading decoding and verification off-chain, reducing storage pressure and retrieval latency while ensuring data integrity. Moreover, it introduces a hotness-aware shard mechanism to manage shard replication and placement. Experimental results demonstrate that HotBC outperforms state-of-the-art methods in read/write latency, throughput, and storage efficiency.",
+    "published_date": "2026-12-29T10:46:47Z",
+    "updated_date": "2026-12-29T10:46:47Z",
+    "categories": [
+      "cs.DB",
+      "cs.CR"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.46375v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.46375v1",
+    "source": "arxiv",
+    "score": 0.19061443209648132,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究延迟优化、吞吐量相关技术。\n\n核心内容：Blockchain provides data security, transparency, and immutability through the synergy of decentralized ledgers, consensus protocols, and cryptographic primitives. However, the full-replication strategy incurs high storage overhead。",
+    "takeaway": "本文聚焦延迟优化、吞吐量，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.41886",
+    "title": "TrajDC: Efficient Trajectory Similarity Learning with Length-Adaptive Dataset Condensation",
+    "authors": [
+      "Yupu Zhang",
+      "Liwei Deng",
+      "Hao Miao",
+      "Ximu Zeng",
+      "Yan Zhao",
+      "Kai Zheng"
+    ],
+    "abstract": "Trajectory similarity computation is a fundamental task in trajectory analytics. Learning-based similarity models are effective in practice, yet training them on large trajectory datasets can be costly, especially when models must be retrained under different settings (e.g., architectures or distance measures). Dataset condensation offers a promising way to replace the original training set with a compact synthetic one, but existing condensation methods are not well suited for trajectory data due to its variable lengths and the need for domain-specific, non-differentiable augmentations. In this paper, we study trajectory dataset condensation for similarity learning and propose \\textbf{TrajDC}. TrajDC synthesizes a small set of trajectories optimized to support similarity learning. It treats trajectory length as an optimizable property so that synthetic trajectories can adapt their lengths in a task-driven manner, and it incorporates non-differentiable trajectory augmentations through a contrastive objective that does not require gradients to backpropagate through augmentation operations. To further stabilize optimization under variable-length synthetic trajectories and provide explicit control over the length characteristics of the condensed trajectory dataset, TrajDC introduces a length-constrained parameter matching objective that explicitly couples length control with parameter matching during condensation. Extensive experiments on real-world datasets show that models trained on the condensed datasets substantially outperform existing condensation baselines and narrow the gap to full-data training while using significantly fewer training trajectories.",
+    "published_date": "2026-12-25T07:38:28Z",
+    "updated_date": "2026-12-25T07:38:28Z",
+    "categories": [
+      "cs.DB",
+      "cs.LG"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.41886v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.41886v1",
+    "source": "arxiv",
+    "score": 0.13962027430534363,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Trajectory similarity computation is a fundamental task in trajectory analytics. Learning-based similarity models are effective in practice, yet training them on large trajectory datasets can be costly, especially when models must be retrained under different settings (e.g., architectures or distanc...。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.43986",
+    "title": "Miqro: Mid-Query Re-Optimization of LLM Semantic Filters over Shared Oracle Labels",
+    "authors": [
+      "Kyoungmin Kim",
+      "Eunjae Jung",
+      "Martin Catheland",
+      "Elif Balcioglu",
+      "Zhengle Wang",
+      "Chunwei Liu",
+      "Anastasia Ailamaki"
+    ],
+    "abstract": "A semantic filter returns the documents of a corpus that satisfy a natural-language predicate. Calling a large language model (LLM) on every document gives the answer the user wants but is costly. Existing methods therefore answer most documents with a proxy, a cheaper component that answers in the LLM's place -- a vote over document clusters, a pre-built relevance model, or a model trained for the query -- and call the LLM only on the rest, subject to an accuracy target. Each method fixes one kind of proxy before the run and labels its own sample of documents with the LLM for that proxy. We present Miqro, a semantic filter that combines the three kinds of proxy in one plan and rests on two rules. First, a label is bought from the LLM once and serves every proxy that may answer the labeled document, and a score computed for one proxy becomes an input of the next. Second, a step, such as buying more labels or running another proxy, is taken only if its predicted end-to-end cost is lower than the known cost of stopping now. When the plan stops, the cluster proxy answers only the set of clusters that leaves the fewest documents for the LLM. On six corpora of 10K to 100K documents at a 90% accuracy target, Miqro is 1.4-2.4x faster end to end than the best baseline on each corpus and faster than the fastest baseline on 14 to 16 of the 20 queries of each corpus. It meets the target on 118 of 120 queries, against 117 to 120 for the baselines, one of which has a statistical guarantee (117).",
+    "published_date": "2026-12-27T21:51:51Z",
+    "updated_date": "2026-12-27T21:51:51Z",
+    "categories": [
+      "cs.DB",
+      "cs.AI"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.43986v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.43986v1",
+    "source": "arxiv",
+    "score": 0.1320783495903015,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：A semantic filter returns the documents of a corpus that satisfy a natural-language predicate. Calling a large language model (LLM) on every document gives the answer the user wants but is costly。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.46011",
+    "title": "Meaningful Probabilistic Data Deletion Under Dependencies",
+    "authors": [
+      "Vishal Chakraborty",
+      "Youri Kaminsky",
+      "Sharad Mehrotra",
+      "Felix Naumann",
+      "Sarvesh Pandey",
+      "Arnav Abhijit Dhariya"
+    ],
+    "abstract": "Deleting a sensitive value does not prevent its re-inference from retained data through dependencies. Blocking this leakage often requires additional deletions. Recent work formalizes a guarantee we call Semantic Erasure Against Leakage (Seal): the adversary's belief in the deleted value must not exceed its prior based on background knowledge alone. Enforcing Seal can cause substantial over-deletion, suppressing data that raises belief only slightly above the prior. We study Differential Seal (Diff-Seal), a relaxation that bounds this increase by a user-chosen multiplicative factor. The adversary observes both the retained data and the deletion pattern, i.e., which cells were deleted. The bound holds for any adversary whose inferences rely on background knowledge and known dependencies. We model exact and approximate dependencies as weighted rules and bound the inferences they support from retained data. We separately control leakage from the deletion pattern through masking privacy, a guarantee in the style of differential privacy. We prove how these bounds compose, develop two mechanisms satisfying Diff-Seal, and establish limits on how much any mechanism satisfying masking privacy can adapt its mask to the deleted value. On seven datasets, capping belief at 1.25 times the baseline prior avoids 33% to 65% of the auxiliary deletions made by a minimal Seal mask.",
+    "published_date": "2026-12-29T06:12:09Z",
+    "updated_date": "2026-12-29T06:12:09Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.46011v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.46011v1",
+    "source": "arxiv",
+    "score": 0.06315888464450836,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Deleting a sensitive value does not prevent its re-inference from retained data through dependencies. Blocking this leakage often requires additional deletions。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  },
+  {
+    "id": "2612.45051",
+    "title": "Missing Value Imputation for Sensor Data Streams on Resource-constrained Devices (Extended Version)",
+    "authors": [
+      "Xiao Li",
+      "Huan Li",
+      "Varun Pandey",
+      "Hua Lu",
+      "Christian S. Jensen",
+      "Tiantian Liu",
+      "Volker Markl"
+    ],
+    "abstract": "Sensor data streams in the Internet of Things (IoT) often encounter missing values due to factors such as sensor instability and transmission failures, which degrade the performance of downstream applications. Meanwhile, many IoT applications are deployed at the edge of the network, where only limited computing resources are available. In such settings, existing imputation methods are infeasible as they demand affluent computing resources. To address this gap, we propose a lightweight imputation framework that exploits the homophily among data instances in a stream to impute their missing values with constant time and space complexities. Initially, we retrospect into the history of a data stream and create a temporal neighbor graph (TNG) to capture the homophily among temporally neighboring data instances. Exploiting this homophily, we propose a temporal feature propagation algorithm with a provably optimal history window. The algorithm maintains a small window over the stream and can provably achieve the same imputation accuracy as when storing and using the entire stream. Moreover, we propose a strategy to dynamically decide the TNG's retrospect length to further enhance the imputation accuracy. Extensive experiments on a typical edge device with multiple real streaming datasets show that our proposals clearly outperform the state-of-the-art imputation methods, incurring at least one order of magnitude lower time and energy costs while achieving higher imputation accuracy.",
+    "published_date": "2026-12-28T15:53:57Z",
+    "updated_date": "2026-12-29T09:01:42Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.45051v2",
+    "arxiv_url": "https://arxiv.org/abs/2612.45051v2",
+    "source": "arxiv",
+    "score": 0.04805656522512436,
+    "reasons": [
+      "与硬件架构或数据系统相关"
+    ],
+    "abstract_cn": "本文研究网络相关技术。\n\n核心内容：Sensor data streams in the Internet of Things (IoT) often encounter missing values due to factors such as sensor instability and transmission failures, which degrade the performance of downstream applications. Meanwhile, many IoT applications are deployed at the edge of the network, where only limit...。",
+    "takeaway": "本文聚焦网络，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 针对特定场景提出优化方案"
+  }
+]
