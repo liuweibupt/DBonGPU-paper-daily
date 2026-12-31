@@ -1,0 +1,86 @@
+[
+  {
+    "id": "2612.47759",
+    "title": "SQLAct: SQL as the Action Space for Web Agents",
+    "authors": [
+      "Renjie Liu",
+      "Jinkun Lin",
+      "Ding Ding",
+      "Zhuohan Gu",
+      "Jinyang Li",
+      "Michael Cafarella",
+      "Samuel Madden"
+    ],
+    "abstract": "LLM-based web agents carry out user tasks on websites through UI actions, code, site-specific tools, or compiled programs. However, none of these action spaces is both expressive, i.e., able to express almost any task that a website supports, and succinct, i.e., the intent of a task easily maps onto a short sequence of actions. As a result, existing agents either yield long trajectories or fail to express unseen tasks, leading to low success rates, high latency, and high cost. Our key insight is that many websites are backed by databases, so the tasks on them are representable as SQL statements. Based on this insight, we present SQLAct, a web agent paradigm whose action space is SQL. SQLAct models a website as virtual web tables through a table spec, which binds SQL operations to the actions of the website and is generated automatically by a builder agent, once for each website. At run time, the agent works in a loop whose only action is a SQL statement, and a web SQL engine executes each statement on the live website with query optimizations such as predicate pushdown, order pushdown, and incremental replay. On all 1,344 tasks of WebArena and WebChoreArena with 5 LLMs, SQLAct forms a new Pareto frontier of success rate, cost, and latency. With each model, it achieves the highest success rate on both benchmarks. Overall, SQLAct beats the strongest baselines in success rate by up to 5.2 percentage points while running 2.5x to 3x faster at as little as 1/5 of the cost. The source code is available at https://github.com/Liu-rj/SQLAct.",
+    "published_date": "2026-12-30T05:02:53Z",
+    "updated_date": "2026-12-30T05:02:53Z",
+    "categories": [
+      "cs.AI",
+      "cs.DB"
+    ],
+    "primary_category": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2612.47759v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.47759v1",
+    "source": "arxiv",
+    "score": 0.3219164752960205,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究查询优化、延迟优化相关技术。\n\n核心内容：LLM-based web agents carry out user tasks on websites through UI actions, code, site-specific tools, or compiled programs. However, none of these action spaces is both expressive, i.e., able to express almost any task that a website supports, and succinct, i.e., the intent of a task easily maps onto...。",
+    "takeaway": "本文聚焦查询优化、延迟优化，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.47733",
+    "title": "From Next Steps to Destinations: Anticipating Analytical Interest in Exploratory Data Analysis",
+    "authors": [
+      "David Adams",
+      "Nir Lipovetzky",
+      "Renata Borovica-Gajic"
+    ],
+    "abstract": "Exploratory data analysis (EDA) is rarely aimless. Analysts usually have a goal in mind, even when they do not know exactly what it is. Yet the systems that assist EDA mostly predict an analyst's next step: the next query, action, or chart. Alternatively, they ask the analyst to label what they want. We argue that database systems should instead anticipate where an investigation is heading: its destination, the pattern, exception, or set of entities the exploration is converging on. Anticipating destinations requires four shifts in how systems support EDA. Interest should be inferred implicitly from exploration rather than elicited through feedback. Inference should be conditioned on the whole trajectory rather than the current step. Systems should recognise that analytical interest takes several forms. Finally, they should be evaluated with reproducible benchmarks that plant destinations of known kinds and measure how early each is recovered. We describe such a benchmark and use it to examine Multi-Dimensional Interestingness (MDI), a scorer that is agnostic to the query language, alongside simple history-based baselines. On controlled trajectories, history-conditioned scorers recognise a destination's context as soon as a query reveals it. They recover structural and distributional patterns within about a step of the evidence that distinguishes them. The benchmark also exposes what remains hard: compositional patterns, destinations that share a context with a competitor, and detours. We close with a research agenda on interfaces that act on predicted destinations and on studies that test whether doing so accelerates EDA.",
+    "published_date": "2026-12-30T04:30:54Z",
+    "updated_date": "2026-12-30T04:30:54Z",
+    "categories": [
+      "cs.DB"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.47733v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.47733v1",
+    "source": "arxiv",
+    "score": 0.252145870923996,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究数据库系统相关技术。\n\n核心内容：Exploratory data analysis (EDA) is rarely aimless. Analysts usually have a goal in mind, even when they do not know exactly what it is。",
+    "takeaway": "本文聚焦数据库系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程"
+  },
+  {
+    "id": "2612.47525",
+    "title": "Independent Overlap-Aware Sampling on Interval Data",
+    "authors": [
+      "Kaijie Zhang",
+      "Junhao Gan",
+      "Shangqi Lu"
+    ],
+    "abstract": "Given a query interval $q$, an overlap reporting query returns all data intervals that intersect $q$. Such queries arise naturally in temporal, uncertain, and interval-valued data. However, the output size, i.e., the number of intervals intersecting $q$, can be very large. Independent sampling offers an alternative that returns a small representative sample of the overlap answer. Existing interval samplers use sampling probabilities determined solely by query-independent weights, and thus cannot distinguish intervals by how much they overlap $q$. We introduce independent overlap-aware sampling (IOAS), which draws independent samples from the overlapping intervals, returning each interval $I$ with probability proportional to $w(I,q)=α(I)+β(I)|I\\cap q|$. Here, $α(I)$ and $β(I)$ are nonnegative parameters of $I$: $α(I)$ contributes a query-independent term, and $β(I)$ scales the overlap length $|I\\cap q|$. As the weight $w(I,q)$ depends on the query $q$ and is known only when the query arrives, directly applying existing weighted samplers would require enumerating the overlap answer before sampling.\n  We develop static and fully dynamic indexes that support this query-dependent sampling without enumerating the overlap answer. For a set of $n$ data intervals, our static index uses $O(n)$ space and returns $t$ samples in $O(\\log^2 n+t)$ time, independent of the answer size; a practical variant, which we implement, takes $O(\\log^2 n+t\\log\\log n)$ time. Our fully dynamic index uses $O(n)$ space, supports interval insertions and deletions, and answers queries in $O(\\log^2 n+t\\log n)$ time. Experiments on five real-world datasets show that our indexes often reduce query time by an order of magnitude or more in both static and fully dynamic settings, with construction time, memory usage, and update time comparable to those of state-of-the-art overlap reporting indexes.",
+    "published_date": "2026-12-30T00:46:52Z",
+    "updated_date": "2026-12-30T00:46:52Z",
+    "categories": [
+      "cs.DB",
+      "cs.DS"
+    ],
+    "primary_category": "cs.DB",
+    "pdf_url": "https://arxiv.org/pdf/2612.47525v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.47525v1",
+    "source": "arxiv",
+    "score": 0.10327901691198349,
+    "reasons": [
+      "与数据库系统和查询处理相关"
+    ],
+    "abstract_cn": "本文研究硬件架构或数据系统相关技术。\n\n核心内容：Given a query interval $q$, an overlap reporting query returns all data intervals that intersect $q$. Such queries arise naturally in temporal, uncertain, and interval-valued data。",
+    "takeaway": "本文聚焦硬件架构或数据系统，涉及相关技术领域，对理解系统整体架构有参考意义。",
+    "innovation": "1. 优化查询处理流程；2. 改进内存管理策略"
+  }
+]

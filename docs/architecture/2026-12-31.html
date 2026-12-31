@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2026-12-31</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2026-12-31</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2026-12-31" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 38 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2026-12-31.html" aria-current="page">2026-12-31</a></li>
+<li><a href="2026-12-30.html">2026-12-30</a></li>
+<li><a href="2026-12-29.html">2026-12-29</a></li>
+<li><a href="2026-12-28.html">2026-12-28</a></li>
+<li><a href="2026-12-27.html">2026-12-27</a></li>
+<li><a href="2026-12-26.html">2026-12-26</a></li>
+<li><a href="2026-12-25.html">2026-12-25</a></li>
+<li><a href="2026-12-24.html">2026-12-24</a></li>
+<li><a href="2026-12-23.html">2026-12-23</a></li>
+<li><a href="2026-12-22.html">2026-12-22</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-21.html">2026-12-21</a></li><li><a href="2026-12-20.html">2026-12-20</a></li><li><a href="2026-12-19.html">2026-12-19</a></li><li><a href="2026-12-18.html">2026-12-18</a></li><li><a href="2026-12-17.html">2026-12-17</a></li><li><a href="2026-12-16.html">2026-12-16</a></li><li><a href="2026-12-15.html">2026-12-15</a></li><li><a href="2026-12-14.html">2026-12-14</a></li><li><a href="2026-12-13.html">2026-12-13</a></li><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48998v1" target="_blank" rel="noopener">In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase Operations</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">S. M. Mahbub Uddin Ahmed</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>部署在微控制器上的神经网络往往需要更新,以保持对新用户和新类的准确性. 然而,一个在NOR闪存中的程序操作只能清除比特,而设置比特则需要一个完整的4KB块被擦除. 安装一个再训练的网络通常意味着去除上一个版本的几乎每个块. 在本文中,我们提出InPlace,即一种训练方法,即服务器知道存储在设备上的字节,并将训练限制在通过清除位数可以达到的重量值上. 每次更新时,最多10%的权重会改变. 此外,还重新训练了一小组辅助参数,并将其写成空白闪存. 我们用22,848至277,920权重在网络模拟中评价InPlace,并重播早期所有方法的数据. 无需去除重量块,尽管辅助参数仍需要偶尔在单独的区域去除. 在最大的网络上,连续17次更新中最后5次的平均准确度与不受限制的完全更新的精确度相差-0.07个百分点(95%的置信间隔-0.21至+0.06). 【该句原文】On the smaller networks, InPlace is 0.8 to 1.1 points less accurate. 一个没有重量的替代品会抹去一个自由训练的更新,以达到可达到的值,然后重排辅助参数. 在迄今看到的所有数据上,它与InPlace最多0.5点不同。 如果所有重量都可能改变,其下载量将增加9%至49%。 在一个ESP32上,安装器从889个不完全的书写中恢复,244个不完全的擦除和反复的断电,没有不正确的模型. 在24个更新之后,从更新的闪存中执行了一个拥有52,608个重的数位识别网络. 所有2,880个预测都与服务器的预测相符,并且解码重量使推理时间增加了7%. 不重播,InPlace的准确性就落后于50多个更新的完整更新.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes. However, a program operation in NOR flash can only clear bits, whereas setting a bit requires a complete 4 KB block to be erased. Installing a retrained network usually means erasing almost every block of the previous version. In this paper, we propose InPlace, a training method in which the server knows the bytes stored on the device and restricts training to weight values that can be reached by clearing bits. At most 10% of the weights change per update. In addition, a small set of auxiliary parameters is retrained and written to blank flash. We evaluate InPlace in simulation on networks with 22,848 to 277,920 weights, with replay of earlier data for all methods. No weight block has to be erased, although the auxiliary parameters still require an occasional erase in a separate area. On the largest network, the mean accuracy over the last 5 of 17 successive updates differs from that of an unconstrained full update by -0.07 percentage points (95% confidence interval -0.21 to +0.06). On the smaller networks, InPlace is 0.8 to 1.1 points less accurate. An alternative without weight erases rounds a freely trained update to reachable values and then retrains the auxiliary parameters. On all data seen so far, it differs from InPlace by at most 0.5 points. Its download is 9% to 49% larger if all weights may change. On an ESP32, the installer recovered from 889 incomplete writes, 244 incomplete erases and repeated power loss without an incorrect model. After each of 24 updates, a digit recognition network with 52,608 weights was executed from the updated flash. All 2,880 predictions matched those of the server, and decoding the weights increased the inference time by 7%. Without replay, the accuracy of InPlace falls behind that of the full update over 50 updates.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>所有2,880个预测都与服务器的预测相符,并且解码重量使推理时间增加了7%.</dd></div><div><dt>创新点</dt><dd>1. 在本文中,我们提出InPlace,即一种训练方法,即服务器知道存储在设备上的字节,并将训练限制在通过清除位数可以达到的重量值上.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48998v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48998v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48893v1" target="_blank" rel="noopener">EvolveHLS: Evolving HLS Algorithms with LLMs Across Design Families</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Qihang Wu, Atmadip Dey, Nicolas Bohm Agostini, Ankur M Limaye 等 8 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>高级综合(HLS)编译器执行分配,调度,并装订固定的,人文的heuristics. 超参数调制会调整每个设计中这些heuristic的暴露参数. 然而,heuristic的代码保持一刀切,并限制了可以实现的成果质量(QoR). 本文介绍了EvolveHLS,据我们所知,一个HLS编译器的 Heuristics 的寄存器规模演变的第一个框架。 EvolveHLS 使用与蒙特卡洛树搜索(Monte CarloTree Search)的智能体式流来演化开源编译器的heuristic代码和曲调超参数PandA-Bambu,逐级演化. 然后,每个设计都要求自己的进化,这会产生巨大的符号和计算成本。 因此,EvolveHLS引入了一种将演化的算法跨设计转移的方法,并有一次性的离线步骤来构建设计族. 它进化出每个家族的一个设计,并将进化的算法应用于家族的所有设计. 一个隐形设计只从原始编译器的单个运行中分类成一个家族,没有调音,没有进化,也没有符号. 在30个PolyBench基准中,具体设计EvolveHLS将平均加权延迟面积成本比原编译器在每设计39.3小时中减少45.1%。 在相同运行时间11.4小时时,与OpenTuner超参数调试相比,降幅为10.8%. 在隐形设计上,家庭特异性EvolveHLS将平均成本比原编译器降低29.9%,每设计23.3分钟. 这比特定设计进化速度快101x,比OpenTuner快约30x. 拥有所有四个家族代表中最好的,大约比OpenTuner快12x,平均成本较低.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>A high-level synthesis (HLS) compiler performs allocation, scheduling, and binding with fixed, human-written heuristics. Hyperparameter tuning adjusts the exposed parameters of these heuristics for each design. However, the heuristic code stays one-size-fits-all and limits the achievable quality of results (QoR). This paper presents EvolveHLS, to our knowledge the first framework for repository-scale evolution of the heuristics of an HLS compiler. EvolveHLS uses an agentic flow with Monte Carlo Tree Search to evolve the heuristic code and tune hyperparameters of the open-source compiler PandA-Bambu, stage by stage. Each design then requires its own evolution, which incurs a large token and compute cost. EvolveHLS therefore introduces a methodology to transfer evolved algorithms across designs, with a one-time offline step to build design families. It evolves one design of each family and applies the evolved algorithm to all designs of the family. An unseen design is only classified into a family from a single run of the original compiler, with no tuning, no evolution, and no tokens. Across 30 PolyBench benchmarks, design-specific EvolveHLS reduces the mean weighted latency-area cost by 45.1% compared to the original compiler, in 39.3 hours per design. At an equal runtime of 11.4 hours, the reduction is 10.8% compared to OpenTuner hyperparameter tuning. On unseen designs, family-specific EvolveHLS reduces the mean cost by 29.9% compared to the original compiler, in 23.3 minutes per design. This is 101x faster than design-specific evolution and about 30x faster than OpenTuner. With the best of all four family representatives, it is about 12x faster than OpenTuner and has a lower mean cost.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在相同运行时间11.4小时时,与OpenTuner超参数调试相比,降幅为10.8%. 在隐形设计上,家庭特异性EvolveHLS将平均成本比原编译器降低29.9%,每设计23.3分钟.</dd></div><div><dt>创新点</dt><dd>1. 本文介绍了EvolveHLS,据我们所知,一个HLS编译器的 Heuristics 的寄存器规模演变的第一个框架。；2. EvolveHLS 使用与蒙特卡洛树搜索(Monte CarloTree Search)的智能体式流来演化开源编译器的heuristic代码和曲调超参数PandA-Bambu,逐级演化.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48893v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48893v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48608v1" target="_blank" rel="noopener">SPINE: A 3D-Stacked, Private Near-Memory Architecture for On-Robot Multi-Rate VLA Inference</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Weikai Xu, Bohan Li, Yuan Xie</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>双系统视觉语言行动(VLA)政策将慢视语言模式(VLM)配为系统2(S2),快速行动生成器配为系统1(S1). 【该句原文】However, running both in parallel on one GPU incurs severe shared-DRAM bandwidth contention even under compute partitioning, stalling S1 execution and causing deadline misses. 此外,每一次S1呼叫都受内存带宽的约束,并计算为反复流和处理所有重量,仅仅加速S1不能解决S2更新之间的僵硬视觉上下文,因为新图像的每呼叫重算费用昂贵. 为了应对这些挑战,我们提议SPINE,一个3D式的,私人的近模结构,按速率等级划分内存,就像脊髓关闭快速反射循环而不等待大脑. SPINE将S2保留在GPU和它的DRAM上,同时将S1的重量和S2在私人混合保温的3D-stacked DRAM中传递的上下文隔离,并带有专用的高带宽. 同时,它将一个数据流大小的重流矩阵瓦片和矢量单位的引擎整合在逻辑死上,在当地执行全部S1呼叫,以最后期限驱动的多头排程. 此外,还共同设计了低档视觉刷新算法,以更新同一引擎上新相机帧的交接上下文,取消了重复的S2计算. 使用在Jetson AGX Thor上验证的模拟器进行的综合系统评价显示,SPINE通过视觉刷新可提供3.8-7.0x的呼叫率,每次呼叫的能量比基线低3.0-6.9x,同时动态任务的成功率最高可达21.4%,表明它对未来体现的AI基础设施的巨大潜力.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Dual-system vision-language-action (VLA) policies pair a slow vision-language model (VLM) as System 2 (S2) with a fast action generator as System 1 (S1). However, running both in parallel on one GPU incurs severe shared-DRAM bandwidth contention even under compute partitioning, stalling S1 execution and causing deadline misses. Moreover, each S1 call is bound by both memory bandwidth and compute to repeatedly stream and process all weights, and merely accelerating S1 cannot resolve stale visual context between S2 updates due to costly per-call recomputation from new images. To address these challenges, we propose SPINE, a 3D-stacked, private near-memory architecture that partitions memory by rate class, much as the spinal cord closes fast reflex loops without waiting for the brain. SPINE keeps S2 on the GPU and its DRAM, while isolating the weights of S1 and the context handed off by S2 in a private hybrid-bonded 3D-stacked DRAM with dedicated high bandwidth. Meanwhile, it integrates a dataflow-sized engine of weight-streaming matrix tiles and vector units on the logic die, executing entire S1 calls locally with deadline-driven multi-head scheduling. Furthermore, a low-rank visual refresh algorithm is co-designed to update the handed-off context from new camera frames on the same engine, eliminating repeated S2 computation. Comprehensive system evaluation using a simulator validated on Jetson AGX Thor shows that SPINE with visual refresh delivers 3.8-7.0x the call rate at 3.0-6.9x lower energy per call than baselines, along with up to 21.4% higher success rate on dynamic tasks, indicating its great potential for future embodied AI infrastructure.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>使用在Jetson AGX Thor上验证的模拟器进行的综合系统评价显示,SPINE通过视觉刷新可提供3.8-7.0x的呼叫率,每次呼叫的能量比基线低3.0-6.9x,同时动态任务的成功率最高可达21.4%,表明它对未来体现的AI基础设施的巨大潜力.</dd></div><div><dt>创新点</dt><dd>1. 为了应对这些挑战,我们提议SPINE,一个3D式的,私人的近模结构,按速率等级划分内存,就像脊髓关闭快速反射循环而不等待大脑.；2. 此外,还共同设计了低档视觉刷新算法,以更新同一引擎上新相机帧的交接上下文,取消了重复的S2计算.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48608v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48608v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48570v1" target="_blank" rel="noopener">$μ$Sense: Towards Near-Zero-Power Sensor Networks</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span> <span class="tag">cs.NI</span></div>
+            <p class="paper-authors">Fengyuan Zhu, Mingchen Wang, Jianyu Luo, Linling Zhong 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>近零功率IoT的核心目标是将设备的功率消耗降低到微瓦级,使传感器标记和其他设备能够运行无电池或具有终身能源自主性. 在过去十年中,通信被认为是主要的动力瓶颈,这一挑战主要通过散射通信加以解决。 在本文中,我们揭示了一个新的、被忽视的瓶颈:自我感知。 与人们通常认为感知本质上是低功率的相反,我们对商业Micro-Electro-Mechanical系统(MEMS)传感器的测量表明,感知 -- -- 特别是数字化和数字界面 -- -- 消耗的电量比通信要大。 我们提出μSense,一种传感器-无线电架构,将一个被动的模拟转录器直接连接到后散射基带. 一个内置的参考状态让接收器校准和数字化的传感器读取. 完整的标记在连续操作中抽取239 μW,比我们仅为HDC1080温度传感器测得的600 μW峰值少60.2%. 在模拟从-100 ?? circC到200 ?? circC的PT1000传感器的板凳测试中,μSense实现了平均绝对温度误差0.25 ?? circC. 在2.4GHz的单独户外试验中,标记传递温度读数超过600米. 我们还以与商业传感器相当的精确度,用光阻器演示环境光感应。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>The core goal of near-zero-power IoT is to reduce device power consumption to the microwatt level, enabling sensor tags and other gadgets to operate battery-free or with lifetime energy autonomy. Over the past decade, communication has been recognized as the primary power bottleneck, a challenge that has been largely addressed through backscatter communication. In this paper, we reveal a new and overlooked bottleneck: sensing itself. Contrary to the common assumption that sensing is inherently low-power, our measurements of commercial Micro-Electro-Mechanical Systems (MEMS) sensors show that sensing -- particularly digitization and digital interfaces -- consumes orders of magnitude more power than communication. We present $μ$Sense, a sensor-radio architecture that connects a passive analog transducer directly to the backscatter baseband. A built-in reference state lets the receiver calibrate and digitize the sensor reading. The complete tag draws 239 $μ$W during continuous operation, 60.2% less than the 600 $μ$W peak we measured for the HDC1080 temperature sensor alone. In a bench test emulating a PT1000 sensor from $-100^\circ$C to $200^\circ$C, $μ$Sense achieves a mean absolute temperature error of $0.25^\circ$C. In a separate outdoor test at 2.4 GHz, the tag transmits temperature readings over 600 m. We also demonstrate ambient light sensing with a photoresistor at an accuracy comparable to that of a commercial sensor.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>完整的标记在连续操作中抽取239 μW,比我们仅为HDC1080温度传感器测得的600 μW峰值少60.2%. 在模拟从-100 ?? circC到200 ?? circC的PT1000传感器的板凳测试中,μSense实现了平均绝对温度误差0.25 ?? circC.</dd></div><div><dt>创新点</dt><dd>1. 我们提出μSense,一种传感器-无线电架构,将一个被动的模拟转录器直接连接到后散射基带.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48570v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48570v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48541v1" target="_blank" rel="noopener">Ariadne: An Efficient Deadlock-Free Temporal RDA with Local Tags and Interleaved Switching</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Xiangyu Kong, Yi Huang, Jianfeng Zhu, Liangwei Li 等 11 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>可重新配置的数据流架构(RDAs)为计算和控制密集型任务提供了一个有吸引力的底板,方法是将计算与通信紧密结合,并通过数据可用性触发执行. 空间RDAs提供高吞吐量,但在没有资源共享的情况下却面临巨大的间接费用;它们经常需要配置交换,当程序规模扩大时,经验利用率崩溃. Timoral RDAs通过多时执行来缓解放置压力,然而许多人依赖于编译器强化的安全性,并且仍然容易受到僵持危险约束FIFOs的束缚,这些束缚使低优先指令和共享的输入渠道饿死,从而积累了部分匹配. 这些安全漏洞最终会限制效率并限制可实现的性能. 我们提出一个安全而高效的时间RDA,保证在资源共享方面实现无僵局的前进进展,同时纳入可扩展标记管理和非屏蔽指令转换。 核心运行时协议将反压优先降级与tag-aware内进录相结合,取消了循环等待和半匹配的摊位. 接收器- 本地标签命名空间将标记空间与程序大小分开, 允许精确匹配、多播和可堆叠的缩放。@info/ plain 多周期业务的安全管道衬线和无阻塞切换方案允许指示在等待完成时发出其发售时间档,并在完成后恢复,从而暴露出精细的货币,并有效地隐藏了长时间的滞纳。 这些机制共同建立了一个实用和高效的RDA架构。 以高度动态触发行为对各种工作负载进行评价,我们的系统维持了高利用率,并提供了高达1.76x执行时间的加速和1.62x perf/W 超过最先进的RDAs,没有观察到僵局。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Reconfigurable dataflow architectures (RDAs) provide an attractive substrate for compute- and control-intensive tasks by tightly coupling computation with communication and triggering execution by data availability. Spatial RDAs deliver high throughput, but suffer from significant overhead without resource sharing; they frequently require configuration swaps and experience utilization collapse when program sizes grow large. Temporal RDAs ease placement pressure via time-multiplexed execution, yet many rely on compiler-enforced safety and remain vulnerable to deadlock hazards--bounded FIFOs that starve low-priority instructions and shared input channels that accumulate partial matches. These safety gaps ultimately cap efficiency and limit attainable performance.
+  We present a safe and highly efficient temporal RDA that guarantees deadlock-free forward progress for resource sharing, while incorporating scalable tag management and non-blocking instruction switching. The core runtime protocol combines priority demotion on backpressure with tag-aware ingress admission, eliminating cyclic waits and half-match stalls. A receiver-local tag namespace bounds the tag space independent of program size, enabling precise matching, multicast, and composable scaling across tiles. A safe pipelining and non-blocking switching scheme for multi-cycle operations allows instructions to yield their issue slots while pending and resume upon completion, exposing fine-grained concurrency and effectively hiding long latencies. Collectively, these mechanisms establish a practical and highly efficient RDA architecture.
+  Evaluated across diverse workloads with highly dynamic trigger behavior, our system sustains high utilization and delivers up to 1.76x execution time speed-up and 1.62x perf/W over state-of-the-art RDAs, with no observed deadlocks.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>多周期业务的安全管道衬线和无阻塞切换方案允许指示在等待完成时发出其发售时间档,并在完成后恢复,从而暴露出精细的货币,并有效地隐藏了长时间的滞纳。</dd></div><div><dt>创新点</dt><dd>1. 我们提出一个安全而高效的时间RDA,保证在资源共享方面实现无僵局的前进进展,同时纳入可扩展标记管理和非屏蔽指令转换。；2. 核心运行时协议将反压优先降级与tag-aware内进录相结合,取消了循环等待和半匹配的摊位.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48541v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48541v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48458v1" target="_blank" rel="noopener">Toward Panel-Scale AI Systems</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span> <span class="tag">cs.ET</span></div>
+            <p class="paper-authors">Jason Miller, Haoxiang Huang, Alex Lozano, Boan Fang 等 21 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>人工智能(AI)模型的快速发展使得培训和服务系统关键计算基础设施. 常规数据中心通过向外扩张、通过带宽不匹配和联网硬件征收基础设施税来满足日益增长的资源需求。 面板规模计算通过向内缩放,将异构组件整合到一个大面板内,为建设更大的计算机提供了不同的路径. 包装方面的进步使独立制造的芯片能够在更大的底物之间组装,而新兴的互联则在更长的距离内维持高带宽的通信. 为了说明如何向内扩展,我们模拟一个系统,将256个加速器多机架集群折叠成一个能够容纳3.2万亿参数的大型语言模型的单一面板。 【该句原文】Compared with the reference multi-rack system, the panel delivers 1.56x memory capacity and 16.0x bisection bandwidth at 44.2% lower power while providing the same peak computational throughput. 我们建议,面板规模计算是一种新的建筑范式,将分布式系统的规模和性能与单一计算机的集成结合起来.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Rapid growth in artificial intelligence (AI) models has made training and serving systems critical computing infrastructure. Conventional datacenters meet growing resource demands by scaling outward, incurring an infrastructure tax through bandwidth mismatches and networking hardware. Panel-scale computing offers a different path to building larger computers by scaling inward, integrating heterogeneous components within a large panel. Advances in packaging let independently manufactured chiplets be assembled across larger substrates, while emerging interconnects sustain high-bandwidth communication over longer distances. To illustrate what scaling inward enables, we model a system folding a 256-accelerator multi-rack cluster into a single panel that can accommodate a large language model of 3.2 trillion parameters. Compared with the reference multi-rack system, the panel delivers 1.56x memory capacity and 16.0x bisection bandwidth at 44.2% lower power while providing the same peak computational throughput. We suggest that panel-scale computing is a new architectural paradigm, combining the scale and performance of distributed systems with the integration of a single computer.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们建议,面板规模计算是一种新的建筑范式,将分布式系统的规模和性能与单一计算机的集成结合起来.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48458v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48458v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48024v1" target="_blank" rel="noopener">SwizzleFFT: Reusable HLS Memory-Partitioning Library for Butterfly Transforms with Linear Layouts</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span> <span class="tag">cs.PL</span></div>
+            <p class="paper-authors">Hongzheng Chen, Niansong Zhang, Zhiru Zhang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>蝴蝶变形在信号处理、机器学习和密码学方面都共享正常的操作-存取模式。 然而,在高层次综合(HLS)中,并行阶段往往需要自定义内存分区和选择逻辑,因为连续写作和斜纹蝴蝶在固定的银行任务下读取冲突. 虽然GPU内核避免了与固定共享内存上的XOR-swizzled布局的类似冲突,但HLS还必须即时化内存库和路由逻辑,其中运行时的银行指数可以阻止调度器识别无冲突的访问. 我们应用线性布局来进行蝴蝶变换,并在SwizzleFFT,一个可重复使用的HLS库中执行. 编译时间等级检查核实,读写模式都使用不同的银行. 对于改变选定的索引比特的对子模式,我们证明银行地址的至少双输入XOR计数,并用对偶XOR地图实现. 恒定的银行指数和有条件的车道互换暴露了平行访问HLS,同时将内存组件与蝴蝶算术分离. 我们通过快速的Fourier变换(FFT),快速的Hadamard变换(FHT),以及数字理论变换(NTT)来展示图书馆的通俗性. 对照专家HLS在Alveo U280上的基线,FFT可达到7.64×更高的吞吐量和4.06×较低的延迟度。 迭代FHT提供最高2.78×更高的吞吐量,计数相同DSP,减少28.9%BRAMs. 就1,024点NTTs而言,溪流的吞吐量最高可达1.20×更高,减少量最高可达40.2%LUTs.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Butterfly transforms share regular operand-access patterns across signal processing, machine learning, and cryptography. In high-level synthesis (HLS), however, parallel stages often require custom memory partitions and selection logic because consecutive writes and strided butterfly reads conflict under fixed bank assignments. While GPU kernels avoid similar conflicts with XOR-swizzled layouts on fixed shared memory, HLS must also instantiate memory banks and routing logic, where runtime bank indices can prevent the scheduler from recognizing conflict-free accesses.
+  We apply linear layouts to butterfly transforms and implement them in SwizzleFFT, a reusable HLS library. Compile-time rank checks verify that both read and write patterns use distinct banks. For pairs of patterns that vary selected index bits, we prove a minimum two-input XOR count for bank addresses and attain it with pairwise XOR maps. Constant bank indices and conditional lane swaps expose parallel accesses to HLS while separating memory components from butterfly arithmetic.
+  We demonstrate the library&#x27;s generality using the fast Fourier transform (FFT), fast Hadamard transform (FHT), and number-theoretic transform (NTT). Against expert HLS baselines on an Alveo U280, FFT achieves up to $7.64\times$ higher throughput and $4.06\times$ lower latency. Iterative FHT provides up to $2.78\times$ higher throughput with the same DSP count and up to 28.9% fewer BRAMs. For 1,024-point NTTs, streaming achieves up to $1.20\times$ higher throughput and up to 40.2% fewer LUTs.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>对照专家HLS在Alveo U280上的基线,FFT可达到7.64×更高的吞吐量和4.06×较低的延迟度。 就1,024点NTTs而言,溪流的吞吐量最高可达1.20×更高,减少量最高可达40.2%LUTs.</dd></div><div><dt>创新点</dt><dd>1. 我们应用线性布局来进行蝴蝶变换,并在SwizzleFFT,一个可重复使用的HLS库中执行.；2. 编译时间等级检查核实,读写模式都使用不同的银行.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48024v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48024v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.48007v1" target="_blank" rel="noopener">Scale as You Need: An Energy-Efficient NPU with Runtime-Scalable Quality Across the Full Datapath</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Arghadip Das, Arnab Raha, Shamik Kundu, Amit Agarwal 等 7 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>AI模型架构和数字格式正在多样化,边缘和客户端平台在神经处理单元(NPUs)上运行这些模型. 降低精度可以节省能量,但模型在它们所能容忍的精度上有所不同,因此NPU必须使其精度可配置. NPU设计主要使乘积(MAC)阵列可配置,但负载和存储单元,比例单位,积分器,以及后处理模块为要求最高的模型设计过大. 这些模块及其在芯片上的内存访问比MAC阵列消耗更多的能量,其精度也决定了输出质量. 因此,每个模块都必须在运行时间、成本低以及应用的质量下降限度内可以配置。 每层设置可以保存更多,但配置空间随后成指数增长,每个配置的损失只有在完整的模型上才能测量. 我们提议QuNPU,一个整体设计的NPU,每个模块在运行时都对其精度进行测算,同时保留一个精确的完全精度模式. 每个模块输入时的低成本逻辑可以清除低序的操作比特或压缩存储的激活. 以更少位存储的激活也使得MAC阵列清除了它们未使用的低序位,几乎不再丢失. 我们进一步提议QTune,它选择每层每个模块的精度,以节省约束内最强的能量. 这一选择使用在一套校准中测得的损失,并在一套测试中经统计认证。 我们把QuNPU整合成一个客户NPU在一个7nm流程设计包中,并在不进行再培训的情况下,对它进行即时处理和图像分类的评价. 由于逻辑面积增加3.8%,QuNPU将过量设计的NPU数据路径能量的5.3%至34.6%节省在0.5%内,将6.3%至35.2%节省在1%内. 在0.5%至5%的边界上,QuNPU比仅配置其MAC阵列的NPU多节省4.3%至26%。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>AI model architectures and number formats are diversifying, and edge and client platforms run these models on neural processing units (NPUs). Reduced precision saves energy, but models differ in the precision they tolerate, so the NPU must make its precision configurable. NPU designs make mainly the multiply-accumulate (MAC) array configurable, but the load and store units, scale unit, accumulator, and post-processing module are over-designed for the most demanding model. These modules and their on-chip memory accesses consume more energy than the MAC array, and their precision also determines the output quality. Every module must therefore be configurable at runtime, at little cost and within the application&#x27;s quality degradation bound. Per-layer settings can save more, but the configuration space then grows exponentially, and each configuration&#x27;s loss is measurable only on the full model. We propose QuNPU, a holistically designed NPU in which every module scales its precision at runtime while retaining an exact mode at full precision. Low-cost logic at each module input clears low-order operand bits or compresses the stored activations. Activations stored with fewer bits also let the MAC array clear their unused low-order bits with almost no further loss. We further propose QTune, which selects the precision of every module on every layer to save the most energy within the bound. This selection uses losses measured on a calibration set and is certified statistically on a test set. We integrate QuNPU into a client NPU in a 7 nm process design kit and evaluate it on prompt processing and image classification without retraining. With 3.8% more logic area, QuNPU saves 5.3% to 34.6% of the over-designed NPU&#x27;s datapath energy within a 0.5% bound and 6.3% to 35.2% within a 1% bound. At bounds of 0.5% to 5%, QuNPU saves 4.3% to 26% more than an NPU that configures only its MAC array.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们提议QuNPU,一个整体设计的NPU,每个模块在运行时都对其精度进行测算,同时保留一个精确的完全精度模式.；2. 我们进一步提议QTune,它选择每层每个模块的精度,以节省约束内最强的能量.；3. 我们把QuNPU整合成一个客户NPU在一个7nm流程设计包中,并在不进行再培训的情况下,对它进行即时处理和图像分类的评价.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.48007v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.48007v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.47645v1" target="_blank" rel="noopener">A Full-Duplex USB 3.2 Gen $2\times 1$ Device Controller Using a Kintex-7 GTX Transceiver</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Zhe Ning, Yunhua Sun</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>我们在28纳米的Kintex-7 XC7K410T FPGA上安装了一个USB 3.2 Gen 2×1设备控制器. 单一的芯片GTX收发机提供10Gbit/s的链接,没有外部的USB物理层收发机(PHY). 【该句原文】To our knowledge, this is the first report of full-duplex USB 3.2 Gen 2× 1 bulk throughput measured on a Kintex-7 FPGA using its integrated GTX as the USB PHY. 链路层保留了每包的复制件进行回放,允许回转应用程序重用4 KiB载荷缓冲器. 由于主机同时读写,每个方向的平均有效载荷率在一次运行中为881.51 MB/s,而在另一次运行中为880.70 MB/s. 主机在128 GiB 稳态回读中检测到没有不匹配. 假设有共同概率的独立错误,返回有效载荷剩余位误率的单侧95%的上置限为2.72×10×12}.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>We implemented a USB 3.2 Gen $2\times 1$ device controller on a 28 nm Kintex-7 XC7K410T FPGA. A single on-chip GTX transceiver provides a 10 Gbit/s link without an external USB physical-layer transceiver (PHY). To our knowledge, this is the first report of full-duplex USB 3.2 Gen $2\times 1$ bulk throughput measured on a Kintex-7 FPGA using its integrated GTX as the USB PHY. The link layer retains a copy of each packet for replay, allowing the loopback application to reuse a 4 KiB on-chip payload buffer. With simultaneous host reads and writes, the mean payload rate per direction was 881.51 MB/s in one run and 880.70 MB/s in the other. The host detected no mismatches in 128 GiB of steady-state readback. Assuming independent errors with a common probability, the one-sided $95\%$ upper confidence limit on the residual bit error rate of the returned payload is $2.72 \times 10^{-12}$.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们在28纳米的Kintex-7 XC7K410T FPGA上安装了一个USB 3.2 Gen 2×1设备控制器.；2. 【该句原文】To our knowledge, this is the first report of full-duplex USB 3.2 Gen 2× 1 bulk throughput measured on a Kintex-7 FPGA using its integrated GTX as the USB PHY.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.47645v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.47645v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.47642v1" target="_blank" rel="noopener">NeoNTT: Unifying Spatial and NTT-Based Convolution for Quantized CNNs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-30</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Xi Chen, Yishuo Meng, Jianfei Wang, Chen Yang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>空间演化一般适合指向和深度的地层,而变换则可以减少密集多通道地层的乘法. 许多转录神经网络(CNNs)混合了这些层,因此独立的引擎在逐层执行时留下一个倍数阵列闲置. 我们在两个领域共享一个乘数阵列的量化CNNs。 单模数理论变换(NTT)可以避免四舍五入的错误,但不同的金额可以共用一个残留物. 变形大小,扭矩因子,和乘积宽度指导模组选择. 捆绑的点产品和反式NTT残渣为准确回收提供了充分的条件。 当静态分析无定论时,硬件检查范围,如果检查失败,则在空间上重新计算层. 我们的可编程加速器NeoNTT将产品包装与可操作的拆分配合,用于模块化乘法,以共享乘数和级联累积器. 每个数字信号处理(DSP)切片有一个乘数. 【该句原文】A four-slice processing element performs eight 8-bit integer (INT8) or two 25-bit modular multiply-accumulates per cycle. 一个扩展(EXT)接口支持自定义操作员. 蝴蝶螺旋,较窄的位宽,硬件复用保留了在线过滤器生成器的稳态吞吐量,没有DSPs. 在独立合成中,它使用的检索表比直接设计少69.27%. NeoNTT在Xilinx XC7Z100上使用399 DSPs 于 190 MHz. 一个位流支持17个配置 15 CNNs. 【该句原文】Across eight configurations, hybrid execution achieves a 1.29× geometric mean speedup over all-spatial execution. 端到端的吞吐量分别达到212.61和258.55亿次每秒(GOPS)VGG-16和OpenPose直接等效操作,超过阵列的理论空间峰值194.56GOPS,增加了9.3%和32.9%. 板回读匹配空间 INT8 引用字节换字节 。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Spatial convolution generally suits pointwise and depthwise layers, while transforms can reduce multiplications in dense multichannel layers. Many convolutional neural networks (CNNs) mix these layers, so separate engines leave one multiplier array idle during layer-by-layer execution. We share a multiplier array across both domains in quantized CNNs. A single-modulus number-theoretic transform (NTT) avoids rounding errors, but distinct sums can share a residue. Transform size, twiddle factors, and multiplier widths guide modulus selection. A dot-product bound and the inverse NTT residue give a sufficient condition for exact recovery. When static analysis is inconclusive, hardware checks the range and recomputes the layer spatially if the check fails. Our programmable accelerator NeoNTT aligns product packing with operand splitting for modular multiplication to share multipliers and cascaded accumulators. Each digital signal processing (DSP) slice has one multiplier. A four-slice processing element performs eight 8-bit integer (INT8) or two 25-bit modular multiply-accumulates per cycle. An extension (EXT) interface supports custom operators. Butterfly pruning, narrower bit widths, and hardware reuse preserve the online filter generator&#x27;s steady-state throughput without DSPs. In standalone synthesis, it uses 69.27% fewer lookup tables than a direct design. NeoNTT uses 399 DSPs at 190 MHz on a Xilinx XC7Z100. One bitstream supports 17 configurations of 15 CNNs. Across eight configurations, hybrid execution achieves a $1.29\times$ geometric mean speedup over all-spatial execution. End-to-end throughput reaches 212.61 and 258.55 billion direct-equivalent operations per second (GOPS) on VGG-16 and OpenPose, respectively, exceeding the array&#x27;s theoretical spatial peak of 194.56 GOPS by 9.3% and 32.9%. Board readbacks match the spatial INT8 reference byte-for-byte.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Across eight configurations, hybrid execution achieves a 1.29× geometric mean speedup over all-spatial execution.</dd></div><div><dt>创新点</dt><dd>1. 在独立合成中,它使用的检索表比直接设计少69.27%.；2. NeoNTT在Xilinx XC7Z100上使用399 DSPs 于 190 MHz.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.47642v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.47642v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2026-12-31T15:57+08:00">2026-12-31 15:57</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
