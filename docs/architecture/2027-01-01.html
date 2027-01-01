@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>计算机体系结构论文日报 - 2027-01-01</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #172232;
+            --muted: #516175;
+            --line: #dbe3eb;
+            --accent: #075c68;
+            --tint: #e9f5f3;
+            --panel: #eef6f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--page);
+            font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.architecture {
+            --page: #f8f7fc;
+            --line: #e3deee;
+            --accent: #563a91;
+            --tint: #f1ebfb;
+            --panel: #f4f0fb;
+        }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: .2em; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .page { width: min(1220px, 100% - 64px); margin: 0 auto; }
+        .skip-nav { position: fixed; top: 12px; left: 12px; z-index: 2; transform: translateY(-180%); }
+        .skip-nav:focus { transform: none; background: var(--surface); padding: 6px 12px; }
+        .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+        .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+        .feed-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .feed-nav a { padding: 6px 14px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; }
+        .feed-nav a:not([aria-current]) { color: var(--muted); }
+        .feed-nav a[aria-current] { background: var(--tint); border-color: var(--line); }
+        .github-link { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+        .subnav-wrap { border-top: 1px solid var(--line); }
+        .subnav { display: flex; align-items: center; gap: 1.65rem; }
+        .subnav a { color: var(--muted); white-space: nowrap; padding: 8px 0 7px; border-bottom: 2px solid transparent; font-size: .9rem; }
+        .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+        main { padding: 32px 0 40px; }
+        .intro {
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--panel);
+            display: flex;
+            gap: 18px 36px;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        h1 { font-size: clamp(1.6rem, 3.8vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; }
+        .intro p { color: var(--muted); margin-top: 9px; font-size: .93rem; }
+        .stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 22px; flex-shrink: 0; }
+        .stats dt { color: var(--muted); font-size: .77rem; }
+        .stats dd { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .paper-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+        .paper-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+        .paper-heading { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: start; gap: 9px; }
+        .paper-rank {
+            background: var(--tint);
+            color: var(--accent);
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+            font-size: .77rem;
+            padding: 4px 0;
+            text-align: center;
+        }
+        .paper-title { font-size: 1.12rem; line-height: 1.38; letter-spacing: -.008em; overflow-wrap: anywhere; }
+        .paper-title a { color: var(--ink); }
+        .paper-title a:hover { color: var(--accent); }
+        .paper-meta, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+        .paper-meta:not(:empty) { margin-top: 9px; }
+        .tag, .score-badge {
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 0 6px;
+            line-height: 1.65;
+            font-size: .76rem;
+        }
+        .score-badge { background: var(--tint); color: var(--accent); font-weight: 600; }
+        .paper-authors, .paper-reasons { color: var(--muted); font-size: .82rem; margin-top: 7px; overflow-wrap: anywhere; }
+        .paper-authors:empty { display: none; }
+        .paper-abstract-cn {
+            padding: 10px 12px;
+            background: var(--panel);
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+        .paper-abstract-cn h3, .paper-notes dt { color: var(--accent); font-size: .83rem; font-weight: 700; }
+        .translation-note { color: var(--muted); font-size: .75rem; font-weight: 500; margin-inline-start: .65rem; }
+        .paper-abstract-cn p, .original-abstract p, .paper-notes dd {
+            font-size: .91rem;
+            margin-top: 3px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .original-abstract { margin: 6px 0; }
+        summary { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 600; cursor: pointer; padding: 4px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+        .original-abstract p { border-inline-start: 2px solid var(--line); padding-inline-start: 11px; color: var(--muted); }
+        .paper-notes { margin-top: 10px; display: grid; gap: 8px; }
+        .paper-notes dd { color: var(--ink); }
+        .paper-links:not(:empty) { margin-top: 12px; }
+        .paper-links a { font-size: .83rem; font-weight: 650; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; }
+        .empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); padding: 26px; border-radius: 10px; }
+        footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); padding: 12px 0 26px; border-top: 1px solid var(--line); font-size: .8rem; }
+        @media (max-width: 940px) {
+            .intro { align-items: flex-start; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .paper-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .page { width: calc(100% - 28px); }
+            .masthead { gap: 3px 8px; }
+            .feed-nav { gap: 2px; }
+            .feed-nav a { font-size: .88rem; padding: 5px 6px; }
+            .subnav { gap: 1rem; }
+            main { padding-top: 16px; }
+            .intro { padding: 14px 12px; margin-bottom: 16px; gap: 8px; }
+            h1 { font-size: clamp(1.35rem, 5.8vw, 1.6rem); text-wrap: balance; }
+            .stats { gap: 5px 14px; }
+            .paper-card { padding: 13px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/daily-archive.css">
+    <script src="../assets/daily-archive.js" defer></script>
+</head>
+<body class="architecture">
+    <a class="skip-nav" href="#papers">跳到论文列表</a>
+    <header class="site-header">
+        <div class="page masthead">
+            <nav class="feed-nav" aria-label="选择领域">
+                <a href="../index.html">GPU 数据库</a>
+                <a href="index.html" aria-current="true">计算机体系结构</a>
+            </nav>
+            <a class="github-link" href="https://github.com/liuweibupt/DBonGPU-paper-daily" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="subnav-wrap">
+            <nav class="page subnav" aria-label="计算机体系结构栏目">
+            <a href="index.html" aria-current="page">每日推荐</a>
+            <a href="top100.html">年度 Top 100</a>
+            <a href="classics.html">经典论文</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page" id="main">
+        <section class="intro">
+            <div class="intro-text">
+                <h1>计算机体系结构论文日报</h1>
+                <p>最近 7 天在 arXiv cs.AR 提交的体系结构论文，含交叉分类。按首次提交时间倒序。每期最多 10 篇，跳过已收录的论文。</p>
+            </div>
+            <dl class="stats"><div><dt>收录论文</dt><dd>10</dd></div>
+<div><dt>日报日期</dt><dd>2027-01-01</dd></div></dl>
+        </section>
+        <div class="daily-content">
+            <nav class="daily-archive" aria-labelledby="daily-archive-title" data-current-date="2027-01-01" data-dates-url="archive-dates.json" data-page-size="10">
+            <div class="daily-archive-header">
+                <div>
+                    <h2 id="daily-archive-title">日报归档</h2>
+                    <p class="daily-archive-count">共 39 期</p>
+                </div>
+                <a class="daily-archive-latest" href="index.html">最新日报</a>
+            </div>
+            <button type="button" class="daily-archive-toggle" aria-expanded="true" aria-controls="archive-content" hidden>查看日期</button>
+            <div class="daily-archive-content" id="archive-content">
+                <ul class="daily-archive-dates"><li><a href="2027-01-01.html" aria-current="page">2027-01-01</a></li>
+<li><a href="2026-12-31.html">2026-12-31</a></li>
+<li><a href="2026-12-30.html">2026-12-30</a></li>
+<li><a href="2026-12-29.html">2026-12-29</a></li>
+<li><a href="2026-12-28.html">2026-12-28</a></li>
+<li><a href="2026-12-27.html">2026-12-27</a></li>
+<li><a href="2026-12-26.html">2026-12-26</a></li>
+<li><a href="2026-12-25.html">2026-12-25</a></li>
+<li><a href="2026-12-24.html">2026-12-24</a></li>
+<li><a href="2026-12-23.html">2026-12-23</a></li></ul>
+                <details class="daily-archive-fallback"><summary>更多日期</summary><ul><li><a href="2026-12-22.html">2026-12-22</a></li><li><a href="2026-12-21.html">2026-12-21</a></li><li><a href="2026-12-20.html">2026-12-20</a></li><li><a href="2026-12-19.html">2026-12-19</a></li><li><a href="2026-12-18.html">2026-12-18</a></li><li><a href="2026-12-17.html">2026-12-17</a></li><li><a href="2026-12-16.html">2026-12-16</a></li><li><a href="2026-12-15.html">2026-12-15</a></li><li><a href="2026-12-14.html">2026-12-14</a></li><li><a href="2026-12-13.html">2026-12-13</a></li><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li></ul></details>
+                <div class="daily-archive-pagination" hidden>
+                    <button type="button" data-prev>上一页</button>
+                    <span data-page aria-live="polite"></span>
+                    <button type="button" data-next>下一页</button>
+                </div>
+            </div>
+        </nav>
+            <div class="paper-list daily" id="papers" tabindex="-1">
+            <article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 1 篇">01</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.51023v1" target="_blank" rel="noopener">Zhima Lake: A Configurable Out-of-Order LoongArch Processor Family with SMT for FPGAs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Junfeng Lu</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>一个FPGA原型让研究者可以测量微体系结构的变化的硬件成本,同时测量其对程序执行的影响. 一个宽的乱序核心可以在研究者添加缓存之前消耗大部分设备,内存控制器或第二个核心. 我们介绍Zhima湖,一个四宽乱序32位LoongArch处理器组成的可配置家族. 【该句原文】One SpinalHDL generator produces four configurations, from a single hardware thread to two coherent cores with two-way simultaneous multithreading (SMT). 单线程处理器占用56,461个查询表,包括一个512 KiB L2缓存. 【该句原文】Across ten short integer workloads, its geometric mean throughput per cycle falls between BOOM Medium and Large in both generations tested and exceeds OpenC910 by 9.2%. 将模拟周期计数与处理器唯一的路由时钟相结合,得出预测任务率2.01倍于BOOMv3 Medium. 所有四个配置都在Artix-7 XC7A200T 板上运行Linux,其中8 MiB of SRAM,单行系统为120 MHz,四行系统为80 MHz. 【该句原文】On the latter, four workers running a local CoreMark port under Linux deliver 2.68 times the measured aggregate throughput of one worker on the same hardware.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>An FPGA prototype lets researchers measure the hardware cost of a microarchitectural change alongside its effect on program execution. A wide out-of-order core can consume much of the device before the researcher adds caches, memory controllers or a second core. We present Zhima Lake, a configurable family of four-wide out-of-order 32-bit LoongArch processors. One SpinalHDL generator produces four configurations, from a single hardware thread to two coherent cores with two-way simultaneous multithreading (SMT). The single-thread processor occupies 56,461 lookup tables including a 512 KiB L2 cache. Across ten short integer workloads, its geometric mean throughput per cycle falls between BOOM Medium and Large in both generations tested and exceeds OpenC910 by 9.2%. Combining simulated cycle counts with processor-only routed clocks yields a projected task rate 2.01 times that of BOOM v3 Medium. All four configurations run Linux on an Artix-7 XC7A200T board with 8 MiB of SRAM, at 120 MHz for the single-thread system and 80 MHz for the four-thread system. On the latter, four workers running a local CoreMark port under Linux deliver 2.68 times the measured aggregate throughput of one worker on the same hardware.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们介绍Zhima湖,一个四宽乱序32位LoongArch处理器组成的可配置家族.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.51023v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.51023v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 2 篇">02</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50566v1" target="_blank" rel="noopener">Low-Power GELU-Induced Dynamic Precision for Feed-Forward Networks in Transformers</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Kai-Chieh Hsu, Tian-Sheuan Chang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>feed-forward network(FFNs)在现代变形器中消耗了大量的计算和内存预算,然而为缓解其间接费用而专门设计的动态混合精度技术仍然在很大程度上没有得到充分利用. 有趣的是,在FFNs中常用的平滑激活功能(例如GELU)具有低演化负区域的特点,这些负区域在本质上可以容忍较大的量化错误. 我们的动态混合精度方案利用这种误差减弱,首先以低精度(INT4)来评价第一个FFN线性层(FFN1),并动态绕过高精度(INT8)计算出该误差衰减区内的部分金额. 此外,我们还将这种混合精度方法扩大到第二线性层(FFN2),将低精度计算应用于小宽输入激活,利用GELU输出的近零浓度。 跨越GPT-2,Phi-1.5,GPT-J,Whisper的广泛实验显示,高精度计算降解率可忽略不计或为零,消除了高达93%(FFN1)和68%(FFN2)的高精度计算. 利用这些硬件优化技术,我们的方法实现了相当高的能效,并减少了高达40%的解码内存访问.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Feed-forward networks (FFNs) consume a massive portion of the computation and memory budget in modern Transformers, yet dynamic mixed-precision techniques tailored to alleviate their overhead remain largely underexplored. Interestingly, the smooth activation functions (e.g., GELU) commonly utilized in FFNs feature low-derivative negative regions that can inherently tolerate larger quantization errors. Exploiting this error attenuation, our dynamic mixed-precision scheme initially evaluates the first FFN linear layer (FFN1) in low precision (INT4), dynamically bypassing high-precision (INT8) computations for partial sums within this error attenuation zone. Furthermore, we extend this mixed-precision approach to the second linear layer (FFN2) by applying low-precision computation to small-magnitude input activations, exploiting the near-zero concentration of GELU outputs. Extensive experiments across GPT-2, Phi-1.5, GPT-J, and Whisper demonstrate the elimination of up to 93% (FFN1) and 68% (FFN2) of high-precision computations with negligible or zero accuracy degradation. Leveraging these hardware optimization techniques, our approach achieves substantial energy efficiency and reduces decoding memory access by up to 40%.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>利用这些硬件优化技术,我们的方法实现了相当高的能效,并减少了高达40%的解码内存访问.</dd></div><div><dt>创新点</dt><dd>1. 此外,我们还将这种混合精度方法扩大到第二线性层(FFN2),将低精度计算应用于小宽输入激活,利用GELU输出的近零浓度。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50566v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50566v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 3 篇">03</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50550v1" target="_blank" rel="noopener">A 60.6 mW 0.386 mm^2 Automatic Speech Recognition Accelerator with K/V Local Token Merging and Phase-Aware Scheduling</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span> <span class="tag">eess.AS</span></div>
+            <p class="paper-authors">Tseng-Jen Li, Tian-Sheuan Chang</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>基于变形器的模型以高精度革命化的自动语音识别(ASR),但其在边缘设备上的部署受到矩阵-乘法工作负载和数据运动的严重制约. 本文通过算法和硬件优化提出了低功率ASR加速器. 【该句原文】The algorithm optimization exploits the sensitivity of Q/K/V inputs to merge tokens within a 16-token local window only on the inputs of the key and value projections (KV-LTM) for workload reduction, while retaining the sensitive inputs of the query projection for better performance. 硬件设计将外部数据访问最小化,采用相感知的排程,在KV-LTM阶段同时安排两个矩阵-倍增引擎,在剩余阶段以管道方式进行,使得没有外部内存访问的引擎之间能够进行中间数据转发. 模型权重的大规模数据运动通过每个引擎的多个计算块之间共享权重来减少,以便空间数据再利用. 16nm工艺的执行消耗60.6mW,在1GHz时钟频率上占据0.386mm^2的核心面积,与软件Whisper-Base模型相比性能损失可忽略不计. 拟议的加速器比以往的核心工作提高了能源效率和面积效率。 在系统层面,包括外部的DRAM访问,加速器实现44.7 us/token和5.87 uJ/token的30s音频窗口,为在受资源限制的边缘设备上实现高效ASR铺平了道路.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Transformer-based models have revolutionized Automatic Speech Recognition (ASR) with high accuracy, but their deployment on edge devices is severely constrained by both the matrix-multiplication workload and data movement. This paper presents a low-power ASR accelerator through algorithm and hardware optimizations. The algorithm optimization exploits the sensitivity of Q/K/V inputs to merge tokens within a 16-token local window only on the inputs of the key and value projections (KV-LTM) for workload reduction, while retaining the sensitive inputs of the query projection for better performance. The hardware design minimizes external data access with phase-aware scheduling to schedule two matrix-multiplication engines in parallel during the KV-LTM phase and in a pipelined manner during the remaining phases, enabling intermediate data forwarding between engines without external memory access. The massive data movement of model weights is reduced by sharing weights among multiple computing blocks in each engine to enable spatial data reuse. The implementation in a 16-nm process consumes 60.6 mW and occupies a core area of 0.386 mm^2 at a 1 GHz clock frequency, with negligible performance loss compared to the software Whisper-Base model. The proposed accelerator achieves higher energy efficiency and area efficiency than previous works at the core level. At the system level, including external DRAM access, the accelerator achieves 44.7 us/token and 5.87 uJ/token for a 30-s audio window, paving the way for efficient ASR on resource-constrained edge devices.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>拟议的加速器比以往的核心工作提高了能源效率和面积效率。 在系统层面,包括外部的DRAM访问,加速器实现44.7 us/token和5.87 uJ/token的30s音频窗口,为在受资源限制的边缘设备上实现高效ASR铺平了道路.</dd></div><div><dt>创新点</dt><dd>1. 本文通过算法和硬件优化提出了低功率ASR加速器.；2. 硬件设计将外部数据访问最小化,采用相感知的排程,在KV-LTM阶段同时安排两个矩阵-倍增引擎,在剩余阶段以管道方式进行,使得没有外部内存访问的引擎之间能够进行中间数据转发.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50550v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50550v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 4 篇">04</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50466v1" target="_blank" rel="noopener">DRAMA++: Reverse-Engineering Asymmetric and Hierarchical DRAM Address Mappings</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.CR</span></div>
+            <p class="paper-authors">Heechul Yun</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>准确的DRAM地址映射对于微体系结构的安全和性能隔离研究至关重要. 然而,像DRAMA这样的基于时间的经典反向工程工具假设干净的内存水平平行,原始的物理地址线性大于GF(2),单一的XOR地图,以及扁平的银行等值-假设通常被现代x86-64(DDR4/DDR5)和ARM64(LPDDR4/LPDDR5]系统所违反. 本文提出DRAMA++(v2.0),通过:(1)L1D缓存套装冲突过滤,(2)自动PCI/MMIO洞和基座抵消正常化(PA至DA),(3)不对称的多区域恢复DIMMs,N-way通道互通,以及非两条边界的功率,以及(4)使用巢GF(2)子空间分解的五级分级恢复(银行,银行集团,排位,子通道,以及内存控制器),系统地消除这些故障模式. 【该句原文】Evaluated across nine ARM64 and x86-64 platforms, DRAMA++ achieves exact recovery of up to 512 banks, 3-way modulo channel interleaving, and complete five-level DDR5 and 8-controller LPDDR5 hierarchies---completing end-to-end in 1.4--17.7s on 16--256-bank systems (196.9s on 512-bank AGX Orin) under zero-flag default settings---outperforming state-of-the-art tools.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Accurate DRAM address mappings are essential for microarchitectural security and performance isolation research. However, classical timing-based reverse-engineering tools such as DRAMA assume clean memory-level parallelism, raw physical-address linearity over GF(2), a single uniform XOR map, and flat bank equivalence---assumptions routinely violated by modern x86-64 (DDR4/DDR5) and ARM64 (LPDDR4/LPDDR5) systems.
+  This paper presents DRAMA++ (v2.0), a cross-architecture reverse-engineering framework that systematically eliminates these failure modes via: (1) L1D cache-set conflict filtering, (2) automatic PCI/MMIO hole and base-offset normalization ($PA$ to $DA$), (3) multi-region recovery for asymmetric DIMMs, $N$-way channel interleaving, and non-power-of-two boundaries, and (4) five-level hierarchy recovery (banks, bank groups, ranks, sub-channels, and memory controllers) using nested GF(2) subspace decomposition.
+  Evaluated across nine ARM64 and x86-64 platforms, DRAMA++ achieves exact recovery of up to 512 banks, 3-way modulo channel interleaving, and complete five-level DDR5 and 8-controller LPDDR5 hierarchies---completing end-to-end in 1.4--17.7s on 16--256-bank systems (196.9s on 512-bank AGX Orin) under zero-flag default settings---outperforming state-of-the-art tools.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Evaluated across nine ARM64 and x86-64 platforms, DRAMA++ achieves exact recovery of up to 512 banks, 3-way modulo channel interleaving, and complete five-level DDR5 and 8-controller LPDDR5 hierarchies---completing end-to-end in 1.4--17.7s on 16--256-bank systems (196.9s on 512-bank AGX Orin) under zero-flag default settings---outperforming state-of-the-art tools.</dd></div><div><dt>创新点</dt><dd>1. 本文提出DRAMA++(v2.0),通过:(1)L1D缓存套装冲突过滤,(2)自动PCI/MMIO洞和基座抵消正常化(PA至DA),(3)不对称的多区域恢复DIMMs,N-way通道互通,以及非两条边界的功率,以及(4)使用巢GF(2)子空间分解的五级分级恢复(银行,银行集团,排位,子通道,以及内存控制器),系统地消除这些故障模式.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50466v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50466v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 5 篇">05</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50342v1" target="_blank" rel="noopener">MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span> <span class="tag">cs.DC</span></div>
+            <p class="paper-authors">Eduardo Fonseca</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>服务于万亿参数Mixture-of-Experts(MoE)模型在统一的模组工作站集群上暴露出尖锐的带宽对精度墙壁. 【该句原文】On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. 【该句原文】Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless conditional entropy floor of 3.6400 bpw, ruling out lossless 2-3 bpw compression, while dual-copy storage overflows host RAM. 我们呈现MXFP4-BP211,一个递进的比特平面布局和注册级的无包装原始,提供每请求2/3/4位精度,0 B 外加 RAM,0 B 外加磁盘,0 外加 CUDA 图表,以及0.52 MiB HBM每模式尺度. 【该句原文】It transposes native OCP E2M1 nibbles into three 64 KiB-page- and 128 B-cache-line-disjoint planes ([hi2 | mid1 | fine1]), unpacked via 5 SWAR ops directly into Blackwell FP4 Tensor Cores (SM103 tcgen05, SM120 mxf4) with warp-level mixed-batch max safety and 0-ULP 4-bit HBM promotion. 横跨n=16个真专家(48个矩阵),平衡(3.04 bpw)将相对的L2误差降低7.3%对独立3位p3-trick-vm(0.215648 vs. 0.232577),同时保持0-ULP4位恢复. 【该句原文】On live silicon (0 spills, 16/16 kernels), fast (2.04 bpw) reaches 1.94x (98.0% cap) on GB300 NVLink-C2C, 1.979x (99.9% cap) on RTX PRO 6000 PCIe Gen5, and 1.40x-1.61x faster than flat MXFP4 from 1,647 GB/s GDDR7 via native mxf4 Tensor Cores. 【该句原文】Deployed on dual GB300 serving 2.78T Kimi-K3.1-Pro (1M KV, 973/973 reqs, 0 errors), MXFP4-BP211 speeds cold 64K prefill by +64.9% (balanced) and +81.0% (fast) over BP211 high (2,747 +- 717 tok/s; peak 5,017 vs. v3.0a flat 4,917 tok/s), cuts cold TTFT 2.07x, and sweeps monotonic decode KLD (T=1: 0.0081 -&gt; 0.0106 -&gt; 0.0243); C=1 cold-prose decode is a wash (59.81 vs. 66.89 tok/s) due to un-fused launch overhead and acceptance sensitivity.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless conditional entropy floor of 3.6400 bpw, ruling out lossless 2-3 bpw compression, while dual-copy storage overflows host RAM.
+  We present MXFP4-BP211, a progressive bit-plane layout and register-level unpack primitive providing per-request 2/3/4-bit precision with 0 B extra RAM, 0 B extra disk, 0 extra CUDA graphs, and 0.52 MiB HBM for per-mode scales. It transposes native OCP E2M1 nibbles into three 64 KiB-page- and 128 B-cache-line-disjoint planes ([hi2 | mid1 | fine1]), unpacked via 5 SWAR ops directly into Blackwell FP4 Tensor Cores (SM103 tcgen05, SM120 mxf4) with warp-level mixed-batch max safety and 0-ULP 4-bit HBM promotion. Across n=16 real experts (48 matrices), balanced (3.04 bpw) lowers relative L2 error by 7.3% vs. standalone 3-bit p3-trick-vm (0.215648 vs. 0.232577) while keeping 0-ULP 4-bit recovery. On live silicon (0 spills, 16/16 kernels), fast (2.04 bpw) reaches 1.94x (98.0% cap) on GB300 NVLink-C2C, 1.979x (99.9% cap) on RTX PRO 6000 PCIe Gen5, and 1.40x-1.61x faster than flat MXFP4 from 1,647 GB/s GDDR7 via native mxf4 Tensor Cores. Deployed on dual GB300 serving 2.78T Kimi-K3.1-Pro (1M KV, 973/973 reqs, 0 errors), MXFP4-BP211 speeds cold 64K prefill by +64.9% (balanced) and +81.0% (fast) over BP211 high (2,747 +- 717 tok/s; peak 5,017 vs. v3.0a flat 4,917 tok/s), cuts cold TTFT 2.07x, and sweeps monotonic decode KLD (T=1: 0.0081 -&gt; 0.0106 -&gt; 0.0243); C=1 cold-prose decode is a wash (59.81 vs. 66.89 tok/s) due to un-fused launch overhead and acceptance sensitivity.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>【该句原文】Deployed on dual GB300 serving 2.78T Kimi-K3.1-Pro (1M KV, 973/973 reqs, 0 errors), MXFP4-BP211 speeds cold 64K prefill by +64.9% (balanced) and +81.0% (fast) over BP211 high (2,747 +- 717 tok/s; peak 5,017 vs. v3.0a flat 4,917 tok/s), cuts cold TTFT 2.07x, and sweeps monotonic decode KLD (T=1: 0.0081 -&gt; 0.0106 -&gt; 0.0243); C=1 cold-prose decode is a wash (59.81 vs. 66.89 tok/s) due to un-fused launch overhead and acceptance sensitivity.</dd></div><div><dt>创新点</dt><dd>1. 我们呈现MXFP4-BP211,一个递进的比特平面布局和注册级的无包装原始,提供每请求2/3/4位精度,0 B 外加 RAM,0 B 外加磁盘,0 外加 CUDA 图表,以及0.52 MiB HBM每模式尺度.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50342v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50342v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 6 篇">06</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50328v1" target="_blank" rel="noopener">EntroMCU: A Hardware-Algorithm Vision for LLM Inference on Microcontrollers</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span></div>
+            <p class="paper-authors">Arnab Sanyal, Sandeep P. Chinchali, Gourav Datta</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>【该句原文】While small LLMs in the range of 100M-500M parameters have enabled on-device inference using edge GPUs, mobile SoCs, and even Pi-class systems, bare-metal microcontroller-based deployment remains open to this day for all models beyond a trivial size. 挑战包括高达1-2MB的芯片SRAM,没有外部DRAM,单位内核,10-100mW的低功率预算,以及一个自动回转的循环导致一个大KV缓存和完整的词汇LM-head matmul每一步. 迄今为止,仅针对经过子-15M参数模型培训的合成儿童故事,公布了LLMs在MCUs上的部署。 在本文中,我们介绍了三个具体的研究领域,从而将Gemma 3(270M)等模型部署到Cortex-M55-class商品芯片上。 本文提出的想法包括一个有Entropy-encod 重量运输的三元GEMM内核,KV-aware SRAM/HyperRAM/Flash的内存管理,以及ExecuTorch中需要的图操作,将棋子组合在一起.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>While small LLMs in the range of 100M-500M parameters have enabled on-device inference using edge GPUs, mobile SoCs, and even Pi-class systems, bare-metal microcontroller-based deployment remains open to this day for all models beyond a trivial size. The challenges include up to 1-2 MB of on-chip SRAM, no external DRAM, single in-order cores, low-power budgets of 10-100 mW, and an autoregressive loop causing a large KV cache and full vocabulary LM-head matmul every step. Deployments of LLMs on MCUs have been published so far only for synthetic children&#x27;s stories trained with sub-15M-parameter models. In this paper we introduce three specific areas of research leading to deployment of models like Gemma 3 (270M) onto Cortex-M55-class commodity chips. The ideas proposed in this paper cover a ternary GEMM kernel with entropy-encoded weight transport, KV-aware memory management of SRAM/HyperRAM/Flash, and the graph manipulations required in ExecuTorch to put the pieces together.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 在本文中,我们介绍了三个具体的研究领域,从而将Gemma 3(270M)等模型部署到Cortex-M55-class商品芯片上。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50328v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50328v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 7 篇">07</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50289v1" target="_blank" rel="noopener">Çevik: A Faster ChampSim with Byte-for-Byte Identical Output</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.PF</span></div>
+            <p class="paper-authors">Oğuz Ergin</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>计算机建筑师评价关于循环级模拟器的新想法,模拟器的速度限制了研究可以覆盖多少程序和配置. 大多数模拟器的制作方式会更快地改变其结果. 另一种方法是更快地运行同一型号. 许多用于此目的的技术是已知的,但模拟器与新模型一起采用,所以它们在相同输出时的贡献是未知的. 本文为ChampSim回答了问题,这是一个广泛使用的乱序处理器的微量驱动模拟器. 我们首先构建了ChampSim的调制版本,包含我们发现的简单改进,并将其作为基线. 然后我们用五个步骤重建模拟器,每一步后测量速度. 我们称结果为Cevik。 它的文字和统计文件的字节与我们所有测试中的原始字节完全相同. 【该句原文】In a sweep of 12 configurations over nine memory-intensive and compute-intensive traces, Çevik is 2.26 times as fast as the tuned baseline on average. 三个步骤给出了大部分收益:一个环缓冲器,用于所有指令,加载和存储队列,这些队列只在需要时才会被搜索,以及睡眠单元. 我们在六条命令中都测量了这三步. 【该句原文】In each of them, the two steps inside the core provide more than half of the saved run time on average over the traces, and sleeping between 22% and 38%. 我们还描述了一个小合同,它允许预置器,替换政策和分支预测器使用有文件记载的接口运行不变.</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Computer architects evaluate new ideas on cycle-level simulators, and the speed of the simulator limits how many programs and configurations a study can cover. Most ways of making a simulator faster change its results. The alternative is to run the same model faster. Many techniques for this purpose are known, but simulators adopt them together with a new model, so their contribution at identical output is not known.
+  This paper answers the question for ChampSim, a widely used trace-driven simulator of out-of-order processors. We first build a tuned version of ChampSim that contains the simple improvements we find, and use it as the baseline. We then rebuild the simulator in five steps and measure the speed after each step. We call the result Çevik. Its text and statistics files are byte-for-byte identical to those of the original in all our tests.
+  In a sweep of 12 configurations over nine memory-intensive and compute-intensive traces, Çevik is 2.26 times as fast as the tuned baseline on average. Three steps give most of the gain: one ring buffer for all instructions, load and store queues that are searched only where needed, and sleeping units. We measure these three steps in all six orders. In each of them, the two steps inside the core provide more than half of the saved run time on average over the traces, and sleeping between 22% and 38%. We also describe a small contract that lets prefetchers, replacement policies and branch predictors that use the documented interfaces run unchanged.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>摘要未明确报告可提取的结论。</dd></div><div><dt>创新点</dt><dd>1. 我们还描述了一个小合同,它允许预置器,替换政策和分支预测器使用有文件记载的接口运行不变.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50289v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50289v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 8 篇">08</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.50180v1" target="_blank" rel="noopener">AQSpike: Efficient FPGA Hardware Generation for Spiking Neural Networks</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span> <span class="tag">cs.LG</span> <span class="tag">hep-ex</span></div>
+            <p class="paper-authors">Chang Sun, Maria Spiropulu, Qibin Liu, Zehuan Zhang 等 9 人</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>螺旋神经网络(SNNs)对FPGAs上的高效和低纬度推理具有吸引力,但其反复出现的动态对数字优化和硬件执行都构成挑战. 量化错误可以改变神经态演化和突起时间,而时间映射则需要平衡耐久性,吞吐量和资源利用. 本作呈现AQSpike,一个开源training-to-FPGA框架,将学到的异构精度与位精确,结构意识RTL生成相连接. AQSpike在反复的状态过渡中,为突触重量和神经元状态学习精致的固定点表示. 编译器支持完全不滚动和时间多复合的同步数据流,通过分布式算术,sparsity-aware LUT6 包装,以及目标-aware ternary-adder聚变,专门进行常数算术. 时间倍增效应乘积(MAC)的实施进一步支持不同的吞吐量要求. 跨越五个基准,完整测试-集 RTL 模拟确认了与量化软件模型的比特精确协议. 在MNIST,AudioMNIST和SHD上,DSP-free设计实现0.17-2 μs 空档,算术优化后将LUT在喷发多层受体堆积中的利用率降低约10-20%,并在所有配置上实现较高的每LUT吞吐量. 在ADC2021上,AQSpike实现了62.5ns的延缓性,84.7%表示AUC,同时使用比之前的SNN执行量减少80%以上LUTs和FFs. 在hls4ml 150P喷气机分类基准上,随着注意的飞跃,AQSpike实现了最先进的82.5%的精确度,使用分布式算术和序列MACs,其执行周期从4到6144个周期不等。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Spiking neural networks (SNNs) are attractive for efficient and low-latency inference on FPGAs, but their recurrent dynamics pose challenges for both numerical optimization and hardware implementation. Quantization errors can alter neuron-state evolution and spike timing, while temporal mapping requires balancing latency, throughput, and resource utilization. This work presents AQSpike, an open-source training-to-FPGA framework that connects learned heterogeneous precision to bit-exact, structure-aware RTL generation. AQSpike learns fine-grained fixed-point representations for synaptic weights and neuron states within recurrent state transitions. The compiler supports fully unrolled and time-multiplexed synchronous dataflow, specializing constant arithmetic through distributed arithmetic, sparsity-aware LUT6 packing, and target-aware ternary-adder fusion. Time-multiplexed multiply-accumulate (MAC) implementations further support different throughput requirements. Across five benchmarks, complete-test-set RTL simulation confirms bit-exact agreement with the quantized software models. On MNIST, AudioMNIST, and SHD, DSP-free designs achieve 0.17-2 $μ$s latency, with arithmetic optimizations reducing LUT utilization by approximately 10-20\% in the spiking multilayer perceptron ablations, and achieve higher throughput per LUT on all configurations. On ADC2021, AQSpike achieves 62.5 ns latency and 84.7\% mean AUC while using over 80\% fewer LUTs and FFs than the prior SNN implementation. On the hls4ml 150P jet classification benchmark, with spiking attention, AQSpike achieves state-of-the-art 82.5\% accuracy, with implementations spanning initiation intervals from 4 to 6144 cycles using distributed arithmetic and serial MACs.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>在ADC2021上,AQSpike实现了62.5ns的延缓性,84.7%表示AUC,同时使用比之前的SNN执行量减少80%以上LUTs和FFs. 在hls4ml 150P喷气机分类基准上,随着注意的飞跃,AQSpike实现了最先进的82.5%的精确度,使用分布式算术和序列MACs,其执行周期从4到6144个周期不等。</dd></div><div><dt>创新点</dt><dd>1. 本作呈现AQSpike,一个开源training-to-FPGA框架,将学到的异构精度与位精确,结构意识RTL生成相连接.</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.50180v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.50180v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 9 篇">09</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.49946v1" target="_blank" rel="noopener">Cyclith: Importing SystemVerilog RTL into Rocq with Certified Bit-Precise Cycle Semantics</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Juxin Niu, Yuxin Du, Zhe Jiang, Nan Guan</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>对SystemVerilogRTL在证明助理中的基本核实需要一种既适合推理推理又忠实于事件驱动的排程语义的正式模型. 从RTL到证明助理的现有翻译者要么将行为降低到未验证的合成工具,要么将未经验证的发射器,或者将输入限制在狭窄的Verilog子集中. 我们提出\cycleth,一个开源工具,通过将SystemVerilog的同步双态子集转换为内核认证的,比特精确的周期级过渡系统,来弥补这一缺口. 通过在Rocq的内核语义后端通过打字的中间代表来解析语义静态细化,\cyclth支持现代的,现成的SystemVerilog设计,同时认证等效为正式的IEEE排程语义. 此外,循环还引入了模块化核查和外部IP组成的选择性平整方法。 我们的评价显示,\cyclath在维持明确划定的可信计算基础的同时,实现了比现有工具高得多的自动化翻译覆盖。\cyclath可在https://github.com/niujuxin/Cyclith-Rocq上查阅。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>Foundational verification of SystemVerilog RTL in a proof assistant requires a formal model that is both amenable to deductive reasoning and faithful to event-driven scheduling semantics. Existing translators from RTL to proof assistants either delegate behavioral lowering to unverified synthesis tools or uncertified emitters, or restrict input to narrow Verilog subsets. We present \cyclith, an open-source tool that bridges this gap by translating a synchronous, two-state subset of SystemVerilog into kernel-certified, bit-precise cycle-level transition systems in Rocq. By decoupling slang static elaboration from an in-kernel semantic backend in Rocq via a typed intermediate representation, \cyclith supports modern, off-the-shelf SystemVerilog designs while certifying equivalence to a formalized IEEE scheduling semantics. Furthermore, \cyclith introduces selective flattening for modular verification and external IP composition. Our evaluation shows that \cyclith achieves substantially higher automated translation coverage than existing tools while maintaining a clearly delimited trusted computing base. \cyclith is available at https://github.com/niujuxin/Cyclith-Rocq</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>我们的评价显示,\cyclath在维持明确划定的可信计算基础的同时,实现了比现有工具高得多的自动化翻译覆盖。\cyclath可在https://github.com/niujuxin/Cyclith-Rocq上查阅。</dd></div><div><dt>创新点</dt><dd>1. 我们提出\cycleth,一个开源工具,通过将SystemVerilog的同步双态子集转换为内核认证的,比特精确的周期级过渡系统,来弥补这一缺口.；2. 此外,循环还引入了模块化核查和外部IP组成的选择性平整方法。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.49946v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.49946v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+<article class="paper-card">
+            <div class="paper-heading">
+                <span class="paper-rank" aria-label="第 10 篇">10</span>
+                <h2 class="paper-title"><a href="https://arxiv.org/abs/2612.49867v1" target="_blank" rel="noopener">A 5-MS/s 100-kHz-BW Noise-Shaping SAR ADC With a Bridged-Load Weighted Comparator in 130-nm CMOS</a></h2>
+            </div>
+            <div class="paper-meta"><span class="tag">arXiv 提交 2026-12-31</span> <span class="tag">cs.AR</span></div>
+            <p class="paper-authors">Haoyue Yan</p>
+            <div class="paper-abstract-cn"><h3>中文摘要<span class="translation-note">机器翻译</span></h3><p>连接动态参照国加权节点的电容器对每个差分半路的电容器具有两倍的电容,理想的做法是不绘制通用模式电流。 在这个5-MS/s噪声相继的近似记录器(SAR)模拟对数字转换器(ADC)中,桥在0.04%范围内,使用其板块面积的23.4%,与原锚电容器的加差负载相匹配,减少76.6%. 130-nm CMOS中的晶体管级模拟显示,相对于较小的平板区划,该桥将参照器能量减少了3.44%,将平均微度决定延迟缩短了34 ps. 更快的普通模式排放推进再生,留下的放大时间更少. 在第九项带有相应初始电压的决定中,直接投入接近再生的增益从0.327降至0.213 V/V. 【该句原文】With a 25-kHz input and one matched transient-noise record per topology, the bridge saves 1.24% of total ADC energy at equal plate area. 超过100kHz分析带宽,信号对噪声和扭曲比(SNDR)下降0.832 dB,施莱尔的功绩数字下降0.78 dB. 抵消这一SNDR损失将需要将ADC能量减少17.43%。</p></div><details class="original-abstract"><summary>查看英文原文摘要</summary><p>A capacitor bridging the weighting nodes of a dynamic comparator presents twice its capacitance to each differential half-circuit and ideally draws no common-mode current. In this 5-MS/s noise-shaping successive approximation register (SAR) analog-to-digital converter (ADC), the bridge matches the added differential load of the original grounded capacitors within 0.04% using 23.4% of their plate area, a 76.6% reduction. Transistor-level simulations in 130-nm CMOS show that, relative to smaller shunts of equal plate area, the bridge reduces comparator energy by 3.44% and shortens the mean fine-decision delay by 34 ps. Faster common-mode discharge advances regeneration, leaving less time for amplification. In the ninth decision with matched initial voltages, the direct-input gain near regeneration onset falls from 0.327 to 0.213 V/V. With a 25-kHz input and one matched transient-noise record per topology, the bridge saves 1.24% of total ADC energy at equal plate area. Over a 100-kHz analysis bandwidth, the signal-to-noise-and-distortion ratio (SNDR) falls by 0.832 dB and the Schreier figure of merit by 0.78 dB. Offsetting this SNDR loss would require a 17.43% reduction in ADC energy.</p></details>
+            <dl class="paper-notes"><div><dt>核心结论</dt><dd>130-nm CMOS中的晶体管级模拟显示,相对于较小的平板区划,该桥将参照器能量减少了3.44%,将平均微度决定延迟缩短了34 ps. 抵消这一SNDR损失将需要将ADC能量减少17.43%。</dd></div><div><dt>创新点</dt><dd>摘要未明确列出可提取的方法贡献。</dd></div></dl>
+
+            <div class="paper-links"><a href="https://arxiv.org/abs/2612.49867v1" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+<a href="https://arxiv.org/pdf/2612.49867v1" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a></div>
+        </article>
+        </div>
+        </div>
+    </main>
+    <footer class="page">
+        <span>Paper Daily</span>
+        <span>页面生成于 <time datetime="2027-01-01T16:10+08:00">2027-01-01 16:10</time>（北京时间）</span>
+    </footer>
+</body>
+</html>
