@@ -18,17 +18,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.49805v1",
     "arxiv_url": "https://arxiv.org/abs/2612.49805v1",
     "source": "arxiv",
-    "abstract_cn": "越来越多地为高水平合成(HLS)优化而探索检索增强生成(RAG),但现有方法通常依赖固定的RAG管道,而没有系统地审查检索、生成和合成反馈如何共同影响下游成果质量(QoR)。 这提出了一个根本性的问题:是什么使得RAG对智能体式HLS的优化有效,而不只是仅仅检索相关的知识? 作为回应,我们系统地调查了RAG-driven智能体式HLS在四个关键阶段的优化设计:块化、索引化、检索和生成。 我们建立了一个统一框架,自动构建并向代理人暴露一个广泛的指令搜索空间,并纳入综合指导反馈,从而能够对RAG设计选择和反馈如何影响下游优化进行系统评价。 为了支持这一调查,我们构建了一个HLS优化数据集,涵盖112项任务,捕捉设计语义,探索指令配置,综合结果,以及优化证据. 我们进一步审查检索质量与综合验证优化性能之间的关系,方法是联合评价检索量度、合成成功率、速度和查询/生成成本。 我们的评价确定了一个有效的单拍RAG配置,实现了3.000×全任务加速,优于香草LLM(1.179×)和RAG-basedRALAD(1.953×). 通过三项建议,综合指导反馈进一步提高了速度,达到3.420×. 这些调查结果表明,有效的RAG-drivenHLS优化不仅取决于获取相关知识,还取决于如何暴露优化机会,如何利用所获取的证据,以及综合反馈指导随后的决定。",
-    "takeaway": "我们的评价确定了一个有效的单拍RAG配置,实现了3.000×全任务加速,优于香草LLM(1.179×)和RAG-basedRALAD(1.953×). 通过三项建议,综合指导反馈进一步提高了速度,达到3.420×.",
-    "innovation": "1. 为了支持这一调查,我们构建了一个HLS优化数据集,涵盖112项任务,捕捉设计语义,探索指令配置,综合结果,以及优化证据.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "Our evaluation identifies an effective single-shot RAG configuration achieving a 3.000× all-task speedup, outperforming vanilla LLM (1.179×) and RAG-based RALAD (1.953×).",
-      "With three proposals, synthesis-guided feedback further improves speedup to 3.420×."
-    ],
-    "innovation_source": [
-      "To support this investigation, we construct an HLS optimization dataset spanning 112 tasks, capturing design semantics, explored directive configurations, synthesis outcomes, and optimization evidence."
-    ]
+    "abstract_cn": "检索增强生成（RAG）在高层次综合（HLS）优化中的应用日益受到关注，但现有方法通常采用固定的 RAG 流程，尚未系统考察检索、生成与综合反馈如何共同影响下游结果质量（QoR）。这引出了一个根本问题：除了检索相关知识之外，哪些因素决定了 RAG 在智能体驱动的 HLS 优化中的有效性？为回答这一问题，我们围绕分块、索引、检索和生成 4 个关键阶段，系统研究了 RAG 驱动的智能体 HLS 优化方案设计。我们建立了一个统一框架，自动构建广泛的综合指令搜索空间并将其提供给智能体，同时引入综合结果引导的反馈，从而能够系统评估 RAG 的设计选择和反馈如何影响下游优化。为支持这项研究，我们构建了一个涵盖 112 项任务的 HLS 优化数据集，记录设计语义、探索过的综合指令配置、综合结果及优化依据。我们进一步联合评估检索指标、综合成功率、加速比以及查询和生成成本，考察检索质量与经综合验证的优化性能之间的关系。评估发现，一种有效的单次生成 RAG 配置在全部任务上取得了 3.000× 的加速比，优于原始 LLM（1.179×）和基于 RAG 的 RALAD（1.953×）。在生成 3 个候选方案时，综合结果引导的反馈将加速比进一步提升至 3.420×。这些发现表明，RAG 驱动的 HLS 优化能否奏效，既取决于能否检索到相关知识，也取决于如何向智能体呈现优化机会、如何利用检索到的证据，以及综合反馈如何引导后续决策。",
+    "takeaway": "在涵盖 112 项任务的评估中，单次生成的 RAG 配置取得了 3.000× 的整体加速比，优于原始 LLM（1.179×）和 RALAD（1.953×）。生成 3 个候选方案并引入综合反馈后，加速比进一步提升至 3.420×。",
+    "innovation": "1. 围绕分块、索引、检索和生成 4 个阶段，建立统一的智能体 HLS 优化框架，自动构建并向智能体提供综合指令搜索空间，引入综合结果引导的反馈；2. 构建涵盖 112 项任务的 HLS 优化数据集，记录设计语义、综合指令配置、综合结果及优化依据；3. 联合评估检索指标、综合成功率、加速比以及查询和生成成本，分析检索质量与经综合验证的优化性能之间的关系。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.49777",
@@ -47,16 +40,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.49777v1",
     "arxiv_url": "https://arxiv.org/abs/2612.49777v1",
     "source": "arxiv",
-    "abstract_cn": "TAGE-SC-L等分支预测器已经非常精确,所以不清楚神经模型是否能够以值得付出的硬件成本添加有用的信息. 我们研究一种MLP-TAGE杂交体,其中一个小型的多层透视器(MLP),在线训练,利用TAGE的内部信号,精炼TAGE-SC-L的中低自信预测,128位全球历史和16位每分支历史. 我们描述了四个连续实施以及使MLP有用的变化:更好的重量初始化,它可能覆盖的一组更广泛的分支,每个分支的栅格计数器,交叉性损失,以及更长的历史. 在98CBP-5没有用于设计的痕迹上,最终设计下调意味着MPKI0.89%(95%的置信间隔0.48%至1.41%),在长服务器痕迹上降幅为5.2%,在其他三个工作负载类上降幅为0.6%至1.0%. 收益大多来自低自信的树枝. 对初始化,宽度,深度,激活功能和重量共享的研究,运行在训练痕迹上,显示更宽的层和Xavier初始化帮助,所有分支共享的一个MLP几乎不保留任何收益,在同一输入上的一个线性模型保留了它55%(持有的痕迹0.49%)左右的额外存储. 【该句原文】However, the design needs about 13 times the baseline's storage, and a TAGE-SC-L with enlarged tagged tables of the same size lowers mean MPKI by 9.6%, about ten times as much. 因此,在平等储存时,MLP的改进没有竞争力。 我们把它作为负面结果报告,并表明所学到的改进能帮助什么,以及它为什么不能补偿仅仅扩大TAGE-SC-L。",
-    "takeaway": "我们把它作为负面结果报告,并表明所学到的改进能帮助什么,以及它为什么不能补偿仅仅扩大TAGE-SC-L。",
-    "innovation": "1. 我们描述了四个连续实施以及使MLP有用的变化:更好的重量初始化,它可能覆盖的一组更广泛的分支,每个分支的栅格计数器,交叉性损失,以及更长的历史.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "We report it as a negative result, and show where a learned refinement can help and why it does not pay off against simply enlarging TAGE-SC-L."
-    ],
-    "innovation_source": [
-      "We describe four successive implementations and the changes that made the MLP useful: better weight initialization, a wider set of branches it may override, a per-branch gating counter, a cross-entropy loss, and longer histories."
-    ]
+    "abstract_cn": "TAGE-SC-L 等分支预测器的准确率已经很高，因此，神经网络模型能否以值得付出的硬件成本进一步提供有用信息，仍不明确。我们研究了一种 MLP-TAGE 混合预测器，其中一个在线训练的小型多层感知机（MLP）利用 TAGE 的内部信号、128 位全局历史和每个分支的 16 位历史，修正 TAGE-SC-L 的中低置信度预测。我们介绍了先后实现的 4 个版本，以及使 MLP 发挥作用的改进措施，包括改善权重初始化、扩大允许 MLP 覆盖原预测的分支范围、为每个分支设置门控计数器、采用交叉熵损失以及延长历史。在未参与设计的 98 条 CBP-5 轨迹上，最终设计使平均每千条指令误预测次数（MPKI）降低了 0.89%（95% 置信区间为 0.48% 至 1.41%），在长服务器轨迹上降低了 5.2%，在其余 3 类工作负载上降低了 0.6% 至 1.0%。大部分收益来自低置信度分支。我们在训练轨迹上研究了初始化、网络宽度、深度、激活函数和权重共享。结果表明，增大网络层宽度和采用 Xavier 初始化均有帮助，所有分支共享一个 MLP 时收益几乎全部消失，而使用相同输入的线性模型仅需约 1/3 的额外存储空间，即可保留 55% 的收益（在留出轨迹上使平均 MPKI 降低 0.49%）。然而，该混合设计所需的存储空间约为基线的 13 倍，而将 TAGE-SC-L 的带标签表扩容至相同总存储规模，可使平均 MPKI 降低 9.6%，降幅约为混合设计的 10 倍。因此，在相同存储预算下，使用 MLP 修正预测缺乏竞争力。我们将这一发现作为负面结果报告，并说明学习式预测修正在哪些情况下有帮助，以及与直接扩容 TAGE-SC-L 相比为何得不偿失。",
+    "takeaway": "在 98 条留出的 CBP-5 轨迹上，MLP-TAGE 相较于基线 TAGE-SC-L 将平均 MPKI 降低了 0.89%，但所需存储空间约为基线的 13 倍。在相同存储预算下，直接扩大 TAGE-SC-L 的带标签表可使平均 MPKI 降低 9.6%，降幅约为 MLP 修正方案的 10 倍。",
+    "innovation": "1. 设计在线训练的 MLP-TAGE 混合预测器，利用 TAGE 内部信号、全局历史和分支局部历史修正中低置信度预测；2. 通过 4 个迭代版本改进权重初始化、预测覆盖范围、逐分支门控、损失函数和历史长度；3. 系统考察网络结构、初始化及权重共享的影响，并与使用相同输入的线性模型和等存储预算下扩容的 TAGE-SC-L 进行比较。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.49615",
@@ -82,18 +69,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.49615v1",
     "arxiv_url": "https://arxiv.org/abs/2612.49615v1",
     "source": "arxiv",
-    "abstract_cn": "数据密集的AI工作负载在NVMeSSDs上越来越多地访问数据,然而NVMe队列处理的每I/O成本可以在下一代SSDs达到吞吐量极限之前耗尽CPU周期. 我们提议 IAU,一个将 NVMe 队列执行整合到 CPU 缓存协调域的 I/O 助理 Uncore 。 IAU在芯片上保留请求状态,根据需要生成NVMe命令及其数据指针,并处理完成. ACPU核心贴出紧凑的每I/O32-Byte描述符,每批一次信号IAU,并读作16-Byte完成记录. 我们用模仿下一代的SSDs和IAU的计时模型来评价真实的第5代英特尔Xeon核心上的IAU快速路径. 【该句原文】For 4~KB reads, IAU achieves up to 1.95× the host-side I/O processing throughput of native SPDK, with a 1.9× gain across eight cores sharing one modeled IAU. RTL合成ASAP7 7~nm,在300~MHz,估计面积为0.33~mm^2,包括SRAM的0.727~MB,功率为0.18~W. 该作品可在https://github.com/fangyunh/IAU.git上查阅.",
-    "takeaway": "ACPU核心贴出紧凑的每I/O32-Byte描述符,每批一次信号IAU,并读作16-Byte完成记录. 【该句原文】For 4~KB reads, IAU achieves up to 1.95× the host-side I/O processing throughput of native SPDK, with a 1.9× gain across eight cores sharing one modeled IAU.",
-    "innovation": "1. 我们提议 IAU,一个将 NVMe 队列执行整合到 CPU 缓存协调域的 I/O 助理 Uncore 。；2. IAU在芯片上保留请求状态,根据需要生成NVMe命令及其数据指针,并处理完成.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "A CPU core posts a compact 32-Byte descriptor per I/O, signals IAU once per batch, and reads 16-Byte completion records.",
-      "For 4~KB reads, IAU achieves up to 1.95× the host-side I/O processing throughput of native SPDK, with a 1.9× gain across eight cores sharing one modeled IAU."
-    ],
-    "innovation_source": [
-      "We propose IAU, an I/O Assistant Uncore that integrates NVMe queue execution into the CPU's cache-coherent domain.",
-      "IAU retains request state on chip, generates NVMe commands and their data pointers on demand, and processes completions."
-    ]
+    "abstract_cn": "数据密集型 AI 工作负载越来越多地访问 NVMe SSD 上的数据，但 NVMe 队列处理在每次 I/O 上的开销可能在下一代 SSD 达到吞吐量上限之前就耗尽 CPU 的可用周期。我们提出 IAU（I/O Assistant Uncore），一种将 NVMe 队列执行机制集成到 CPU 缓存一致性域中的非核心区 I/O 辅助单元。IAU 将请求状态保留在片上，按需生成 NVMe 命令及其数据指针，并处理完成事件。CPU 核心为每次 I/O 提交一个紧凑的 32 字节描述符，每批次通知 IAU 1 次，并读取 16 字节的完成记录。我们在真实的第 5 代 Intel Xeon 核心上，结合仿真的下一代 SSD 和 IAU 时序模型，评估了 IAU 的快速路径。对于 4 KB 读取，IAU 的主机端 I/O 处理吞吐量最高达到原生 SPDK 的 1.95 倍，在 8 个核心共享 1 个建模的 IAU 时达到原生 SPDK 的 1.9 倍。采用 ASAP7 7 nm 工艺、在 300 MHz 下进行的 RTL 综合估算表明，IAU 的面积为 0.33 mm²，其中包含 0.727 MB 的 SRAM，功耗为 0.18 W。该工作已公开于 https://github.com/fangyunh/IAU.git。",
+    "takeaway": "在真实的第 5 代 Intel Xeon 核心、仿真的下一代 SSD 和 IAU 时序模型组成的评估环境中，IAU 对 4 KB 读取的主机端 I/O 处理吞吐量最高达到原生 SPDK 的 1.95 倍，8 核共享一个 IAU 时达到 1.9 倍。",
+    "innovation": "1. 提出位于 CPU 非核心区的 I/O 辅助单元 IAU，将 NVMe 队列执行机制集成到 CPU 缓存一致性域；2. 在片上保留请求状态，按需生成 NVMe 命令及数据指针，并处理完成事件；3. 设计采用 32 字节请求描述符、批量通知和 16 字节完成记录的 CPU 与 IAU 交互机制。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.49614",
@@ -124,17 +103,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.49614v1",
     "arxiv_url": "https://arxiv.org/abs/2612.49614v1",
     "source": "arxiv",
-    "abstract_cn": "智能体式大语言模型(LLM)服务需要不断增强模型权重和持续会话状态的能力,同时保持低响应延迟. 满足这些要求既需要更大的一体化足迹,也需要在整个过程中进行有效的沟通。 我们提议PanAgretti,一个异构架构,将计算和内存资源整合在一个600 ?? mathrm{mm}×600 ?? mathrm{mm}的玻璃面板上,并设有用于预填和解码的专门节点. 我们共同设计一个无开关的全向光学数据链路和路由感电源供给,以提供低空和高带宽,同时校准每个路由的发射功率,以减少激光源电. 小组优化会话恢复和动态会话再平衡加速KV-cache转移并管理不断变化的负载. PanAgretti通过一个NVLink-based系统实现最高7.7×解码速度,通过一个瓦费尔尺度的硅-干涉器系统实现2.3×.",
-    "takeaway": "PanAgretti通过一个NVLink-based系统实现最高7.7×解码速度,通过一个瓦费尔尺度的硅-干涉器系统实现2.3×.",
-    "innovation": "1. 我们提议PanAgretti,一个异构架构,将计算和内存资源整合在一个600 ?? mathrm{mm}×600 ?? mathrm{mm}的玻璃面板上,并设有用于预填和解码的专门节点.；2. 我们共同设计一个无开关的全向光学数据链路和路由感电源供给,以提供低空和高带宽,同时校准每个路由的发射功率,以减少激光源电.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [
-      "PanAgretti achieves up to 7.7× decoding speedup over an NVLink-based system and 2.3× over a wafer-scale silicon-interposer system."
-    ],
-    "innovation_source": [
-      "We propose PanAgretti, a heterogeneous architecture that integrates compute and memory resources on a 600~\\mathrm{mm} × 600~\\mathrm{mm} glass panel, with specialized nodes for prefill and decoding.",
-      "We co-design a switch-free all-to-all optical datalink and route-aware power provisioning to deliver low latency and high bandwidth while calibrating launch power per route to reduce laser source power."
-    ]
+    "abstract_cn": "智能体大语言模型（LLM）推理服务需要越来越大的容量来存储模型权重和持久化会话状态，同时还要保持较低的响应延迟。满足这些需求既需要扩大集成面积，也需要在整个集成范围内实现高效通信。我们提出 PanAgretti，一种在 600 mm × 600 mm 玻璃面板上集成计算与存储资源的异构架构，并分别为预填充和解码配置专用节点。我们协同设计了无交换机的全互连光数据链路和路由感知的功率分配机制，在实现低延迟和高带宽的同时，针对每条路由校准发射功率，以降低激光光源功耗。针对面板架构优化的会话恢复机制与动态会话再均衡机制可加快 KV 缓存传输，并应对负载变化。与基于 NVLink 的系统相比，PanAgretti 的解码加速比最高达 7.7×，与晶圆级硅中介层系统相比最高达 2.3×。",
+    "takeaway": "PanAgretti 在 600 mm × 600 mm 玻璃面板上集成异构计算和存储资源，解码速度最高达到基于 NVLink 的系统的 7.7 倍、晶圆级硅中介层系统的 2.3 倍。",
+    "innovation": "1. 提出玻璃面板级异构架构 PanAgretti，集成计算与存储资源，并为预填充和解码分别配置专用节点；2. 协同设计无交换机的全互连光数据链路和路由感知的功率分配机制，逐路由校准发射功率以降低激光光源功耗；3. 针对面板架构优化会话恢复，并引入动态会话再均衡，加快 KV 缓存传输并应对负载变化。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.50581",
@@ -152,14 +124,10 @@
     "pdf_url": "https://arxiv.org/pdf/2612.50581v1",
     "arxiv_url": "https://arxiv.org/abs/2612.50581v1",
     "source": "arxiv",
-    "abstract_cn": "在带有双电容器延长计数的增量模拟对数字转换器中,最后一项粗细的决定在第一次精细比较时设定了阈值变化的极性. 晶体管级模拟130nm,1.2-V设计跟踪这一变化,以保留在比较器输入的电荷. 通过最后参考过渡将自动零号扩展,使装配的阈值从581微伏降至31微伏。 【该句原文】Across six matched transitions, the comparator input shifted by about 465 microvolts and the held residue by at most 0.204 microvolts. 在328个目标dc对中,第一个精细决定和残留标志之间的分歧从38个下降到2个. 两次计时在所有116对音调转换中都给出了相同的输出代码,带有瞬态噪声. 在共享放大器中,分布式电容在每一个感应臂由248个多硅段组成时,会破坏普通模式反馈循环的稳定。 将每只手臂缩短为四节,并修订补偿,恢复了稳定性,成本为11分贝左右的差价收益. 对称偏差的最小差和共模相差分别为59.21度和69.39度。 使用聚硅抗震器的转换器测试仅限于短无噪声的瞬态。",
-    "takeaway": "摘要未明确报告可提取的结论。",
-    "innovation": "1. 在328个目标dc对中,第一个精细决定和残留标志之间的分歧从38个下降到2个.",
-    "enrichment_method": "local_abstract_translation",
-    "takeaway_source": [],
-    "innovation_source": [
-      "In 328 targeted dc pairs, disagreements between the first fine decision and the residue sign fell from 38 to 2."
-    ]
+    "abstract_cn": "在采用双电容扩展计数的增量式模数转换器（ADC）中，最后一次粗判决决定了首次精比较时阈值偏移的极性。对一款采用 130 nm 工艺、供电电压为 1.2 V 的设计进行晶体管级仿真后发现，该偏移源于比较器输入端残留的电荷。将自动调零阶段延长至最后一次参考电压跳变结束，使拟合得到的阈值幅值从 581 μV 降至 31 μV。在 6 组匹配的跳变中，比较器输入电压偏移约 465 μV，而保持的残差电压偏移最多为 0.204 μV。在 328 组有针对性的直流配对测试中，首次精判决与残差符号不一致的次数从 38 次降至 2 次。在全部 116 组引入瞬态噪声的单音信号配对转换中，两种时序产生的输出码均相同。在共享放大器中，当每条检测支路由 248 个多晶硅电阻段组成时，分布电容使共模反馈环路失稳。将每条支路缩短至 4 段并调整补偿后，环路恢复稳定，代价是差模增益下降约 11 dB。在对称偏置下，差模和共模的最小相位裕度分别为 59.21° 和 69.39°。采用多晶硅电阻的转换器测试仅限于短时无噪声瞬态仿真。",
+    "takeaway": "130 nm、1.2 V 设计的晶体管级仿真表明，延长自动调零阶段可将拟合阈值幅值从 581 μV 降至 31 μV，但在 116 组含瞬态噪声的单音信号配对转换中，两种时序的输出码均相同。缩短共模检测支路并调整补偿可恢复环路稳定性，代价是差模增益下降约 11 dB，采用多晶硅电阻的转换器仅接受了短时无噪声瞬态测试。",
+    "innovation": "1. 通过晶体管级仿真追溯粗精转换交接时的阈值偏移，将其归因于比较器输入端的残留电荷，并通过延长自动调零阶段至最后一次参考电压跳变结束来减小偏移；2. 通过匹配跳变、直流配对测试和含瞬态噪声的单音信号配对转换，考察时序变化对比较器输入、保持残差、首次精判决及输出码的影响；3. 识别多晶硅检测支路分布电容导致的共模反馈环路失稳问题，通过缩短支路并调整补偿恢复稳定性。",
+    "enrichment_method": "codex"
   },
   {
     "id": "2612.47623",
